@@ -97,7 +97,7 @@ class DeliveryStep extends ConsumerWidget {
                   selected: draft.vehicle == VehicleType.motorcycle,
                   assetIcon: AssetPaths.iconMotorcycle,
                   fallbackIcon: Icons.two_wheeler_rounded,
-                  iconSize: 56,
+                  iconSize: 112,
                   title: l10n.motorcycle,
                   body: l10n.motorcycleDesc,
                   onTap: () => notifier.update(
@@ -111,7 +111,7 @@ class DeliveryStep extends ConsumerWidget {
                   selected: draft.vehicle == VehicleType.car,
                   assetIcon: AssetPaths.iconCar,
                   fallbackIcon: Icons.directions_car_rounded,
-                  iconSize: 56,
+                  iconSize: 112,
                   title: l10n.car,
                   body: l10n.carDesc,
                   onTap: () => notifier
@@ -172,10 +172,12 @@ class _OptionCard extends StatelessWidget {
                 child: Column(
                   children: [
                     SizedBox(
+                      width: double.infinity,
                       height: iconSize,
                       child: Image.asset(
                         assetIcon,
                         fit: BoxFit.contain,
+                        alignment: Alignment.center,
                         filterQuality: FilterQuality.high,
                         errorBuilder: (_, __, ___) => Icon(
                           fallbackIcon,

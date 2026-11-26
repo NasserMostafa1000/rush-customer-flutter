@@ -333,36 +333,48 @@ class _TypeCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  if (assetIcon != null)
-                    SizedBox(
-                      width: 52,
-                      height: 40,
-                      child: Image.asset(
-                        assetIcon!,
-                        fit: BoxFit.contain,
-                        filterQuality: FilterQuality.high,
-                        errorBuilder: (_, __, ___) => Icon(
-                          fallbackIcon ?? Icons.image_outlined,
-                          color: AppColors.primary,
-                          size: 26,
-                        ),
-                      ),
-                    )
-                  else
-                    Icon(icon ?? Icons.circle, color: AppColors.primary, size: 26),
-                  const Spacer(),
-                  Icon(
+              if (assetIcon != null) ...[
+                Align(
+                  alignment: AlignmentDirectional.topEnd,
+                  child: Icon(
                     selected
                         ? Icons.radio_button_checked_rounded
                         : Icons.radio_button_off_rounded,
                     color: selected ? AppColors.primary : AppColors.grey300,
                     size: 22,
                   ),
-                ],
-              ),
-              const SizedBox(height: 12),
+                ),
+                Center(
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 96,
+                    child: Image.asset(
+                      assetIcon!,
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
+                      errorBuilder: (_, __, ___) => Icon(
+                        fallbackIcon ?? Icons.image_outlined,
+                        color: AppColors.primary,
+                        size: 56,
+                      ),
+                    ),
+                  ),
+                ),
+              ] else
+                Row(
+                  children: [
+                    Icon(icon ?? Icons.circle, color: AppColors.primary, size: 26),
+                    const Spacer(),
+                    Icon(
+                      selected
+                          ? Icons.radio_button_checked_rounded
+                          : Icons.radio_button_off_rounded,
+                      color: selected ? AppColors.primary : AppColors.grey300,
+                      size: 22,
+                    ),
+                  ],
+                ),
+              const SizedBox(height: 10),
               Text(
                 title,
                 style: const TextStyle(
