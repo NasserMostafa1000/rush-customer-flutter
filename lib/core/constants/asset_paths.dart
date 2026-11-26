@@ -8,29 +8,21 @@ abstract final class AssetPaths {
   static const String logo = '$images/logo.png';
   static const String logoWhite = '$images/logo_white.png';
   static const String logoMark = '$images/logo_mark.png';
-  static const String logoMarkWhite = '$images/logo_mark_white.png';
   static const String splashSkyline = '$images/splash_skyline.png';
-  static const String onboarding1 = '$images/onboarding_1.png';
-  static const String onboarding2 = '$images/onboarding_2.png';
-  static const String onboarding3 = '$images/onboarding_3.png';
 
   // Branding from Figma Splash & Onboarding
   static const String _branding = '$images/branding';
-  static const String logoSplash = '$_branding/logo_splash.png';
   static const String logoWordmark = '$_branding/logo_wordmark.png';
   static const String welcomeHero = '$_branding/welcome_hero.png';
-  static const String journey = '$_branding/journey.png';
   static const String onboardingPickup = '$_branding/onboarding_pickup.png';
   static const String onboardingTracking = '$_branding/onboarding_tracking.png';
   static const String homeHeroScooter = '$_branding/home_hero_scooter.jpg';
-  static const String homeHeroCar = '$_branding/home_hero_car.jpg';
   static const String homeRouteMap = '$_branding/home_route_map.png';
   static const String homePackageBox = '$_branding/home_package_box.png';
   static const String homeReceiveBox = '$_branding/home_receive_box.png';
   static const String homeShoppingBag = '$_branding/home_shopping_bag.png';
-  static const String logoMarkR = '$_branding/logo_r_hi.png';
 
-  /// Store multiple-order flow (Figma screens 1–8).
+  /// Store multiple-order flow hero.
   static const String _storeMulti = '$images/store_multi';
   static const String storeMultiHero = '$_storeMulti/hero_store.jpg';
   static const String paymentSuccess = '$_branding/payment_success.png';
@@ -76,7 +68,6 @@ abstract final class AssetPaths {
   static const String _auth = '$icons/auth';
   static const String iconGoogle = '$_auth/google.png';
   static const String iconApple = '$_auth/apple.png';
-  static const String iconPhone = '$_auth/phone.png';
 
   // Bottom navigation (outline = inactive, filled = active)
   static const String _nav = '$icons/nav';
