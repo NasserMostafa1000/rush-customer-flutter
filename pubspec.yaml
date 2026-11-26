@@ -1,0 +1,72 @@
+name: rush
+description: Rush — a scalable delivery application built with Clean Architecture.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Navigation
+  go_router: ^14.8.1
+
+  # Networking
+  dio: ^5.8.0+1
+
+  # Functional Programming / Error Handling
+  dartz: ^0.10.1
+  equatable: ^2.0.7
+
+  # Localization
+  intl: any
+
+  # Storage (ready for future use)
+  shared_preferences: ^2.5.3
+  flutter_secure_storage: ^9.2.4
+
+  # Utilities
+  logger: ^2.5.0
+  path_provider: ^2.1.5
+
+  cupertino_icons: ^1.0.8
+  geolocator: ^14.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  riverpod_generator: ^2.6.5
+  build_runner: ^2.4.15
+  custom_lint: ^0.7.5
+  riverpod_lint: ^2.6.5
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/images/
+    - assets/images/branding/
+    - assets/images/store_multi/
+    - assets/icons/services/
+    - assets/icons/prefs/
+    - assets/icons/ui/
+    - assets/icons/auth/
+    - assets/icons/nav/
+    - assets/translations/
+
+  # fonts:
+  #   - family: AppFont
+  #     fonts:
+  #       - asset: assets/fonts/AppFont-Regular.ttf
+  #       - asset: assets/fonts/AppFont-Bold.ttf
+  #         weight: 700

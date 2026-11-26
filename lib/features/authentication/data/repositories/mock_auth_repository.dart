@@ -1,0 +1,68 @@
+import 'package:dartz/dartz.dart';
+
+import '../../../../core/utils/typedefs.dart';
+import '../../domain/entities/app_user.dart';
+import '../../domain/repositories/auth_repository.dart';
+
+/// In-memory [AuthRepository] used when `USE_MOCK=true` (default).
+class MockAuthRepository implements AuthRepository {
+  const MockAuthRepository();
+
+  static const AppUser _demoUser = AppUser(
+    id: 'USR-DEMO01',
+    name: 'Mohamed Ahmed',
+    phone: '+971501234567',
+    email: 'mohamed@rush.ae',
+    loyaltyPoints: 240,
+    ordersCount: 12,
+    inviteCode: 'MOHAMED7',
+  );
+
+  @override
+  ResultFuture<AuthSession> login({
+    required AuthProvider provider,
+    String? phone,
+    String? socialToken,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    return Right(
+      AuthSession(
+        token: 'mock-token',
+        user: phone == null ? _demoUser : _demoUser.copyWith(phone: phone),
+      ),
+    );
+  }
+
+  @override
+  ResultFuture<AuthSession> register({
+    required AuthProvider provider,
+    required String name,
+    String? phone,
+    String? socialToken,
+    UserType userType = UserType.personal,
+    String? inviteCode,
+    String? preferredLanguage,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    return Right(
+      AuthSession(
+        token: 'mock-token',
+        user: AppUser(
+          id: 'USR-NEW001',
+          name: name,
+          phone: phone ?? '',
+          userType: userType,
+          language: preferredLanguage ?? 'en',
+          loyaltyPoints: inviteCode == null || inviteCode.isEmpty ? 0 : 50,
+          inviteCode: 'RUSH${name.hashCode.abs() % 9000 + 1000}',
+        ),
+      ),
+    );
+  }
+
+  @override
+  ResultFuture<AppUser> me() async => const Right(_demoUser);
+
+  @override
+  ResultVoid logout() async => const Right(null);
+}

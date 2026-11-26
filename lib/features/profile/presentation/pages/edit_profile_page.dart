@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/app_text_field.dart';
+import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/primary_button.dart';
+import '../../../authentication/presentation/providers/auth_providers.dart';
+import '../providers/profile_providers.dart';
+
+class EditProfilePage extends ConsumerStatefulWidget {
+  const EditProfilePage({super.key});
+
+  @override
+  ConsumerState<EditProfilePage> createState() => _EditProfilePageState();
+}
+
+class _EditProfilePageState extends ConsumerState<EditProfilePage> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _name;
+  late final TextEditingController _email;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final user = ref.read(currentUserProvider);
+    _name = TextEditingController(text: user?.name ?? '');
+    _email = TextEditingController(text: user?.email ?? '');
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+    final l10n = context.l10n;
+    setState(() => _saving = true);
+    try {
+      await ref.read(profileActionsProvider).update(
+            name: _name.text.trim(),
+            email: _email.text.trim(),
+          );
+      if (!mounted) return;
+      context
+        ..showSnackBar(l10n.profileUpdated)
+        ..pop();
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      context.showSnackBar(
+        e.toString().replaceFirst('Exception: ', ''),
+        isError: true,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final user = ref.watch(currentUserProvider);
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F7F5),
+      appBar: AppBar(
+        title: Text(l10n.editProfile),
+        backgroundColor: const Color(0xFFF7F7F5),
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+          children: [
+            Row(
+              children: [
+                UserAvatar(
+                  name: _name.text,
+                  url: user?.profileImageUrl,
+                  size: 72,
+                ),
+                const SizedBox(width: 14),
+                TextButton(
+                  onPressed: () => context.showSnackBar(l10n.comingSoon),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.primaryDeep,
+                    padding: EdgeInsets.zero,
+                  ),
+                  child: Text(
+                    l10n.changePhoto,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 22),
+            AppTextField(
+              controller: _name,
+              label: l10n.fullName,
+              required: true,
+              textInputAction: TextInputAction.next,
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 16),
+            AppTextField(
+              controller: _email,
+              label: l10n.emailLabel,
+              keyboardType: TextInputType.emailAddress,
+              validator: (v) {
+                final value = (v ?? '').trim();
+                if (value.isEmpty) return null;
+                return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value)
+                    ? null
+                    : l10n.fieldRequired;
+              },
+            ),
+            const SizedBox(height: 16),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: AppTextField(
+                label: l10n.mobileNumberRegion,
+                initialValue: user?.phone,
+                readOnly: true,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              decoration: BoxDecoration(
+                color: AppColors.primarySoft,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.info_outline_rounded,
+                    color: AppColors.primary,
+                    size: 18,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.changeMobileRequiresSms,
+                      style: const TextStyle(
+                        color: AppColors.primaryDeep,
+                        fontSize: 13,
+                        height: 1.35,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 28),
+            PrimaryButton(
+              label: l10n.saveChanges,
+              loading: _saving,
+              onPressed: _save,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

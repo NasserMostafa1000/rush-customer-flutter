@@ -1,0 +1,190 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/helpers/formatters.dart';
+import '../../../../core/routing/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/app_text_field.dart';
+import '../../../onboarding/presentation/providers/onboarding_providers.dart';
+import '../../domain/entities/app_user.dart';
+import '../widgets/auth_widgets.dart';
+import 'otp_page.dart';
+
+/// Sign Up — Figma Customer / Store.
+class RegisterPage extends ConsumerStatefulWidget {
+  const RegisterPage({super.key});
+
+  @override
+  ConsumerState<RegisterPage> createState() => _RegisterPageState();
+}
+
+class _RegisterPageState extends ConsumerState<RegisterPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _storeName = TextEditingController();
+  final _phone = TextEditingController();
+  final _licence = TextEditingController();
+  UserType _type = UserType.personal;
+  bool _licenseAttached = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _storeName.dispose();
+    _phone.dispose();
+    _licence.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+    final displayName = _type == UserType.store
+        ? _storeName.text.trim()
+        : _name.text.trim();
+    context.push(
+      RoutePaths.otp,
+      extra: OtpArgs(
+        phone: Formatters.uaePhone(_phone.text),
+        isRegister: true,
+        name: displayName,
+        userType: _type,
+        inviteCode: _licence.text.trim(),
+      ),
+    );
+  }
+
+  void _continueAsGuest() {
+    ref.read(onboardingCompletedProvider.notifier).complete();
+    context.go(RoutePaths.home);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    final isStore = _type == UserType.store;
+
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: Column(
+        children: [
+          AuthScreenHeader(
+            title: l10n.signUpTitle,
+            subtitle: l10n.createAccountSubtitle,
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(24, 22, 24, 24 + bottom),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AccountTypeToggle(
+                      type: _type,
+                      onChanged: (v) => setState(() => _type = v),
+                    ),
+                    const SizedBox(height: 22),
+                    if (isStore) ...[
+                      AppTextField(
+                        controller: _storeName,
+                        label: l10n.storeNameOptional,
+                        textInputAction: TextInputAction.next,
+                      ),
+                      const SizedBox(height: 16),
+                    ] else ...[
+                      AppTextField(
+                        controller: _name,
+                        label: l10n.fullName,
+                        required: true,
+                        textInputAction: TextInputAction.next,
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    PhoneField(
+                      controller: _phone,
+                      label: l10n.mobileNumber,
+                      textInputAction:
+                          isStore ? TextInputAction.next : TextInputAction.done,
+                      validator: (v) => Formatters.isValidUaeMobile(v ?? '')
+                          ? null
+                          : l10n.invalidPhone,
+                    ),
+                    if (isStore) ...[
+                      const SizedBox(height: 16),
+                      AppTextField(
+                        controller: _licence,
+                        label: l10n.licenceNumber,
+                        textInputAction: TextInputAction.done,
+                      ),
+                      const SizedBox(height: 16),
+                      LicensePhotoUpload(
+                        uploaded: _licenseAttached,
+                        onTap: () =>
+                            setState(() => _licenseAttached = true),
+                      ),
+                    ],
+                    const SizedBox(height: 28),
+                    AuthPillButton(
+                      label: l10n.createAccount,
+                      onPressed: _submit,
+                    ),
+                    const SizedBox(height: 12),
+                    Center(
+                      child: TextButton(
+                        onPressed: _continueAsGuest,
+                        child: Text(
+                          l10n.continueAsGuest,
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Center(
+                      child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            '${l10n.haveAccount} ',
+                            style: const TextStyle(
+                              color: AppColors.grey700,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              if (context.canPop()) {
+                                context.pop();
+                              } else {
+                                context.go(RoutePaths.login);
+                              }
+                            },
+                            child: Text(
+                              l10n.signIn,
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

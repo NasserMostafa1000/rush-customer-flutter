@@ -1,0 +1,56 @@
+import '../../../../core/helpers/result_mapper.dart';
+import '../../../../core/utils/typedefs.dart';
+import '../../domain/entities/app_user.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../datasources/auth_remote_data_source.dart';
+
+/// Backend-backed [AuthRepository].
+class AuthRepositoryImpl implements AuthRepository {
+  const AuthRepositoryImpl(this._remote);
+
+  final AuthRemoteDataSource _remote;
+
+  @override
+  ResultFuture<AuthSession> login({
+    required AuthProvider provider,
+    String? phone,
+    String? socialToken,
+  }) {
+    return ResultMapper.guard(
+      () => _remote.login(
+        provider: provider,
+        phone: phone,
+        socialToken: socialToken,
+      ),
+    );
+  }
+
+  @override
+  ResultFuture<AuthSession> register({
+    required AuthProvider provider,
+    required String name,
+    String? phone,
+    String? socialToken,
+    UserType userType = UserType.personal,
+    String? inviteCode,
+    String? preferredLanguage,
+  }) {
+    return ResultMapper.guard(
+      () => _remote.register(
+        provider: provider,
+        name: name,
+        phone: phone,
+        socialToken: socialToken,
+        userType: userType,
+        inviteCode: inviteCode,
+        preferredLanguage: preferredLanguage,
+      ),
+    );
+  }
+
+  @override
+  ResultFuture<AppUser> me() => ResultMapper.guard(_remote.me);
+
+  @override
+  ResultVoid logout() => ResultMapper.guard(_remote.logout);
+}

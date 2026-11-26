@@ -1,0 +1,71 @@
+import 'package:dio/dio.dart';
+
+import '../../../../core/constants/api_constants.dart';
+import '../../../../core/utils/json_utils.dart';
+import '../../domain/entities/app_user.dart';
+import '../models/app_user_model.dart';
+
+/// Talks to Rush-Backend `/auth/*`.
+class AuthRemoteDataSource {
+  const AuthRemoteDataSource(this._dio);
+
+  final Dio _dio;
+
+  Future<AuthSession> login({
+    required AuthProvider provider,
+    String? phone,
+    String? socialToken,
+  }) async {
+    final res = await _dio.post<Map<String, dynamic>>(
+      ApiConstants.login,
+      data: {
+        'login_provider_name': provider.name,
+        if (phone != null) 'phone': phone,
+        if (socialToken != null) 'token': socialToken,
+      },
+    );
+    return _session(res.data);
+  }
+
+  Future<AuthSession> register({
+    required AuthProvider provider,
+    required String name,
+    String? phone,
+    String? socialToken,
+    UserType userType = UserType.personal,
+    String? inviteCode,
+    String? preferredLanguage,
+  }) async {
+    final res = await _dio.post<Map<String, dynamic>>(
+      ApiConstants.register,
+      data: {
+        'login_provider_name': provider.name,
+        'name': name,
+        'user_type': userType.name,
+        if (phone != null) 'phone': phone,
+        if (socialToken != null) 'token': socialToken,
+        if (inviteCode != null && inviteCode.isNotEmpty) 'invite_code': inviteCode,
+        if (preferredLanguage != null) 'preferred_language': preferredLanguage,
+      },
+    );
+    return _session(res.data);
+  }
+
+  Future<AppUser> me() async {
+    final res = await _dio.get<Map<String, dynamic>>(ApiConstants.me);
+    final data = res.data ?? <String, dynamic>{};
+    return AppUserModel.fromJson(Json.asMap(data['user'] ?? data));
+  }
+
+  Future<void> logout() async {
+    await _dio.post<Map<String, dynamic>>(ApiConstants.logout);
+  }
+
+  AuthSession _session(Map<String, dynamic>? data) {
+    final body = data ?? <String, dynamic>{};
+    return AuthSession(
+      token: (body['token'] ?? '').toString(),
+      user: AppUserModel.fromJson(Json.asMap(body['user'])),
+    );
+  }
+}

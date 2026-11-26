@@ -1,0 +1,124 @@
+import 'package:equatable/equatable.dart';
+
+/// The four Rush services (backend `services.id` 1–4).
+enum ServiceKind {
+  sendPackage(1),
+  receivePackage(2),
+  personalShopping(3),
+  requestDelivery(4);
+
+  const ServiceKind(this.id);
+
+  final int id;
+
+  static ServiceKind fromId(int id) => ServiceKind.values.firstWhere(
+        (k) => k.id == id,
+        orElse: () => ServiceKind.sendPackage,
+      );
+}
+
+enum DeliverySpeed {
+  standard('standard'),
+  rush('rush');
+
+  const DeliverySpeed(this.code);
+  final String code;
+}
+
+enum VehicleType {
+  motorcycle('motorcycle'),
+  car('car');
+
+  const VehicleType(this.code);
+  final String code;
+
+  static VehicleType? tryParse(String? code) {
+    if (code == null || code.isEmpty) return null;
+    for (final v in VehicleType.values) {
+      if (v.code == code) return v;
+    }
+    return null;
+  }
+}
+
+/// Backend `delivery_preferences.code` values.
+enum DeliveryPreference {
+  callOnArrival('call_on_arrival'),
+  dontKnock('dont_knock_on_the_door'),
+  leaveAtReception('leave_at_reception'),
+  ringBell('ring_the_bell');
+
+  const DeliveryPreference(this.code);
+  final String code;
+}
+
+/// A deliverable service with **per-km** rates from the admin (`GET /services`).
+class DeliveryService extends Equatable {
+  const DeliveryService({
+    required this.id,
+    required this.name,
+    required this.standardPrice,
+    required this.rushPrice,
+    this.currency = 'AED',
+  });
+
+  final int id;
+  final String name;
+
+  /// Admin `standard_price` — AED per kilometre.
+  final double standardPrice;
+
+  /// Admin `rushing_time_price` — AED per kilometre (rush).
+  final double rushPrice;
+  final String currency;
+
+  ServiceKind get kind => ServiceKind.fromId(id);
+
+  /// Per-kilometre rate for the selected delivery speed.
+  double priceFor(DeliverySpeed speed) =>
+      speed == DeliverySpeed.rush ? rushPrice : standardPrice;
+
+  @override
+  List<Object?> get props => [id, name, standardPrice, rushPrice, currency];
+}
+
+/// Vehicle option from `GET /transportations` (car / motorcycle).
+class TransportationOption extends Equatable {
+  const TransportationOption({
+    required this.id,
+    required this.code,
+    required this.label,
+    required this.surchargePrice,
+    this.currency = 'AED',
+  });
+
+  final int id;
+  final String code;
+  final String label;
+  final double surchargePrice;
+  final String currency;
+
+  VehicleType? get vehicleType => VehicleType.tryParse(code);
+
+  @override
+  List<Object?> get props => [id, code, label, surchargePrice, currency];
+}
+
+/// Public loyalty settings from `GET /loyalty`.
+class LoyaltySettings extends Equatable {
+  const LoyaltySettings({
+    required this.aedPerPoint,
+    this.inviteRewardPoints = 0,
+    this.minCompletedOrdersForInvite = 0,
+  });
+
+  final double aedPerPoint;
+  final int inviteRewardPoints;
+  final int minCompletedOrdersForInvite;
+
+  static const LoyaltySettings fallback = LoyaltySettings(aedPerPoint: 0.1);
+
+  @override
+  List<Object?> get props =>
+      [aedPerPoint, inviteRewardPoints, minCompletedOrdersForInvite];
+}

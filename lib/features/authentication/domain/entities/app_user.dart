@@ -1,0 +1,94 @@
+import 'package:equatable/equatable.dart';
+
+enum UserType { personal, store }
+
+/// Authenticated Rush customer.
+class AppUser extends Equatable {
+  const AppUser({
+    required this.id,
+    required this.name,
+    required this.phone,
+    this.email,
+    this.userType = UserType.personal,
+    this.language = 'en',
+    this.loyaltyPoints = 0,
+    this.aedPerPoint = 0.1,
+    this.ordersCount = 0,
+    this.inviteCode,
+    this.pushEnabled = true,
+    this.profileImageUrl,
+  });
+
+  final String id;
+  final String name;
+  final String phone;
+  final String? email;
+  final UserType userType;
+  final String language;
+  final int loyaltyPoints;
+
+  /// AED value of one loyalty point (from backend `/loyalty`).
+  final double aedPerPoint;
+  final int ordersCount;
+  final String? inviteCode;
+  final bool pushEnabled;
+  final String? profileImageUrl;
+
+  double get loyaltyValue => loyaltyPoints * aedPerPoint;
+
+  AppUser copyWith({
+    String? name,
+    String? phone,
+    String? email,
+    String? language,
+    int? loyaltyPoints,
+    int? ordersCount,
+    bool? pushEnabled,
+    String? profileImageUrl,
+  }) {
+    return AppUser(
+      id: id,
+      name: name ?? this.name,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      userType: userType,
+      language: language ?? this.language,
+      loyaltyPoints: loyaltyPoints ?? this.loyaltyPoints,
+      aedPerPoint: aedPerPoint,
+      ordersCount: ordersCount ?? this.ordersCount,
+      inviteCode: inviteCode,
+      pushEnabled: pushEnabled ?? this.pushEnabled,
+      profileImageUrl: profileImageUrl ?? this.profileImageUrl,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+        id,
+        name,
+        phone,
+        email,
+        userType,
+        language,
+        loyaltyPoints,
+        aedPerPoint,
+        ordersCount,
+        inviteCode,
+        pushEnabled,
+        profileImageUrl,
+      ];
+}
+
+/// Result of login / register.
+class AuthSession extends Equatable {
+  const AuthSession({required this.token, required this.user});
+
+  final String token;
+  final AppUser user;
+
+  @override
+  List<Object?> get props => [token, user];
+}
+
+/// Supported sign-in providers (backend `login_provider_name`).
+enum AuthProvider { phone, google, apple }

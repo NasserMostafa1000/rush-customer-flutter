@@ -1,0 +1,1860 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Rush';
+
+  @override
+  String get welcomeMessage => 'Welcome to Rush';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get errorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get noInternet => 'No internet connection';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get orders => 'Orders';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get optional => '(Optional)';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get currencyAed => 'AED';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navOrders => 'Orders';
+
+  @override
+  String get navSupport => 'Support';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get welcomeTo => 'Welcome to ';
+
+  @override
+  String get welcomeBrand => 'RUSH';
+
+  @override
+  String get welcomeBody =>
+      'Your smart delivery partner. Send and receive your packages quickly and safely.';
+
+  @override
+  String get onbEyebrow1 => 'LESS TO DO. MORE DAY FOR YOU.';
+
+  @override
+  String get onbPickUp => 'Pick up.';
+
+  @override
+  String get onbYourDoor => 'YOUR DOOR';
+
+  @override
+  String get onbWeTakeIt => 'We take it from here.';
+
+  @override
+  String get onbDropOff => 'Drop off.';
+
+  @override
+  String get onbTheirDoor => 'THEIR DOOR';
+
+  @override
+  String get onb1Body =>
+      'Set your pickup and dropoff. Add your parcel. A RUSH rider handles the distance.';
+
+  @override
+  String get onbEyebrow2 => 'A LITTLE CLOSER. EVERY MOMENT.';
+
+  @override
+  String get onb2Title => 'Always in sight.';
+
+  @override
+  String get onbEta => '12 min';
+
+  @override
+  String get onbLiveRider => 'Your rider is on the way.';
+
+  @override
+  String get onbCloserDoor => 'CLOSER TO YOUR DOOR';
+
+  @override
+  String get onb2Body =>
+      'Follow your rider live, see the arrival time, and know when your parcel is delivered.';
+
+  @override
+  String get onb3Title => 'Rush in minutes';
+
+  @override
+  String get onb3Body =>
+      'Follow your rider live on the map and get your order in minutes.';
+
+  @override
+  String get startSending => 'Start sending';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get arabic => 'العربية';
+
+  @override
+  String get welcomeBack => 'Good to see you again';
+
+  @override
+  String get signInEyebrow => 'YOUR EVERYDAY DELIVERY PARTNER';
+
+  @override
+  String get signInSubtitle => 'Sign in to send, track and manage deliveries.';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get createAccount => 'Create an account';
+
+  @override
+  String get createAccountSubtitle =>
+      'Create your RUSH account in a few simple steps.';
+
+  @override
+  String get signUpTitle => 'Let\'s get you moving';
+
+  @override
+  String get newToRush => 'New to RUSH?';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get storeNameOptional => 'Store Name (option)';
+
+  @override
+  String get licenceNumber => 'Licence number';
+
+  @override
+  String get photoOfLicence => 'Photo of licence';
+
+  @override
+  String get uploadPhoto => 'Upload Photo';
+
+  @override
+  String get mobileNumber => 'mobile number';
+
+  @override
+  String get phoneHint => '+971 ** **** **';
+
+  @override
+  String get continueWithGoogle => 'Follow using Google';
+
+  @override
+  String get continueWithApple => 'Follow using Apple';
+
+  @override
+  String get continueAsGuest => 'Continue as a guest';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get noAccountYet => 'Don\'t have an account?';
+
+  @override
+  String get haveAccount => 'Already have an account?';
+
+  @override
+  String get accountType => 'Account type';
+
+  @override
+  String get accountPersonal => 'Customer';
+
+  @override
+  String get accountStore => 'Store';
+
+  @override
+  String get inviteCode => 'Invite code';
+
+  @override
+  String get iAgreeTo => 'I agree to the';
+
+  @override
+  String get termsAndConditions => 'Terms & Conditions';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get andWord => 'and';
+
+  @override
+  String get verifyNumber => 'Verify your number';
+
+  @override
+  String get otpEnterCode => 'Enter the 6-digit code we sent by SMS.';
+
+  @override
+  String otpSentTo(String phone) {
+    return 'We sent a 6-digit code to $phone';
+  }
+
+  @override
+  String get otpChangeNumber => 'Change';
+
+  @override
+  String get otpValidFor => 'The code is valid for 5 minutes.';
+
+  @override
+  String get otpDidntReceive =>
+      'Didn\'t receive it? Check your signal and number.';
+
+  @override
+  String get otpNeverShare =>
+      'Never share your verification code with anyone, including a rider.';
+
+  @override
+  String get otpDemoHint => 'Demo code: 123456';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String resendIn(String seconds) {
+    return 'Resend code in $seconds';
+  }
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get invalidOtp => 'The code is incorrect';
+
+  @override
+  String get invalidPhone => 'Enter a valid UAE mobile number';
+
+  @override
+  String get mustAcceptTerms => 'Please accept the terms to continue';
+
+  @override
+  String get signInRequired => 'Sign in to place your order';
+
+  @override
+  String get homeFastSafe => 'Fast, Safe.';
+
+  @override
+  String get homeAnywhere => 'Anywhere';
+
+  @override
+  String get deliverAPackage => 'Deliver a Package';
+
+  @override
+  String get deliverAPackageBody =>
+      'Cash On Delivery and Bulk orders are included. Don\'t worry.';
+
+  @override
+  String get deliverNow => 'Deliver Now';
+
+  @override
+  String get trackPackage => 'Track Package';
+
+  @override
+  String get trackPackageBody => 'Real-Time Tracking';
+
+  @override
+  String get deliveryHistory => 'Delivery History';
+
+  @override
+  String get deliveryHistoryBody => 'View Your Order';
+
+  @override
+  String get chooseServiceTitle => 'What do you need?';
+
+  @override
+  String get sendPackageTitle => 'Send a Package';
+
+  @override
+  String get sendPackageBody => 'Deliver anything to any location.';
+
+  @override
+  String get receivePackageTitle => 'Receive a Package';
+
+  @override
+  String get receivePackageBody => 'Receive anything to any location.';
+
+  @override
+  String get personalShoppingTitle => 'Personal Shopping';
+
+  @override
+  String get personalShoppingBody =>
+      'We shop for you & deliver to your location';
+
+  @override
+  String get createDeliveryRequest => 'Create Delivery Request';
+
+  @override
+  String get createDeliveryRequestBody =>
+      'Choose the shipment details for your store orders.';
+
+  @override
+  String get deliveryType => 'Delivery Type';
+
+  @override
+  String get deliveryTypeHint => 'When do you need it delivered?';
+
+  @override
+  String get singleOrderTitle => 'Single Order';
+
+  @override
+  String get singleOrderBody => 'Send one order to your customer.';
+
+  @override
+  String get multipleOrdersTitle => 'Multiple Orders';
+
+  @override
+  String get multipleOrdersBody =>
+      'Deliver multiple orders in one trip and save time.';
+
+  @override
+  String get orderCount => 'Order Count';
+
+  @override
+  String get orderCountHint => 'How many Orders do you want to deliver?';
+
+  @override
+  String upToOrdersPerRequest(int count) {
+    return 'Up to $count orders per request.';
+  }
+
+  @override
+  String get multiOrdersCarOnlyNote =>
+      'Note: Multiple orders are available for cars only.';
+
+  @override
+  String get fastDelivery => 'Fast Delivery';
+
+  @override
+  String get safeAndReliable => 'Safe & Reliable';
+
+  @override
+  String get flexibleOption => 'Flexible option';
+
+  @override
+  String orderNumber(int n) {
+    return 'Order #$n';
+  }
+
+  @override
+  String get enterDropoffLocation => 'Enter Drop-off Location';
+
+  @override
+  String ordersPickedFromStore(int count) {
+    return '$count Orders Will be picked up from your store.';
+  }
+
+  @override
+  String locationsCount(int count) {
+    return '$count Locations';
+  }
+
+  @override
+  String get orderConfirmedTitle => 'Order Confirmed';
+
+  @override
+  String get orderConfirmedBody => 'We\'re finding the nearest rider for you.';
+
+  @override
+  String routeStepOf(int current, int total) {
+    return '$current of $total · Route';
+  }
+
+  @override
+  String get checkBothLocations => 'Check both locations.';
+
+  @override
+  String get langEnglishShort => 'En';
+
+  @override
+  String get uploadLicense => 'Upload store license photo';
+
+  @override
+  String get licenseAttached => 'License attached';
+
+  @override
+  String get socialDemoNote => 'Demo sign-in with a sample account';
+
+  @override
+  String greeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get greetingGuest => 'Hello there';
+
+  @override
+  String get deliverTo => 'Deliver to';
+
+  @override
+  String get currentLocation => 'Current location';
+
+  @override
+  String get homeHeadline => 'What do you need delivered today?';
+
+  @override
+  String get homeSearchHint => 'Track an order by ID';
+
+  @override
+  String get servicesTitle => 'Our services';
+
+  @override
+  String get svcSendTitle => 'Send a package';
+
+  @override
+  String get svcSendDesc => 'We pick up from you and deliver to anyone';
+
+  @override
+  String get svcReceiveTitle => 'Receive a package';
+
+  @override
+  String get svcReceiveDesc => 'We collect it from the sender for you';
+
+  @override
+  String get svcShoppingTitle => 'Personal shopping';
+
+  @override
+  String get svcShoppingDesc => 'Tell us what to buy — we shop and deliver';
+
+  @override
+  String get svcMultiTitle => 'Request Delivery';
+
+  @override
+  String get svcMultiDesc => 'Deliver multiple orders from many stores';
+
+  @override
+  String startingFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String get rushBannerTitle => 'Rush in minutes';
+
+  @override
+  String get rushBannerBody =>
+      'Priority pickup and delivery with live tracking';
+
+  @override
+  String get orderNow => 'Order now';
+
+  @override
+  String get activeOrder => 'Active order';
+
+  @override
+  String get trackOrder => 'Track order';
+
+  @override
+  String get offersRewards => 'Offers & Rewards';
+
+  @override
+  String get offersBody =>
+      'Earn points on every delivery and redeem them at checkout.';
+
+  @override
+  String pointsCount(String count) {
+    return '$count points';
+  }
+
+  @override
+  String get savedPlaces => 'Saved places';
+
+  @override
+  String get noActiveOrders => 'No active orders right now';
+
+  @override
+  String get newOrder => 'New order';
+
+  @override
+  String get stepDelivery => 'Delivery';
+
+  @override
+  String get stepRoute => 'Route';
+
+  @override
+  String get stepDetails => 'Details';
+
+  @override
+  String get stepReview => 'Review';
+
+  @override
+  String get deliveryTypeSubtitle => 'When do you need it delivered?';
+
+  @override
+  String get rushInMinutes => 'Rush In Minutes';
+
+  @override
+  String get rushInMinutesDesc =>
+      'Priority pickup and delivery in the shortest possible time.';
+
+  @override
+  String get standard => 'Standard';
+
+  @override
+  String get standardDesc =>
+      'Affordable delivery within the regular delivery time.';
+
+  @override
+  String get vehicle => 'Vehicle';
+
+  @override
+  String get chooseVehicleTitle => 'Choose Service';
+
+  @override
+  String get chooseVehicleSubtitle => 'What would you like to do?';
+
+  @override
+  String get motorcycle => 'Motorcycle';
+
+  @override
+  String get motorcycleDesc => 'Best for small packages Faster in busy areas..';
+
+  @override
+  String get car => 'Car';
+
+  @override
+  String get carDesc =>
+      'Ideal for larger packages. Extra space and protection.';
+
+  @override
+  String get confirmYourRoute => 'Confirm your route';
+
+  @override
+  String get confirmRouteSubtitle => 'Check both locations before continuing.';
+
+  @override
+  String get routeDistance => 'Route distance';
+
+  @override
+  String estimatedDeliveryWindow(String minutes) {
+    return 'Estimated delivery: $minutes min after pickup.';
+  }
+
+  @override
+  String get packageStepTitle => 'What are you sending?';
+
+  @override
+  String get packageStepSubtitle =>
+      'A few details help us handle it with care.';
+
+  @override
+  String get whatsInsideRequired => 'What\'s inside? · Required';
+
+  @override
+  String get deliveryPreferenceOptional => 'Delivery Preference · Optional';
+
+  @override
+  String get sealPackageHint => 'Please seal your package before pickup.';
+
+  @override
+  String get agreePackageTerms =>
+      'I agree to the Terms of Service and Disclaimer, and confirm that Rush is not responsible for the contents of my package.';
+
+  @override
+  String get pickupNotesOptional => 'notes for pick up (Optional)';
+
+  @override
+  String get dropoffNotesOptional => 'notes of drop-off (Optional)';
+
+  @override
+  String get pickupLocation => 'Pickup Location';
+
+  @override
+  String get dropoffLocation => 'Drop-off Location';
+
+  @override
+  String get enterPickupLocation => 'Enter Pickup Location';
+
+  @override
+  String get fullNameRequired => 'Full name · Required';
+
+  @override
+  String get mobileNumberRequired => 'Mobile number · Required';
+
+  @override
+  String get checkAddressesHint =>
+      'Check the addresses before continuing. You can still edit them in your order summary.';
+
+  @override
+  String get paymentSuccessfulBody =>
+      'Your payment has been completed successfully.';
+
+  @override
+  String get paidAmount => 'Paid Amount';
+
+  @override
+  String receivedBy(String name) {
+    return 'Received by $name';
+  }
+
+  @override
+  String get paymentMethodLabel => 'Payment Method';
+
+  @override
+  String get paymentDateLabel => 'Payment Date';
+
+  @override
+  String get transactionIdLabel => 'Transaction ID';
+
+  @override
+  String get selectLocation => 'Select location';
+
+  @override
+  String get confirmRoute => 'Confirm route';
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get senderDetails => 'Sender details';
+
+  @override
+  String get receiverDetails => 'Receiver details';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get phoneLabel => 'Phone number';
+
+  @override
+  String get packageDetails => 'Package details';
+
+  @override
+  String get packageSize => 'Package size';
+
+  @override
+  String get sizeSmall => 'Small';
+
+  @override
+  String get sizeMedium => 'Medium';
+
+  @override
+  String get sizeLarge => 'Large';
+
+  @override
+  String get whatsInside => 'What\'s inside?';
+
+  @override
+  String get deliveryNotes => 'Delivery notes · Optional';
+
+  @override
+  String get notesHint => 'Call on arrival. Hand over at reception.';
+
+  @override
+  String charCounter(String count, String max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get deliveryPreference => 'Delivery preference';
+
+  @override
+  String get prefCallArrival => 'Call on arrival';
+
+  @override
+  String get prefDontKnock => 'Don\'t knock on the door';
+
+  @override
+  String get prefReception => 'Leave it at the reception';
+
+  @override
+  String get prefRingBell => 'Ring the bell';
+
+  @override
+  String get pickupTime => 'Pickup time';
+
+  @override
+  String get asap => 'As soon as possible';
+
+  @override
+  String get readyToSend => 'Ready to send?';
+
+  @override
+  String get reviewDeliveryHint => 'Review your delivery. Edit anything below.';
+
+  @override
+  String get goToPay => 'Go to pay';
+
+  @override
+  String get tipYourDriverOption => 'Tip Your driver (option)';
+
+  @override
+  String get applyPromoCode => 'Apply Promo Code';
+
+  @override
+  String get haveDiscountCode => 'Have a discount code?';
+
+  @override
+  String get redeemLoyaltyPoints => 'Redeem Loyalty Points';
+
+  @override
+  String get loyaltyRedeemHint => 'Use your available points for a discount.';
+
+  @override
+  String get totalDiscount => 'Total Discount';
+
+  @override
+  String get cardPaymentReview => 'Card payment';
+
+  @override
+  String get pickupInMinutes => 'Pickup in 10–15 min';
+
+  @override
+  String deliveryAfterPickup(String minutes) {
+    return 'Delivery $minutes min after pickup';
+  }
+
+  @override
+  String get scheduled => 'Schedule';
+
+  @override
+  String get pickDateTime => 'Pick date & time';
+
+  @override
+  String get shoppingRequest => 'Describe your shopping request';
+
+  @override
+  String get shoppingHint =>
+      'Write the items you want us to buy, including quantities, sizes, colors, or any specific details.';
+
+  @override
+  String get storeName => 'Store / Place name';
+
+  @override
+  String get storeNameHint => 'Enter the store or place you want to shop from.';
+
+  @override
+  String get alreadyPaid => 'Already paid';
+
+  @override
+  String get notPaid => 'Not paid';
+
+  @override
+  String get orderAlreadyPaidQuestion => 'Is the order already paid?';
+
+  @override
+  String get expectedValue => 'Expected Order Value';
+
+  @override
+  String get expectedValueHint =>
+      'Enter the estimated total value of your shopping order.';
+
+  @override
+  String get invoicePhoto => 'Attach Order Invoice or Document';
+
+  @override
+  String get invoiceOptional => '( option )';
+
+  @override
+  String get uploadFile => 'Upload file';
+
+  @override
+  String get uploadFileFormats => 'PDF, JPG, PNG';
+
+  @override
+  String get invoiceAttached => 'Invoice attached';
+
+  @override
+  String get orderValueEstimated => 'Order value (estimated)';
+
+  @override
+  String get personalShoppingServices => 'Personal shopping services';
+
+  @override
+  String get tipCustom => 'Custom';
+
+  @override
+  String get locationsAndContacts => 'Locations & contacts';
+
+  @override
+  String get timeAndPayment => 'Time & payment';
+
+  @override
+  String get addStop => 'Add another store';
+
+  @override
+  String stopN(String n) {
+    return 'Stop $n';
+  }
+
+  @override
+  String get removeStop => 'Remove stop';
+
+  @override
+  String get paymentLabel => 'Payment';
+
+  @override
+  String get payWithCard => 'Card';
+
+  @override
+  String get payWithCash => 'Cash on delivery';
+
+  @override
+  String get whoPays => 'Who pays?';
+
+  @override
+  String get paySender => 'Sender';
+
+  @override
+  String get payReceiver => 'Receiver';
+
+  @override
+  String get promoCode => 'Promo code';
+
+  @override
+  String get enterPromo => 'Enter promo code';
+
+  @override
+  String get promoApplied => 'Promo applied';
+
+  @override
+  String get promoInvalid => 'This promo code is not valid';
+
+  @override
+  String useLoyalty(String points, String amount) {
+    return 'Use $points points ($amount)';
+  }
+
+  @override
+  String get tipRider => 'Tip your rider';
+
+  @override
+  String get noTip => 'No tip';
+
+  @override
+  String get costSummary => 'Order cost summary';
+
+  @override
+  String get distanceLabel => 'Distance';
+
+  @override
+  String get deliveryFee => 'Delivery fee';
+
+  @override
+  String get serviceFee => 'Service fee';
+
+  @override
+  String get vehicleSurcharge => 'Vehicle surcharge';
+
+  @override
+  String get appCommission => 'App commission';
+
+  @override
+  String get extraDistanceFee => 'Extra distance';
+
+  @override
+  String pricePerKmRate(String rate) {
+    return '$rate / km';
+  }
+
+  @override
+  String distanceCharge(String rate, String km) {
+    return 'Distance ($rate × $km)';
+  }
+
+  @override
+  String routePricingHint(String rate, String commission) {
+    return 'Service price from the dashboard is per km ($rate). App commission is a flat $commission.';
+  }
+
+  @override
+  String appCommissionFixed(String amount) {
+    return 'App commission ($amount)';
+  }
+
+  @override
+  String startingFromPerKm(String price) {
+    return 'From $price/km';
+  }
+
+  @override
+  String get orderValue => 'Order value';
+
+  @override
+  String get shoppingServiceFee => 'Personal shopping service';
+
+  @override
+  String get discountLabel => 'Discount';
+
+  @override
+  String get tipLabel => 'Tip';
+
+  @override
+  String get totalToPay => 'Total to pay';
+
+  @override
+  String get placeOrder => 'Place order';
+
+  @override
+  String get orderConfirmed => 'Order confirmed';
+
+  @override
+  String get orderIdLabel => 'Order ID';
+
+  @override
+  String get trackNow => 'Track now';
+
+  @override
+  String get backToHome => 'Back to home';
+
+  @override
+  String get estimatedTime => 'Estimated time';
+
+  @override
+  String minutesShort(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get routeRequired => 'Select pickup and drop-off locations';
+
+  @override
+  String get myOrders => 'My orders';
+
+  @override
+  String get ordersSubtitle => 'Every delivery, all in one place.';
+
+  @override
+  String get activeTab => 'Active';
+
+  @override
+  String get historyTab => 'Past';
+
+  @override
+  String get searchOrders => 'Search';
+
+  @override
+  String get noOrders => 'Your first delivery awaits';
+
+  @override
+  String get noOrdersBody =>
+      'Send a package and follow its journey, from pickup to doorstep.';
+
+  @override
+  String get sendFirstPackage => 'Send your first package';
+
+  @override
+  String get ordersEmptyTip =>
+      'Simple booking. Live updates. Cash at drop-off.';
+
+  @override
+  String get ordersPastTip =>
+      'Completed and cancelled deliveries appear in Past.';
+
+  @override
+  String get trackDelivery => 'Track delivery';
+
+  @override
+  String get viewOrderDetails => 'View order details';
+
+  @override
+  String get pickupCaps => 'PICKUP';
+
+  @override
+  String get dropoffCaps => 'DROP-OFF';
+
+  @override
+  String get orderDetails => 'Order details';
+
+  @override
+  String get orderTimeline => 'Delivery timeline';
+
+  @override
+  String get statusPendingPayment => 'Awaiting payment';
+
+  @override
+  String get statusConfirmed => 'Confirmed';
+
+  @override
+  String get statusAwaitingDriver => 'Finding a rider';
+
+  @override
+  String get statusDriverAssigned => 'Rider assigned';
+
+  @override
+  String get statusPickedUp => 'On the way';
+
+  @override
+  String get statusDelivered => 'Delivered';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusScheduled => 'Scheduled';
+
+  @override
+  String get yourRider => 'Your rider';
+
+  @override
+  String get callRider => 'Call rider';
+
+  @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get cancelReasonTitle => 'Tell us why you\'re cancelling';
+
+  @override
+  String get cancelReasonHint => 'Reason for cancellation';
+
+  @override
+  String get cancelFreeWhileFinding =>
+      'Free to cancel while we\'re finding a rider. No pickup has taken place and no payment was collected.';
+
+  @override
+  String get cancelFreeBeforeAssigned => 'Free before a rider is assigned';
+
+  @override
+  String get cancelReasonPlansChanged => 'Plans changed';
+
+  @override
+  String get cancelReasonPickupTooLong => 'Pickup is taking too long';
+
+  @override
+  String get cancelReasonIncorrectDetails => 'Incorrect delivery details';
+
+  @override
+  String get cancelReasonBookedByMistake => 'Booked by mistake';
+
+  @override
+  String get cancelReasonOther => 'Other reason';
+
+  @override
+  String get keepOrder => 'Keep my delivery';
+
+  @override
+  String get orderCancelled => 'Order cancelled';
+
+  @override
+  String get rateDelivery => 'Rate your delivery';
+
+  @override
+  String get rateBody => 'Your rating helps us keep a great services';
+
+  @override
+  String get commentHint => 'Add a comment (optional)';
+
+  @override
+  String get thanksForRating => 'Thanks for your feedback!';
+
+  @override
+  String get alreadyRated => 'You rated this order';
+
+  @override
+  String get reorder => 'Order again';
+
+  @override
+  String get fromLabel => 'From';
+
+  @override
+  String get toLabel => 'To';
+
+  @override
+  String get deliveryFeeCashReceiver =>
+      'Delivery fee · Cash from receiver at drop-off';
+
+  @override
+  String get paymentMethod => 'Payment method';
+
+  @override
+  String get trackingTitle => 'Live tracking';
+
+  @override
+  String get riderOnTheWay => 'Your rider is on the way';
+
+  @override
+  String get arrivalEstimate => 'Arrival estimate';
+
+  @override
+  String get timeRemaining => 'Time remaining';
+
+  @override
+  String get searchingRider => 'Looking for a rider near you…';
+
+  @override
+  String get vehicleLabel => 'Vehicle';
+
+  @override
+  String get plateLabel => 'Plate';
+
+  @override
+  String get callingNotAvailable => 'Calling is not available in the demo';
+
+  @override
+  String get viewReceipt => 'View receipt';
+
+  @override
+  String get needHelp => 'Need help with this order?';
+
+  @override
+  String get packageOf => 'Package';
+
+  @override
+  String stopsCount(String n) {
+    return '$n stops';
+  }
+
+  @override
+  String get savedAddresses => 'Saved addresses';
+
+  @override
+  String get addAddress => 'Add address';
+
+  @override
+  String get editAddress => 'Edit address';
+
+  @override
+  String get labelHome => 'Home';
+
+  @override
+  String get labelWork => 'Work';
+
+  @override
+  String get labelOther => 'Other';
+
+  @override
+  String get addressLine => 'Address';
+
+  @override
+  String get addressNotes => 'Notes (building, floor, landmark)';
+
+  @override
+  String get deleteAddressTitle => 'Delete this address?';
+
+  @override
+  String get noAddresses => 'No saved addresses';
+
+  @override
+  String get noAddressesBody =>
+      'Save your home, work and favourite places for faster ordering.';
+
+  @override
+  String get addressSaved => 'Address saved';
+
+  @override
+  String get addressDeleted => 'Address deleted';
+
+  @override
+  String get searchPlaces => 'Search for a place';
+
+  @override
+  String get useCurrentLocation => 'Use current location';
+
+  @override
+  String get nearbyPlaces => 'Nearby places';
+
+  @override
+  String get confirmLocation => 'Confirm location';
+
+  @override
+  String get enterAddressManually => 'Type the full address';
+
+  @override
+  String get buildingName => 'Building name';
+
+  @override
+  String get apartmentNumber => 'Apartment number';
+
+  @override
+  String get addressRequired => 'Please enter an address';
+
+  @override
+  String get locationPickerHint =>
+      'Move the map, use GPS, search, or type the address';
+
+  @override
+  String get useTypedAddress => 'Use typed address';
+
+  @override
+  String get moveMapToAdjust => 'Move the map to adjust the pin';
+
+  @override
+  String get pinnedLocation => 'Pinned location';
+
+  @override
+  String get locationPermissionDenied =>
+      'Location permission is needed to use your current position';
+
+  @override
+  String get searchOrPickOnMap => 'Search or pick on the map';
+
+  @override
+  String get noResults => 'No results found';
+
+  @override
+  String get paymentsWallet => 'Payments & rewards';
+
+  @override
+  String get rushPoints => 'Rush points';
+
+  @override
+  String pointsWorth(String amount) {
+    return 'Worth $amount';
+  }
+
+  @override
+  String get savedCards => 'Payment methods';
+
+  @override
+  String get addCard => 'Add card';
+
+  @override
+  String get cardNumber => 'Card number';
+
+  @override
+  String get cardExpiry => 'MM/YY';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String get cardHolder => 'Card holder name';
+
+  @override
+  String get defaultMethod => 'Default';
+
+  @override
+  String get makeDefault => 'Make default';
+
+  @override
+  String get transactions => 'Recent payments';
+
+  @override
+  String get noTransactions => 'No payments yet';
+
+  @override
+  String get paymentSuccessful => 'Payment successful';
+
+  @override
+  String get transactionNumber => 'Transaction number';
+
+  @override
+  String get downloadReceipt => 'Download receipt';
+
+  @override
+  String get receiptDownloaded => 'Receipt saved (demo)';
+
+  @override
+  String get receiptTitle => 'Receipt';
+
+  @override
+  String get paidAt => 'Paid at';
+
+  @override
+  String get inviteFriends => 'Invite friends';
+
+  @override
+  String get inviteBody =>
+      'Share your code. You both earn points after their first deliveries.';
+
+  @override
+  String get yourCode => 'Your code';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get cardAdded => 'Card added';
+
+  @override
+  String get cashLabel => 'Cash';
+
+  @override
+  String get invalidCard => 'Check your card details';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get myProfile => 'My profile';
+
+  @override
+  String get profileSubtitle => 'The details that keep you moving.';
+
+  @override
+  String get settingsSubtitle => 'Your RUSH, your way.';
+
+  @override
+  String get hereToHelp => 'Here to help';
+
+  @override
+  String get helpSupport => 'Help & support';
+
+  @override
+  String get helpSupportHint => 'Delivery questions? Talk to us.';
+
+  @override
+  String get settingsHint => 'Language, notifications and security';
+
+  @override
+  String get addNewAddress => 'Add a new address';
+
+  @override
+  String get privacySecurity => 'Privacy & security';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get myWallet => 'My Wallet';
+
+  @override
+  String get loyaltyPoint => 'Loyalty Point';
+
+  @override
+  String get deliveringAcross => 'Delivering across Dubai, UAE.';
+
+  @override
+  String get changeMobileRequiresSms =>
+      'Changing your mobile number requires SMS verification. Existing orders keep their original contact details.';
+
+  @override
+  String get mobileNumberRegion => 'Mobile number · UAE';
+
+  @override
+  String get chooseYourLanguage => 'Choose your language';
+
+  @override
+  String get englishDirectionHint => 'English · Left to right';
+
+  @override
+  String get arabicDirectionHint => 'Arabic · Right to left';
+
+  @override
+  String get saveLanguage => 'Save language';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get emailLabel => 'Email address';
+
+  @override
+  String get profileUpdated => 'Profile updated';
+
+  @override
+  String ordersCount(String count) {
+    return '$count orders';
+  }
+
+  @override
+  String get menuNotifications => 'Notifications';
+
+  @override
+  String get menuAbout => 'About Rush';
+
+  @override
+  String get menuTerms => 'Terms & privacy';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get themeLabel => 'Appearance';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get pushNotifications => 'Push notifications';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountBody =>
+      'This will permanently remove your account and saved data.';
+
+  @override
+  String get logoutConfirm => 'Are you sure you want to log out?';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutBody =>
+      'Rush delivers packages, shopping and everything in between across the UAE with trusted riders and live tracking.';
+
+  @override
+  String get supportEmail => 'support@rush.ae';
+
+  @override
+  String get termsBody =>
+      '1. Rush connects you with independent riders to deliver items you request.\n2. Prohibited items cannot be delivered.\n3. Prices shown before you confirm are final unless the route changes.\n4. Orders can be cancelled before a rider accepts.';
+
+  @override
+  String get privacyBody =>
+      'We only use your location to match riders and show tracking. We never sell your personal data.';
+
+  @override
+  String get guestProfileTitle => 'Sign in to unlock your profile';
+
+  @override
+  String get guestProfileBody =>
+      'Manage orders, addresses and rewards in one place.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get noNotifications => 'You\'re all caught up';
+
+  @override
+  String get noNotificationsBody =>
+      'Updates about your orders will appear here.';
+
+  @override
+  String get supportTitle => 'Support';
+
+  @override
+  String get supportHeadline => 'How can we help?';
+
+  @override
+  String get chatWithUs => 'Chat with us';
+
+  @override
+  String get chatWithUsDesc => 'We usually reply within a few minutes';
+
+  @override
+  String get emailUs => 'Email us';
+
+  @override
+  String get createTicket => 'Create ticket';
+
+  @override
+  String get myTickets => 'My tickets';
+
+  @override
+  String get ticketOpen => 'Open';
+
+  @override
+  String get ticketInProgress => 'In progress';
+
+  @override
+  String get ticketResolved => 'Resolved';
+
+  @override
+  String get ticketClosed => 'Closed';
+
+  @override
+  String get issueType => 'Issue type';
+
+  @override
+  String get issueDelay => 'Delivery delay';
+
+  @override
+  String get issueDamaged => 'Damaged or missing item';
+
+  @override
+  String get issuePayment => 'Payment issue';
+
+  @override
+  String get issueAccount => 'Account issue';
+
+  @override
+  String get issueOther => 'Other';
+
+  @override
+  String get relatedTo => 'Related to';
+
+  @override
+  String get relatedAccount => 'My account';
+
+  @override
+  String get relatedOrder => 'An order';
+
+  @override
+  String get orderNumberLabel => 'Order number';
+
+  @override
+  String get orderNumberHint => 'e.g. RSH-123456';
+
+  @override
+  String get subjectLabel => 'Subject';
+
+  @override
+  String get issueDescription => 'Issue description';
+
+  @override
+  String get describeIssue => 'Write the details here…';
+
+  @override
+  String get attachments => 'Attachments';
+
+  @override
+  String get attachmentHint => 'PNG, JPG or PDF up to 10MB';
+
+  @override
+  String get fileAttached => 'File attached';
+
+  @override
+  String get ticketCreated => 'Ticket created';
+
+  @override
+  String ticketNumber(String id) {
+    return 'Ticket #$id';
+  }
+
+  @override
+  String get faqTitle => 'Frequently asked questions';
+
+  @override
+  String get faq1q => 'How do I track my order?';
+
+  @override
+  String get faq1a =>
+      'Open Orders, choose your active order and tap Track order to see your rider live.';
+
+  @override
+  String get faq2q => 'Can I cancel an order?';
+
+  @override
+  String get faq2a =>
+      'Yes, until a rider accepts it. Card payments are refunded to the original method.';
+
+  @override
+  String get faq3q => 'How is the price calculated?';
+
+  @override
+  String get faq3a =>
+      'The price depends on the service, delivery speed and distance. You see the total before confirming.';
+
+  @override
+  String get faq4q => 'What can I not send?';
+
+  @override
+  String get faq4a =>
+      'Illegal, dangerous or perishable-without-packaging items cannot be delivered.';
+
+  @override
+  String get noTickets => 'No tickets yet';
+
+  @override
+  String get noTicketsBody =>
+      'Create a ticket and our team will get back to you.';
+
+  @override
+  String submittedOn(String date) {
+    return 'Submitted $date';
+  }
+
+  @override
+  String get allTab => 'All';
+
+  @override
+  String get aboutSubtitle => 'Who we are and how to stay connected';
+
+  @override
+  String get followUs => 'Follow Us';
+
+  @override
+  String get followUsHint =>
+      'Stay connected with RUSH for the latest updates & offers';
+
+  @override
+  String get privacySubtitle =>
+      'Learn how RUSH collects, uses and protects your information.';
+
+  @override
+  String get privacyCollectTitle => 'Information We Collect';
+
+  @override
+  String get privacyCollectBody =>
+      'The personal and usage information we may collect when you use RUSH.';
+
+  @override
+  String get privacyCollectDetail =>
+      'We may collect your name, phone number, email, delivery addresses, device information, and location data needed to match riders and complete deliveries.';
+
+  @override
+  String get privacyUseTitle => 'How We Use Your Information';
+
+  @override
+  String get privacyUseBody =>
+      'To provide, improve and personalize our services.';
+
+  @override
+  String get privacyUseDetail =>
+      'We use your information to create and manage your account, process orders, communicate updates, improve the app, and keep the platform secure.';
+
+  @override
+  String get privacySecurityTitle => 'Data Security';
+
+  @override
+  String get privacySecurityBody =>
+      'How we keep your information safe and protected.';
+
+  @override
+  String get privacySecurityDetail =>
+      'We apply industry-standard safeguards, access controls, and encryption in transit where appropriate to protect your data.';
+
+  @override
+  String get privacyShareTitle => 'Information Sharing';
+
+  @override
+  String get privacyShareBody =>
+      'When and with whom we may share your information.';
+
+  @override
+  String get privacyShareDetail =>
+      'We share limited data with riders and partners only as needed to fulfill your delivery, and with service providers under confidentiality. We do not sell your personal data.';
+
+  @override
+  String get privacyCookiesTitle => 'Cookies';
+
+  @override
+  String get privacyCookiesBody =>
+      'How we use cookies to enhance your experience.';
+
+  @override
+  String get privacyCookiesDetail =>
+      'We may use cookies and similar technologies for session management, preferences, analytics, and to improve performance.';
+
+  @override
+  String get privacyAgreeBanner =>
+      'By using RUSH, you agree to the terms of this Privacy Policy.';
+
+  @override
+  String get privacyLastUpdated => 'Last updated: 3 November 2026.';
+
+  @override
+  String get termsAndDisclaimer => 'Terms of Service & Disclaimer';
+
+  @override
+  String get termsImportantNotice => 'Important notice';
+
+  @override
+  String get termsIntro =>
+      'By using RUSH delivery services, you acknowledge and agree to the following terms and conditions.';
+
+  @override
+  String get termsPoint1Title => 'Responsibility for Shipments';
+
+  @override
+  String get termsPoint1Body =>
+      'RUSH acts as an intermediary connecting senders with riders and is not responsible for the contents of packages.';
+
+  @override
+  String get termsPoint2Title => 'Prohibited Items';
+
+  @override
+  String get termsPoint2Body =>
+      'Illegal, dangerous, or restricted items are prohibited and may not be shipped through RUSH.';
+
+  @override
+  String get termsPoint3Title => 'Package Contents';
+
+  @override
+  String get termsPoint3Body =>
+      'The sender is solely responsible for lawful contents, proper packing, and accurate declaration of each shipment.';
+
+  @override
+  String get termsPoint4Title => 'Loss or Damage';
+
+  @override
+  String get termsPoint4Body =>
+      'RUSH is not liable for loss, damage, theft, or leakage resulting from improper packaging or inaccurate information.';
+
+  @override
+  String get termsPoint5Title => 'Legal Compliance';
+
+  @override
+  String get termsPoint5Body =>
+      'The sender assumes full responsibility for legal consequences related to shipment contents.';
+
+  @override
+  String get termsPoint6Title => 'Acceptance of Terms';
+
+  @override
+  String get termsPoint6Body =>
+      'Proceeding with a booking confirms that you have read and agreed to this disclaimer.';
+
+  @override
+  String get termsTagline => 'Delivering with care, moving with trust.';
+
+  @override
+  String get supportTicketsTitle => 'Support Tickets';
+
+  @override
+  String get supportTicketsSubtitle =>
+      'Create a ticket for any issue and track its status until it\'s resolved.';
+
+  @override
+  String get createNewTicket => 'Create New Ticket';
+
+  @override
+  String get createTicketSubtitle =>
+      'Tell us what happened and we will follow up.';
+
+  @override
+  String get commonTopics => 'Common Topics';
+
+  @override
+  String get topicOrders => 'Orders & Delivery';
+
+  @override
+  String get topicPayments => 'Payments & Refunds';
+
+  @override
+  String get topicAccount => 'Account & Profile';
+
+  @override
+  String get topicApp => 'App & Technical';
+
+  @override
+  String get howItWorks => 'How it works?';
+
+  @override
+  String get howItWorksBody =>
+      'Create a ticket, get a reference number, and follow its status here until it\'s resolved.';
+
+  @override
+  String get optionalLabel => '(Optional)';
+
+  @override
+  String get orderNumberHintShort => 'e.g. RS-78452';
+
+  @override
+  String get describeIssueFigma => 'Write the details of your issue...';
+
+  @override
+  String get uploadPhotosFiles => 'Upload photos or files';
+
+  @override
+  String get attachmentHintFigma => 'PNG, JPG or PDF (Max 10 MB)';
+
+  @override
+  String get submitTicket => 'Submit Ticket';
+
+  @override
+  String get notificationsSubtitle => 'Order updates and account alerts';
+}
