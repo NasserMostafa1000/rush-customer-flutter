@@ -36,6 +36,23 @@ class ProfileActions {
         .getOrThrow();
     _ref.read(authControllerProvider.notifier).updateUser(user);
   }
+
+  Future<void> updatePassword({
+    required String password,
+    required String passwordConfirmation,
+    String? currentPassword,
+  }) async {
+    final current = _ref.read(currentUserProvider);
+    if (current == null) return;
+    final user = (await _ref.read(profileRepositoryProvider).updatePassword(
+              current: current,
+              password: password,
+              passwordConfirmation: passwordConfirmation,
+              currentPassword: currentPassword,
+            ))
+        .getOrThrow();
+    _ref.read(authControllerProvider.notifier).updateUser(user);
+  }
 }
 
 final profileActionsProvider = Provider<ProfileActions>(ProfileActions.new);

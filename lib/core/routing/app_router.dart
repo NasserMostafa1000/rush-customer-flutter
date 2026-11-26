@@ -24,6 +24,7 @@ import '../../features/orders/presentation/pages/tracking_page.dart';
 import '../../features/payments/presentation/pages/add_card_page.dart';
 import '../../features/payments/presentation/pages/payments_page.dart';
 import '../../features/payments/presentation/pages/receipt_page.dart';
+import '../../features/profile/presentation/pages/change_password_page.dart';
 import '../../features/profile/presentation/pages/edit_profile_page.dart';
 import '../../features/profile/presentation/pages/info_pages.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -213,6 +214,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.editProfile,
         name: RouteNames.editProfile,
         builder: (context, state) => const EditProfilePage(),
+      ),
+      GoRoute(
+        path: RoutePaths.changePassword,
+        name: RouteNames.changePassword,
+        builder: (context, state) => const ChangePasswordPage(),
       ),
       GoRoute(
         path: RoutePaths.settings,

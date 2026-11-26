@@ -23,6 +23,7 @@ abstract final class RouteNames {
   static const String addCard = 'addCard';
   static const String notifications = 'notifications';
   static const String editProfile = 'editProfile';
+  static const String changePassword = 'changePassword';
   static const String settings = 'settings';
   static const String about = 'about';
   static const String terms = 'terms';

@@ -1411,6 +1411,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changePassword => 'Change password';
 
   @override
+  String get setPassword => 'Set password';
+
+  @override
+  String get setPasswordSubtitle => 'Create a password for your account.';
+
+  @override
+  String get changePasswordSubtitle =>
+      'Update your password to keep your account secure.';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get confirmNewPassword => 'Confirm password';
+
+  @override
+  String get passwordMinLength => 'Use at least 8 characters';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get passwordUpdated => 'Password updated';
+
+  @override
+  String get passwordSet => 'Password set';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
   String get myWallet => 'My Wallet';
 
   @override

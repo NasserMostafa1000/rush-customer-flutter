@@ -32,6 +32,7 @@ abstract final class RoutePaths {
   static const String addCard = '/payments/add-card';
   static const String notifications = '/notifications';
   static const String editProfile = '/profile/edit';
+  static const String changePassword = '/profile/change-password';
   static const String settings = '/settings';
   static const String about = '/about';
   static const String terms = '/terms';

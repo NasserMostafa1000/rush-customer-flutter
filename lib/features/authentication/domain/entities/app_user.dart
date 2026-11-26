@@ -17,6 +17,7 @@ class AppUser extends Equatable {
     this.inviteCode,
     this.pushEnabled = true,
     this.profileImageUrl,
+    this.hasPassword = false,
   });
 
   final String id;
@@ -34,6 +35,9 @@ class AppUser extends Equatable {
   final bool pushEnabled;
   final String? profileImageUrl;
 
+  /// True when the account already has a login password on the backend.
+  final bool hasPassword;
+
   double get loyaltyValue => loyaltyPoints * aedPerPoint;
 
   AppUser copyWith({
@@ -45,6 +49,7 @@ class AppUser extends Equatable {
     int? ordersCount,
     bool? pushEnabled,
     String? profileImageUrl,
+    bool? hasPassword,
   }) {
     return AppUser(
       id: id,
@@ -59,6 +64,7 @@ class AppUser extends Equatable {
       inviteCode: inviteCode,
       pushEnabled: pushEnabled ?? this.pushEnabled,
       profileImageUrl: profileImageUrl ?? this.profileImageUrl,
+      hasPassword: hasPassword ?? this.hasPassword,
     );
   }
 
@@ -76,6 +82,7 @@ class AppUser extends Equatable {
         inviteCode,
         pushEnabled,
         profileImageUrl,
+        hasPassword,
       ];
 }
 

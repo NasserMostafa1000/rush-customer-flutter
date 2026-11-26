@@ -10,4 +10,12 @@ abstract interface class ProfileRepository {
     bool? pushEnabled,
     String? language,
   });
+
+  /// `PUT /auth/password` — set password (no current) or change (with current).
+  ResultFuture<AppUser> updatePassword({
+    required AppUser current,
+    required String password,
+    required String passwordConfirmation,
+    String? currentPassword,
+  });
 }

@@ -18,6 +18,7 @@ abstract final class AppUserModel {
       inviteCode: Json.toStringOrNull(json['invite_code']),
       pushEnabled: json['push_notifications_enabled'] as bool? ?? true,
       profileImageUrl: Json.toStringOrNull(json['profile_image_url']),
+      hasPassword: json['has_password'] as bool? ?? false,
     );
   }
 
@@ -34,5 +35,6 @@ abstract final class AppUserModel {
         'invite_code': user.inviteCode,
         'push_notifications_enabled': user.pushEnabled,
         'profile_image_url': user.profileImageUrl,
+        'has_password': user.hasPassword,
       };
 }

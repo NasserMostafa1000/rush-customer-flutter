@@ -23,6 +23,7 @@ abstract final class ApiConstants {
   static const String me = '/auth/me';
   static const String language = '/auth/language';
   static const String profile = '/auth/profile';
+  static const String password = '/auth/password';
   static const String location = '/auth/location';
   static const String deviceTokens = '/auth/device-tokens';
   static const String acceptTerms = '/auth/terms/accept';

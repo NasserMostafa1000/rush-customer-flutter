@@ -1396,6 +1396,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changePassword => 'تغيير كلمة المرور';
 
   @override
+  String get setPassword => 'تعيين كلمة المرور';
+
+  @override
+  String get setPasswordSubtitle => 'أنشئ كلمة مرور لحسابك.';
+
+  @override
+  String get changePasswordSubtitle =>
+      'حدّث كلمة المرور للحفاظ على أمان حسابك.';
+
+  @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get confirmNewPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get passwordMinLength => 'استخدم 8 أحرف على الأقل';
+
+  @override
+  String get passwordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get passwordUpdated => 'تم تحديث كلمة المرور';
+
+  @override
+  String get passwordSet => 'تم تعيين كلمة المرور';
+
+  @override
+  String get savePassword => 'حفظ كلمة المرور';
+
+  @override
   String get myWallet => 'محفظتي';
 
   @override

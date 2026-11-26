@@ -111,9 +111,9 @@ class ProfilePage extends ConsumerWidget {
               title: l10n.privacySecurity,
               children: [
                 _LinkRow(
-                  title: l10n.changePassword,
+                  title: (user.hasPassword ? l10n.changePassword : l10n.setPassword),
                   icon: Icons.lock_outline_rounded,
-                  onTap: () => context.showSnackBar(l10n.comingSoon),
+                  onTap: () => context.push(RoutePaths.changePassword),
                 ),
                 const Divider(height: 1),
                 _LinkRow(

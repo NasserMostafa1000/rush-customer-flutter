@@ -9,7 +9,7 @@ import '../../../authentication/data/models/app_user_model.dart';
 import '../../../authentication/domain/entities/app_user.dart';
 import '../../domain/repositories/profile_repository.dart';
 
-/// Backend-backed profile updates (`PATCH /auth/profile`).
+/// Backend-backed profile updates (`PATCH /auth/profile`, `PUT /auth/password`).
 class ProfileRepositoryImpl implements ProfileRepository {
   const ProfileRepositoryImpl(this._dio);
 
@@ -31,6 +31,28 @@ class ProfileRepositoryImpl implements ProfileRepository {
           if (email != null && email.isNotEmpty) 'email': email,
           if (pushEnabled != null) 'push_notifications_enabled': pushEnabled,
           if (language != null) 'preferred_language': language,
+        },
+      );
+      final data = res.data ?? <String, dynamic>{};
+      return AppUserModel.fromJson(Json.asMap(data['user'] ?? data));
+    });
+  }
+
+  @override
+  ResultFuture<AppUser> updatePassword({
+    required AppUser current,
+    required String password,
+    required String passwordConfirmation,
+    String? currentPassword,
+  }) {
+    return ResultMapper.guard(() async {
+      final res = await _dio.put<Map<String, dynamic>>(
+        ApiConstants.password,
+        data: {
+          'password': password,
+          'password_confirmation': passwordConfirmation,
+          if (currentPassword != null && currentPassword.isNotEmpty)
+            'current_password': currentPassword,
         },
       );
       final data = res.data ?? <String, dynamic>{};
@@ -60,5 +82,30 @@ class MockProfileRepository implements ProfileRepository {
         language: language,
       ),
     );
+  }
+
+  @override
+  ResultFuture<AppUser> updatePassword({
+    required AppUser current,
+    required String password,
+    required String passwordConfirmation,
+    String? currentPassword,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    if (password.length < 8) {
+      throw Exception('Password must be at least 8 characters.');
+    }
+    if (password != passwordConfirmation) {
+      throw Exception('Password confirmation does not match.');
+    }
+    if (current.hasPassword) {
+      if (currentPassword == null || currentPassword.isEmpty) {
+        throw Exception('Current password is required.');
+      }
+      if (currentPassword == 'wrong') {
+        throw Exception('Current password is incorrect.');
+      }
+    }
+    return Right(current.copyWith(hasPassword: true));
   }
 }
