@@ -485,7 +485,7 @@
   "orderTimeline": "Delivery timeline",
   "statusPendingPayment": "Awaiting payment",
   "statusConfirmed": "Confirmed",
-  "statusAwaitingDriver": "Finding a rider",
+  "statusAwaitingDriver": "Waiting for driver",
   "statusDriverAssigned": "Rider assigned",
   "statusPickedUp": "On the way",
   "statusDelivered": "Delivered",

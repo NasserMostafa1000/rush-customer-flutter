@@ -13,7 +13,7 @@ abstract final class OrderModel {
       id: (j['id'] ?? '').toString(),
       serviceId: Json.toInt(j['service_id'], 1),
       serviceName: (j['service_name'] ?? '').toString(),
-      status: OrderStatus.fromCode(j['status']?.toString()),
+      status: _parseStatus(j),
       paymentMethod:
           j['payment_method'] == 'cash' ? PaymentMethod.cash : PaymentMethod.card,
       payer: j['payer'] == 'receiver' ? Payer.receiver : Payer.sender,
@@ -64,10 +64,31 @@ abstract final class OrderModel {
     );
   }
 
+  static OrderStatus _parseStatus(Map<String, dynamic> j) {
+    final raw = j['status'];
+    if (raw is Map) {
+      final nestedCode = raw['code']?.toString();
+      if (nestedCode != null && nestedCode.trim().isNotEmpty) {
+        return OrderStatus.fromCode(nestedCode);
+      }
+      return OrderStatus.fromStatusId(Json.toIntOrNull(raw['id']));
+    }
+    final code = raw?.toString();
+    if (code != null &&
+        code.trim().isNotEmpty &&
+        OrderStatus.values.any((s) => s.code == code.trim().toLowerCase())) {
+      return OrderStatus.fromCode(code);
+    }
+    // Prefer numeric id when code is missing/ambiguous (avoids wrong badges).
+    final id = Json.toIntOrNull(j['status_id']);
+    if (id != null) return OrderStatus.fromStatusId(id);
+    return OrderStatus.fromCode(code);
+  }
+
   static TrackingInfo trackingFromJson(Map<String, dynamic> j) {
     final loc = Json.asMap(j['driver_location']);
     final driver = j['driver'];
-    final status = OrderStatus.fromCode(j['status']?.toString());
+    final status = _parseStatus(j);
     return TrackingInfo(
       orderId: (j['order_id'] ?? '').toString(),
       status: status,

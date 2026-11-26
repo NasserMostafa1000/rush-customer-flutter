@@ -53,6 +53,17 @@ class ProfileActions {
         .getOrThrow();
     _ref.read(authControllerProvider.notifier).updateUser(user);
   }
+
+  Future<void> updateLanguage(String language) async {
+    final current = _ref.read(currentUserProvider);
+    if (current == null) return;
+    final user = (await _ref.read(profileRepositoryProvider).updateLanguage(
+              current: current,
+              language: language,
+            ))
+        .getOrThrow();
+    _ref.read(authControllerProvider.notifier).updateUser(user);
+  }
 }
 
 final profileActionsProvider = Provider<ProfileActions>(ProfileActions.new);

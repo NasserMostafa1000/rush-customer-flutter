@@ -2099,7 +2099,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusAwaitingDriver.
   ///
   /// In en, this message translates to:
-  /// **'Finding a rider'**
+  /// **'Waiting for driver'**
   String get statusAwaitingDriver;
 
   /// No description provided for @statusDriverAssigned.

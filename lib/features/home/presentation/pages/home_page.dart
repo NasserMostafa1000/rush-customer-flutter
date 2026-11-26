@@ -8,6 +8,7 @@ import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
+import '../../../profile/presentation/providers/language_actions.dart';
 
 /// Home — Figma Home (hero + Deliver / Track / History).
 class HomePage extends ConsumerWidget {
@@ -100,9 +101,10 @@ class HomePage extends ConsumerWidget {
                         _LangPill(
                           label: isAr ? 'Ar' : l10n.langEnglishShort,
                           isArabic: isAr,
-                          onTap: () => ref
-                              .read(localeProvider.notifier)
-                              .toggleArabicEnglish(),
+                          onTap: () {
+                            final next = isAr ? 'en' : 'ar';
+                            changeAppLanguage(ref, next);
+                          },
                         ),
                         const SizedBox(width: 8),
                         _CircleAction(

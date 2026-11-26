@@ -15,10 +15,29 @@ enum OrderStatus {
   const OrderStatus(this.code);
   final String code;
 
-  static OrderStatus fromCode(String? code) => OrderStatus.values.firstWhere(
-        (s) => s.code == code,
-        orElse: () => OrderStatus.awaitingDriver,
-      );
+  static OrderStatus fromCode(String? code) {
+    final normalized = code?.trim().toLowerCase();
+    if (normalized == null || normalized.isEmpty) {
+      return OrderStatus.awaitingDriver;
+    }
+    return OrderStatus.values.firstWhere(
+      (s) => s.code == normalized,
+      orElse: () => OrderStatus.awaitingDriver,
+    );
+  }
+
+  /// Canonical backend `status_id` (see Rush-Backend `OrderStatus`).
+  static OrderStatus fromStatusId(int? id) => switch (id) {
+        1 => OrderStatus.pendingPayment,
+        2 => OrderStatus.confirmed,
+        3 => OrderStatus.driverAssigned,
+        4 => OrderStatus.pickedUp,
+        5 => OrderStatus.delivered,
+        6 => OrderStatus.cancelled,
+        7 => OrderStatus.awaitingCash,
+        8 => OrderStatus.awaitingDriver,
+        _ => OrderStatus.awaitingDriver,
+      };
 
   bool get isActive =>
       this != OrderStatus.delivered && this != OrderStatus.cancelled;

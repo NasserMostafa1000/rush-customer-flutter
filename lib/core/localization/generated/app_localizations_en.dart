@@ -1080,7 +1080,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusConfirmed => 'Confirmed';
 
   @override
-  String get statusAwaitingDriver => 'Finding a rider';
+  String get statusAwaitingDriver => 'Waiting for driver';
 
   @override
   String get statusDriverAssigned => 'Rider assigned';

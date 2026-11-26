@@ -10,6 +10,7 @@ import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
+import '../providers/language_actions.dart';
 import '../providers/profile_providers.dart';
 
 /// Language, theme, push notifications, delete account and logout.
@@ -65,34 +66,14 @@ class SettingsPage extends ConsumerWidget {
                   title: l10n.english,
                   subtitle: l10n.englishDirectionHint,
                   selected: locale.languageCode == AppConstants.englishLocale,
-                  onTap: () {
-                    ref
-                        .read(localeProvider.notifier)
-                        .setLanguageCode(AppConstants.englishLocale);
-                    if (user != null) {
-                      ref
-                          .read(profileActionsProvider)
-                          .update(language: AppConstants.englishLocale)
-                          .catchError((_) {});
-                    }
-                  },
+                  onTap: () => changeAppLanguage(ref, AppConstants.englishLocale),
                 ),
                 const SizedBox(height: 10),
                 _LanguageCard(
                   title: l10n.arabic,
                   subtitle: l10n.arabicDirectionHint,
                   selected: locale.languageCode == AppConstants.arabicLocale,
-                  onTap: () {
-                    ref
-                        .read(localeProvider.notifier)
-                        .setLanguageCode(AppConstants.arabicLocale);
-                    if (user != null) {
-                      ref
-                          .read(profileActionsProvider)
-                          .update(language: AppConstants.arabicLocale)
-                          .catchError((_) {});
-                    }
-                  },
+                  onTap: () => changeAppLanguage(ref, AppConstants.arabicLocale),
                 ),
               ],
             ),

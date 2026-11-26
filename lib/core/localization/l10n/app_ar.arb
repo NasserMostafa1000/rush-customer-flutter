@@ -351,7 +351,7 @@
   "orderTimeline": "مراحل التوصيل",
   "statusPendingPayment": "بانتظار الدفع",
   "statusConfirmed": "مؤكد",
-  "statusAwaitingDriver": "جارٍ البحث عن مندوب",
+  "statusAwaitingDriver": "في انتظار السائق",
   "statusDriverAssigned": "تم تعيين مندوب",
   "statusPickedUp": "في الطريق",
   "statusDelivered": "تم التسليم",

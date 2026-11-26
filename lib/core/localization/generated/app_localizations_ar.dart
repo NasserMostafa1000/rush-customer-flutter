@@ -1067,7 +1067,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusConfirmed => 'مؤكد';
 
   @override
-  String get statusAwaitingDriver => 'جارٍ البحث عن مندوب';
+  String get statusAwaitingDriver => 'في انتظار السائق';
 
   @override
   String get statusDriverAssigned => 'تم تعيين مندوب';

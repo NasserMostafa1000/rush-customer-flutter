@@ -59,6 +59,21 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return AppUserModel.fromJson(Json.asMap(data['user'] ?? data));
     });
   }
+
+  @override
+  ResultFuture<AppUser> updateLanguage({
+    required AppUser current,
+    required String language,
+  }) {
+    return ResultMapper.guard(() async {
+      final res = await _dio.patch<Map<String, dynamic>>(
+        ApiConstants.language,
+        data: {'preferred_language': language},
+      );
+      final data = res.data ?? <String, dynamic>{};
+      return AppUserModel.fromJson(Json.asMap(data['user'] ?? data));
+    });
+  }
 }
 
 /// Applies the change locally (`USE_MOCK=true`).
@@ -107,5 +122,14 @@ class MockProfileRepository implements ProfileRepository {
       }
     }
     return Right(current.copyWith(hasPassword: true));
+  }
+
+  @override
+  ResultFuture<AppUser> updateLanguage({
+    required AppUser current,
+    required String language,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    return Right(current.copyWith(language: language));
   }
 }

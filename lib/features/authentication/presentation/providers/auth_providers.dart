@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/env_config.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/storage_keys.dart';
+import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/network/access_token_provider.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/services/storage_service.dart';
@@ -63,6 +65,12 @@ class AuthController extends Notifier<AuthState> {
       ..setString(StorageKeys.userJson, jsonEncode(AppUserModel.toJson(session.user)))
       ..remove(StorageKeys.guestMode);
     state = AuthState(status: AuthStatus.authenticated, user: session.user);
+
+    // Apply the account's preferred language to the UI (local only).
+    final lang = session.user.language;
+    if (AppConstants.supportedLocales.contains(lang)) {
+      ref.read(localeProvider.notifier).setLanguageCode(lang);
+    }
   }
 
   void updateUser(AppUser user) {

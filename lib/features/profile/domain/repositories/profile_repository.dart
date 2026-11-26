@@ -18,4 +18,10 @@ abstract interface class ProfileRepository {
     required String passwordConfirmation,
     String? currentPassword,
   });
+
+  /// `PATCH /auth/language` — persist preferred language (`en` / `ar`).
+  ResultFuture<AppUser> updateLanguage({
+    required AppUser current,
+    required String language,
+  });
 }

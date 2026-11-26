@@ -8,6 +8,7 @@ import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/rush_logo.dart';
+import '../../../profile/presentation/providers/language_actions.dart';
 import '../../domain/entities/app_user.dart';
 
 /// Legacy logo + title block (kept for any older screens).
@@ -303,7 +304,7 @@ class LanguageToggle extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isAr = ref.watch(localeProvider).languageCode == 'ar';
     return TextButton.icon(
-      onPressed: () => ref.read(localeProvider.notifier).toggleArabicEnglish(),
+      onPressed: () => changeAppLanguage(ref, isAr ? 'en' : 'ar'),
       icon: const Icon(Icons.language_rounded, size: 18),
       label: Text(isAr ? 'English' : 'العربية'),
     );
