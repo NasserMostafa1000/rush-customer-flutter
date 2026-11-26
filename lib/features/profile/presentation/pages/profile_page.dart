@@ -62,6 +62,18 @@ class ProfilePage extends ConsumerWidget {
                   icon: Icons.info_outline_rounded,
                   onTap: () => context.push(RoutePaths.about),
                 ),
+                const Divider(height: 1),
+                _LinkRow(
+                  title: l10n.privacyPolicy,
+                  icon: Icons.verified_user_outlined,
+                  onTap: () => context.push(RoutePaths.privacy),
+                ),
+                const Divider(height: 1),
+                _LinkRow(
+                  title: l10n.termsAndDisclaimer,
+                  icon: Icons.assignment_outlined,
+                  onTap: () => context.push(RoutePaths.terms),
+                ),
               ],
             ),
           ] else ...[
@@ -122,12 +134,6 @@ class ProfilePage extends ConsumerWidget {
                   ),
                   onTap: () => context.push(RoutePaths.payments),
                 ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.privacyPolicy,
-                  icon: Icons.verified_user_outlined,
-                  onTap: () => context.push(RoutePaths.privacy),
-                ),
               ],
             ),
             const SizedBox(height: 18),
@@ -137,6 +143,18 @@ class ProfilePage extends ConsumerWidget {
                   title: l10n.menuAbout,
                   icon: Icons.info_outline_rounded,
                   onTap: () => context.push(RoutePaths.about),
+                ),
+                const Divider(height: 1),
+                _LinkRow(
+                  title: l10n.privacyPolicy,
+                  icon: Icons.verified_user_outlined,
+                  onTap: () => context.push(RoutePaths.privacy),
+                ),
+                const Divider(height: 1),
+                _LinkRow(
+                  title: l10n.termsAndDisclaimer,
+                  icon: Icons.assignment_outlined,
+                  onTap: () => context.push(RoutePaths.terms),
                 ),
                 const Divider(height: 1),
                 _LinkRow(

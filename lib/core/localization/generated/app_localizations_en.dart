@@ -1499,7 +1499,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Rush delivers packages, shopping and everything in between across the UAE with trusted riders and live tracking.';
+      'A fast, reliable and convenient delivery service across the UAE.';
+
+  @override
+  String get aboutTagline =>
+      'A fast, reliable and convenient delivery service across the UAE.';
+
+  @override
+  String get aboutPillarFast => 'Fast Delivery';
+
+  @override
+  String get aboutPillarSafe => 'Safe & Secure';
+
+  @override
+  String get aboutPillarSupport => 'Dedicated Support';
+
+  @override
+  String get aboutMissionTitle => 'Our Mission';
+
+  @override
+  String get aboutMissionBody =>
+      'To make delivery simple, fast, and reliable for everyone in the UAE.';
+
+  @override
+  String get aboutVisionTitle => 'Our Vision';
+
+  @override
+  String get aboutVisionBody =>
+      'To be the most trusted and preferred delivery service in the region.';
+
+  @override
+  String get aboutWhyTitle => 'Why Choose RUSH?';
+
+  @override
+  String get aboutWhy1 => 'On-time and reliable delivery';
+
+  @override
+  String get aboutWhy2 => 'Real-time order tracking';
+
+  @override
+  String get aboutWhy3 => 'A smooth and secure experience';
+
+  @override
+  String get aboutContactTitle => 'Get in touch';
+
+  @override
+  String get callUs => 'Call Us';
+
+  @override
+  String get supportPhoneMasked => '+971 ** **** ****';
+
+  @override
+  String get whatsappSupport => 'WhatsApp';
+
+  @override
+  String get rushDeliveryServices => 'RUSH Delivery Services';
+
+  @override
+  String get myWalletTitle => 'My Wallet';
+
+  @override
+  String get availableBalance => 'Available Balance';
+
+  @override
+  String get historyOrders => 'History Orders';
+
+  @override
+  String get loyaltyPointTitle => 'Loyalty Point';
+
+  @override
+  String get yourPoints => 'Your Point';
+
+  @override
+  String get goldMember => 'Gold Member';
+
+  @override
+  String keepGoingPoints(String count) {
+    return 'Keep going! $count points to reach Platinum.';
+  }
+
+  @override
+  String get redeemYourPoints => 'Redeem Your Points';
+
+  @override
+  String get seeAllRewards => 'See All Rewards';
+
+  @override
+  String get pointsHistory => 'Points History';
+
+  @override
+  String get rewardRedemption => 'Reward Redemption';
+
+  @override
+  String get aed10Off => 'AED 10 Off';
+
+  @override
+  String get freeDeliveryReward => 'Free Delivery';
+
+  @override
+  String get forOrdersAbove50 => 'For orders above AED 50';
+
+  @override
+  String get onYourNextOrder => 'On your next order';
+
+  @override
+  String redeemPts(String count) {
+    return 'Redeem $count Pts';
+  }
+
+  @override
+  String get notificationsToday => 'TODAY';
+
+  @override
+  String get notificationsYesterday => 'YESTERDAY';
+
+  @override
+  String unreadCountLabel(String count) {
+    return '$count unread';
+  }
 
   @override
   String get supportEmail => 'support@rush.ae';
@@ -1681,6 +1798,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Stay connected with RUSH for the latest updates & offers';
 
   @override
+  String get createTicketHero => 'Tell us about your issue';
+
+  @override
+  String get createTicketHeroBody =>
+      'Create a support ticket and our team will get back to you soon.';
+
+  @override
+  String get selectIssueType => 'Select issue type';
+
+  @override
+  String get relatedToOptional => 'Related To (Optional)';
+
+  @override
+  String get orderNumberOptional => 'Order Number (Optional)';
+
+  @override
+  String get describeTheIssue => 'Describe the issue';
+
+  @override
   String get privacySubtitle =>
       'Learn how RUSH collects, uses and protects your information.';
 
@@ -1761,42 +1897,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsPoint1Body =>
-      'RUSH acts as an intermediary connecting senders with riders and is not responsible for the contents of packages.';
+      'RUSH acts as an intermediary between customers and delivery drivers. We are not responsible for the contents of packages sent through our platform.';
 
   @override
   String get termsPoint2Title => 'Prohibited Items';
 
   @override
   String get termsPoint2Body =>
-      'Illegal, dangerous, or restricted items are prohibited and may not be shipped through RUSH.';
+      'Users are prohibited from sending illegal, dangerous, hazardous, prohibited, or restricted items through the service.';
 
   @override
   String get termsPoint3Title => 'Package Contents';
 
   @override
   String get termsPoint3Body =>
-      'The sender is solely responsible for lawful contents, proper packing, and accurate declaration of each shipment.';
+      'The sender is solely responsible for ensuring that the package contents are lawful, properly packed, and accurately declared.';
 
   @override
   String get termsPoint4Title => 'Loss or Damage';
 
   @override
   String get termsPoint4Body =>
-      'RUSH is not liable for loss, damage, theft, or leakage resulting from improper packaging or inaccurate information.';
+      'RUSH shall not be held liable for loss, damage, theft, leakage, or any consequences arising from the contents of a shipment, improper packaging, or inaccurate information provided by the sender.';
 
   @override
   String get termsPoint5Title => 'Legal Compliance';
 
   @override
   String get termsPoint5Body =>
-      'The sender assumes full responsibility for legal consequences related to shipment contents.';
+      'The sender assumes full responsibility for any legal consequences, claims, penalties, or disputes related to the package contents.';
 
   @override
   String get termsPoint6Title => 'Acceptance of Terms';
 
   @override
   String get termsPoint6Body =>
-      'Proceeding with a booking confirms that you have read and agreed to this disclaimer.';
+      'By proceeding with your shipment, you confirm that you have read, understood, and agreed to this disclaimer.';
 
   @override
   String get termsTagline => 'Delivering with care, moving with trust.';

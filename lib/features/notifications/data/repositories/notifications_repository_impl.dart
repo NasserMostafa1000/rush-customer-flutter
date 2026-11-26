@@ -53,34 +53,35 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
 class MockNotificationsRepository implements NotificationsRepository {
   MockNotificationsRepository() {
     final now = DateTime.now();
+    final yesterday = now.subtract(const Duration(days: 1));
     _items.addAll([
       AppNotification(
         id: 'n1',
-        title: 'Your rider is on the way',
-        body: 'Ahmed picked up order RSH-482913 and is heading to the drop-off.',
-        route: '/tracking/RSH-482913',
-        createdAt: now.subtract(const Duration(minutes: 6)),
+        title: 'Dilan is heading to you',
+        body: 'Your rider is assigned. Pickup in 10–15 min.',
+        route: '/orders/RSH-10428',
+        createdAt: now.subtract(const Duration(minutes: 2)),
       ),
       AppNotification(
         id: 'n2',
-        title: 'Order delivered',
-        body: 'Your personal shopping order RSH-317204 was delivered. Rate your rider!',
-        route: '/order/RSH-317204',
-        createdAt: now.subtract(const Duration(days: 2)),
-        isRead: true,
+        title: 'Your delivery is confirmed',
+        body: '#RSH-10428 · We’re finding a nearby rider.',
+        route: '/orders/RSH-10428',
+        createdAt: now.subtract(const Duration(minutes: 4)),
       ),
       AppNotification(
         id: 'n3',
-        title: 'You earned 36 points',
-        body: 'Redeem Rush points for a discount on your next delivery.',
-        route: '/payments',
-        createdAt: now.subtract(const Duration(days: 2, hours: 1)),
+        title: 'Delivered, safe and sound',
+        body: '#RSH-10391 reached the receiver. View receipt.',
+        route: '/orders/RSH-10391',
+        createdAt: DateTime(yesterday.year, yesterday.month, yesterday.day, 15, 42),
+        isRead: true,
       ),
       AppNotification(
         id: 'n4',
-        title: 'Welcome to Rush',
-        body: 'Send, receive and shop — all delivered in minutes.',
-        createdAt: now.subtract(const Duration(days: 12)),
+        title: 'Welcome to RUSH',
+        body: 'Your account is ready. Save an address for faster booking.',
+        createdAt: DateTime(yesterday.year, yesterday.month, yesterday.day, 9, 10),
         isRead: true,
       ),
     ]);

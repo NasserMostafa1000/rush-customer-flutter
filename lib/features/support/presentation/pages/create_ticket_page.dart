@@ -26,6 +26,7 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
   final _description = TextEditingController();
   final _orderId = TextEditingController();
   IssueType _type = IssueType.account;
+  bool _relatedToOrder = false;
   bool _attachment = false;
   bool _saving = false;
 
@@ -46,9 +47,10 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
         ref,
         CreateTicketRequest(
           issueType: _type,
-          subject: '${_type.label(l10n)} · ${desc.length > 40 ? '${desc.substring(0, 40)}…' : desc}',
+          subject:
+              '${_type.label(l10n)} · ${desc.length > 40 ? '${desc.substring(0, 40)}…' : desc}',
           description: desc,
-          orderId: _orderId.text.trim().isEmpty
+          orderId: !_relatedToOrder || _orderId.text.trim().isEmpty
               ? null
               : _orderId.text.trim().toUpperCase(),
           hasAttachment: _attachment,
@@ -62,6 +64,23 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
       setState(() => _saving = false);
       context.showSnackBar(e.toString().replaceFirst('Exception: ', ''), isError: true);
     }
+  }
+
+  InputDecoration _fieldDecoration({String? hint, String? prefix}) {
+    return InputDecoration(
+      prefixText: prefix,
+      hintText: hint,
+      filled: true,
+      fillColor: AppColors.white,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppColors.grey200),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppColors.grey200),
+      ),
+    );
   }
 
   @override
@@ -79,8 +98,17 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
           children: [
             RushPageChrome(
               title: l10n.createNewTicket,
-              subtitle: l10n.createTicketSubtitle,
+              subtitle: l10n.createTicketHeroBody,
               unread: unread,
+            ),
+            const SizedBox(height: 14),
+            Text(
+              l10n.createTicketHero,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                color: AppColors.grey900,
+              ),
             ),
             const SizedBox(height: 18),
             Text(
@@ -90,6 +118,11 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
                 fontSize: 14,
                 color: AppColors.grey900,
               ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.selectIssueType,
+              style: const TextStyle(color: AppColors.grey500, fontSize: 12),
             ),
             const SizedBox(height: 10),
             SizedBox(
@@ -102,7 +135,11 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
                   final t = IssueType.values[i];
                   final selected = _type == t;
                   return ChoiceChip(
-                    avatar: Icon(t.icon, size: 18, color: selected ? AppColors.primaryDeep : AppColors.grey600),
+                    avatar: Icon(
+                      t.icon,
+                      size: 18,
+                      color: selected ? AppColors.primaryDeep : AppColors.grey600,
+                    ),
                     label: Text(t.label(l10n)),
                     selected: selected,
                     showCheckmark: false,
@@ -118,28 +155,80 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
             ),
             const SizedBox(height: 18),
             Text(
-              l10n.optionalLabel,
-              style: const TextStyle(color: AppColors.grey500, fontSize: 12),
-            ),
-            const SizedBox(height: 6),
-            TextFormField(
-              controller: _orderId,
-              decoration: InputDecoration(
-                prefixText: '# ',
-                hintText: l10n.orderNumberHintShort,
-                filled: true,
-                fillColor: AppColors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: AppColors.grey200),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: AppColors.grey200),
-                ),
+              l10n.relatedToOptional,
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                color: AppColors.grey900,
               ),
             ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: ChoiceChip(
+                    avatar: Icon(
+                      Icons.inventory_2_outlined,
+                      size: 18,
+                      color: _relatedToOrder ? AppColors.primaryDeep : AppColors.grey600,
+                    ),
+                    label: Text(l10n.relatedOrder),
+                    selected: _relatedToOrder,
+                    showCheckmark: false,
+                    selectedColor: AppColors.primarySoft,
+                    backgroundColor: AppColors.white,
+                    side: BorderSide(
+                      color: _relatedToOrder ? AppColors.primary : AppColors.grey200,
+                    ),
+                    onSelected: (_) => setState(() => _relatedToOrder = true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ChoiceChip(
+                    avatar: Icon(
+                      Icons.person_outline_rounded,
+                      size: 18,
+                      color: !_relatedToOrder ? AppColors.primaryDeep : AppColors.grey600,
+                    ),
+                    label: Text(l10n.relatedAccount),
+                    selected: !_relatedToOrder,
+                    showCheckmark: false,
+                    selectedColor: AppColors.primarySoft,
+                    backgroundColor: AppColors.white,
+                    side: BorderSide(
+                      color: !_relatedToOrder ? AppColors.primary : AppColors.grey200,
+                    ),
+                    onSelected: (_) => setState(() => _relatedToOrder = false),
+                  ),
+                ),
+              ],
+            ),
+            if (_relatedToOrder) ...[
+              const SizedBox(height: 18),
+              Text(
+                l10n.orderNumberOptional,
+                style: const TextStyle(color: AppColors.grey500, fontSize: 12),
+              ),
+              const SizedBox(height: 6),
+              TextFormField(
+                controller: _orderId,
+                decoration: _fieldDecoration(
+                  hint: l10n.orderNumberHintShort,
+                  prefix: '# ',
+                ),
+              ),
+            ],
             const SizedBox(height: 16),
+            Text(
+              l10n.describeTheIssue,
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                color: AppColors.grey900,
+              ),
+            ),
+            const SizedBox(height: 6),
             TextFormField(
               controller: _description,
               maxLines: 6,
@@ -147,19 +236,8 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
               onChanged: (_) => setState(() {}),
               validator: (v) =>
                   (v == null || v.trim().length < 8) ? l10n.fieldRequired : null,
-              decoration: InputDecoration(
-                hintText: l10n.describeIssueFigma,
-                filled: true,
-                fillColor: AppColors.white,
+              decoration: _fieldDecoration(hint: l10n.describeIssueFigma).copyWith(
                 counterText: '${_description.text.length} / $_maxDescription',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: AppColors.grey200),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: AppColors.grey200),
-                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -181,13 +259,14 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: _attachment ? AppColors.primary : AppColors.grey200,
-                      style: BorderStyle.solid,
                     ),
                   ),
                   child: Column(
                     children: [
                       Icon(
-                        _attachment ? Icons.check_circle_rounded : Icons.add_photo_alternate_outlined,
+                        _attachment
+                            ? Icons.check_circle_rounded
+                            : Icons.add_photo_alternate_outlined,
                         color: AppColors.primary,
                         size: 32,
                       ),
@@ -219,7 +298,10 @@ class _CreateTicketPageState extends ConsumerState<CreateTicketPage> {
                     ? const SizedBox(
                         width: 18,
                         height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.white,
+                        ),
                       )
                     : const Icon(Icons.send_rounded),
                 label: Text(

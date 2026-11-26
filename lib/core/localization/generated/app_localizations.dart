@@ -2903,8 +2903,224 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Rush delivers packages, shopping and everything in between across the UAE with trusted riders and live tracking.'**
+  /// **'A fast, reliable and convenient delivery service across the UAE.'**
   String get aboutBody;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A fast, reliable and convenient delivery service across the UAE.'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutPillarFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast Delivery'**
+  String get aboutPillarFast;
+
+  /// No description provided for @aboutPillarSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe & Secure'**
+  String get aboutPillarSafe;
+
+  /// No description provided for @aboutPillarSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Dedicated Support'**
+  String get aboutPillarSupport;
+
+  /// No description provided for @aboutMissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Mission'**
+  String get aboutMissionTitle;
+
+  /// No description provided for @aboutMissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To make delivery simple, fast, and reliable for everyone in the UAE.'**
+  String get aboutMissionBody;
+
+  /// No description provided for @aboutVisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Vision'**
+  String get aboutVisionTitle;
+
+  /// No description provided for @aboutVisionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To be the most trusted and preferred delivery service in the region.'**
+  String get aboutVisionBody;
+
+  /// No description provided for @aboutWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why Choose RUSH?'**
+  String get aboutWhyTitle;
+
+  /// No description provided for @aboutWhy1.
+  ///
+  /// In en, this message translates to:
+  /// **'On-time and reliable delivery'**
+  String get aboutWhy1;
+
+  /// No description provided for @aboutWhy2.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time order tracking'**
+  String get aboutWhy2;
+
+  /// No description provided for @aboutWhy3.
+  ///
+  /// In en, this message translates to:
+  /// **'A smooth and secure experience'**
+  String get aboutWhy3;
+
+  /// No description provided for @aboutContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get in touch'**
+  String get aboutContactTitle;
+
+  /// No description provided for @callUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Us'**
+  String get callUs;
+
+  /// No description provided for @supportPhoneMasked.
+  ///
+  /// In en, this message translates to:
+  /// **'+971 ** **** ****'**
+  String get supportPhoneMasked;
+
+  /// No description provided for @whatsappSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsappSupport;
+
+  /// No description provided for @rushDeliveryServices.
+  ///
+  /// In en, this message translates to:
+  /// **'RUSH Delivery Services'**
+  String get rushDeliveryServices;
+
+  /// No description provided for @myWalletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Wallet'**
+  String get myWalletTitle;
+
+  /// No description provided for @availableBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Balance'**
+  String get availableBalance;
+
+  /// No description provided for @historyOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'History Orders'**
+  String get historyOrders;
+
+  /// No description provided for @loyaltyPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loyalty Point'**
+  String get loyaltyPointTitle;
+
+  /// No description provided for @yourPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Point'**
+  String get yourPoints;
+
+  /// No description provided for @goldMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold Member'**
+  String get goldMember;
+
+  /// No description provided for @keepGoingPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going! {count} points to reach Platinum.'**
+  String keepGoingPoints(String count);
+
+  /// No description provided for @redeemYourPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Your Points'**
+  String get redeemYourPoints;
+
+  /// No description provided for @seeAllRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'See All Rewards'**
+  String get seeAllRewards;
+
+  /// No description provided for @pointsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Points History'**
+  String get pointsHistory;
+
+  /// No description provided for @rewardRedemption.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward Redemption'**
+  String get rewardRedemption;
+
+  /// No description provided for @aed10Off.
+  ///
+  /// In en, this message translates to:
+  /// **'AED 10 Off'**
+  String get aed10Off;
+
+  /// No description provided for @freeDeliveryReward.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Delivery'**
+  String get freeDeliveryReward;
+
+  /// No description provided for @forOrdersAbove50.
+  ///
+  /// In en, this message translates to:
+  /// **'For orders above AED 50'**
+  String get forOrdersAbove50;
+
+  /// No description provided for @onYourNextOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'On your next order'**
+  String get onYourNextOrder;
+
+  /// No description provided for @redeemPts.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem {count} Pts'**
+  String redeemPts(String count);
+
+  /// No description provided for @notificationsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'TODAY'**
+  String get notificationsToday;
+
+  /// No description provided for @notificationsYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'YESTERDAY'**
+  String get notificationsYesterday;
+
+  /// No description provided for @unreadCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String unreadCountLabel(String count);
 
   /// No description provided for @supportEmail.
   ///
@@ -3236,6 +3452,42 @@ abstract class AppLocalizations {
   /// **'Stay connected with RUSH for the latest updates & offers'**
   String get followUsHint;
 
+  /// No description provided for @createTicketHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your issue'**
+  String get createTicketHero;
+
+  /// No description provided for @createTicketHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a support ticket and our team will get back to you soon.'**
+  String get createTicketHeroBody;
+
+  /// No description provided for @selectIssueType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select issue type'**
+  String get selectIssueType;
+
+  /// No description provided for @relatedToOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Related To (Optional)'**
+  String get relatedToOptional;
+
+  /// No description provided for @orderNumberOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Number (Optional)'**
+  String get orderNumberOptional;
+
+  /// No description provided for @describeTheIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the issue'**
+  String get describeTheIssue;
+
   /// No description provided for @privacySubtitle.
   ///
   /// In en, this message translates to:
@@ -3371,7 +3623,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPoint1Body.
   ///
   /// In en, this message translates to:
-  /// **'RUSH acts as an intermediary connecting senders with riders and is not responsible for the contents of packages.'**
+  /// **'RUSH acts as an intermediary between customers and delivery drivers. We are not responsible for the contents of packages sent through our platform.'**
   String get termsPoint1Body;
 
   /// No description provided for @termsPoint2Title.
@@ -3383,7 +3635,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPoint2Body.
   ///
   /// In en, this message translates to:
-  /// **'Illegal, dangerous, or restricted items are prohibited and may not be shipped through RUSH.'**
+  /// **'Users are prohibited from sending illegal, dangerous, hazardous, prohibited, or restricted items through the service.'**
   String get termsPoint2Body;
 
   /// No description provided for @termsPoint3Title.
@@ -3395,7 +3647,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPoint3Body.
   ///
   /// In en, this message translates to:
-  /// **'The sender is solely responsible for lawful contents, proper packing, and accurate declaration of each shipment.'**
+  /// **'The sender is solely responsible for ensuring that the package contents are lawful, properly packed, and accurately declared.'**
   String get termsPoint3Body;
 
   /// No description provided for @termsPoint4Title.
@@ -3407,7 +3659,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPoint4Body.
   ///
   /// In en, this message translates to:
-  /// **'RUSH is not liable for loss, damage, theft, or leakage resulting from improper packaging or inaccurate information.'**
+  /// **'RUSH shall not be held liable for loss, damage, theft, leakage, or any consequences arising from the contents of a shipment, improper packaging, or inaccurate information provided by the sender.'**
   String get termsPoint4Body;
 
   /// No description provided for @termsPoint5Title.
@@ -3419,7 +3671,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPoint5Body.
   ///
   /// In en, this message translates to:
-  /// **'The sender assumes full responsibility for legal consequences related to shipment contents.'**
+  /// **'The sender assumes full responsibility for any legal consequences, claims, penalties, or disputes related to the package contents.'**
   String get termsPoint5Body;
 
   /// No description provided for @termsPoint6Title.
@@ -3431,7 +3683,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPoint6Body.
   ///
   /// In en, this message translates to:
-  /// **'Proceeding with a booking confirms that you have read and agreed to this disclaimer.'**
+  /// **'By proceeding with your shipment, you confirm that you have read, understood, and agreed to this disclaimer.'**
   String get termsPoint6Body;
 
   /// No description provided for @termsTagline.

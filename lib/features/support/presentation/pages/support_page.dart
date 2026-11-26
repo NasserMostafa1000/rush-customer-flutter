@@ -247,10 +247,33 @@ class SupportPage extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 14),
-          TextButton(
-            onPressed: () => context.push(RoutePaths.terms),
-            child: Text(l10n.termsAndDisclaimer),
+          const SizedBox(height: 18),
+          Material(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.verified_user_outlined, color: AppColors.primary),
+                  title: Text(
+                    l10n.privacyPolicy,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.grey400),
+                  onTap: () => context.push(RoutePaths.privacy),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.assignment_outlined, color: AppColors.primary),
+                  title: Text(
+                    l10n.termsAndDisclaimer,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.grey400),
+                  onTap: () => context.push(RoutePaths.terms),
+                ),
+              ],
+            ),
           ),
         ],
       ),

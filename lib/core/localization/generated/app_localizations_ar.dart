@@ -1483,7 +1483,124 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'راش توصّل الطرود والمشتريات وكل ما تحتاجه في أنحاء الإمارات عبر مناديب موثوقين وتتبع مباشر.';
+      'خدمة توصيل سريعة وموثوقة ومريحة في جميع أنحاء الإمارات.';
+
+  @override
+  String get aboutTagline =>
+      'خدمة توصيل سريعة وموثوقة ومريحة في جميع أنحاء الإمارات.';
+
+  @override
+  String get aboutPillarFast => 'توصيل سريع';
+
+  @override
+  String get aboutPillarSafe => 'آمن وموثوق';
+
+  @override
+  String get aboutPillarSupport => 'دعم مخصص';
+
+  @override
+  String get aboutMissionTitle => 'مهمتنا';
+
+  @override
+  String get aboutMissionBody =>
+      'أن نجعل التوصيل بسيطًا وسريعًا وموثوقًا للجميع في الإمارات.';
+
+  @override
+  String get aboutVisionTitle => 'رؤيتنا';
+
+  @override
+  String get aboutVisionBody =>
+      'أن نكون خدمة التوصيل الأكثر ثقة وتفضيلاً في المنطقة.';
+
+  @override
+  String get aboutWhyTitle => 'لماذا تختار راش؟';
+
+  @override
+  String get aboutWhy1 => 'توصيل في الوقت المحدد وبموثوقية';
+
+  @override
+  String get aboutWhy2 => 'تتبع الطلب مباشرة';
+
+  @override
+  String get aboutWhy3 => 'تجربة سلسة وآمنة';
+
+  @override
+  String get aboutContactTitle => 'تواصل معنا';
+
+  @override
+  String get callUs => 'اتصل بنا';
+
+  @override
+  String get supportPhoneMasked => '+971 ** **** ****';
+
+  @override
+  String get whatsappSupport => 'واتساب';
+
+  @override
+  String get rushDeliveryServices => 'خدمات توصيل راش';
+
+  @override
+  String get myWalletTitle => 'محفظتي';
+
+  @override
+  String get availableBalance => 'الرصيد المتاح';
+
+  @override
+  String get historyOrders => 'سجل الطلبات';
+
+  @override
+  String get loyaltyPointTitle => 'نقاط الولاء';
+
+  @override
+  String get yourPoints => 'نقاطك';
+
+  @override
+  String get goldMember => 'عضو ذهبي';
+
+  @override
+  String keepGoingPoints(String count) {
+    return 'استمر! تبقّى $count نقطة للوصول إلى البلاتيني.';
+  }
+
+  @override
+  String get redeemYourPoints => 'استبدل نقاطك';
+
+  @override
+  String get seeAllRewards => 'عرض كل المكافآت';
+
+  @override
+  String get pointsHistory => 'سجل النقاط';
+
+  @override
+  String get rewardRedemption => 'استبدال مكافأة';
+
+  @override
+  String get aed10Off => 'خصم 10 درهم';
+
+  @override
+  String get freeDeliveryReward => 'توصيل مجاني';
+
+  @override
+  String get forOrdersAbove50 => 'للطلبات فوق 50 درهم';
+
+  @override
+  String get onYourNextOrder => 'على طلبك التالي';
+
+  @override
+  String redeemPts(String count) {
+    return 'استبدل $count نقطة';
+  }
+
+  @override
+  String get notificationsToday => 'اليوم';
+
+  @override
+  String get notificationsYesterday => 'أمس';
+
+  @override
+  String unreadCountLabel(String count) {
+    return '$count غير مقروء';
+  }
 
   @override
   String get supportEmail => 'support@rush.ae';
@@ -1661,6 +1778,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get followUsHint => 'ابقَ على تواصل مع راش لآخر التحديثات والعروض';
 
   @override
+  String get createTicketHero => 'أخبرنا عن مشكلتك';
+
+  @override
+  String get createTicketHeroBody =>
+      'أنشئ تذكرة دعم وسيتواصل معك فريقنا قريبًا.';
+
+  @override
+  String get selectIssueType => 'اختر نوع المشكلة';
+
+  @override
+  String get relatedToOptional => 'متعلقة بـ (اختياري)';
+
+  @override
+  String get orderNumberOptional => 'رقم الطلب (اختياري)';
+
+  @override
+  String get describeTheIssue => 'صف المشكلة';
+
+  @override
   String get privacySubtitle =>
       'تعرّف كيف تجمع راش معلوماتك وتستخدمها وتحميها.';
 
@@ -1737,42 +1873,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsPoint1Body =>
-      'تعمل راش كوسيط يربط المرسلين بالمندوبين وليست مسؤولة عن محتويات الطرود.';
+      'تعمل راش كوسيط بين العملاء وسائقي التوصيل. ولسنا مسؤولين عن محتويات الطرود المرسلة عبر منصتنا.';
 
   @override
   String get termsPoint2Title => 'المواد المحظورة';
 
   @override
   String get termsPoint2Body =>
-      'يُحظر شحن المواد غير القانونية أو الخطرة أو المقيدة عبر راش.';
+      'يُحظر على المستخدمين إرسال مواد غير قانونية أو خطرة أو محظورة أو مقيدة عبر الخدمة.';
 
   @override
   String get termsPoint3Title => 'محتويات الطرد';
 
   @override
   String get termsPoint3Body =>
-      'المرسل وحده مسؤول عن قانونية المحتوى والتعبئة الصحيحة والإفصاح الدقيق عن كل شحنة.';
+      'المرسل وحده مسؤول عن التأكد من أن محتويات الطرد قانونية ومعبأة بشكل صحيح ومصرح بها بدقة.';
 
   @override
   String get termsPoint4Title => 'الفقد أو التلف';
 
   @override
   String get termsPoint4Body =>
-      'راش غير مسؤولة عن الفقد أو التلف أو السرقة أو التسرب الناتج عن تعبئة غير سليمة أو معلومات غير دقيقة.';
+      'لا تتحمل راش المسؤولية عن الفقد أو التلف أو السرقة أو التسرب أو أي تبعات ناتجة عن محتويات الشحنة أو التعبئة غير السليمة أو المعلومات غير الدقيقة من المرسل.';
 
   @override
   String get termsPoint5Title => 'الامتثال القانوني';
 
   @override
   String get termsPoint5Body =>
-      'يتحمل المرسل كامل المسؤولية عن التبعات القانونية المتعلقة بمحتويات الشحنة.';
+      'يتحمل المرسل كامل المسؤولية عن أي تبعات قانونية أو مطالبات أو غرامات أو نزاعات تتعلق بمحتويات الطرد.';
 
   @override
   String get termsPoint6Title => 'قبول الشروط';
 
   @override
   String get termsPoint6Body =>
-      'المتابعة في الحجز تعني أنك قرأت ووافقت على إخلاء المسؤولية هذا.';
+      'بالمتابعة في شحنتك، فإنك تؤكد أنك قرأت وفهمت ووافقت على إخلاء المسؤولية هذا.';
 
   @override
   String get termsTagline => 'نوصل بعناية ونتحرك بثقة.';
