@@ -18,11 +18,15 @@ class MockAuthRepository implements AuthRepository {
     inviteCode: 'MOHAMED7',
   );
 
+  static String _digits(String phone) =>
+      phone.replaceAll(RegExp(r'[^0-9]'), '');
+
   @override
   ResultFuture<AuthSession> login({
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? userType,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     return Right(
@@ -31,6 +35,17 @@ class MockAuthRepository implements AuthRepository {
         user: phone == null ? _demoUser : _demoUser.copyWith(phone: phone),
       ),
     );
+  }
+
+  @override
+  ResultFuture<bool> phoneExists({
+    required String phone,
+    String? userType,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    // Demo customer only — any other number must create an account.
+    final exists = _digits(phone) == _digits(_demoUser.phone);
+    return Right(exists);
   }
 
   @override

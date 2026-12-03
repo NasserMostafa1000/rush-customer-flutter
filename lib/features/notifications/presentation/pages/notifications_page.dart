@@ -11,8 +11,15 @@ import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../domain/entities/app_notification.dart';
 import '../providers/notifications_providers.dart';
 
-class NotificationsPage extends ConsumerWidget {
+class NotificationsPage extends ConsumerStatefulWidget {
   const NotificationsPage({super.key});
+
+  @override
+  ConsumerState<NotificationsPage> createState() => _NotificationsPageState();
+}
+
+class _NotificationsPageState extends ConsumerState<NotificationsPage> {
+  var _markedRead = false;
 
   String? _target(String? route) {
     if (route == null || route.isEmpty) return null;
@@ -26,14 +33,24 @@ class NotificationsPage extends ConsumerWidget {
   bool _isSameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
+  Future<void> _autoMarkRead(List<AppNotification> list) async {
+    if (_markedRead || list.every((n) => n.isRead)) return;
+    _markedRead = true;
+    await ref.read(notificationsProvider.notifier).markAllRead();
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final items = ref.watch(notificationsProvider);
     final unread = ref.watch(unreadNotificationsCountProvider);
     final top = MediaQuery.paddingOf(context).top;
     final now = DateTime.now();
     final yesterday = now.subtract(const Duration(days: 1));
+
+    ref.listen(notificationsProvider, (prev, next) {
+      next.whenData(_autoMarkRead);
+    });
 
     return Scaffold(
       backgroundColor: RushPageChrome.bg,
@@ -44,20 +61,10 @@ class NotificationsPage extends ConsumerWidget {
             child: RushPageChrome(
               title: l10n.notificationsTitle,
               subtitle: unread > 0
-                  ? '${l10n.unreadCountLabel('$unread')} · ${l10n.markAllRead}'
+                  ? l10n.unreadCountLabel('$unread')
                   : l10n.notificationsSubtitle,
               unread: unread,
               showNotifications: false,
-              trailing: unread > 0
-                  ? Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 10),
-                      child: TextButton(
-                        onPressed: () =>
-                            ref.read(notificationsProvider.notifier).markAllRead(),
-                        child: Text(l10n.markAllRead),
-                      ),
-                    )
-                  : null,
             ),
           ),
           Expanded(
@@ -65,6 +72,10 @@ class NotificationsPage extends ConsumerWidget {
               value: items,
               onRetry: () => ref.invalidate(notificationsProvider),
               data: (list) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  _autoMarkRead(list);
+                });
+
                 if (list.isEmpty) {
                   return EmptyState(
                     icon: Icons.notifications_none_rounded,
@@ -125,7 +136,6 @@ class NotificationsPage extends ConsumerWidget {
                           child: _NotificationTile(
                             notification: n,
                             onTap: () {
-                              ref.read(notificationsProvider.notifier).markRead(n.id);
                               final target = _target(n.route);
                               if (target != null) context.push(target);
                             },
@@ -171,7 +181,9 @@ class _NotificationTile extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: unread ? AppColors.primary.withValues(alpha: 0.25) : AppColors.grey200,
+              color: unread
+                  ? AppColors.primary.withValues(alpha: 0.25)
+                  : AppColors.grey200,
             ),
           ),
           child: Row(
@@ -215,16 +227,14 @@ class _NotificationTile extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       Formatters.relative(n.createdAt, context.languageCode),
-                      style: const TextStyle(color: AppColors.grey400, fontSize: 12),
+                      style: const TextStyle(
+                        color: AppColors.grey400,
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ),
               ),
-              if (unread)
-                const Padding(
-                  padding: EdgeInsets.only(top: 4),
-                  child: Icon(Icons.circle, size: 9, color: AppColors.primary),
-                ),
             ],
           ),
         ),

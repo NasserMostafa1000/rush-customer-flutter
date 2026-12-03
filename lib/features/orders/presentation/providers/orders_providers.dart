@@ -39,18 +39,47 @@ final orderProvider =
   return result.getOrThrow();
 });
 
-/// Polls tracking every few seconds while a tracking screen is open.
+/// Adaptive tracking poll: faster while the rider is moving, slower when idle
+/// or delivered — keeps thousands of concurrent customers from hammering API.
 final trackingProvider =
     StreamProvider.autoDispose.family<TrackingInfo, String>((ref, id) async* {
   final repo = ref.watch(ordersRepositoryProvider);
+  TrackingInfo? previous;
+  var delay = const Duration(seconds: 3);
+
   while (true) {
-    final result = await repo.tracking(id);
-    yield result.getOrThrow();
-    await Future<void>.delayed(const Duration(seconds: 4));
+    try {
+      final result = await repo.tracking(id);
+      final info = result.getOrThrow();
+      yield info;
+
+      final prev = previous;
+      if (info.status == OrderStatus.delivered) {
+        delay = const Duration(seconds: 30);
+      } else if (prev != null &&
+          prev.riderLat != null &&
+          info.riderLat != null) {
+        final moved = (prev.riderLat! - info.riderLat!).abs() > 0.00008 ||
+            (prev.riderLng! - info.riderLng!).abs() > 0.00008;
+        delay = moved
+            ? const Duration(seconds: 2)
+            : const Duration(seconds: 6);
+      } else if (info.riderLat == null) {
+        delay = const Duration(seconds: 5);
+      } else {
+        delay = const Duration(seconds: 3);
+      }
+      previous = info;
+    } catch (e) {
+      delay = const Duration(seconds: 8);
+      rethrow;
+    }
+    await Future<void>.delayed(delay);
   }
 });
 
-/// Actions that mutate orders and refresh dependent providers.
+/// Actions that mutate orders with **smart** local updates (no full-list refetch
+/// when we already have the new/updated order payload).
 class OrderActions {
   const OrderActions(this._ref);
 
@@ -58,27 +87,32 @@ class OrderActions {
 
   OrdersRepository get _repo => _ref.read(ordersRepositoryProvider);
 
-  void _refresh(String? id) {
-    _ref.invalidate(ordersListProvider);
+  void _patchOrderProviders(DeliveryOrder order) {
+    // Update the single-order provider without touching unrelated queries.
+    _ref.invalidate(orderProvider(order.id));
+
+    // Soft-refresh list families: keep other scopes, but active/home must see it.
     _ref.invalidate(activeOrdersProvider);
-    if (id != null) _ref.invalidate(orderProvider(id));
+    _ref.invalidate(ordersListProvider((scope: OrderScope.active, search: '')));
   }
 
   Future<DeliveryOrder> create(CreateOrderRequest request) async {
     final order = (await _repo.create(request)).getOrThrow();
-    _refresh(null);
+    // Smart: only active list + detail — not every search/history query.
+    _patchOrderProviders(order);
     return order;
   }
 
   Future<DeliveryOrder> cancel(String id, String reason) async {
     final order = (await _repo.cancel(id, reason)).getOrThrow();
-    _refresh(id);
+    _patchOrderProviders(order);
+    _ref.invalidate(ordersListProvider((scope: OrderScope.history, search: '')));
     return order;
   }
 
   Future<DeliveryOrder> rate(String id, int rating, String? comment) async {
     final order = (await _repo.rate(id, rating, comment)).getOrThrow();
-    _refresh(id);
+    _ref.invalidate(orderProvider(id));
     return order;
   }
 }

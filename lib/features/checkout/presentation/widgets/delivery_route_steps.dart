@@ -52,7 +52,7 @@ class DeliveryStep extends ConsumerWidget {
                   selected: draft.speed == DeliverySpeed.standard,
                   assetIcon: AssetPaths.iconStandardSpeed,
                   fallbackIcon: Icons.calendar_today_rounded,
-                  iconSize: 36,
+                  iconSize: 32,
                   title: l10n.standard,
                   body: l10n.standardDesc,
                   onTap: () => notifier
@@ -65,7 +65,7 @@ class DeliveryStep extends ConsumerWidget {
                   selected: draft.speed == DeliverySpeed.rush,
                   assetIcon: AssetPaths.iconRushSpeed,
                   fallbackIcon: Icons.bolt_rounded,
-                  iconSize: 40,
+                  iconSize: 32,
                   title: l10n.rushInMinutes,
                   body: l10n.rushInMinutesDesc,
                   onTap: () => notifier
@@ -170,6 +170,7 @@ class _OptionCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     SizedBox(
                       width: double.infinity,
@@ -190,19 +191,26 @@ class _OptionCard extends StatelessWidget {
                     Text(
                       title,
                       textAlign: TextAlign.center,
-                      style: context.textTheme.titleSmall?.copyWith(
+                      maxLines: 2,
+                      softWrap: true,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.textTheme.labelLarge?.copyWith(
                         fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                        height: 1.15,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       body,
                       textAlign: TextAlign.center,
+                      softWrap: true,
                       style: context.textTheme.bodySmall?.copyWith(
                         color: AppColors.grey500,
-                        height: 1.25,
+                        fontSize: 11,
+                        height: 1.3,
                       ),
-                      maxLines: 3,
+                      maxLines: 4,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
@@ -274,34 +282,31 @@ class RouteStep extends ConsumerWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.asset(
-                      AssetPaths.homeRouteMap,
-                      fit: BoxFit.cover,
-                      filterQuality: FilterQuality.medium,
-                      errorBuilder: (_, __, ___) => MapCanvas(
-                        height: 190,
-                        pickup: first.pickup == null
-                            ? null
-                            : MapPoint(
-                                first.pickup!.latitude,
-                                first.pickup!.longitude,
-                              ),
-                        dropoff: last.dropoff == null
-                            ? null
-                            : MapPoint(
-                                last.dropoff!.latitude,
-                                last.dropoff!.longitude,
-                              ),
-                      ),
+                    MapCanvas(
+                      height: 190,
+                      radius: 0,
+                      pickup: first.pickup == null
+                          ? null
+                          : MapPoint(
+                              first.pickup!.latitude,
+                              first.pickup!.longitude,
+                            ),
+                      dropoff: last.dropoff == null
+                          ? null
+                          : MapPoint(
+                              last.dropoff!.latitude,
+                              last.dropoff!.longitude,
+                            ),
                     ),
-                    const Align(
-                      alignment: Alignment(0, -0.15),
-                      child: Icon(
-                        Icons.location_on_rounded,
-                        size: 40,
-                        color: AppColors.primary,
+                    if (!routeReady)
+                      const Align(
+                        alignment: Alignment(0, -0.15),
+                        child: Icon(
+                          Icons.location_on_rounded,
+                          size: 40,
+                          color: AppColors.primary,
+                        ),
                       ),
-                    ),
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Container(
@@ -394,8 +399,9 @@ class RouteStep extends ConsumerWidget {
           icon: Icons.location_on_rounded,
           color: AppColors.secondary,
           onTap: () async {
+            final dropIndex = draft.stops.length - 1;
             final p = await _pick(context, l10n.dropoffLocation, last.dropoff);
-            if (p != null) notifier.setDropoff(0, p);
+            if (p != null) notifier.setDropoff(dropIndex, p);
           },
         ),
         // Personal shopping (Figma Frame 52-2): receiver lives with drop-off, not store page.

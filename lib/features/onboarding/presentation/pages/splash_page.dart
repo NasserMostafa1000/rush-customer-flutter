@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../providers/onboarding_providers.dart';
+import '../widgets/rush_splash_mark.dart';
 
-/// Native + in-app splash show the Rush brand mark, then route onward.
+/// Designed splash — cream canvas + composed Rush wordmark (matches brand asset).
 class SplashPage extends ConsumerStatefulWidget {
   const SplashPage({super.key});
 
@@ -19,14 +19,23 @@ class SplashPage extends ConsumerStatefulWidget {
   ConsumerState<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends ConsumerState<SplashPage> {
+class _SplashPageState extends ConsumerState<SplashPage>
+    with SingleTickerProviderStateMixin {
   Timer? _timer;
+  late final AnimationController _fade;
+
+  /// Same canvas as native Android / Figma splash.
+  static const _bg = Color(0xFFF7F7F5);
 
   @override
   void initState() {
     super.initState();
     ref.read(sharedPreferencesProvider).remove(StorageKeys.guestMode);
-    _timer = Timer(const Duration(milliseconds: 1200), _goNext);
+    _fade = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 420),
+    )..forward();
+    _timer = Timer(const Duration(milliseconds: 1400), _goNext);
   }
 
   void _goNext() {
@@ -46,21 +55,23 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   @override
   void dispose() {
     _timer?.cancel();
+    _fade.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.sizeOf(context).width;
+    final markWidth = (w * 0.78).clamp(240.0, 340.0);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7F5),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 48),
-          child: Image.asset(
-            AssetPaths.logoWordmark,
-            width: 220,
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
+      backgroundColor: _bg,
+      body: FadeTransition(
+        opacity: CurvedAnimation(parent: _fade, curve: Curves.easeOut),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 36),
+            child: RushSplashMark(width: markWidth),
           ),
         ),
       ),

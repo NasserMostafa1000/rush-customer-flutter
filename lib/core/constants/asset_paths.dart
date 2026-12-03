@@ -8,7 +8,6 @@ abstract final class AssetPaths {
   static const String logo = '$images/logo.png';
   static const String logoWhite = '$images/logo_white.png';
   static const String logoMark = '$images/logo_mark.png';
-  static const String splashSkyline = '$images/splash_skyline.png';
 
   // Branding from Figma Splash & Onboarding
   static const String _branding = '$images/branding';
@@ -21,10 +20,11 @@ abstract final class AssetPaths {
   static const String homePackageBox = '$_branding/home_package_box.png';
   static const String homeReceiveBox = '$_branding/home_receive_box.png';
   static const String homeShoppingBag = '$_branding/home_shopping_bag.png';
+  static const String aboutRush = '$_branding/about_rush.png';
 
   /// Store multiple-order flow hero.
   static const String _storeMulti = '$images/store_multi';
-  static const String storeMultiHero = '$_storeMulti/hero_store.jpg';
+  static const String storeMultiHero = '$_storeMulti/hero_store.png';
   static const String paymentSuccess = '$_branding/payment_success.png';
 
   // ── Icons ────────────────────────────────────────────────────────────────
@@ -38,6 +38,10 @@ abstract final class AssetPaths {
   static const String iconRequestDelivery = '$_services/request_delivery.png';
   static const String iconMotorcycle = '$_services/motorcycle.png';
   static const String iconCar = '$_services/car.png';
+  /// Store flow — Single Order (Send/Receive package).
+  static const String iconSingleOrder = '$_services/single_order.png';
+  /// Store flow — Multiple Orders (Send/Receive package).
+  static const String iconMultipleOrders = '$_services/multiple_orders.png';
   static const String iconRushSpeed = '$_services/rush_speed.png';
   static const String iconStandardSpeed = '$_services/standard_speed.png';
 
@@ -63,6 +67,14 @@ abstract final class AssetPaths {
   static const String iconPaymentReceipt = '$_ui/payment_receipt.png';
   static const String iconCopy = '$_ui/copy.png';
   static const String iconDownload = '$_ui/download.png';
+
+  // Social (About Rush)
+  static const String _social = '$icons/social';
+  static const String iconSocialInstagram = '$_social/instagram.png';
+  static const String iconSocialFacebook = '$_social/facebook.png';
+  static const String iconSocialTikTok = '$_social/tiktok.png';
+  static const String iconSocialLinkedIn = '$_social/linkedin.png';
+  static const String iconSocialX = '$_social/x.png';
 
   // Auth
   static const String _auth = '$icons/auth';

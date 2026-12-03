@@ -15,13 +15,25 @@ class AuthRepositoryImpl implements AuthRepository {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? userType,
   }) {
     return ResultMapper.guard(
       () => _remote.login(
         provider: provider,
         phone: phone,
         socialToken: socialToken,
+        userType: userType,
       ),
+    );
+  }
+
+  @override
+  ResultFuture<bool> phoneExists({
+    required String phone,
+    String? userType,
+  }) {
+    return ResultMapper.guard(
+      () => _remote.phoneExists(phone: phone, userType: userType),
     );
   }
 

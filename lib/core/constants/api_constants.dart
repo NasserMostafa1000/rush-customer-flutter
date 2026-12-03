@@ -16,9 +16,13 @@ abstract final class ApiConstants {
   static const String transportations = '/transportations';
   static const String loyalty = '/loyalty';
 
+  /// Public CMS legal docs (`audience` = customer|driver, `doc` = terms|privacy).
+  static String legal(String audience, String doc) => '/legal/$audience/$doc';
+
   // ── Auth ─────────────────────────────────────────────────────────────────
   static const String login = '/auth/login';
   static const String register = '/auth/register';
+  static const String phoneCheck = '/auth/phone/check';
   static const String logout = '/auth/logout';
   static const String me = '/auth/me';
   static const String language = '/auth/language';

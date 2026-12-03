@@ -345,8 +345,99 @@ function NavProfile($g, $filled, $c) {
 $grey = Col '#8A8F98'
 foreach ($n in 'Home', 'Orders', 'Support', 'Profile') {
     $fn = "Nav$n"; $name = $n.ToLower()
-    Make "$ico\nav\${name}.png" 96 96 100 ([scriptblock]::Create("param(`$g) $fn `$g `$false `$grey"))
-    Make "$ico\nav\${name}_filled.png" 96 96 100 ([scriptblock]::Create("param(`$g) $fn `$g `$true `$cGreen"))
+    Make "$ico\nav\${name}.png" 192 192 100 ([scriptblock]::Create("param(`$g) $fn `$g `$false `$grey"))
+    Make "$ico\nav\${name}_filled.png" 192 192 100 ([scriptblock]::Create("param(`$g) $fn `$g `$true `$cGreen"))
 }
+
+# ───────────────────────── UI ICONS (replace pixelated Figma crops) ─────────────────────────
+Write-Host 'UI icons'
+$ui = Join-Path $ico 'ui'
+New-Item -ItemType Directory -Force -Path $ui | Out-Null
+
+Make "$ui\copy.png" 192 192 100 { param($g)
+    $back = RR 28 18 44 58 8; StrokeP $g $back $cGreen 6
+    $front = RR 40 34 44 58 8; FillP $g $front $cPale; StrokeP $g $front $cGreen 6
+}
+Make "$ui\download.png" 192 192 100 { param($g)
+    Line $g $cGreen 8 50 18 50 62
+    PolyLine $g (Pts @(32, 48, 50, 68, 68, 48)) $cGreen 8
+    Line $g $cGreen 8 22 78 78 78
+}
+Make "$ui\info_circle.png" 192 192 100 { param($g)
+    Ring $g $cGreen 7 14 14 72
+    Circle $g $cGreen 46 28 10
+    Line $g $cGreen 8 50 46 50 72
+}
+Make "$ui\pickup_dot.png" 192 192 100 { param($g)
+    Circle $g $cPale 10 10 80
+    Circle $g $cGreen 28 28 44
+    Circle $g $cWhite 42 42 16
+}
+Make "$ui\dropoff_dot.png" 192 192 100 { param($g)
+    Circle $g $cPale 10 10 80
+    Circle $g $cDark 28 28 44
+    Circle $g $cWhite 42 42 16
+}
+Make "$ui\promo.png" 192 192 100 { param($g)
+    $tag = New-Object Drawing.Drawing2D.GraphicsPath
+    $tag.AddPolygon((Pts @(18, 30, 62, 14, 86, 38, 70, 82, 26, 66)))
+    FillP $g $tag $cGreen
+    Circle $g $cWhite 34 34 14
+    Circle $g $cGreen 38 38 6
+}
+Make "$ui\loyalty_gift.png" 192 192 100 { param($g)
+    $lid = RR 18 34 64 14 4; FillP $g $lid $cGreen
+    $box = RR 22 48 56 36 4; FillP $g $box $cLight
+    Line $g $cDeep 6 50 34 50 84
+    Line $g $cDeep 6 22 56 78 56
+    Arc $g $cGreen 5 34 16 20 24 200 140
+    Arc $g $cGreen 5 46 16 20 24 200 140
+}
+Make "$ui\tip_driver.png" 192 192 100 { param($g)
+    Circle $g $cPale 12 12 76
+    Ring $g $cGreen 6 12 12 76
+    $font = New-Object Drawing.Font('Arial Black', 36, [Drawing.FontStyle]::Bold, [Drawing.GraphicsUnit]::Pixel)
+    $b = B $cGreen
+    $g.DrawString('%', $font, $b, 28, 28)
+    $b.Dispose(); $font.Dispose()
+}
+Make "$ui\offers_header.png" 192 192 100 { param($g)
+    $tag = New-Object Drawing.Drawing2D.GraphicsPath
+    $tag.AddPolygon((Pts @(14, 28, 70, 14, 86, 50, 70, 86, 14, 72)))
+    FillP $g $tag $cGreen
+    Circle $g $cWhite 28 42 16
+}
+Make "$ui\order_box.png" 192 192 100 { param($g)
+    $body = RR 18 34 64 50 8
+    FillP $g $body $cSoft; StrokeP $g $body $cGreen 6
+    Line $g $cGreen 5 18 52 82 52
+    $tape = RR 44 34 12 14 0; FillP $g $tape $cGreen
+    Line $g $cDark 5 50 18 50 34
+}
+Make "$ui\payment_card.png" 192 192 100 { param($g)
+    $card = RR 12 28 76 48 8
+    FillP $g $card $cPale; StrokeP $g $card $cGreen 6
+    $stripe = RR 12 40 76 12 0; FillP $g $stripe $cGreen
+    Line $g $cDark 5 24 66 52 66
+}
+Make "$ui\payment_calendar.png" 192 192 100 { param($g)
+    $cal = RR 18 24 64 60 8
+    FillP $g $cal $cPale; StrokeP $g $cal $cGreen 6
+    $head = RR 18 24 64 16 0; FillP $g $head $cGreen
+    Line $g $cDark 5 34 16 34 34
+    Line $g $cDark 5 66 16 66 34
+    Circle $g $cGreen 34 56 8
+    Circle $g $cGreen 50 56 8
+    Circle $g $cGreen 66 56 8
+}
+Make "$ui\payment_receipt.png" 192 192 100 { param($g)
+    $r = RR 24 10 52 80 6
+    FillP $g $r $cPale; StrokeP $g $r $cGreen 6
+    Line $g $cGreen 4 36 28 64 28
+    Line $g $cGreen 4 36 42 64 42
+    Line $g $cGreen 4 36 56 56 56
+    Line $g $cDark 4 36 72 64 72
+}
+
 Write-Host 'Done.'
 

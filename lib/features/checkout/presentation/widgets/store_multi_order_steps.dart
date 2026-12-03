@@ -105,12 +105,18 @@ class _StoreMultiOrderLegStepState
           child: Stack(
             fit: StackFit.expand,
             children: [
-              MapCanvas(
-                pickup: _point(stop.pickup),
-                dropoff: _point(stop.dropoff),
-                height: double.infinity,
-                radius: 0,
-                simplified: true,
+              Positioned.fill(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _pickCustomerLocation,
+                  child: MapCanvas(
+                    pickup: _point(stop.pickup),
+                    dropoff: _point(stop.dropoff),
+                    height: double.infinity,
+                    radius: 0,
+                    simplified: true,
+                  ),
+                ),
               ),
               SafeArea(
                 child: Padding(

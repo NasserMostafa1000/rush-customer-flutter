@@ -123,7 +123,8 @@ class StoreDeliveryRequestStep extends ConsumerWidget {
               child: _TypeCard(
                 title: l10n.singleOrderTitle,
                 body: l10n.singleOrderBody,
-                icon: Icons.inventory_2_outlined,
+                assetIcon: AssetPaths.iconSingleOrder,
+                fallbackIcon: Icons.inventory_2_outlined,
                 selected: !isMulti,
                 onTap: () => notifier.setFulfillmentMode(
                   OrderFulfillmentMode.single,
@@ -135,7 +136,8 @@ class StoreDeliveryRequestStep extends ConsumerWidget {
               child: _TypeCard(
                 title: l10n.multipleOrdersTitle,
                 body: l10n.multipleOrdersBody,
-                icon: Icons.layers_outlined,
+                assetIcon: AssetPaths.iconMultipleOrders,
+                fallbackIcon: Icons.layers_outlined,
                 selected: isMulti,
                 onTap: () => notifier.setFulfillmentMode(
                   OrderFulfillmentMode.multiple,

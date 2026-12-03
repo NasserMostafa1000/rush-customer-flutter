@@ -15,6 +15,7 @@ class AuthRemoteDataSource {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? userType,
   }) async {
     final res = await _dio.post<Map<String, dynamic>>(
       ApiConstants.login,
@@ -22,9 +23,25 @@ class AuthRemoteDataSource {
         'login_provider_name': provider.name,
         if (phone != null) 'phone': phone,
         if (socialToken != null) 'token': socialToken,
+        if (userType != null) 'user_type': userType,
       },
     );
     return _session(res.data);
+  }
+
+  Future<bool> phoneExists({
+    required String phone,
+    String? userType,
+  }) async {
+    final res = await _dio.post<Map<String, dynamic>>(
+      ApiConstants.phoneCheck,
+      data: {
+        'phone': phone,
+        if (userType != null) 'user_type': userType,
+      },
+    );
+    final data = res.data ?? <String, dynamic>{};
+    return data['exists'] == true;
   }
 
   Future<AuthSession> register({

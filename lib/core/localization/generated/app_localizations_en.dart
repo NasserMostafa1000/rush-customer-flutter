@@ -338,6 +338,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidPhone => 'Enter a valid UAE mobile number';
 
   @override
+  String get accountNotFound =>
+      'No account found for this number. Create an account first.';
+
+  @override
   String get mustAcceptTerms => 'Please accept the terms to continue';
 
   @override
@@ -592,18 +596,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveryTypeSubtitle => 'When do you need it delivered?';
 
   @override
-  String get rushInMinutes => 'Rush In Minutes';
+  String get rushInMinutes => 'Rush';
 
   @override
   String get rushInMinutesDesc =>
-      'Priority pickup and delivery in the shortest possible time.';
+      'Priority pickup & delivery in the shortest time.';
 
   @override
   String get standard => 'Standard';
 
   @override
-  String get standardDesc =>
-      'Affordable delivery within the regular delivery time.';
+  String get standardDesc => 'Affordable delivery in the regular time.';
 
   @override
   String get vehicle => 'Vehicle';

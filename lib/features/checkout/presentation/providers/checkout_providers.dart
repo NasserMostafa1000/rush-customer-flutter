@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/models/place.dart';
-import '../../../addresses/data/datasources/places_catalog.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
@@ -18,7 +17,6 @@ class OrderDraftNotifier extends AutoDisposeFamilyNotifier<OrderDraft, int> {
     final user = ref.read(currentUserProvider);
     final kind = ServiceKind.fromId(serviceId);
     final me = (name: user?.name ?? '', phone: user?.phone ?? '');
-    const here = PlacesCatalog.currentLocation;
     final mode = OrderFlowPolicy.defaultMode(kind);
 
     return switch (kind) {
@@ -27,7 +25,7 @@ class OrderDraftNotifier extends AutoDisposeFamilyNotifier<OrderDraft, int> {
           fulfillmentMode: mode,
           senderName: me.name,
           senderPhone: me.phone,
-          stops: const [StopDraft(pickup: here)],
+          stops: const [StopDraft()],
         ),
       ServiceKind.receivePackage => OrderDraft(
           serviceId: serviceId,
@@ -35,14 +33,14 @@ class OrderDraftNotifier extends AutoDisposeFamilyNotifier<OrderDraft, int> {
           receiverName: me.name,
           receiverPhone: me.phone,
           payer: Payer.receiver,
-          stops: const [StopDraft(dropoff: here)],
+          stops: const [StopDraft()],
         ),
       ServiceKind.personalShopping || ServiceKind.requestDelivery => OrderDraft(
           serviceId: serviceId,
           fulfillmentMode: mode,
           receiverName: me.name,
           receiverPhone: me.phone,
-          stops: const [StopDraft(dropoff: here)],
+          stops: const [StopDraft()],
         ),
     };
   }

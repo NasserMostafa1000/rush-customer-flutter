@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/common_widgets.dart';
-import '../../../../shared/widgets/map_canvas.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
+import '../../../../shared/widgets/rush_map.dart';
 import '../../domain/entities/delivery_order.dart';
 import '../providers/orders_providers.dart';
 import '../widgets/order_widgets.dart';
 
-/// Live tracking: map with rider, ETA, rider card (polls every 4 seconds).
+/// Live tracking: real OSM map + adaptive polling (lighter on the server).
 class TrackingPage extends ConsumerWidget {
   const TrackingPage({super.key, required this.orderId});
 
@@ -36,19 +37,53 @@ class TrackingPage extends ConsumerWidget {
           final driver = info?.driver ?? o.driver;
           final stop = o.firstStop;
           final dropoff = o.lastStop;
-          final rider = info?.riderLat == null || info?.riderLng == null
+
+          final pickupPt = LatLng(stop.pickupLat, stop.pickupLng);
+          final dropPt = LatLng(dropoff.dropoffLat, dropoff.dropoffLng);
+          final riderPt = info?.riderLat == null || info?.riderLng == null
               ? null
-              : MapPoint(info!.riderLat!, info.riderLng!);
+              : LatLng(info!.riderLat!, info.riderLng!);
+
+          final markers = <RushMapMarker>[
+            RushMapMarker(
+              point: pickupPt,
+              icon: Icons.storefront_rounded,
+            ),
+            RushMapMarker(
+              point: dropPt,
+              icon: Icons.location_on_rounded,
+              color: AppColors.primaryDark,
+            ),
+            if (riderPt != null)
+              RushMapMarker(
+                point: riderPt,
+                icon: Icons.navigation_rounded,
+              ),
+          ];
+
+          final route = <LatLng>[
+            if (riderPt != null) riderPt,
+            if (status == OrderStatus.pickedUp ||
+                status == OrderStatus.delivered)
+              dropPt
+            else ...[
+              pickupPt,
+              dropPt,
+            ],
+          ];
 
           return ListView(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
             children: [
-              MapCanvas(
+              RushMap(
                 height: 300,
-                pickup: MapPoint(stop.pickupLat, stop.pickupLng),
-                dropoff: MapPoint(dropoff.dropoffLat, dropoff.dropoffLng),
-                rider: rider,
-                routeProgress: info?.progress,
+                center: riderPt ?? pickupPt,
+                zoom: 14,
+                markers: markers,
+                route: route.length >= 2 ? route : [pickupPt, dropPt],
+                badge: status == OrderStatus.delivered
+                    ? 'Delivered'
+                    : 'Live tracking',
               ),
               const SizedBox(height: 16),
               RushCard(
@@ -112,6 +147,28 @@ class TrackingPage extends ConsumerWidget {
                   maxLines: 2,
                 ),
               ),
+              if (o.stops.length > 1) ...[
+                const SizedBox(height: 12),
+                RushCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (var i = 0; i < o.stops.length; i++) ...[
+                        Text(
+                          'Drop-off ${i + 1}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.primaryDeep,
+                            fontSize: 12,
+                          ),
+                        ),
+                        Text(o.stops[i].dropoffAddress),
+                        if (i < o.stops.length - 1) const SizedBox(height: 8),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: 20),
               PrimaryButton(
                 label: l10n.orderDetails,

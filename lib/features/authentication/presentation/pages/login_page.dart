@@ -9,7 +9,9 @@ import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../onboarding/presentation/providers/onboarding_providers.dart';
+import '../../data/google_sign_in.dart';
 import '../../domain/entities/app_user.dart';
+import '../providers/auth_providers.dart';
 import '../widgets/auth_widgets.dart';
 import 'otp_page.dart';
 
@@ -26,6 +28,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _phone = TextEditingController();
   final _storeName = TextEditingController();
   UserType _type = UserType.personal;
+  bool _checkingPhone = false;
+  bool _googleLoading = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -34,16 +39,81 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     super.dispose();
   }
 
-  void _continue() {
+  /// Sign In: existing phone → OTP. Unknown numbers stay here.
+  Future<void> _continue() async {
+    if (_checkingPhone) return;
     if (!_formKey.currentState!.validate()) return;
-    context.push(
-      RoutePaths.otp,
-      extra: OtpArgs(
-        phone: Formatters.uaePhone(_phone.text),
-        userType: _type,
-        name: _storeName.text.trim(),
-      ),
+    final phone = Formatters.uaePhone(_phone.text);
+    setState(() {
+      _error = null;
+      _checkingPhone = true;
+    });
+    final result = await ref.read(authRepositoryProvider).phoneExists(
+          phone: phone,
+          userType: _type.name,
+        );
+    if (!mounted) return;
+    setState(() => _checkingPhone = false);
+    result.fold(
+      (failure) => setState(() => _error = failure.message),
+      (exists) {
+        if (!exists) {
+          setState(() => _error = context.l10n.accountNotFound);
+          return;
+        }
+        context.push(
+          RoutePaths.otp,
+          extra: OtpArgs(
+            phone: phone,
+            userType: _type,
+            name: _storeName.text.trim(),
+          ),
+        );
+      },
     );
+  }
+
+  Future<void> _continueWithGoogle() async {
+    if (_googleLoading) return;
+    setState(() {
+      _error = null;
+      _googleLoading = true;
+    });
+    try {
+      final google = await signInWithGoogle();
+      if (!mounted) return;
+      if (google == null) {
+        setState(() => _googleLoading = false);
+        return;
+      }
+      String? phone;
+      if (Formatters.isValidUaeMobile(_phone.text)) {
+        phone = Formatters.uaePhone(_phone.text);
+      }
+      final result = await ref.read(authRepositoryProvider).login(
+            provider: AuthProvider.google,
+            phone: phone,
+            socialToken: google.idToken,
+            userType: _type.name,
+          );
+      if (!mounted) return;
+      result.fold(
+        (failure) => setState(() {
+          _googleLoading = false;
+          _error = failure.message;
+        }),
+        (session) {
+          ref.read(authControllerProvider.notifier).signIn(session);
+          context.go(RoutePaths.home);
+        },
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _googleLoading = false;
+        _error = e.toString();
+      });
+    }
   }
 
   void _continueAsGuest() {
@@ -101,27 +171,39 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       label: l10n.continueWithGoogle,
                       leading: Image.asset(
                         AssetPaths.iconGoogle,
-                        width: 22,
-                        height: 22,
+                        width: 24,
+                        height: 24,
+                        filterQuality: FilterQuality.high,
                         errorBuilder: (_, __, ___) => const Icon(
                           Icons.g_mobiledata_rounded,
                           size: 24,
                         ),
                       ),
-                      onPressed: _continue,
+                      onPressed: _googleLoading ? null : _continueWithGoogle,
                     ),
                     const SizedBox(height: 12),
                     SocialButton(
                       label: l10n.continueWithApple,
                       leading: Image.asset(
                         AssetPaths.iconApple,
-                        width: 22,
-                        height: 22,
+                        width: 24,
+                        height: 24,
+                        filterQuality: FilterQuality.high,
                         errorBuilder: (_, __, ___) =>
-                            const Icon(Icons.apple, size: 22),
+                            const Icon(Icons.apple, size: 24),
                       ),
                       onPressed: _continue,
                     ),
+                    if (_error != null) ...[
+                      const SizedBox(height: 14),
+                      Text(
+                        _error!,
+                        style: const TextStyle(
+                          color: AppColors.error,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     Center(
                       child: TextButton(
@@ -137,7 +219,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    AuthPillButton(label: l10n.signIn, onPressed: _continue),
+                    AuthPillButton(
+                      label: l10n.signIn,
+                      loading: _checkingPhone,
+                      onPressed: _continue,
+                    ),
                     const SizedBox(height: 20),
                     Center(
                       child: Wrap(

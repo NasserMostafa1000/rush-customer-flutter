@@ -1,34 +1,43 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.gms.google-services")
 }
 
+// Maps key stays out of the repo: put GOOGLE_MAPS_API_KEY in the git-ignored
+// android/maps.properties (Flutter rewrites local.properties, so don't use that),
+// or pass it as an environment variable / -PGOOGLE_MAPS_API_KEY on CI.
+val mapsProps = Properties().apply {
+    val file = rootProject.file("maps.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val googleMapsApiKey: String =
+    (findProperty("GOOGLE_MAPS_API_KEY") as String?)
+        ?: mapsProps.getProperty("GOOGLE_MAPS_API_KEY")
+        ?: System.getenv("GOOGLE_MAPS_API_KEY")
+        ?: ""
+
 android {
-    namespace = "com.example.rush"
-    // Use the locally installed platform (android-37.0) + NDK — avoids sdkmanager
-    // auto-download which fails with the older cmdline-tools package XML format.
+    namespace = "ae.rush.rush_customer"
     compileSdk = 37
     ndkVersion = "28.2.13676358"
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.rush"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        applicationId = "ae.rush.rush_customer"
+        minSdk = maxOf(flutter.minSdkVersion, 23)
         targetSdk = 37
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["GOOGLE_MAPS_API_KEY"] = googleMapsApiKey
     }
 
     buildTypes {
@@ -48,4 +57,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }

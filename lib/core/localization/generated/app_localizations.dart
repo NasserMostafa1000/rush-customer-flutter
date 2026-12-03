@@ -734,6 +734,12 @@ abstract class AppLocalizations {
   /// **'Enter a valid UAE mobile number'**
   String get invalidPhone;
 
+  /// No description provided for @accountNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No account found for this number. Create an account first.'**
+  String get accountNotFound;
+
   /// No description provided for @mustAcceptTerms.
   ///
   /// In en, this message translates to:
@@ -1199,13 +1205,13 @@ abstract class AppLocalizations {
   /// No description provided for @rushInMinutes.
   ///
   /// In en, this message translates to:
-  /// **'Rush In Minutes'**
+  /// **'Rush'**
   String get rushInMinutes;
 
   /// No description provided for @rushInMinutesDesc.
   ///
   /// In en, this message translates to:
-  /// **'Priority pickup and delivery in the shortest possible time.'**
+  /// **'Priority pickup & delivery in the shortest time.'**
   String get rushInMinutesDesc;
 
   /// No description provided for @standard.
@@ -1217,7 +1223,7 @@ abstract class AppLocalizations {
   /// No description provided for @standardDesc.
   ///
   /// In en, this message translates to:
-  /// **'Affordable delivery within the regular delivery time.'**
+  /// **'Affordable delivery in the regular time.'**
   String get standardDesc;
 
   /// No description provided for @vehicle.

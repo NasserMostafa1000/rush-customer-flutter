@@ -203,6 +203,68 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
     await _placeOrder();
   }
 
+  /// Whether the current step has every required field filled — drives the
+  /// enabled (green) / disabled (grey) state of the bottom CTA. Mirrors the
+  /// checks in [_next] without showing any error.
+  bool _canContinue(OrderDraft draft) {
+    if (_onGate) return true;
+    bool phoneOk(String v) => Formatters.isValidUaeMobile(v);
+    bool filled(String v) => v.trim().isNotEmpty;
+
+    if (_isMulti) {
+      final legIndex = _step - 1;
+      if (legIndex >= 0 && legIndex < draft.stops.length) {
+        final stop = draft.stops[legIndex];
+        return stop.pickup != null &&
+            stop.dropoff != null &&
+            filled(stop.details) &&
+            filled(stop.legReceiverName) &&
+            phoneOk(stop.legReceiverPhone);
+      }
+      if (_step == _lastStep) return draft.termsAccepted;
+      return true;
+    }
+
+    if (_isShopping) {
+      final stop = draft.stops.first;
+      return switch (_step) {
+        1 => filled(stop.storeName) &&
+            filled(stop.details) &&
+            (draft.alreadyPaid ||
+                (draft.expectedValue != null && draft.expectedValue! > 0)),
+        2 => stop.pickup != null &&
+            filled(draft.senderName) &&
+            phoneOk(draft.senderPhone),
+        3 => stop.dropoff != null &&
+            filled(draft.receiverName) &&
+            phoneOk(draft.receiverPhone),
+        5 => draft.termsAccepted,
+        _ => true,
+      };
+    }
+
+    final pkgIndex = _needsStoreGate ? _step - 1 : _step;
+    if (pkgIndex == 1) return draft.routeComplete;
+    if (pkgIndex == 2) {
+      final isPackage = OrderFlowPolicy.isPackageService(draft.kind);
+      if (isPackage &&
+          (!filled(draft.senderName) ||
+              !phoneOk(draft.senderPhone) ||
+              !filled(draft.stops.first.details) ||
+              !draft.termsAccepted)) {
+        return false;
+      }
+      if (!filled(draft.receiverName) || !phoneOk(draft.receiverPhone)) {
+        return false;
+      }
+      if (draft.isMultiStop &&
+          draft.stops.any((s) => !filled(s.storeName) || !filled(s.details))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   bool _validateMultiStep(OrderDraft draft) {
     final l10n = context.l10n;
     final legIndex = _step - 1;
@@ -319,7 +381,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(orderDraftProvider(widget.serviceId));
+    final draft = ref.watch(orderDraftProvider(widget.serviceId));
     final user = ref.watch(currentUserProvider);
     final l10n = context.l10n;
     final steps = _buildSteps();
@@ -353,8 +415,9 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
         if (!didPop) _back();
       },
       child: Scaffold(
-        backgroundColor:
-            detailsLook || reviewLook || gateLook ? const Color(0xFFF7F7F5) : null,
+        backgroundColor: detailsLook || reviewLook || gateLook
+            ? const Color(0xFFF7F7F5)
+            : null,
         appBar: immersiveShopping || immersiveMulti || gateLook
             ? null
             : AppBar(
@@ -391,7 +454,7 @@ class _CreateOrderPageState extends ConsumerState<CreateOrderPage> {
               label: ctaLabel(),
               loading: _submitting,
               useFigmaStyle: detailsLook || gateLook || reviewLook,
-              onNext: _next,
+              onNext: _canContinue(draft) ? _next : null,
             ),
           ],
         ),

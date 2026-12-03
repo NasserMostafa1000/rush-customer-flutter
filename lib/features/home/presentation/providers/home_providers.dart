@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/cache/memory_cache_provider.dart';
 import '../../../../core/config/env_config.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../data/repositories/catalog_repository_impl.dart';
@@ -11,8 +12,32 @@ export '../../domain/pricing_defaults.dart';
 
 final catalogRepositoryProvider = Provider<CatalogRepository>((ref) {
   if (EnvConfig.useMock) return const MockCatalogRepository();
-  return CatalogRepositoryImpl(ref.watch(dioProvider));
+  return CatalogRepositoryImpl(
+    ref.watch(dioProvider),
+    cache: ref.watch(memoryCacheProvider),
+  );
 });
+
+/// Drop warm catalog memory (e.g. after pull-to-refresh / known admin change).
+final catalogActionsProvider = Provider<CatalogActions>((ref) {
+  return CatalogActions(ref);
+});
+
+class CatalogActions {
+  CatalogActions(this._ref);
+
+  final Ref _ref;
+
+  void invalidateMemory() {
+    final repo = _ref.read(catalogRepositoryProvider);
+    if (repo is CatalogRepositoryImpl) {
+      repo.invalidate();
+    }
+    _ref.invalidate(servicesProvider);
+    _ref.invalidate(transportationsProvider);
+    _ref.invalidate(loyaltySettingsProvider);
+  }
+}
 
 /// Admin service prices. Falls back to [PricingDefaults] if the API fails
 /// or takes longer than 2s (keeps create-order from blocking on a slow host).

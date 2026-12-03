@@ -45,7 +45,9 @@ app.*.map.json
 **/android/local.properties
 **/android/**/GeneratedPluginRegistrant.java
 **/android/key.properties
+**/android/maps.properties
 *.jks
+**/ios/Flutter/Maps.xcconfig
 
 # iOS
 **/ios/**/*.mode1v3

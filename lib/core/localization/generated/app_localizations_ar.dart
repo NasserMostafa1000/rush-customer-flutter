@@ -337,6 +337,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidPhone => 'أدخل رقم جوال إماراتي صحيح';
 
   @override
+  String get accountNotFound => 'لا يوجد حساب بهذا الرقم. أنشئ حساباً أولاً.';
+
+  @override
   String get mustAcceptTerms => 'يرجى الموافقة على الشروط للمتابعة';
 
   @override
@@ -586,16 +589,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryTypeSubtitle => 'متى تحتاج التوصيل؟';
 
   @override
-  String get rushInMinutes => 'راش خلال دقائق';
+  String get rushInMinutes => 'راش';
 
   @override
-  String get rushInMinutesDesc => 'استلام وتوصيل بأولوية في أقصر وقت ممكن.';
+  String get rushInMinutesDesc => 'استلام وتوصيل بأولوية في أقصر وقت.';
 
   @override
   String get standard => 'عادي';
 
   @override
-  String get standardDesc => 'توصيل اقتصادي ضمن الوقت الاعتيادي.';
+  String get standardDesc => 'توصيل اقتصادي في الوقت الاعتيادي.';
 
   @override
   String get vehicle => 'المركبة';

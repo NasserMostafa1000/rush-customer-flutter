@@ -56,7 +56,7 @@ class RushPageChrome extends StatelessWidget {
             if (showNotifications)
               _RoundIcon(
                 icon: Icons.notifications_none_rounded,
-                showDot: unread > 0,
+                badgeCount: unread,
                 onTap: () => context.push(RoutePaths.notifications),
               ),
           ],
@@ -91,15 +91,16 @@ class _RoundIcon extends StatelessWidget {
   const _RoundIcon({
     required this.icon,
     required this.onTap,
-    this.showDot = false,
+    this.badgeCount = 0,
   });
 
   final IconData icon;
   final VoidCallback onTap;
-  final bool showDot;
+  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
+    final label = badgeCount > 99 ? '99+' : '$badgeCount';
     return Material(
       color: AppColors.white,
       shape: const CircleBorder(side: BorderSide(color: AppColors.grey200)),
@@ -110,19 +111,35 @@ class _RoundIcon extends StatelessWidget {
           width: 42,
           height: 42,
           child: Stack(
+            clipBehavior: Clip.none,
             alignment: Alignment.center,
             children: [
               Icon(icon, size: 20, color: AppColors.grey900),
-              if (showDot)
-                const Positioned(
-                  top: 10,
-                  right: 10,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
+              if (badgeCount > 0)
+                Positioned(
+                  top: -2,
+                  right: -2,
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 16,
+                      minHeight: 16,
                     ),
-                    child: SizedBox(width: 7, height: 7),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.error,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.white, width: 1.5),
+                    ),
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        height: 1,
+                      ),
+                    ),
                   ),
                 ),
             ],

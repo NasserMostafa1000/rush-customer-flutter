@@ -7,6 +7,13 @@ abstract interface class AuthRepository {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? userType,
+  });
+
+  /// `POST /auth/phone/check` — true when this phone already has an account.
+  ResultFuture<bool> phoneExists({
+    required String phone,
+    String? userType,
   });
 
   /// `POST /auth/register`

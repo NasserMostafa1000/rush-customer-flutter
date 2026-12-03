@@ -114,7 +114,7 @@ class HomePage extends ConsumerWidget {
                         const SizedBox(width: 8),
                         _CircleAction(
                           icon: Icons.notifications_none_rounded,
-                          badge: unread > 0,
+                          badgeCount: unread,
                           onTap: () =>
                               context.push(RoutePaths.notifications),
                         ),
@@ -573,15 +573,16 @@ class _CircleAction extends StatelessWidget {
   const _CircleAction({
     required this.icon,
     required this.onTap,
-    this.badge = false,
+    this.badgeCount = 0,
   });
 
   final IconData icon;
   final VoidCallback onTap;
-  final bool badge;
+  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
+    final label = badgeCount > 99 ? '99+' : '$badgeCount';
     return Material(
       color: AppColors.white,
       shape: const CircleBorder(),
@@ -589,19 +590,38 @@ class _CircleAction extends StatelessWidget {
         customBorder: const CircleBorder(),
         onTap: onTap,
         child: SizedBox(
-          width: 40,
-          height: 40,
+          width: 44,
+          height: 44,
           child: Stack(
+            clipBehavior: Clip.none,
             alignment: Alignment.center,
             children: [
               Icon(icon, size: 20, color: AppColors.grey800),
-              if (badge)
-                const Positioned(
-                  top: 9,
-                  right: 9,
-                  child: CircleAvatar(
-                    radius: 4,
-                    backgroundColor: AppColors.primary,
+              if (badgeCount > 0)
+                Positioned(
+                  top: -2,
+                  right: -2,
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 16,
+                      minHeight: 16,
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.error,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.white, width: 1.5),
+                    ),
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        height: 1,
+                      ),
+                    ),
                   ),
                 ),
             ],

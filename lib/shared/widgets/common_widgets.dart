@@ -256,27 +256,40 @@ class UserAvatar extends StatelessWidget {
             .take(2)
             .map((p) => p.characters.first.toUpperCase())
             .join();
+    final photo = (url ?? '').trim();
+    final hasPhoto = photo.startsWith('http://') || photo.startsWith('https://');
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         shape: BoxShape.circle,
         gradient: AppColors.brandGradient,
-        image: url == null
-            ? null
-            : DecorationImage(image: NetworkImage(url!), fit: BoxFit.cover),
       ),
+      clipBehavior: Clip.antiAlias,
       alignment: Alignment.center,
-      child: url == null
-          ? Text(
+      child: hasPhoto
+          ? Image.network(
+              photo,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Text(
+                initials,
+                style: TextStyle(
+                  color: AppColors.white,
+                  fontWeight: FontWeight.w800,
+                  fontSize: size * 0.36,
+                ),
+              ),
+            )
+          : Text(
               initials,
               style: TextStyle(
                 color: AppColors.white,
                 fontWeight: FontWeight.w800,
                 fontSize: size * 0.36,
               ),
-            )
-          : null,
+            ),
     );
   }
 }

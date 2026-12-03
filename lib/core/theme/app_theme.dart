@@ -12,6 +12,22 @@ abstract final class AppTheme {
   static ThemeData get light => _build(Brightness.light);
   static ThemeData get dark => _build(Brightness.dark);
 
+  /// Status / nav bars inherit the same surface as [scaffoldBackgroundColor].
+  static SystemUiOverlayStyle systemUiFor(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final background =
+        isDark ? AppColors.darkBackground : AppColors.lightBackground;
+    final iconBrightness = isDark ? Brightness.light : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: background,
+      statusBarIconBrightness: iconBrightness,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: background,
+      systemNavigationBarIconBrightness: iconBrightness,
+      systemNavigationBarDividerColor: Colors.transparent,
+    );
+  }
+
   static ThemeData _build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
@@ -74,8 +90,7 @@ abstract final class AppTheme {
         foregroundColor: onBackground,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: baseText.titleLarge?.copyWith(color: onBackground),
-        systemOverlayStyle:
-            isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        systemOverlayStyle: systemUiFor(brightness),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(

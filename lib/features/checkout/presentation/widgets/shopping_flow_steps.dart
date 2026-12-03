@@ -293,39 +293,45 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
         children: [
           Expanded(
             flex: 38,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  AssetPaths.homeRouteMap,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => MapCanvas(
-                    height: double.infinity,
-                    radius: 0,
-                    pickup: pickup == null
-                        ? null
-                        : MapPoint(pickup.latitude, pickup.longitude),
-                    simplified: true,
-                  ),
-                ),
-                if (pickup != null)
-                  const Align(
-                    alignment: Alignment(0, -0.1),
-                    child: _MapPinLabel(label: 'Pickup'),
-                  ),
-                Positioned(
-                  top: top + 8,
-                  left: 16,
-                  right: 16,
-                  child: Row(
-                    children: [
-                      _RoundBack(onTap: widget.onBack),
-                      const Spacer(),
-                      _StepPill(text: '1 of 7 · ${l10n.stepRoute}'),
-                    ],
-                  ),
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Positioned.fill(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _pickLocation,
+                        child: MapCanvas(
+                          height: constraints.maxHeight,
+                          radius: 0,
+                          pickup: pickup == null
+                              ? null
+                              : MapPoint(pickup.latitude, pickup.longitude),
+                          simplified: true,
+                        ),
+                      ),
+                    ),
+                    if (pickup != null)
+                      const Align(
+                        alignment: Alignment(0, -0.1),
+                        child: _MapPinLabel(label: 'Pickup'),
+                      ),
+                    Positioned(
+                      top: top + 8,
+                      left: 16,
+                      right: 16,
+                      child: Row(
+                        children: [
+                          _RoundBack(onTap: widget.onBack),
+                          const Spacer(),
+                          _StepPill(text: '1 of 7 · ${l10n.stepRoute}'),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
           Expanded(
@@ -367,6 +373,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                   ),
                   const SizedBox(height: 8),
                   AppTextField(
+                    key: ValueKey('pickup-${pickup?.fullAddress ?? 'empty'}'),
                     readOnly: true,
                     required: true,
                     hint: l10n.enterPickupLocation,
@@ -525,42 +532,53 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
         children: [
           Expanded(
             flex: 38,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  AssetPaths.homeRouteMap,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => MapCanvas(
-                    height: double.infinity,
-                    radius: 0,
-                    pickup: pickup == null
-                        ? null
-                        : MapPoint(pickup.latitude, pickup.longitude),
-                    dropoff: dropoff == null
-                        ? null
-                        : MapPoint(dropoff.latitude, dropoff.longitude),
-                    simplified: true,
-                  ),
-                ),
-                if (pickup != null)
-                  const Align(
-                    alignment: Alignment(-0.35, -0.15),
-                    child: _MapPinLabel(label: 'Pickup'),
-                  ),
-                Positioned(
-                  top: top + 8,
-                  left: 16,
-                  right: 16,
-                  child: Row(
-                    children: [
-                      _RoundBack(onTap: widget.onBack),
-                      const Spacer(),
-                      _StepPill(text: '2 of 7 · ${l10n.stepRoute}'),
-                    ],
-                  ),
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Positioned.fill(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _pickLocation,
+                        child: MapCanvas(
+                          height: constraints.maxHeight,
+                          radius: 0,
+                          pickup: pickup == null
+                              ? null
+                              : MapPoint(pickup.latitude, pickup.longitude),
+                          dropoff: dropoff == null
+                              ? null
+                              : MapPoint(dropoff.latitude, dropoff.longitude),
+                          simplified: true,
+                        ),
+                      ),
+                    ),
+                    if (pickup != null)
+                      const Align(
+                        alignment: Alignment(-0.35, -0.15),
+                        child: _MapPinLabel(label: 'Pickup'),
+                      ),
+                    if (dropoff != null)
+                      const Align(
+                        alignment: Alignment(0.35, 0.2),
+                        child: _MapPinLabel(label: 'Dropoff'),
+                      ),
+                    Positioned(
+                      top: top + 8,
+                      left: 16,
+                      right: 16,
+                      child: Row(
+                        children: [
+                          _RoundBack(onTap: widget.onBack),
+                          const Spacer(),
+                          _StepPill(text: '2 of 7 · ${l10n.stepRoute}'),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
           Expanded(
@@ -602,6 +620,7 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                   ),
                   const SizedBox(height: 8),
                   AppTextField(
+                    key: ValueKey('dropoff-${dropoff?.fullAddress ?? 'empty'}'),
                     readOnly: true,
                     required: true,
                     hint: l10n.enterDropoffLocation,
@@ -717,42 +736,42 @@ class ShoppingConfirmRouteStep extends ConsumerWidget {
       children: [
         Expanded(
           flex: 34,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(
-                AssetPaths.homeRouteMap,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => MapCanvas(
-                  height: double.infinity,
-                  radius: 0,
-                  pickup: pickup == null
-                      ? null
-                      : MapPoint(pickup.latitude, pickup.longitude),
-                  dropoff: dropoff == null
-                      ? null
-                      : MapPoint(dropoff.latitude, dropoff.longitude),
-                  rider: pickup != null && dropoff != null
-                      ? MapPoint(
-                          (pickup.latitude + dropoff.latitude) / 2,
-                          (pickup.longitude + dropoff.longitude) / 2,
-                        )
-                      : null,
-                ),
-              ),
-              Positioned(
-                top: top + 8,
-                left: 16,
-                right: 16,
-                child: Row(
-                  children: [
-                    _RoundBack(onTap: onBack),
-                    const Spacer(),
-                    _StepPill(text: '3 of 7 · ${l10n.stepRoute}'),
-                  ],
-                ),
-              ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  MapCanvas(
+                    height: constraints.maxHeight,
+                    radius: 0,
+                    pickup: pickup == null
+                        ? null
+                        : MapPoint(pickup.latitude, pickup.longitude),
+                    dropoff: dropoff == null
+                        ? null
+                        : MapPoint(dropoff.latitude, dropoff.longitude),
+                    rider: pickup != null && dropoff != null
+                        ? MapPoint(
+                            (pickup.latitude + dropoff.latitude) / 2,
+                            (pickup.longitude + dropoff.longitude) / 2,
+                          )
+                        : null,
+                  ),
+                  Positioned(
+                    top: top + 8,
+                    left: 16,
+                    right: 16,
+                    child: Row(
+                      children: [
+                        _RoundBack(onTap: onBack),
+                        const Spacer(),
+                        _StepPill(text: '3 of 7 · ${l10n.stepRoute}'),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
         Expanded(

@@ -8,6 +8,7 @@ import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/network/access_token_provider.dart';
 import '../../../../core/network/dio_client.dart';
+import '../../../../core/services/push_notification_service.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../data/datasources/auth_remote_data_source.dart';
 import '../../data/models/app_user_model.dart';
@@ -82,6 +83,7 @@ class AuthController extends Notifier<AuthState> {
 
   Future<void> signOut() async {
     if (state.isAuthenticated) {
+      await ref.read(pushNotificationServiceProvider).unregisterCurrentToken();
       // Best effort — never block logout on network failures.
       await ref.read(authRepositoryProvider).logout();
     }

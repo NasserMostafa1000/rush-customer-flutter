@@ -1,15 +1,18 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
+import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/widgets/rush_logo.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
+import '../providers/legal_content_provider.dart';
 
 /// About Rush — full brand story from Rush (4) Figma.
 class AboutPage extends ConsumerWidget {
@@ -33,12 +36,12 @@ class AboutPage extends ConsumerWidget {
       l10n.aboutWhy3,
     ];
 
-    final socials = <(IconData, String)>[
-      (Icons.camera_alt_outlined, 'Instagram'),
-      (Icons.facebook_rounded, 'Facebook'),
-      (Icons.music_note_rounded, 'TikTok'),
-      (Icons.business_center_outlined, 'LinkedIn'),
-      (Icons.alternate_email_rounded, 'X'),
+    final socials = <(String, String, IconData)>[
+      (AssetPaths.iconSocialInstagram, 'Instagram', Icons.camera_alt_outlined),
+      (AssetPaths.iconSocialFacebook, 'Facebook', Icons.facebook_rounded),
+      (AssetPaths.iconSocialTikTok, 'TikTok', Icons.music_note_rounded),
+      (AssetPaths.iconSocialLinkedIn, 'LinkedIn', Icons.business_center_outlined),
+      (AssetPaths.iconSocialX, 'X', Icons.close_rounded),
     ];
 
     return Scaffold(
@@ -61,18 +64,13 @@ class AboutPage extends ConsumerWidget {
             ),
             child: Column(
               children: [
-                const RushLogo(size: 92),
-                const SizedBox(height: 14),
-                Text(
-                  l10n.appName.toUpperCase(),
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.primaryDeep,
-                    letterSpacing: 0.6,
-                  ),
+                Image.asset(
+                  AssetPaths.aboutRush,
+                  height: 140,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.high,
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 12),
                 Text(
                   l10n.appVersion(AppConstants.appVersion),
                   style: const TextStyle(color: AppColors.grey500, fontSize: 13),
@@ -258,7 +256,20 @@ class AboutPage extends ConsumerWidget {
                       onTap: () => context.showSnackBar(l10n.comingSoon),
                       child: SizedBox(
                         height: 56,
-                        child: Icon(socials[i].$1, color: AppColors.primary, size: 24),
+                        child: Center(
+                          child: Image.asset(
+                            socials[i].$1,
+                            width: 28,
+                            height: 28,
+                            fit: BoxFit.contain,
+                            filterQuality: FilterQuality.high,
+                            errorBuilder: (_, __, ___) => Icon(
+                              socials[i].$3,
+                              color: AppColors.primary,
+                              size: 24,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -402,299 +413,197 @@ class _ContactTile extends StatelessWidget {
   }
 }
 
-/// Privacy Policy — section cards (Rush 4).
+
+/// Privacy Policy — loaded from CMS `GET /legal/customer/privacy` (AR/EN + cache).
 class PrivacyPage extends ConsumerWidget {
   const PrivacyPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final unread = ref.watch(unreadNotificationsCountProvider);
-    final top = MediaQuery.paddingOf(context).top;
-
-    final sections = <(IconData, String, String, String)>[
-      (Icons.verified_user_outlined, l10n.privacyCollectTitle, l10n.privacyCollectBody, l10n.privacyCollectDetail),
-      (Icons.layers_outlined, l10n.privacyUseTitle, l10n.privacyUseBody, l10n.privacyUseDetail),
-      (Icons.lock_outline_rounded, l10n.privacySecurityTitle, l10n.privacySecurityBody, l10n.privacySecurityDetail),
-      (Icons.groups_outlined, l10n.privacyShareTitle, l10n.privacyShareBody, l10n.privacyShareDetail),
-      (Icons.cookie_outlined, l10n.privacyCookiesTitle, l10n.privacyCookiesBody, l10n.privacyCookiesDetail),
-    ];
-
-    return Scaffold(
-      backgroundColor: RushPageChrome.bg,
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
-        children: [
-          RushPageChrome(
-            title: l10n.privacyPolicy,
-            unread: unread,
-          ),
-          const SizedBox(height: 8),
-          const Center(
-            child: Icon(Icons.shield_outlined, size: 72, color: AppColors.primary),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.privacyPolicy,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: AppColors.primaryDeep,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l10n.privacySubtitle,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.grey500, height: 1.4),
-          ),
-          const SizedBox(height: 20),
-          for (final s in sections) ...[
-            _PrivacyTile(
-              icon: s.$1,
-              title: s.$2,
-              subtitle: s.$3,
-              detail: s.$4,
-            ),
-            const SizedBox(height: 10),
-          ],
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 20),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    l10n.privacyAgreeBanner,
-                    style: const TextStyle(
-                      color: AppColors.grey800,
-                      fontWeight: FontWeight.w600,
-                      height: 1.35,
-                      fontSize: 13,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            l10n.privacyLastUpdated,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.grey400, fontSize: 12),
-          ),
-        ],
-      ),
+    return const _RemoteLegalPage(
+      audience: 'customer',
+      doc: 'privacy',
+      fallbackTitle: 'Privacy Policy',
+      icon: Icons.shield_outlined,
     );
   }
 }
 
-class _PrivacyTile extends StatelessWidget {
-  const _PrivacyTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.detail,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final String detail;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          showModalBottomSheet<void>(
-            context: context,
-            showDragHandle: true,
-            backgroundColor: AppColors.white,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-            ),
-            builder: (ctx) => Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.grey900,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    detail,
-                    style: const TextStyle(
-                      color: AppColors.grey700,
-                      height: 1.45,
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.grey200),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: AppColors.primarySoft,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: AppColors.primaryDeep, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 14,
-                        color: AppColors.grey900,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        color: AppColors.grey500,
-                        fontSize: 12,
-                        height: 1.3,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.grey400),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Terms of Service & Disclaimer (Rush 4) — full legal copy.
+/// Terms of Service & Disclaimer — CMS `GET /legal/customer/terms`.
 class TermsPage extends ConsumerWidget {
   const TermsPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    return const _RemoteLegalPage(
+      audience: 'customer',
+      doc: 'terms',
+      fallbackTitle: 'Terms of Service & Disclaimer',
+      icon: Icons.assignment_turned_in_outlined,
+    );
+  }
+}
+
+class _RemoteLegalPage extends ConsumerWidget {
+  const _RemoteLegalPage({
+    required this.audience,
+    required this.doc,
+    required this.fallbackTitle,
+    required this.icon,
+  });
+
+  final String audience;
+  final String doc;
+  final String fallbackTitle;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final unread = ref.watch(unreadNotificationsCountProvider);
+    final locale = ref.watch(localeProvider);
     final top = MediaQuery.paddingOf(context).top;
-
-    final points = <(String, String)>[
-      (l10n.termsPoint1Title, l10n.termsPoint1Body),
-      (l10n.termsPoint2Title, l10n.termsPoint2Body),
-      (l10n.termsPoint3Title, l10n.termsPoint3Body),
-      (l10n.termsPoint4Title, l10n.termsPoint4Body),
-      (l10n.termsPoint5Title, l10n.termsPoint5Body),
-      (l10n.termsPoint6Title, l10n.termsPoint6Body),
-    ];
+    final query = LegalDocQuery(audience: audience, doc: doc);
+    final async = ref.watch(legalDocumentProvider(query));
 
     return Scaffold(
       backgroundColor: RushPageChrome.bg,
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
-        children: [
-          RushPageChrome(
-            title: l10n.helpSupport,
-            subtitle: l10n.termsAndDisclaimer,
-            unread: unread,
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: Icon(
-              Icons.assignment_turned_in_outlined,
-              size: 64,
-              color: AppColors.primary.withValues(alpha: 0.85),
+      body: async.when(
+        loading: () => ListView(
+          padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
+          children: [
+            RushPageChrome(
+              title: doc == 'privacy' ? l10n.privacyPolicy : l10n.helpSupport,
+              unread: unread,
             ),
-          ),
-          Text(
-            l10n.termsAndDisclaimer,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: AppColors.grey900,
-              height: 1.2,
+            const SizedBox(height: 48),
+            const Center(child: CircularProgressIndicator()),
+          ],
+        ),
+        error: (e, _) => ListView(
+          padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
+          children: [
+            RushPageChrome(
+              title: doc == 'privacy' ? l10n.privacyPolicy : l10n.helpSupport,
+              unread: unread,
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l10n.termsImportantNotice,
-            style: const TextStyle(
-              color: AppColors.primary,
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l10n.termsIntro,
-            style: const TextStyle(color: AppColors.grey600, height: 1.4, fontSize: 13),
-          ),
-          const SizedBox(height: 20),
-          for (var i = 0; i < points.length; i++) ...[
-            Text(
-              '${i + 1}. ${points[i].$1}',
-              style: const TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: 15,
-                color: AppColors.grey900,
+            const SizedBox(height: 24),
+            Text('$e', textAlign: TextAlign.center),
+            const SizedBox(height: 12),
+            Center(
+              child: FilledButton(
+                onPressed: () => ref.invalidate(legalDocumentProvider(query)),
+                child: const Text('Retry'),
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              points[i].$2,
-              style: const TextStyle(color: AppColors.grey600, height: 1.45, fontSize: 13),
-            ),
-            const SizedBox(height: 16),
           ],
-          const SizedBox(height: 8),
-          Text(
-            l10n.rushDeliveryServices,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.termsTagline,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.grey400, fontSize: 12),
-          ),
-        ],
+        ),
+        data: (legal) {
+          final content = legal.forLanguage(locale.languageCode);
+          return RefreshIndicator(
+            onRefresh: () async {
+              final prefs = ref.read(sharedPreferencesProvider);
+              final key = 'legal_doc:$audience:$doc';
+              await prefs.remove(key);
+              await prefs.remove('$key:exp');
+              ref.invalidate(legalDocumentProvider(query));
+              await ref.read(legalDocumentProvider(query).future);
+            },
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
+              children: [
+                RushPageChrome(
+                  title: doc == 'privacy' ? l10n.privacyPolicy : l10n.helpSupport,
+                  subtitle:
+                      content.title.isEmpty ? fallbackTitle : content.title,
+                  unread: unread,
+                ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Icon(
+                    icon,
+                    size: 64,
+                    color: AppColors.primary.withValues(alpha: 0.85),
+                  ),
+                ),
+                Text(
+                  content.title.isEmpty ? fallbackTitle : content.title,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.grey900,
+                    height: 1.2,
+                  ),
+                ),
+                if (content.noticeLabel.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    content.noticeLabel,
+                    style: const TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+                if (content.notice.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    content.notice,
+                    style: const TextStyle(
+                      color: AppColors.grey600,
+                      height: 1.4,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 20),
+                for (final section in content.sections) ...[
+                  Text(
+                    section.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                      color: AppColors.grey900,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    section.body,
+                    style: const TextStyle(
+                      color: AppColors.grey600,
+                      height: 1.45,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                if (content.footerTitle.isNotEmpty)
+                  Text(
+                    content.footerTitle,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                    ),
+                  ),
+                if (content.footerTagline.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    content.footerTagline,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: AppColors.grey400,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }
