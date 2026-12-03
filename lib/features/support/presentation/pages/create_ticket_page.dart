@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/photo_upload_box.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../../domain/entities/support_ticket.dart';
@@ -198,54 +199,9 @@ class _CreateTicketPageState extends _CreateTicketLogic {
               style: const TextStyle(color: AppColors.grey500, fontSize: 12),
             ),
             const SizedBox(height: 6),
-            Material(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(14),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => setState(() => _attachment = !_attachment),
-                child: Container(
-                  width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color:
-                          _attachment ? AppColors.primary : AppColors.grey200,
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      Icon(
-                        _attachment
-                            ? Icons.check_circle_rounded
-                            : Icons.add_photo_alternate_outlined,
-                        color: AppColors.primary,
-                        size: 32,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        _attachment
-                            ? l10n.fileAttached
-                            : l10n.uploadPhotosFiles,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.primaryDeep,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.attachmentHintFigma,
-                        style: const TextStyle(
-                          color: AppColors.grey500,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            PhotoUploadBox(
+              photoPath: _attachmentPath,
+              onPicked: (path) => setState(() => _attachmentPath = path),
             ),
             const SizedBox(height: 28),
             SizedBox(

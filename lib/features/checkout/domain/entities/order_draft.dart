@@ -94,7 +94,7 @@ class OrderDraft extends Equatable {
     this.preference = DeliveryPreference.callOnArrival,
     this.alreadyPaid = false,
     this.expectedValue,
-    this.invoiceAttached = false,
+    this.invoicePhotoPath,
     this.paymentMethod = PaymentMethod.card,
     this.payer = Payer.sender,
     this.promoCode,
@@ -118,7 +118,7 @@ class OrderDraft extends Equatable {
   final DeliveryPreference preference;
   final bool alreadyPaid;
   final double? expectedValue;
-  final bool invoiceAttached;
+  final String? invoicePhotoPath;
   final PaymentMethod paymentMethod;
   final Payer payer;
   final String? promoCode;
@@ -157,7 +157,8 @@ class OrderDraft extends Equatable {
     bool? alreadyPaid,
     double? expectedValue,
     bool clearExpectedValue = false,
-    bool? invoiceAttached,
+    String? invoicePhotoPath,
+    bool clearInvoice = false,
     PaymentMethod? paymentMethod,
     Payer? payer,
     String? promoCode,
@@ -183,7 +184,8 @@ class OrderDraft extends Equatable {
       alreadyPaid: alreadyPaid ?? this.alreadyPaid,
       expectedValue:
           clearExpectedValue ? null : expectedValue ?? this.expectedValue,
-      invoiceAttached: invoiceAttached ?? this.invoiceAttached,
+      invoicePhotoPath:
+          clearInvoice ? null : invoicePhotoPath ?? this.invoicePhotoPath,
       paymentMethod: paymentMethod ?? this.paymentMethod,
       payer: payer ?? this.payer,
       promoCode: clearPromo ? null : promoCode ?? this.promoCode,
@@ -210,7 +212,7 @@ class OrderDraft extends Equatable {
         preference,
         alreadyPaid,
         expectedValue,
-        invoiceAttached,
+        invoicePhotoPath,
         paymentMethod,
         payer,
         promoCode,

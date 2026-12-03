@@ -55,18 +55,26 @@ class AuthRemoteDataSource {
     UserType userType = UserType.personal,
     String? inviteCode,
     String? preferredLanguage,
+    String? licenseNumber,
+    String? licensePhotoPath,
   }) async {
     final res = await _dio.post<Map<String, dynamic>>(
       ApiConstants.register,
-      data: {
+      data: FormData.fromMap({
         'login_provider_name': provider.name,
         'name': name,
         'user_type': userType.name,
         if (phone != null) 'phone': phone,
         if (socialToken != null) 'token': socialToken,
-        if (inviteCode != null && inviteCode.isNotEmpty) 'invite_code': inviteCode,
+        if (inviteCode != null && inviteCode.isNotEmpty)
+          'invite_code': inviteCode,
         if (preferredLanguage != null) 'preferred_language': preferredLanguage,
-      },
+        if (licenseNumber != null && licenseNumber.isNotEmpty)
+          'license_number': licenseNumber,
+        if (licensePhotoPath != null)
+          'license_image': await MultipartFile.fromFile(licensePhotoPath),
+      }),
+      options: Options(contentType: Headers.multipartFormDataContentType),
     );
     return _session(res.data);
   }

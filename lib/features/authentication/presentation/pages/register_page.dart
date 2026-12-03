@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
+import '../../../../core/helpers/image_pick_helper.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -34,7 +37,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         .getString(StorageKeys.pendingInviteCode),
   );
   UserType _type = UserType.personal;
-  bool _licenseAttached = false;
+  File? _licensePhoto;
 
   @override
   void dispose() {
@@ -46,10 +49,26 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     super.dispose();
   }
 
+  Future<void> _pickLicense() async {
+    try {
+      final photo = await pickPhoto(context);
+      if (photo != null && mounted) setState(() => _licensePhoto = photo);
+    } on Object catch (_) {
+      // Camera / gallery unavailable or permission denied.
+      if (mounted) {
+        context.showSnackBar(context.l10n.photoPickFailed, isError: true);
+      }
+    }
+  }
+
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    final displayName =
-        _type == UserType.store ? _storeName.text.trim() : _name.text.trim();
+    final isStore = _type == UserType.store;
+    if (isStore && _licensePhoto == null) {
+      context.showSnackBar(context.l10n.licencePhotoRequired, isError: true);
+      return;
+    }
+    final displayName = isStore ? _storeName.text.trim() : _name.text.trim();
     context.push(
       RoutePaths.otp,
       extra: OtpArgs(
@@ -58,6 +77,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         name: displayName,
         userType: _type,
         inviteCode: _inviteCode.text.trim().toUpperCase(),
+        licenseNumber: isStore ? _licence.text.trim() : null,
+        licensePhotoPath: isStore ? _licensePhoto?.path : null,
       ),
     );
   }
@@ -127,8 +148,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       ),
                       const SizedBox(height: 16),
                       LicensePhotoUpload(
-                        uploaded: _licenseAttached,
-                        onTap: () => setState(() => _licenseAttached = true),
+                        photo: _licensePhoto,
+                        onTap: _pickLicense,
                       ),
                     ],
                     const SizedBox(height: 16),

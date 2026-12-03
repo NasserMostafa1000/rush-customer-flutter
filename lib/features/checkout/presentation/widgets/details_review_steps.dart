@@ -10,6 +10,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_asset_icon.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/photo_upload_box.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/domain/entities/delivery_service.dart';

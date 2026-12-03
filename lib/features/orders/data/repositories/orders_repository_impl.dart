@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 import '../../../../core/constants/api_constants.dart';
@@ -21,11 +23,14 @@ class OrdersRepositoryImpl implements OrdersRepository {
         ApiConstants.orders,
         queryParameters: {
           if (scope != null) 'scope': scope.name,
-          if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
+          if (search != null && search.trim().isNotEmpty)
+            'search': search.trim(),
           'per_page': 50,
         },
       );
-      return Json.asMapList(res.data?['orders']).map(OrderModel.fromJson).toList();
+      return Json.asMapList(res.data?['orders'])
+          .map(OrderModel.fromJson)
+          .toList();
     });
   }
 
@@ -51,9 +56,21 @@ class OrdersRepositoryImpl implements OrdersRepository {
   @override
   ResultFuture<DeliveryOrder> create(CreateOrderRequest request) {
     return ResultMapper.guard(() async {
+      final json = OrderModel.requestToJson(request);
+      final invoice = request.invoicePhotoPath;
       final res = await _dio.post<Map<String, dynamic>>(
         ApiConstants.orders,
-        data: OrderModel.requestToJson(request),
+        // Files need multipart; the backend accepts `details` as a JSON string.
+        data: invoice == null
+            ? json
+            : FormData.fromMap({
+                ...json,
+                'details': jsonEncode(json['details']),
+                'invoice_image': await MultipartFile.fromFile(invoice),
+              }),
+        options: invoice == null
+            ? null
+            : Options(contentType: Headers.multipartFormDataContentType),
       );
       final body = res.data ?? <String, dynamic>{};
       return OrderModel.fromJson(Json.asMap(body['order'] ?? body));

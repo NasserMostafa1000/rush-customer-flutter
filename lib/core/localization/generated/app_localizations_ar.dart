@@ -852,13 +852,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invoiceOptional => '( اختياري )';
 
   @override
-  String get uploadFile => 'رفع ملف';
-
-  @override
-  String get uploadFileFormats => 'PDF, JPG, PNG';
-
-  @override
-  String get invoiceAttached => 'تم إرفاق الفاتورة';
+  String get uploadFileFormats => 'JPG, PNG';
 
   @override
   String get orderValueEstimated => 'قيمة الطلب (تقديرية)';
@@ -1996,12 +1990,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get describeIssueFigma => 'اكتب تفاصيل مشكلتك...';
 
   @override
-  String get uploadPhotosFiles => 'ارفع صورًا أو ملفات';
-
-  @override
-  String get attachmentHintFigma => 'PNG أو JPG أو PDF (بحد أقصى 10 ميجابايت)';
-
-  @override
   String get submitTicket => 'إرسال التذكرة';
 
   @override
@@ -2037,4 +2025,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inviteLinkCopied => 'تم نسخ رابط الدعوة';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get chooseFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get licencePhotoRequired => 'يرجى إضافة صورة الرخصة';
+
+  @override
+  String get photoPickFailed => 'تعذّر فتح الصورة. تحقق من أذونات التطبيق.';
 }

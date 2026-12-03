@@ -11,6 +11,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/models/place.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/map_canvas.dart';
+import '../../../../shared/widgets/photo_upload_box.dart';
 import '../../../addresses/presentation/pages/location_picker_page.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
@@ -218,10 +219,14 @@ class ShoppingDetailsStep extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      _InvoiceUpload(
-                        attached: draft.invoiceAttached,
-                        onTap: () => notifier
-                            .update((d) => d.copyWith(invoiceAttached: true)),
+                      PhotoUploadBox(
+                        photoPath: draft.invoicePhotoPath,
+                        onPicked: (path) => notifier.update(
+                          (d) => d.copyWith(
+                            invoicePhotoPath: path,
+                            clearInvoice: path == null,
+                          ),
+                        ),
                       ),
                     ],
                   ),

@@ -43,8 +43,8 @@ class SupportRepositoryImpl implements SupportRepository {
   @override
   ResultFuture<SupportTicket> ticket(String id) {
     return ResultMapper.guard(() async {
-      final res = await _dio
-          .get<Map<String, dynamic>>(ApiConstants.supportTicket(id));
+      final res =
+          await _dio.get<Map<String, dynamic>>(ApiConstants.supportTicket(id));
       return _ticketFromJson(Json.asMap(res.data?['ticket']));
     });
   }
@@ -52,15 +52,18 @@ class SupportRepositoryImpl implements SupportRepository {
   @override
   ResultFuture<SupportTicket> create(CreateTicketRequest request) {
     return ResultMapper.guard(() async {
+      final path = request.attachmentPath;
       final res = await _dio.post<Map<String, dynamic>>(
         ApiConstants.supportTickets,
-        data: {
+        data: FormData.fromMap({
           'issue_type': request.issueType.code,
           'subject': request.subject,
           'description': request.description,
           if (request.orderId != null && request.orderId!.isNotEmpty)
             'order_id': request.orderId,
-        },
+          if (path != null) 'attachment': await MultipartFile.fromFile(path),
+        }),
+        options: Options(contentType: Headers.multipartFormDataContentType),
       );
       return _ticketFromJson(Json.asMap(res.data?['ticket']));
     });
@@ -125,7 +128,7 @@ class MockSupportRepository implements SupportRepository {
       status: TicketStatus.open,
       createdAt: DateTime.now(),
       orderId: request.orderId,
-      attachmentUrl: request.hasAttachment ? 'demo-attachment' : null,
+      attachmentUrl: request.attachmentPath,
     );
     _items.insert(0, ticket);
     return Right(ticket);

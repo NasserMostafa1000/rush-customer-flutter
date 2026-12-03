@@ -58,6 +58,8 @@ class MockAuthRepository implements AuthRepository {
     UserType userType = UserType.personal,
     String? inviteCode,
     String? preferredLanguage,
+    String? licenseNumber,
+    String? licensePhotoPath,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 700));
     return Right(

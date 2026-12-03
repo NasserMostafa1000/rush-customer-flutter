@@ -161,6 +161,8 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
               socialToken: idToken,
               userType: args.userType,
               inviteCode: args.inviteCode,
+              licenseNumber: args.licenseNumber,
+              licensePhotoPath: args.licensePhotoPath,
               preferredLanguage: ref.read(localeProvider).languageCode,
             )
           : await repo.login(

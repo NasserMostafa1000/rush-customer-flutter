@@ -7,7 +7,7 @@ abstract class _CreateTicketLogic extends ConsumerState<CreateTicketPage> {
   final _orderId = TextEditingController();
   IssueType _type = IssueType.account;
   bool _relatedToOrder = false;
-  bool _attachment = false;
+  String? _attachmentPath;
   bool _saving = false;
 
   @override
@@ -33,7 +33,7 @@ abstract class _CreateTicketLogic extends ConsumerState<CreateTicketPage> {
           orderId: !_relatedToOrder || _orderId.text.trim().isEmpty
               ? null
               : _orderId.text.trim().toUpperCase(),
-          hasAttachment: _attachment,
+          attachmentPath: _attachmentPath,
         ),
       );
       if (!mounted) return;

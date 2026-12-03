@@ -378,9 +378,7 @@
   "expectedValueHint": "Enter the estimated total value of your shopping order.",
   "invoicePhoto": "Attach Order Invoice or Document",
   "invoiceOptional": "( option )",
-  "uploadFile": "Upload file",
-  "uploadFileFormats": "PDF, JPG, PNG",
-  "invoiceAttached": "Invoice attached",
+  "uploadFileFormats": "JPG, PNG",
   "orderValueEstimated": "Order value (estimated)",
   "personalShoppingServices": "Personal shopping services",
   "tipCustom": "Custom",
@@ -864,8 +862,6 @@
   "optionalLabel": "(Optional)",
   "orderNumberHintShort": "e.g. RS-78452",
   "describeIssueFigma": "Write the details of your issue...",
-  "uploadPhotosFiles": "Upload photos or files",
-  "attachmentHintFigma": "PNG, JPG or PDF (Max 10 MB)",
   "submitTicket": "Submit Ticket",
   "notificationsSubtitle": "Order updates and account alerts",
   "inviteGoal": "Invite {count} friends who each complete {orders} orders",
@@ -893,5 +889,9 @@
       }
     }
   },
-  "inviteLinkCopied": "Invite link copied"
+  "inviteLinkCopied": "Invite link copied",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "licencePhotoRequired": "Please add a photo of your licence",
+  "photoPickFailed": "Could not open the photo. Check app permissions."
 }

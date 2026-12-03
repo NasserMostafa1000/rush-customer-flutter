@@ -863,13 +863,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceOptional => '( option )';
 
   @override
-  String get uploadFile => 'Upload file';
-
-  @override
-  String get uploadFileFormats => 'PDF, JPG, PNG';
-
-  @override
-  String get invoiceAttached => 'Invoice attached';
+  String get uploadFileFormats => 'JPG, PNG';
 
   @override
   String get orderValueEstimated => 'Order value (estimated)';
@@ -2020,12 +2014,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get describeIssueFigma => 'Write the details of your issue...';
 
   @override
-  String get uploadPhotosFiles => 'Upload photos or files';
-
-  @override
-  String get attachmentHintFigma => 'PNG, JPG or PDF (Max 10 MB)';
-
-  @override
   String get submitTicket => 'Submit Ticket';
 
   @override
@@ -2061,4 +2049,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteLinkCopied => 'Invite link copied';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get licencePhotoRequired => 'Please add a photo of your licence';
+
+  @override
+  String get photoPickFailed =>
+      'Could not open the photo. Check app permissions.';
 }

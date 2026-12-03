@@ -84,5 +84,9 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Rush needs camera access to photograph your store license.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Rush needs photo access to upload your store license.</string>
 </dict>
 </plist>

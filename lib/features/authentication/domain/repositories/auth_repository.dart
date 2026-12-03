@@ -26,6 +26,8 @@ abstract interface class AuthRepository {
     UserType userType,
     String? inviteCode,
     String? preferredLanguage,
+    String? licenseNumber,
+    String? licensePhotoPath,
   });
 
   /// `GET /auth/me`

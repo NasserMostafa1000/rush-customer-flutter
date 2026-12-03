@@ -173,6 +173,7 @@ class CreateOrderRequest extends Equatable {
     required this.total,
     this.distanceKm,
     this.promoCode,
+    this.invoicePhotoPath,
     this.loyaltyPointsToRedeem = 0,
     this.scheduledAt,
     this.estimatedPickupMinutes,
@@ -190,6 +191,9 @@ class CreateOrderRequest extends Equatable {
   final double total;
   final double? distanceKm;
   final String? promoCode;
+
+  /// Local path of the store invoice photo (personal shopping).
+  final String? invoicePhotoPath;
   final int loyaltyPointsToRedeem;
   final DateTime? scheduledAt;
   final int? estimatedPickupMinutes;
@@ -207,6 +211,7 @@ class CreateOrderRequest extends Equatable {
         total,
         distanceKm,
         promoCode,
+        invoicePhotoPath,
         loyaltyPointsToRedeem,
         scheduledAt,
       ];

@@ -134,15 +134,15 @@ class OrDivider extends StatelessWidget {
   }
 }
 
-/// Dashed license photo upload tile (Figma Sign up Store).
+/// License photo tile: shows the chosen photo, tap to pick or replace it.
 class LicensePhotoUpload extends StatelessWidget {
   const LicensePhotoUpload({
     super.key,
-    required this.uploaded,
+    required this.photo,
     required this.onTap,
   });
 
-  final bool uploaded;
+  final File? photo;
   final VoidCallback onTap;
 
   @override
@@ -176,27 +176,32 @@ class LicensePhotoUpload extends StatelessWidget {
                   width: 1.4,
                 ),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    uploaded
-                        ? Icons.check_circle_rounded
-                        : Icons.photo_camera_outlined,
-                    color: AppColors.primary,
-                    size: 28,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    uploaded ? l10n.licenseAttached : l10n.uploadPhoto,
-                    style: const TextStyle(
-                      color: AppColors.primaryDeep,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14,
+              clipBehavior: Clip.antiAlias,
+              child: photo != null
+                  ? Image.file(
+                      photo!,
+                      fit: BoxFit.cover,
+                      semanticLabel: l10n.licenseAttached,
+                    )
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.photo_camera_outlined,
+                          color: AppColors.primary,
+                          size: 28,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          l10n.uploadPhoto,
+                          style: const TextStyle(
+                            color: AppColors.primaryDeep,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
             ),
           ),
         ),

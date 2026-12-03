@@ -128,63 +128,6 @@ class _PaidChoice extends StatelessWidget {
   }
 }
 
-class _InvoiceUpload extends StatelessWidget {
-  const _InvoiceUpload({required this.attached, required this.onTap});
-
-  final bool attached;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Material(
-      color: AppColors.primarySoft.withValues(alpha: 0.55),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: CustomPaint(
-          painter: _DashedBorderPainter(
-            color: AppColors.primary.withValues(alpha: 0.55),
-            radius: 16,
-          ),
-          child: SizedBox(
-            width: double.infinity,
-            height: 120,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  attached
-                      ? Icons.check_circle_rounded
-                      : Icons.file_upload_outlined,
-                  color: AppColors.primary,
-                  size: 32,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  attached ? l10n.invoiceAttached : l10n.uploadFile,
-                  style: context.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.uploadFileFormats,
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: AppColors.grey500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _UaePhoneRow extends StatelessWidget {
   const _UaePhoneRow({required this.controller, required this.onChanged});
 

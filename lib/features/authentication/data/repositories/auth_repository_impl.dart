@@ -48,6 +48,8 @@ class AuthRepositoryImpl implements AuthRepository {
     UserType userType = UserType.personal,
     String? inviteCode,
     String? preferredLanguage,
+    String? licenseNumber,
+    String? licensePhotoPath,
   }) {
     return ResultMapper.guard(
       () => _remote.register(
@@ -58,6 +60,8 @@ class AuthRepositoryImpl implements AuthRepository {
         userType: userType,
         inviteCode: inviteCode,
         preferredLanguage: preferredLanguage,
+        licenseNumber: licenseNumber,
+        licensePhotoPath: licensePhotoPath,
       ),
     );
   }

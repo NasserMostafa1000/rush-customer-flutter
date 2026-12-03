@@ -1700,23 +1700,11 @@ abstract class AppLocalizations {
   /// **'( option )'**
   String get invoiceOptional;
 
-  /// No description provided for @uploadFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload file'**
-  String get uploadFile;
-
   /// No description provided for @uploadFileFormats.
   ///
   /// In en, this message translates to:
-  /// **'PDF, JPG, PNG'**
+  /// **'JPG, PNG'**
   String get uploadFileFormats;
-
-  /// No description provided for @invoiceAttached.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice attached'**
-  String get invoiceAttached;
 
   /// No description provided for @orderValueEstimated.
   ///
@@ -3848,18 +3836,6 @@ abstract class AppLocalizations {
   /// **'Write the details of your issue...'**
   String get describeIssueFigma;
 
-  /// No description provided for @uploadPhotosFiles.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload photos or files'**
-  String get uploadPhotosFiles;
-
-  /// No description provided for @attachmentHintFigma.
-  ///
-  /// In en, this message translates to:
-  /// **'PNG, JPG or PDF (Max 10 MB)'**
-  String get attachmentHintFigma;
-
   /// No description provided for @submitTicket.
   ///
   /// In en, this message translates to:
@@ -3925,6 +3901,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invite link copied'**
   String get inviteLinkCopied;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @licencePhotoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a photo of your licence'**
+  String get licencePhotoRequired;
+
+  /// No description provided for @photoPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the photo. Check app permissions.'**
+  String get photoPickFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -10,7 +10,8 @@ abstract final class AppUserModel {
       name: (json['name'] ?? '').toString(),
       phone: (json['phone'] ?? '').toString(),
       email: Json.toStringOrNull(json['email']),
-      userType: json['user_type'] == 'store' ? UserType.store : UserType.personal,
+      userType:
+          json['user_type'] == 'store' ? UserType.store : UserType.personal,
       language: (json['preferred_language'] ?? 'en').toString(),
       loyaltyPoints: Json.toInt(json['loyalty_points']),
       aedPerPoint: Json.toDouble(loyalty['aed_per_point'], 0.1),

@@ -15,8 +15,7 @@ class BuildOrderRequest {
   }) {
     final isPackage = draft.kind == ServiceKind.sendPackage ||
         draft.kind == ServiceKind.receivePackage;
-    final sharedNotes =
-        draft.notes.trim().isEmpty ? null : draft.notes.trim();
+    final sharedNotes = draft.notes.trim().isEmpty ? null : draft.notes.trim();
 
     final stops = [
       for (final s in draft.stops)
@@ -81,6 +80,7 @@ class BuildOrderRequest {
       total: price.total,
       distanceKm: price.distanceKm,
       promoCode: draft.promoCode,
+      invoicePhotoPath: draft.isShopping ? draft.invoicePhotoPath : null,
       loyaltyPointsToRedeem: price.loyaltyPointsUsed,
       scheduledAt: draft.scheduledAt,
       estimatedPickupMinutes: price.estimatedPickupMinutes,

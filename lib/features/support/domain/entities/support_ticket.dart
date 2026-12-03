@@ -76,7 +76,7 @@ class CreateTicketRequest extends Equatable {
     required this.subject,
     required this.description,
     this.orderId,
-    this.hasAttachment = false,
+    this.attachmentPath,
   });
 
   final IssueType issueType;
@@ -84,10 +84,10 @@ class CreateTicketRequest extends Equatable {
   final String description;
   final String? orderId;
 
-  /// File picking is not wired yet; the flag only marks the demo attachment.
-  final bool hasAttachment;
+  /// Local path of the photo to upload.
+  final String? attachmentPath;
 
   @override
   List<Object?> get props =>
-      [issueType, subject, description, orderId, hasAttachment];
+      [issueType, subject, description, orderId, attachmentPath];
 }

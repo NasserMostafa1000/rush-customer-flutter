@@ -281,9 +281,7 @@
   "expectedValueHint": "أدخل القيمة الإجمالية المتوقعة لطلب التسوق.",
   "invoicePhoto": "إرفاق فاتورة أو مستند الطلب",
   "invoiceOptional": "( اختياري )",
-  "uploadFile": "رفع ملف",
-  "uploadFileFormats": "PDF, JPG, PNG",
-  "invoiceAttached": "تم إرفاق الفاتورة",
+  "uploadFileFormats": "JPG, PNG",
   "orderValueEstimated": "قيمة الطلب (تقديرية)",
   "personalShoppingServices": "خدمات التسوق الشخصي",
   "tipCustom": "مخصص",
@@ -639,8 +637,6 @@
   "optionalLabel": "(اختياري)",
   "orderNumberHintShort": "مثال: RS-78452",
   "describeIssueFigma": "اكتب تفاصيل مشكلتك...",
-  "uploadPhotosFiles": "ارفع صورًا أو ملفات",
-  "attachmentHintFigma": "PNG أو JPG أو PDF (بحد أقصى 10 ميجابايت)",
   "submitTicket": "إرسال التذكرة",
   "notificationsSubtitle": "تحديثات الطلبات وتنبيهات الحساب",
   "inviteGoal": "ادعُ {count} أصدقاء يكمل كل منهم {orders} طلبات",
@@ -651,5 +647,9 @@
   "noPointsYet": "لا توجد حركات نقاط بعد",
   "inviteCodeOptional": "رمز الدعوة (اختياري)",
   "friendsJoined": "انضم {count}",
-  "inviteLinkCopied": "تم نسخ رابط الدعوة"
+  "inviteLinkCopied": "تم نسخ رابط الدعوة",
+  "takePhoto": "التقاط صورة",
+  "chooseFromGallery": "اختيار من المعرض",
+  "licencePhotoRequired": "يرجى إضافة صورة الرخصة",
+  "photoPickFailed": "تعذّر فتح الصورة. تحقق من أذونات التطبيق."
 }

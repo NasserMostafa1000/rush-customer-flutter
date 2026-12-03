@@ -25,6 +25,8 @@ class OtpArgs {
     this.name = '',
     this.userType = UserType.personal,
     this.inviteCode = '',
+    this.licenseNumber,
+    this.licensePhotoPath,
   });
 
   final String phone;
@@ -32,6 +34,10 @@ class OtpArgs {
   final String name;
   final UserType userType;
   final String inviteCode;
+
+  /// Store sign-up only.
+  final String? licenseNumber;
+  final String? licensePhotoPath;
 }
 
 /// Verify your number via Firebase Phone Auth, then create/login the Rush session.
