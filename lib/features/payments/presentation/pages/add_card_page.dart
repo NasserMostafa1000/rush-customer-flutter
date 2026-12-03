@@ -36,7 +36,9 @@ class _AddCardPageState extends ConsumerState<AddCardPage> {
   String get _digits => _number.text.replaceAll(RegExp(r'\D'), '');
 
   String? _validateNumber(String? _) =>
-      _digits.length < 15 || _digits.length > 16 ? context.l10n.invalidCard : null;
+      _digits.length < 15 || _digits.length > 16
+          ? context.l10n.invalidCard
+          : null;
 
   String? _validateExpiry(String? v) {
     final m = RegExp(r'^(\d{2})/(\d{2})$').firstMatch(v ?? '');
@@ -137,7 +139,8 @@ class _AddCardPageState extends ConsumerState<AddCardPage> {
                     required: true,
                     obscureText: true,
                     keyboardType: TextInputType.number,
-                    validator: (v) => (v ?? '').length < 3 ? l10n.invalidCard : null,
+                    validator: (v) =>
+                        (v ?? '').length < 3 ? l10n.invalidCard : null,
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
                       LengthLimitingTextInputFormatter(4),
@@ -147,7 +150,11 @@ class _AddCardPageState extends ConsumerState<AddCardPage> {
               ],
             ),
             const SizedBox(height: 28),
-            PrimaryButton(label: l10n.addCard, loading: _saving, onPressed: _save),
+            PrimaryButton(
+              label: l10n.addCard,
+              loading: _saving,
+              onPressed: _save,
+            ),
           ],
         ),
       ),

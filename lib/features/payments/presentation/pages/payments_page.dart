@@ -10,12 +10,16 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
+import '../../../authentication/domain/entities/app_user.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../../orders/presentation/providers/orders_providers.dart';
 import '../../domain/entities/payment_card.dart';
 import '../providers/payments_providers.dart';
+
+part 'wallet_rewards.dart';
+part 'wallet_summary.dart';
 
 /// My Wallet + Loyalty (Rush 4 About-1 / About-2) and cards.
 class PaymentsPage extends ConsumerWidget {
@@ -45,234 +49,12 @@ class PaymentsPage extends ConsumerWidget {
             unread: unread,
           ),
           const SizedBox(height: 16),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: AppColors.brandGradient,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.availableBalance,
-                  style: TextStyle(
-                    color: AppColors.white.withValues(alpha: 0.9),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  context.money(user?.loyaltyValue ?? 0),
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.grey200),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.loyaltyPointTitle,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16,
-                    color: AppColors.grey900,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Text(
-                      '$points',
-                      style: const TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.primaryDeep,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      l10n.yourPoints.toLowerCase(),
-                      style: const TextStyle(color: AppColors.grey500),
-                    ),
-                    const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: AppColors.primarySoft,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        l10n.goldMember,
-                        style: const TextStyle(
-                          color: AppColors.primaryDeep,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.keepGoingPoints('$toPlatinum'),
-                  style: const TextStyle(color: AppColors.grey500, fontSize: 12),
-                ),
-                const SizedBox(height: 10),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: (points / 2000).clamp(0.0, 1.0),
-                    minHeight: 8,
-                    backgroundColor: AppColors.grey200,
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '$points / 2,000',
-                  style: const TextStyle(color: AppColors.grey400, fontSize: 11),
-                ),
-              ],
-            ),
-          ),
+          ..._walletSummary(context, user, points, toPlatinum),
           const SizedBox(height: 18),
-          Row(
-            children: [
-              Text(
-                l10n.redeemYourPoints,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
-                  color: AppColors.grey900,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                l10n.seeAllRewards,
-                style: const TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: _RewardCard(
-                  title: l10n.aed10Off,
-                  body: l10n.forOrdersAbove50,
-                  action: l10n.redeemPts('500'),
-                  onTap: () => context.showSnackBar(l10n.comingSoon),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _RewardCard(
-                  title: l10n.freeDeliveryReward,
-                  body: l10n.onYourNextOrder,
-                  action: l10n.redeemPts('800'),
-                  onTap: () => context.showSnackBar(l10n.comingSoon),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 22),
-          Row(
-            children: [
-              Text(
-                l10n.pointsHistory,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
-                  color: AppColors.grey900,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                l10n.seeAll,
-                style: const TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          _PointsHistoryRow(
-            dateLabel: 'Nov 8, 2026',
-            label: l10n.rewardRedemption,
-            detail: 'Order #R45821',
-            pointsLabel: '- 500 Pts',
-            positive: false,
-          ),
-          const SizedBox(height: 8),
-          const _PointsHistoryRow(
-            dateLabel: 'Nov 7, 2026',
-            label: 'Order #R45790',
-            pointsLabel: '+ 100 Pts',
-            positive: true,
-          ),
-          const SizedBox(height: 8),
-          const _PointsHistoryRow(
-            dateLabel: 'Nov 5, 2026',
-            label: 'Order #R45710',
-            pointsLabel: '+ 80 Pts',
-            positive: true,
-          ),
+          ..._rewardsAndHistory(context),
           if (user?.inviteCode != null) ...[
             const SizedBox(height: 16),
-            RushCard(
-              child: Row(
-                children: [
-                  const Icon(Icons.card_giftcard_rounded, color: AppColors.secondary),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.inviteFriends, style: context.textTheme.titleSmall),
-                        Text(l10n.inviteBody, style: context.textTheme.bodySmall),
-                        const SizedBox(height: 6),
-                        Text(
-                          '${l10n.yourCode}: ${user!.inviteCode}',
-                          style: context.textTheme.labelLarge?.copyWith(
-                            color: AppColors.primaryDark,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.copy,
-                    icon: const Icon(Icons.copy_rounded),
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: user.inviteCode!));
-                      if (context.mounted) context.showSnackBar(l10n.codeCopied);
-                    },
-                  ),
-                ],
-              ),
-            ),
+            _inviteCard(context, user!),
           ],
           const SizedBox(height: 22),
           SectionHeader(
@@ -295,7 +77,10 @@ class PaymentsPage extends ConsumerWidget {
                   radius: 16,
                   child: Row(
                     children: [
-                      const Icon(Icons.payments_rounded, color: AppColors.primary),
+                      const Icon(
+                        Icons.payments_rounded,
+                        color: AppColors.primary,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -337,17 +122,24 @@ class PaymentsPage extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 14,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.grey200),
                         ),
                         child: InkWell(
-                          onTap: () => context.push(RoutePaths.receiptPath(o.id)),
+                          onTap: () =>
+                              context.push(RoutePaths.receiptPath(o.id)),
                           child: Row(
                             children: [
-                              const Icon(Icons.inventory_2_outlined, color: AppColors.primary),
+                              const Icon(
+                                Icons.inventory_2_outlined,
+                                color: AppColors.primary,
+                              ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
@@ -433,7 +225,8 @@ class _PointsHistoryRow extends StatelessWidget {
               children: [
                 Text(
                   dateLabel,
-                  style: const TextStyle(color: AppColors.grey500, fontSize: 12),
+                  style:
+                      const TextStyle(color: AppColors.grey500, fontSize: 12),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -447,7 +240,8 @@ class _PointsHistoryRow extends StatelessWidget {
                 if (detail != null)
                   Text(
                     detail!,
-                    style: const TextStyle(color: AppColors.grey500, fontSize: 12),
+                    style:
+                        const TextStyle(color: AppColors.grey500, fontSize: 12),
                   ),
               ],
             ),
@@ -459,117 +253,6 @@ class _PointsHistoryRow extends StatelessWidget {
               color: positive ? AppColors.primary : AppColors.grey700,
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RewardCard extends StatelessWidget {
-  const _RewardCard({
-    required this.title,
-    required this.body,
-    required this.action,
-    required this.onTap,
-  });
-
-  final String title;
-  final String body;
-  final String action;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.grey200),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 14,
-                  color: AppColors.grey900,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                body,
-                style: const TextStyle(color: AppColors.grey500, fontSize: 11, height: 1.3),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                action,
-                style: const TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CardTile extends ConsumerWidget {
-  const _CardTile({required this.card});
-
-  final PaymentCard card;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    return RushCard(
-      radius: 16,
-      color: card.isDefault ? AppColors.primarySoft : null,
-      borderColor: card.isDefault ? AppColors.primary : null,
-      child: Row(
-        children: [
-          const Icon(Icons.credit_card_rounded, color: AppColors.primary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${card.brand} •••• ${card.last4}',
-                  style: context.textTheme.titleSmall,
-                ),
-                Text(card.expiry, style: context.textTheme.bodySmall),
-              ],
-            ),
-          ),
-          if (card.isDefault)
-            StatusChip(label: l10n.defaultMethod, color: AppColors.primary)
-          else
-            PopupMenuButton<String>(
-              onSelected: (v) {
-                final notifier = ref.read(cardsProvider.notifier);
-                if (v == 'default') {
-                  notifier.makeDefault(card.id);
-                } else {
-                  notifier.remove(card.id);
-                }
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(value: 'default', child: Text(l10n.makeDefault)),
-                PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
-              ],
-            ),
         ],
       ),
     );

@@ -33,5 +33,5 @@ flutter run -d emulator-5554
 
 ## Notes
 - Figma assets could not be exported; logo, skyline and map are drawn with `CustomPainter` in brand colors. `MapCanvas` can be swapped for `google_maps_flutter`.
-- Strings: edit `tool/gen_arb.dart`, then `dart run tool/gen_arb.dart && flutter gen-l10n`.
+- Strings: edit `lib/core/localization/l10n/app_en.arb` and `app_ar.arb`, then run `flutter gen-l10n`.
 - Pricing falls back to `PricingDefaults` when the backend returns null prices; totals are computed client-side (`CalculatePrice`).

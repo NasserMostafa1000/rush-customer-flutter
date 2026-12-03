@@ -113,8 +113,11 @@ abstract final class PlacesCatalog {
   }
 
   /// Nearest catalog place, or `null` if farther than [maxKm].
-  static Place? nearest(double latitude, double longitude,
-      {double maxKm = 1.2}) {
+  static Place? nearest(
+    double latitude,
+    double longitude, {
+    double maxKm = 1.2,
+  }) {
     Place? best;
     var bestKm = double.infinity;
     for (final p in all) {

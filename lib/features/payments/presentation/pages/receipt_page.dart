@@ -89,7 +89,10 @@ class ReceiptPage extends ConsumerWidget {
                     value: o.kind.title(l10n),
                   ),
                   const Divider(height: 20),
-                  SummaryRow(label: l10n.stepDelivery, value: context.money(o.subtotal)),
+                  SummaryRow(
+                    label: l10n.stepDelivery,
+                    value: context.money(o.subtotal),
+                  ),
                   if (o.discount > 0)
                     SummaryRow(
                       label: l10n.discountLabel,
@@ -97,7 +100,10 @@ class ReceiptPage extends ConsumerWidget {
                       valueColor: AppColors.success,
                     ),
                   if (o.tip > 0)
-                    SummaryRow(label: l10n.tipLabel, value: context.money(o.tip)),
+                    SummaryRow(
+                      label: l10n.tipLabel,
+                      value: context.money(o.tip),
+                    ),
                   const Divider(height: 20),
                   SummaryRow(
                     label: l10n.totalToPay,

@@ -1,7 +1,6 @@
 /// Centralized asset path references.
 ///
-/// Prefer these constants over raw strings in widgets. PNGs are produced by
-/// `tool/generate_assets.ps1` (System.Drawing) in the Rush brand green.
+/// Prefer these constants over raw strings in widgets.
 abstract final class AssetPaths {
   // ── Images ───────────────────────────────────────────────────────────────
   static const String images = 'assets/images';
@@ -38,8 +37,10 @@ abstract final class AssetPaths {
   static const String iconRequestDelivery = '$_services/request_delivery.png';
   static const String iconMotorcycle = '$_services/motorcycle.png';
   static const String iconCar = '$_services/car.png';
+
   /// Store flow — Single Order (Send/Receive package).
   static const String iconSingleOrder = '$_services/single_order.png';
+
   /// Store flow — Multiple Orders (Send/Receive package).
   static const String iconMultipleOrders = '$_services/multiple_orders.png';
   static const String iconRushSpeed = '$_services/rush_speed.png';
@@ -79,7 +80,6 @@ abstract final class AssetPaths {
   static const String _auth = '$icons/auth';
   static const String iconGoogle = '$_auth/google.png';
   static const String iconApple = '$_auth/apple.png';
-
 
   // ── Translations (ARB source of truth lives under lib/core/localization) ─
   static const String translations = 'assets/translations';

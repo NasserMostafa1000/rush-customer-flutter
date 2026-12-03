@@ -13,6 +13,8 @@ import '../../../../shared/widgets/primary_button.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../../orders/presentation/providers/orders_providers.dart';
 
+part 'order_confirmed_rows.dart';
+
 /// Figma screen 9 — payment / order success receipt.
 class OrderConfirmedPage extends ConsumerWidget {
   const OrderConfirmedPage({super.key, required this.orderId});
@@ -36,14 +38,14 @@ class OrderConfirmedPage extends ConsumerWidget {
             value: order,
             onRetry: () => ref.invalidate(orderProvider(orderId)),
             data: (o) {
-              final receiver = o.stops.isNotEmpty
-                  ? o.stops.first.receiverName
-                  : '';
+              final receiver =
+                  o.stops.isNotEmpty ? o.stops.first.receiverName : '';
               final when = o.createdAt;
               final dateLabel = DateFormat('d MMM yyyy').format(when);
               final dateTimeLabel =
                   DateFormat('d MMM yyyy - HH:mm').format(when);
-              final txn = 'TXN${o.id.replaceAll(RegExp(r'[^0-9A-Za-z]'), '').toUpperCase()}';
+              final txn =
+                  'TXN${o.id.replaceAll(RegExp(r'[^0-9A-Za-z]'), '').toUpperCase()}';
 
               return Column(
                 children: [
@@ -182,8 +184,8 @@ class OrderConfirmedPage extends ConsumerWidget {
                                   children: [
                                     Text(
                                       l10n.paidAmount,
-                                      style:
-                                          context.textTheme.titleSmall?.copyWith(
+                                      style: context.textTheme.titleSmall
+                                          ?.copyWith(
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.primaryDeep,
                                       ),
@@ -191,8 +193,8 @@ class OrderConfirmedPage extends ConsumerWidget {
                                     const Spacer(),
                                     Text(
                                       context.money(o.total),
-                                      style:
-                                          context.textTheme.titleSmall?.copyWith(
+                                      style: context.textTheme.titleSmall
+                                          ?.copyWith(
                                         fontWeight: FontWeight.w800,
                                         color: AppColors.primaryDeep,
                                       ),
@@ -284,96 +286,6 @@ class OrderConfirmedPage extends ConsumerWidget {
             },
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _RoundIcon extends StatelessWidget {
-  const _RoundIcon({required this.icon, required this.onTap});
-
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.white,
-      shape: const CircleBorder(),
-      elevation: 1,
-      shadowColor: AppColors.black.withValues(alpha: 0.08),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: SizedBox(
-          width: 42,
-          height: 42,
-          child: Icon(icon, size: 20, color: AppColors.grey800),
-        ),
-      ),
-    );
-  }
-}
-
-class _TxnRow extends StatelessWidget {
-  const _TxnRow({
-    required this.label,
-    required this.value,
-    this.icon,
-    this.asset,
-    this.fallbackIcon,
-    this.trailing,
-  });
-
-  final IconData? icon;
-  final String? asset;
-  final IconData? fallbackIcon;
-  final String label;
-  final String value;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        children: [
-          if (asset != null)
-            Image.asset(
-              asset!,
-              width: 22,
-              height: 22,
-              errorBuilder: (_, __, ___) => Icon(
-                fallbackIcon ?? Icons.circle,
-                size: 20,
-                color: AppColors.primary,
-              ),
-            )
-          else
-            Icon(icon ?? Icons.circle, size: 20, color: AppColors.primary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: AppColors.grey500,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  value,
-                  style: context.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (trailing != null) trailing!,
-        ],
       ),
     );
   }

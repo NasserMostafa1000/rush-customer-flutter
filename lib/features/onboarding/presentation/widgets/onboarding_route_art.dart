@@ -110,7 +110,7 @@ class TrackingRouteArt extends StatelessWidget {
           height: 88,
           width: double.infinity,
           child: CustomPaint(
-            painter: _RoutePainter(showDots: true, endPin: true),
+            painter: const _RoutePainter(showDots: true, endPin: true),
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Text(

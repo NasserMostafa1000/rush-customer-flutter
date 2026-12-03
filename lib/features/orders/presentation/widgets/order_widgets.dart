@@ -10,9 +10,12 @@ import '../../../../shared/widgets/rush_card.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../domain/entities/delivery_order.dart';
 
+part 'order_detail_widgets.dart';
+
 extension OrderStatusUi on OrderStatus {
   String label(AppLocalizations l10n) => switch (this) {
-        OrderStatus.pendingPayment || OrderStatus.awaitingCash =>
+        OrderStatus.pendingPayment ||
+        OrderStatus.awaitingCash =>
           l10n.statusPendingPayment,
         OrderStatus.confirmed => l10n.statusConfirmed,
         OrderStatus.awaitingDriver => l10n.statusAwaitingDriver,
@@ -85,7 +88,11 @@ class RouteSummary extends StatelessWidget {
             const SizedBox(height: 4),
             const Icon(Icons.circle, size: 10, color: AppColors.primary),
             Container(width: 2, height: 22, color: AppColors.primaryTint),
-            const Icon(Icons.location_on_rounded, size: 14, color: AppColors.secondary),
+            const Icon(
+              Icons.location_on_rounded,
+              size: 14,
+              color: AppColors.secondary,
+            ),
           ],
         ),
         const SizedBox(width: 12),
@@ -93,9 +100,19 @@ class RouteSummary extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(from, style: style, maxLines: maxLines, overflow: TextOverflow.ellipsis),
+              Text(
+                from,
+                style: style,
+                maxLines: maxLines,
+                overflow: TextOverflow.ellipsis,
+              ),
               const SizedBox(height: 14),
-              Text(to, style: style, maxLines: maxLines, overflow: TextOverflow.ellipsis),
+              Text(
+                to,
+                style: style,
+                maxLines: maxLines,
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),
@@ -168,9 +185,8 @@ class OrderCard extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
-                        color: active
-                            ? AppColors.primaryDeep
-                            : order.status.color,
+                        color:
+                            active ? AppColors.primaryDeep : order.status.color,
                       ),
                     ),
                   ],
@@ -188,7 +204,10 @@ class OrderCard extends StatelessWidget {
                   dot: AppColors.primaryDeep,
                 ),
                 const SizedBox(height: 12),
-                Divider(height: 1, color: AppColors.grey200.withValues(alpha: 0.9)),
+                Divider(
+                  height: 1,
+                  color: AppColors.grey200.withValues(alpha: 0.9),
+                ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
@@ -234,259 +253,6 @@ class OrderCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _LegLine extends StatelessWidget {
-  const _LegLine({
-    required this.label,
-    required this.address,
-    required this.dot,
-  });
-
-  final String label;
-  final String address;
-  final Color dot;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 5),
-          child: Icon(Icons.circle, size: 9, color: dot),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4,
-                  color: AppColors.grey500,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                address,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.grey900,
-                  height: 1.25,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Vertical delivery timeline: placed → rider assigned → on the way → delivered.
-class OrderTimeline extends StatelessWidget {
-  const OrderTimeline({super.key, required this.order});
-
-  final DeliveryOrder order;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final steps = [
-      (OrderStatus.awaitingDriver, l10n.orderConfirmed),
-      (OrderStatus.driverAssigned, l10n.statusDriverAssigned),
-      (OrderStatus.pickedUp, l10n.statusPickedUp),
-      (OrderStatus.delivered, l10n.statusDelivered),
-    ];
-    final current = order.status.timelineStep;
-    final cancelled = order.status == OrderStatus.cancelled;
-
-    DateTime? timeFor(OrderStatus s) {
-      for (final e in order.timeline) {
-        if (e.status == s) return e.occurredAt;
-      }
-      return null;
-    }
-
-    return Column(
-      children: [
-        for (var i = 0; i < steps.length; i++)
-          _TimelineRow(
-            label: steps[i].$2,
-            time: timeFor(steps[i].$1),
-            done: !cancelled && i <= current,
-            isCurrent: !cancelled && i == current,
-            isLast: i == steps.length - 1,
-          ),
-        if (cancelled)
-          _TimelineRow(
-            label: l10n.statusCancelled,
-            time: timeFor(OrderStatus.cancelled),
-            done: true,
-            isCurrent: true,
-            isLast: true,
-            color: AppColors.error,
-          ),
-      ],
-    );
-  }
-}
-
-class _TimelineRow extends StatelessWidget {
-  const _TimelineRow({
-    required this.label,
-    required this.time,
-    required this.done,
-    required this.isCurrent,
-    required this.isLast,
-    this.color = AppColors.primary,
-  });
-
-  final String label;
-  final DateTime? time;
-  final bool done;
-  final bool isCurrent;
-  final bool isLast;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Column(
-            children: [
-              Container(
-                width: 22,
-                height: 22,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: done ? color : AppColors.white,
-                  border: Border.all(
-                    color: done ? color : AppColors.grey300,
-                    width: 2,
-                  ),
-                ),
-                child: done
-                    ? const Icon(Icons.check_rounded, size: 14, color: AppColors.white)
-                    : null,
-              ),
-              if (!isLast)
-                Expanded(
-                  child: Container(
-                    width: 2,
-                    color: done ? color : AppColors.grey200,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 18),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: context.textTheme.titleSmall?.copyWith(
-                        color: done ? null : AppColors.grey400,
-                        fontWeight: isCurrent ? FontWeight.w800 : FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  if (time != null)
-                    Text(
-                      Formatters.time(time!, context.languageCode),
-                      style: context.textTheme.bodySmall,
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Rider card with call action.
-class DriverCard extends StatelessWidget {
-  const DriverCard({super.key, required this.driver, this.onCall});
-
-  final DriverInfo driver;
-  final VoidCallback? onCall;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final vehicle = [
-      if (driver.vehicleModel != null) driver.vehicleModel,
-      if (driver.vehicleColor != null) driver.vehicleColor,
-    ].join(' · ');
-
-    return RushCard(
-      child: Row(
-        children: [
-          UserAvatar(name: driver.name, url: driver.photoUrl),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.yourRider, style: context.textTheme.bodySmall),
-                Text(driver.name, style: context.textTheme.titleMedium),
-                const SizedBox(height: 2),
-                Row(
-                  children: [
-                    const Icon(Icons.star_rounded, size: 16, color: AppColors.secondary),
-                    const SizedBox(width: 2),
-                    Text(
-                      driver.rating.toStringAsFixed(1),
-                      style: context.textTheme.labelMedium,
-                    ),
-                    if (vehicle.isNotEmpty) ...[
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          vehicle,
-                          style: context.textTheme.bodySmall,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                if (driver.plateNumber != null)
-                  Text(
-                    '${l10n.plateLabel}: ${driver.plateNumber}',
-                    style: context.textTheme.bodySmall,
-                  ),
-              ],
-            ),
-          ),
-          if (onCall != null)
-            IconButton.filled(
-              onPressed: onCall,
-              style: IconButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.white,
-              ),
-              icon: const Icon(Icons.call_rounded),
-              tooltip: l10n.callRider,
-            ),
-        ],
       ),
     );
   }

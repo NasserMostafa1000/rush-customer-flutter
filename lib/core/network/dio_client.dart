@@ -5,8 +5,8 @@ import '../config/env_config.dart';
 import '../constants/api_constants.dart';
 import 'access_token_provider.dart';
 import 'interceptors/auth_interceptor.dart';
-import 'interceptors/logging_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
+import 'interceptors/logging_interceptor.dart';
 
 /// Central Dio HTTP client factory.
 ///
