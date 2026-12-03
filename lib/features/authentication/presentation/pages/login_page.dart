@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/asset_paths.dart';
+import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/routing/route_paths.dart';
+import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../onboarding/presentation/providers/onboarding_providers.dart';
@@ -95,6 +97,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             phone: phone,
             socialToken: google.idToken,
             userType: _type.name,
+            inviteCode: ref
+                .read(sharedPreferencesProvider)
+                .getString(StorageKeys.pendingInviteCode),
           );
       if (!mounted) return;
       result.fold(

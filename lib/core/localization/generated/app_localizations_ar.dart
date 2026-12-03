@@ -1348,7 +1348,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inviteFriends => 'ادعُ أصدقاءك';
 
   @override
-  String get inviteBody => 'شارك رمزك. تكسبان نقاطاً بعد أول توصيلات صديقك.';
+  String get inviteBody =>
+      'شارك رابطك واكسب نقاطاً عندما يسجل أصدقاؤك ويكملون طلباتهم.';
 
   @override
   String get yourCode => 'رمزك';
@@ -2005,4 +2006,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationsSubtitle => 'تحديثات الطلبات وتنبيهات الحساب';
+
+  @override
+  String inviteGoal(String count, String orders) {
+    return 'ادعُ $count أصدقاء يكمل كل منهم $orders طلبات';
+  }
+
+  @override
+  String get pointsFromInvites => 'مكافأة دعوة الأصدقاء';
+
+  @override
+  String get pointsRefunded => 'إرجاع نقاط';
+
+  @override
+  String get pointsAdjusted => 'تعديل الرصيد';
+
+  @override
+  String get pointsOpeningBalance => 'رصيد سابق';
+
+  @override
+  String get noPointsYet => 'لا توجد حركات نقاط بعد';
+
+  @override
+  String get inviteCodeOptional => 'رمز الدعوة (اختياري)';
+
+  @override
+  String friendsJoined(String count) {
+    return 'انضم $count';
+  }
+
+  @override
+  String get inviteLinkCopied => 'تم نسخ رابط الدعوة';
 }

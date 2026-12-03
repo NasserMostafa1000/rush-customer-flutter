@@ -15,6 +15,7 @@ abstract final class ApiConstants {
   static const String deliverySpeeds = '/delivery-speeds';
   static const String transportations = '/transportations';
   static const String loyalty = '/loyalty';
+  static const String loyaltyHistory = '/loyalty/history';
 
   /// Public CMS legal docs (`audience` = customer|driver, `doc` = terms|privacy).
   static String legal(String audience, String doc) => '/legal/$audience/$doc';

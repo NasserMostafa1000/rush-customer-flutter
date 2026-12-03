@@ -152,7 +152,9 @@
   "upToOrdersPerRequest": "Up to {count} orders per request.",
   "@upToOrdersPerRequest": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "multiOrdersCarOnlyNote": "Note: Multiple orders are available for cars only.",
@@ -162,33 +164,42 @@
   "orderNumber": "Order #{n}",
   "@orderNumber": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "enterDropoffLocation": "Enter Drop-off Location",
   "ordersPickedFromStore": "{count} Orders Will be picked up from your store.",
   "@ordersPickedFromStore": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "locationsCount": "{count} Locations",
   "@locationsCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "orderConfirmedTitle": "Order Confirmed",
-  "orderConfirmedBody": "Your delivery request has been successfully submitted. Sit back and let RUSH handle the deliveries.",
+  "orderConfirmedBody": "We're finding the nearest rider for you.",
   "routeStepOf": "{current} of {total} · Route",
   "@routeStepOf": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "checkBothLocations": "Check both locations.",
-
   "langEnglishShort": "En",
   "uploadLicense": "Upload store license photo",
   "licenseAttached": "License attached",
@@ -245,7 +256,6 @@
   "stepRoute": "Route",
   "stepDetails": "Details",
   "stepReview": "Review",
-  "deliveryType": "Delivery Type",
   "deliveryTypeSubtitle": "When do you need it delivered?",
   "rushInMinutes": "Rush",
   "rushInMinutesDesc": "Priority pickup & delivery in the shortest time.",
@@ -264,7 +274,9 @@
   "estimatedDeliveryWindow": "Estimated delivery: {minutes} min after pickup.",
   "@estimatedDeliveryWindow": {
     "placeholders": {
-      "minutes": { "type": "String" }
+      "minutes": {
+        "type": "String"
+      }
     }
   },
   "packageStepTitle": "What are you sending?",
@@ -278,7 +290,6 @@
   "pickupLocation": "Pickup Location",
   "dropoffLocation": "Drop-off Location",
   "enterPickupLocation": "Enter Pickup Location",
-  "enterDropoffLocation": "Enter Drop-off Location",
   "fullNameRequired": "Full name · Required",
   "mobileNumberRequired": "Mobile number · Required",
   "checkAddressesHint": "Check the addresses before continuing. You can still edit them in your order summary.",
@@ -367,7 +378,7 @@
   "expectedValueHint": "Enter the estimated total value of your shopping order.",
   "invoicePhoto": "Attach Order Invoice or Document",
   "invoiceOptional": "( option )",
-  "uploadFile": "Upload File",
+  "uploadFile": "Upload file",
   "uploadFileFormats": "PDF, JPG, PNG",
   "invoiceAttached": "Invoice attached",
   "orderValueEstimated": "Order value (estimated)",
@@ -418,33 +429,47 @@
   "pricePerKmRate": "{rate} / km",
   "@pricePerKmRate": {
     "placeholders": {
-      "rate": { "type": "String" }
+      "rate": {
+        "type": "String"
+      }
     }
   },
   "distanceCharge": "Distance ({rate} × {km})",
   "@distanceCharge": {
     "placeholders": {
-      "rate": { "type": "String" },
-      "km": { "type": "String" }
+      "rate": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
     }
   },
   "routePricingHint": "Service price from the dashboard is per km ({rate}). App commission is a flat {commission}.",
   "@routePricingHint": {
     "placeholders": {
-      "rate": { "type": "String" },
-      "commission": { "type": "String" }
+      "rate": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      }
     }
   },
   "appCommissionFixed": "App commission ({amount})",
   "@appCommissionFixed": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "startingFromPerKm": "From {price}/km",
   "@startingFromPerKm": {
     "placeholders": {
-      "price": { "type": "String" }
+      "price": {
+        "type": "String"
+      }
     }
   },
   "orderValue": "Order value",
@@ -454,7 +479,6 @@
   "totalToPay": "Total to pay",
   "placeOrder": "Place order",
   "orderConfirmed": "Order confirmed",
-  "orderConfirmedBody": "We're finding the nearest rider for you.",
   "orderIdLabel": "Order ID",
   "trackNow": "Track now",
   "backToHome": "Back to home",
@@ -590,7 +614,7 @@
   "receiptTitle": "Receipt",
   "paidAt": "Paid at",
   "inviteFriends": "Invite friends",
-  "inviteBody": "Share your code. You both earn points after their first deliveries.",
+  "inviteBody": "Share your link and earn points when your friends sign up and complete orders.",
   "yourCode": "Your code",
   "codeCopied": "Code copied",
   "cardAdded": "Card added",
@@ -686,7 +710,9 @@
   "keepGoingPoints": "Keep going! {count} points to reach Platinum.",
   "@keepGoingPoints": {
     "placeholders": {
-      "count": { "type": "String" }
+      "count": {
+        "type": "String"
+      }
     }
   },
   "redeemYourPoints": "Redeem Your Points",
@@ -700,7 +726,9 @@
   "redeemPts": "Redeem {count} Pts",
   "@redeemPts": {
     "placeholders": {
-      "count": { "type": "String" }
+      "count": {
+        "type": "String"
+      }
     }
   },
   "notificationsToday": "TODAY",
@@ -708,7 +736,9 @@
   "unreadCountLabel": "{count} unread",
   "@unreadCountLabel": {
     "placeholders": {
-      "count": { "type": "String" }
+      "count": {
+        "type": "String"
+      }
     }
   },
   "supportEmail": "support@rush.ae",
@@ -747,7 +777,6 @@
   "describeIssue": "Write the details here…",
   "attachments": "Attachments",
   "attachmentHint": "PNG, JPG or PDF up to 10MB",
-  "uploadFile": "Upload file",
   "fileAttached": "File attached",
   "ticketCreated": "Ticket created",
   "ticketNumber": "Ticket #{id}",
@@ -838,5 +867,31 @@
   "uploadPhotosFiles": "Upload photos or files",
   "attachmentHintFigma": "PNG, JPG or PDF (Max 10 MB)",
   "submitTicket": "Submit Ticket",
-  "notificationsSubtitle": "Order updates and account alerts"
+  "notificationsSubtitle": "Order updates and account alerts",
+  "inviteGoal": "Invite {count} friends who each complete {orders} orders",
+  "@inviteGoal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "orders": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsFromInvites": "Friend invites reward",
+  "pointsRefunded": "Points returned",
+  "pointsAdjusted": "Balance adjustment",
+  "pointsOpeningBalance": "Opening balance",
+  "noPointsYet": "No points activity yet",
+  "inviteCodeOptional": "Invite code (optional)",
+  "friendsJoined": "{count} joined",
+  "@friendsJoined": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteLinkCopied": "Invite link copied"
 }

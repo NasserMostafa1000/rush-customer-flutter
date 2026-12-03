@@ -2645,7 +2645,7 @@ abstract class AppLocalizations {
   /// No description provided for @inviteBody.
   ///
   /// In en, this message translates to:
-  /// **'Share your code. You both earn points after their first deliveries.'**
+  /// **'Share your link and earn points when your friends sign up and complete orders.'**
   String get inviteBody;
 
   /// No description provided for @yourCode.
@@ -3871,6 +3871,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order updates and account alerts'**
   String get notificationsSubtitle;
+
+  /// No description provided for @inviteGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite {count} friends who each complete {orders} orders'**
+  String inviteGoal(String count, String orders);
+
+  /// No description provided for @pointsFromInvites.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend invites reward'**
+  String get pointsFromInvites;
+
+  /// No description provided for @pointsRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Points returned'**
+  String get pointsRefunded;
+
+  /// No description provided for @pointsAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance adjustment'**
+  String get pointsAdjusted;
+
+  /// No description provided for @pointsOpeningBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get pointsOpeningBalance;
+
+  /// No description provided for @noPointsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No points activity yet'**
+  String get noPointsYet;
+
+  /// No description provided for @inviteCodeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code (optional)'**
+  String get inviteCodeOptional;
+
+  /// No description provided for @friendsJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} joined'**
+  String friendsJoined(String count);
+
+  /// No description provided for @inviteLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied'**
+  String get inviteLinkCopied;
 }
 
 class _AppLocalizationsDelegate

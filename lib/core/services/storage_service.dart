@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../constants/storage_keys.dart';
+
 /// Abstraction for key-value persistence.
 abstract interface class StorageService {
   Future<void> setString(String key, String value);
@@ -67,3 +69,12 @@ final storageServiceProvider = Provider<StorageService>((ref) {
 final secureStorageProvider = Provider<SecureStorageService>((ref) {
   return SecureStorageService();
 });
+
+extension PendingInvite on SharedPreferences {
+  /// Remembers the code of an opened invite link until sign-up; ignores junk.
+  void savePendingInvite(String? code) {
+    if (code != null && RegExp(r'^[A-Za-z0-9]{4,16}$').hasMatch(code)) {
+      setString(StorageKeys.pendingInviteCode, code.toUpperCase());
+    }
+  }
+}

@@ -48,55 +48,13 @@ extension _WalletRewards on PaymentsPage {
         ],
       ),
       const SizedBox(height: 22),
-      Row(
-        children: [
-          Text(
-            l10n.pointsHistory,
-            style: const TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 16,
-              color: AppColors.grey900,
-            ),
-          ),
-          const Spacer(),
-          Text(
-            l10n.seeAll,
-            style: const TextStyle(
-              color: AppColors.primary,
-              fontWeight: FontWeight.w700,
-              fontSize: 12,
-            ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 10),
-      _PointsHistoryRow(
-        dateLabel: 'Nov 8, 2026',
-        label: l10n.rewardRedemption,
-        detail: 'Order #R45821',
-        pointsLabel: '- 500 Pts',
-        positive: false,
-      ),
-      const SizedBox(height: 8),
-      const _PointsHistoryRow(
-        dateLabel: 'Nov 7, 2026',
-        label: 'Order #R45790',
-        pointsLabel: '+ 100 Pts',
-        positive: true,
-      ),
-      const SizedBox(height: 8),
-      const _PointsHistoryRow(
-        dateLabel: 'Nov 5, 2026',
-        label: 'Order #R45710',
-        pointsLabel: '+ 80 Pts',
-        positive: true,
-      ),
+      const _LoyaltyHistorySection(),
     ];
   }
 }
 
 extension _WalletInvite on PaymentsPage {
-  Widget _inviteCard(BuildContext context, AppUser user) {
+  Widget _inviteCard(BuildContext context, AppUser user, String? link) {
     final l10n = context.l10n;
     return RushCard(
       child: Row(
@@ -133,10 +91,12 @@ extension _WalletInvite on PaymentsPage {
             icon: const Icon(Icons.copy_rounded),
             onPressed: () async {
               await Clipboard.setData(
-                ClipboardData(text: user.inviteCode!),
+                ClipboardData(text: link ?? user.inviteCode!),
               );
               if (context.mounted) {
-                context.showSnackBar(l10n.codeCopied);
+                context.showSnackBar(
+                  link == null ? l10n.codeCopied : l10n.inviteLinkCopied,
+                );
               }
             },
           ),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
+import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/common_widgets.dart';
@@ -15,9 +16,12 @@ import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../../orders/presentation/providers/orders_providers.dart';
+import '../../domain/entities/loyalty_history.dart';
 import '../../domain/entities/payment_card.dart';
+import '../providers/loyalty_providers.dart';
 import '../providers/payments_providers.dart';
 
+part 'loyalty_history_section.dart';
 part 'wallet_rewards.dart';
 part 'wallet_summary.dart';
 
@@ -35,7 +39,8 @@ class PaymentsPage extends ConsumerWidget {
       ordersListProvider((scope: OrderScope.history, search: '')),
     );
     final top = MediaQuery.paddingOf(context).top;
-    final points = user?.loyaltyPoints ?? 0;
+    final loyalty = ref.watch(loyaltyHistoryProvider).asData?.value;
+    final points = loyalty?.balance ?? user?.loyaltyPoints ?? 0;
     final toPlatinum = (2000 - points).clamp(0, 2000);
 
     return Scaffold(
@@ -54,7 +59,7 @@ class PaymentsPage extends ConsumerWidget {
           ..._rewardsAndHistory(context),
           if (user?.inviteCode != null) ...[
             const SizedBox(height: 16),
-            _inviteCard(context, user!),
+            _inviteCard(context, user!, loyalty?.invites.link),
           ],
           const SizedBox(height: 22),
           SectionHeader(

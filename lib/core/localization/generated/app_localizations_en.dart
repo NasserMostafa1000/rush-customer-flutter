@@ -1363,7 +1363,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteBody =>
-      'Share your code. You both earn points after their first deliveries.';
+      'Share your link and earn points when your friends sign up and complete orders.';
 
   @override
   String get yourCode => 'Your code';
@@ -2030,4 +2030,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsSubtitle => 'Order updates and account alerts';
+
+  @override
+  String inviteGoal(String count, String orders) {
+    return 'Invite $count friends who each complete $orders orders';
+  }
+
+  @override
+  String get pointsFromInvites => 'Friend invites reward';
+
+  @override
+  String get pointsRefunded => 'Points returned';
+
+  @override
+  String get pointsAdjusted => 'Balance adjustment';
+
+  @override
+  String get pointsOpeningBalance => 'Opening balance';
+
+  @override
+  String get noPointsYet => 'No points activity yet';
+
+  @override
+  String get inviteCodeOptional => 'Invite code (optional)';
+
+  @override
+  String friendsJoined(String count) {
+    return '$count joined';
+  }
+
+  @override
+  String get inviteLinkCopied => 'Invite link copied';
 }

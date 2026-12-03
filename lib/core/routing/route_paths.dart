@@ -12,6 +12,9 @@ abstract final class RoutePaths {
 
   // ── Bottom-nav shell ─────────────────────────────────────────────────────
   static const String home = '/home';
+
+  /// Target of `rush://app/invite/CODE` invite links.
+  static const String invite = '/invite/:code';
   static const String orders = '/orders';
   static const String support = '/support';
   static const String profile = '/profile';

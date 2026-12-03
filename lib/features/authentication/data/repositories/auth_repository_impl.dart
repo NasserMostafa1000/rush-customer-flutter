@@ -16,6 +16,7 @@ class AuthRepositoryImpl implements AuthRepository {
     String? phone,
     String? socialToken,
     String? userType,
+    String? inviteCode,
   }) {
     return ResultMapper.guard(
       () => _remote.login(
@@ -23,6 +24,7 @@ class AuthRepositoryImpl implements AuthRepository {
         phone: phone,
         socialToken: socialToken,
         userType: userType,
+        inviteCode: inviteCode,
       ),
     );
   }

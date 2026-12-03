@@ -64,6 +64,7 @@ class AuthController extends Notifier<AuthState> {
     ref.read(accessTokenProvider.notifier).set(session.token);
     prefs
       ..setString(StorageKeys.userJson, jsonEncode(AppUserModel.toJson(session.user)))
+      ..remove(StorageKeys.pendingInviteCode)
       ..remove(StorageKeys.guestMode);
     state = AuthState(status: AuthStatus.authenticated, user: session.user);
 

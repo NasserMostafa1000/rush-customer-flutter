@@ -16,6 +16,7 @@ class AuthRemoteDataSource {
     String? phone,
     String? socialToken,
     String? userType,
+    String? inviteCode,
   }) async {
     final res = await _dio.post<Map<String, dynamic>>(
       ApiConstants.login,
@@ -24,6 +25,8 @@ class AuthRemoteDataSource {
         if (phone != null) 'phone': phone,
         if (socialToken != null) 'token': socialToken,
         if (userType != null) 'user_type': userType,
+        if (inviteCode != null && inviteCode.isNotEmpty)
+          'invite_code': inviteCode,
       },
     );
     return _session(res.data);

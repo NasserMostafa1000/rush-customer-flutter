@@ -27,6 +27,7 @@ class MockAuthRepository implements AuthRepository {
     String? phone,
     String? socialToken,
     String? userType,
+    String? inviteCode,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     return Right(

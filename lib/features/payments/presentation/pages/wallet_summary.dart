@@ -143,7 +143,7 @@ extension _WalletSummary on PaymentsPage {
             ),
             const SizedBox(height: 6),
             Text(
-              context.money(user?.loyaltyValue ?? 0),
+              context.money(points * (user?.aedPerPoint ?? 0)),
               style: const TextStyle(
                 color: AppColors.white,
                 fontSize: 32,

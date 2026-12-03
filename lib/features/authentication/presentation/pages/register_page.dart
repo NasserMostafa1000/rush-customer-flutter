@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/routing/route_paths.dart';
+import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../onboarding/presentation/providers/onboarding_providers.dart';
@@ -26,6 +28,11 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _storeName = TextEditingController();
   final _phone = TextEditingController();
   final _licence = TextEditingController();
+  late final _inviteCode = TextEditingController(
+    text: ref
+        .read(sharedPreferencesProvider)
+        .getString(StorageKeys.pendingInviteCode),
+  );
   UserType _type = UserType.personal;
   bool _licenseAttached = false;
 
@@ -35,14 +42,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     _storeName.dispose();
     _phone.dispose();
     _licence.dispose();
+    _inviteCode.dispose();
     super.dispose();
   }
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    final displayName = _type == UserType.store
-        ? _storeName.text.trim()
-        : _name.text.trim();
+    final displayName =
+        _type == UserType.store ? _storeName.text.trim() : _name.text.trim();
     context.push(
       RoutePaths.otp,
       extra: OtpArgs(
@@ -50,7 +57,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         isRegister: true,
         name: displayName,
         userType: _type,
-        inviteCode: _licence.text.trim(),
+        inviteCode: _inviteCode.text.trim().toUpperCase(),
       ),
     );
   }
@@ -106,8 +113,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                     PhoneField(
                       controller: _phone,
                       label: l10n.mobileNumber,
-                      textInputAction:
-                          isStore ? TextInputAction.next : TextInputAction.done,
+                      textInputAction: TextInputAction.next,
                       validator: (v) => Formatters.isValidUaeMobile(v ?? '')
                           ? null
                           : l10n.invalidPhone,
@@ -117,15 +123,21 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       AppTextField(
                         controller: _licence,
                         label: l10n.licenceNumber,
-                        textInputAction: TextInputAction.done,
+                        textInputAction: TextInputAction.next,
                       ),
                       const SizedBox(height: 16),
                       LicensePhotoUpload(
                         uploaded: _licenseAttached,
-                        onTap: () =>
-                            setState(() => _licenseAttached = true),
+                        onTap: () => setState(() => _licenseAttached = true),
                       ),
                     ],
+                    const SizedBox(height: 16),
+                    AppTextField(
+                      controller: _inviteCode,
+                      label: l10n.inviteCodeOptional,
+                      maxLength: 16,
+                      textInputAction: TextInputAction.done,
+                    ),
                     const SizedBox(height: 28),
                     AuthPillButton(
                       label: l10n.createAccount,

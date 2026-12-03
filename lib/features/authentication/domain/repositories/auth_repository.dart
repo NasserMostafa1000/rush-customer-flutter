@@ -8,6 +8,7 @@ abstract interface class AuthRepository {
     String? phone,
     String? socialToken,
     String? userType,
+    String? inviteCode,
   });
 
   /// `POST /auth/phone/check` — true when this phone already has an account.

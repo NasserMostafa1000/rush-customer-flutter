@@ -11,5 +11,8 @@ abstract final class StorageKeys {
   static const String userJson = 'user_json';
   static const String guestMode = 'guest_mode';
   static const String defaultPayment = 'default_payment';
+
+  /// Code from an invite link, kept until the new account is created.
+  static const String pendingInviteCode = 'pending_invite_code';
 }
 

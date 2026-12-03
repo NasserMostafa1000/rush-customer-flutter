@@ -33,6 +33,7 @@ import '../../features/support/presentation/pages/create_ticket_page.dart';
 import '../../features/support/presentation/pages/support_page.dart';
 import '../../features/support/presentation/pages/ticket_detail_page.dart';
 import '../../features/support/presentation/pages/tickets_page.dart';
+import '../services/storage_service.dart';
 import 'route_names.dart';
 import 'route_paths.dart';
 
@@ -49,6 +50,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.splash,
         name: RouteNames.splash,
         builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.invite,
+        redirect: (context, state) {
+          ref
+              .read(sharedPreferencesProvider)
+              .savePendingInvite(state.pathParameters['code']);
+          return RoutePaths.splash;
+        },
       ),
       GoRoute(
         path: RoutePaths.welcome,
