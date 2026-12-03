@@ -66,7 +66,6 @@ abstract final class AssetPaths {
   static const String iconPaymentCalendar = '$_ui/payment_calendar.png';
   static const String iconPaymentReceipt = '$_ui/payment_receipt.png';
   static const String iconCopy = '$_ui/copy.png';
-  static const String iconDownload = '$_ui/download.png';
 
   // Social (About Rush)
   static const String _social = '$icons/social';
@@ -81,16 +80,6 @@ abstract final class AssetPaths {
   static const String iconGoogle = '$_auth/google.png';
   static const String iconApple = '$_auth/apple.png';
 
-  // Bottom navigation (outline = inactive, filled = active)
-  static const String _nav = '$icons/nav';
-  static const String navHome = '$_nav/home.png';
-  static const String navHomeFilled = '$_nav/home_filled.png';
-  static const String navOrders = '$_nav/orders.png';
-  static const String navOrdersFilled = '$_nav/orders_filled.png';
-  static const String navSupport = '$_nav/support.png';
-  static const String navSupportFilled = '$_nav/support_filled.png';
-  static const String navProfile = '$_nav/profile.png';
-  static const String navProfileFilled = '$_nav/profile_filled.png';
 
   // ── Translations (ARB source of truth lives under lib/core/localization) ─
   static const String translations = 'assets/translations';

@@ -67,7 +67,6 @@ flutter:
     - assets/icons/prefs/
     - assets/icons/ui/
     - assets/icons/auth/
-    - assets/icons/nav/
     - assets/icons/social/
     - assets/translations/
 
