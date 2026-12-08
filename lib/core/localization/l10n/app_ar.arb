@@ -651,5 +651,39 @@
   "takePhoto": "التقاط صورة",
   "chooseFromGallery": "اختيار من المعرض",
   "licencePhotoRequired": "يرجى إضافة صورة الرخصة",
-  "photoPickFailed": "تعذّر فتح الصورة. تحقق من أذونات التطبيق."
+  "photoPickFailed": "تعذّر فتح الصورة. تحقق من أذونات التطبيق.",
+  "stopPickup": "مكان الاستلام",
+  "stopDropoff": "مكان التسليم",
+  "stopPickupN": "مكان الاستلام {n} من {total}",
+  "@stopPickupN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stopDropoffN": "مكان التسليم {n} من {total}",
+  "@stopDropoffN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "headingTo": "في الطريق إلى {place}",
+  "@headingTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "newDriver": "سائق جديد",
+  "deliveryCodeHint": "سيصل للمستلم كود برسالة SMS ليعطيه للسائق عند التسليم."
 }

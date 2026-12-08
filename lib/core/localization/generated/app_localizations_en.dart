@@ -2062,4 +2062,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get photoPickFailed =>
       'Could not open the photo. Check app permissions.';
+
+  @override
+  String get stopPickup => 'pickup';
+
+  @override
+  String get stopDropoff => 'drop-off';
+
+  @override
+  String stopPickupN(int n, int total) {
+    return 'pickup $n of $total';
+  }
+
+  @override
+  String stopDropoffN(int n, int total) {
+    return 'drop-off $n of $total';
+  }
+
+  @override
+  String headingTo(String place) {
+    return 'On the way to $place';
+  }
+
+  @override
+  String get newDriver => 'New driver';
+
+  @override
+  String get deliveryCodeHint =>
+      'The receiver gets an SMS code to give the driver at delivery.';
 }

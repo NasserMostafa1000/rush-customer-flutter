@@ -2037,4 +2037,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoPickFailed => 'تعذّر فتح الصورة. تحقق من أذونات التطبيق.';
+
+  @override
+  String get stopPickup => 'مكان الاستلام';
+
+  @override
+  String get stopDropoff => 'مكان التسليم';
+
+  @override
+  String stopPickupN(int n, int total) {
+    return 'مكان الاستلام $n من $total';
+  }
+
+  @override
+  String stopDropoffN(int n, int total) {
+    return 'مكان التسليم $n من $total';
+  }
+
+  @override
+  String headingTo(String place) {
+    return 'في الطريق إلى $place';
+  }
+
+  @override
+  String get newDriver => 'سائق جديد';
+
+  @override
+  String get deliveryCodeHint =>
+      'سيصل للمستلم كود برسالة SMS ليعطيه للسائق عند التسليم.';
 }

@@ -3925,6 +3925,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open the photo. Check app permissions.'**
   String get photoPickFailed;
+
+  /// No description provided for @stopPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'pickup'**
+  String get stopPickup;
+
+  /// No description provided for @stopDropoff.
+  ///
+  /// In en, this message translates to:
+  /// **'drop-off'**
+  String get stopDropoff;
+
+  /// No description provided for @stopPickupN.
+  ///
+  /// In en, this message translates to:
+  /// **'pickup {n} of {total}'**
+  String stopPickupN(int n, int total);
+
+  /// No description provided for @stopDropoffN.
+  ///
+  /// In en, this message translates to:
+  /// **'drop-off {n} of {total}'**
+  String stopDropoffN(int n, int total);
+
+  /// No description provided for @headingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to {place}'**
+  String headingTo(String place);
+
+  /// No description provided for @newDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'New driver'**
+  String get newDriver;
+
+  /// No description provided for @deliveryCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The receiver gets an SMS code to give the driver at delivery.'**
+  String get deliveryCodeHint;
 }
 
 class _AppLocalizationsDelegate

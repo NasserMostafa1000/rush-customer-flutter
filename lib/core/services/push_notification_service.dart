@@ -9,6 +9,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/notifications/presentation/providers/notifications_providers.dart';
+import '../../features/orders/presentation/providers/orders_providers.dart';
 import '../config/env_config.dart';
 import '../constants/api_constants.dart';
 import '../network/access_token_provider.dart';
@@ -61,9 +62,11 @@ class PushNotificationService {
     FirebaseMessaging.onMessage.listen((message) {
       _showForeground(message);
       _ref.invalidate(notificationsProvider);
+      _syncOrder(message);
     });
-    FirebaseMessaging.onMessageOpenedApp.listen((_) {
+    FirebaseMessaging.onMessageOpenedApp.listen((message) {
       _ref.invalidate(notificationsProvider);
+      _syncOrder(message);
     });
     _messaging.onTokenRefresh.listen((token) {
       _currentToken = token;
@@ -74,6 +77,11 @@ class PushNotificationService {
     if (auth != null && auth.isNotEmpty) {
       await registerCurrentToken();
     }
+  }
+
+  void _syncOrder(RemoteMessage message) {
+    final id = (message.data['order_id'] ?? '').toString();
+    if (id.isNotEmpty) refreshOrder(_ref, id);
   }
 
   Future<void> registerCurrentToken() async {

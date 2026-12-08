@@ -893,5 +893,39 @@
   "takePhoto": "Take a photo",
   "chooseFromGallery": "Choose from gallery",
   "licencePhotoRequired": "Please add a photo of your licence",
-  "photoPickFailed": "Could not open the photo. Check app permissions."
+  "photoPickFailed": "Could not open the photo. Check app permissions.",
+  "stopPickup": "pickup",
+  "stopDropoff": "drop-off",
+  "stopPickupN": "pickup {n} of {total}",
+  "@stopPickupN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stopDropoffN": "drop-off {n} of {total}",
+  "@stopDropoffN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "headingTo": "On the way to {place}",
+  "@headingTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "newDriver": "New driver",
+  "deliveryCodeHint": "The receiver gets an SMS code to give the driver at delivery."
 }

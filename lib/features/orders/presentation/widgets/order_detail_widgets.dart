@@ -216,18 +216,23 @@ class DriverCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Row(
                   children: [
-                    const Icon(
-                      Icons.star_rounded,
-                      size: 16,
-                      color: AppColors.secondary,
-                    ),
-                    const SizedBox(width: 2),
-                    Text(
-                      driver.rating.toStringAsFixed(1),
-                      style: context.textTheme.labelMedium,
-                    ),
-                    if (vehicle.isNotEmpty) ...[
+                    if (driver.rating != null) ...[
+                      const Icon(
+                        Icons.star_rounded,
+                        size: 16,
+                        color: AppColors.secondary,
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        '${driver.rating!.toStringAsFixed(1)} (${driver.ratingsCount})',
+                        style: context.textTheme.labelMedium,
+                      ),
                       const SizedBox(width: 8),
+                    ] else ...[
+                      Text(l10n.newDriver, style: context.textTheme.labelMedium),
+                      const SizedBox(width: 8),
+                    ],
+                    if (vehicle.isNotEmpty) ...[
                       Flexible(
                         child: Text(
                           vehicle,

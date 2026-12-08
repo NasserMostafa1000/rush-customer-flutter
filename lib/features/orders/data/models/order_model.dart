@@ -1,6 +1,7 @@
 import '../../../../core/utils/json_utils.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../domain/entities/delivery_order.dart';
+import '../../domain/entities/trip_stop.dart';
 
 /// JSON mapping for orders (Rush-Backend `OrderService::present`).
 abstract final class OrderModel {
@@ -61,6 +62,8 @@ abstract final class OrderModel {
       vehicleModel: Json.toStringOrNull(vehicle['model']),
       vehicleColor: Json.toStringOrNull(vehicle['color']),
       plateNumber: Json.toStringOrNull(vehicle['plate_number']),
+      rating: Json.toDoubleOrNull(j['rating']),
+      ratingsCount: Json.toIntOrNull(j['ratings_count']) ?? 0,
     );
   }
 
@@ -96,6 +99,10 @@ abstract final class OrderModel {
       riderLat: Json.toDoubleOrNull(loc['latitude']),
       riderLng: Json.toDoubleOrNull(loc['longitude']),
       etaMinutes: Json.toIntOrNull(j['estimated_delivery_minutes']),
+      stops: Json.asMapList(j['stops']).map(_tripStopFromJson).toList(),
+      nextStop: j['next_stop'] is Map
+          ? _tripStopFromJson(Json.asMap(j['next_stop']))
+          : null,
       progress: switch (status) {
         OrderStatus.delivered => 1,
         OrderStatus.pickedUp => 0.55,
@@ -104,6 +111,18 @@ abstract final class OrderModel {
       },
     );
   }
+
+  static TripStop _tripStopFromJson(Map<String, dynamic> j) => TripStop(
+        isPickup: j['type'] == 'pickup',
+        index: Json.toInt(j['index'], 1),
+        total: Json.toInt(j['total'], 1),
+        name: (j['name'] ?? '').toString(),
+        address: (j['address'] ?? '').toString(),
+        lat: Json.toDouble(j['latitude']),
+        lng: Json.toDouble(j['longitude']),
+        done: j['done'] == true,
+        doneAt: Json.toDate(j['done_at']),
+      );
 
   static OrderStop _stopFromJson(Map<String, dynamic> d) {
     final pref = d['delivery_preference']?.toString();

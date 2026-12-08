@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
@@ -49,6 +50,10 @@ class OrderDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final order = ref.watch(orderProvider(orderId));
+    // Live while active: the poll reloads this order when the trip moves.
+    if (order.value?.status.isActive ?? false) {
+      ref.watch(trackingProvider(orderId));
+    }
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.orderDetails)),
@@ -85,7 +90,9 @@ class OrderDetailPage extends ConsumerWidget {
               const SizedBox(height: 16),
               DriverCard(
                 driver: o.driver!,
-                onCall: () => context.showSnackBar(l10n.callingNotAvailable),
+                onCall: o.driver!.phone.isEmpty
+                    ? null
+                    : () => launchUrl(Uri(scheme: 'tel', path: o.driver!.phone)),
               ),
               const SizedBox(height: 16),
             ],

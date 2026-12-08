@@ -142,6 +142,8 @@ class TrackingInfo extends Equatable {
     this.riderLng,
     this.etaMinutes,
     this.progress = 0,
+    this.stops = const [],
+    this.nextStop,
   });
 
   final String orderId;
@@ -154,9 +156,15 @@ class TrackingInfo extends Equatable {
   /// 0..1 progress of the delivery leg (mock / derived).
   final double progress;
 
+  /// Every pickup, then every drop-off.
+  final List<TripStop> stops;
+
+  /// Where the driver is heading now; null before accept and after delivery.
+  final TripStop? nextStop;
+
   @override
   List<Object?> get props =>
-      [orderId, status, driver, riderLat, riderLng, etaMinutes, progress];
+      [orderId, status, driver, riderLat, riderLng, etaMinutes, stops, nextStop];
 }
 
 /// Payload for `POST /orders`.

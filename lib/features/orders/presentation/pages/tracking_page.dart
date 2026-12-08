@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/helpers/formatters.dart';
+import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/common_widgets.dart';
@@ -11,8 +14,11 @@ import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../../shared/widgets/rush_map.dart';
 import '../../domain/entities/delivery_order.dart';
+import '../../domain/entities/trip_stop.dart';
 import '../providers/orders_providers.dart';
 import '../widgets/order_widgets.dart';
+
+part 'tracking_stops.dart';
 
 /// Live tracking: real OSM map + adaptive polling (lighter on the server).
 class TrackingPage extends ConsumerWidget {
@@ -37,6 +43,8 @@ class TrackingPage extends ConsumerWidget {
           final driver = info?.driver ?? o.driver;
           final stop = o.firstStop;
           final dropoff = o.lastStop;
+          final stops = info?.stops ?? const <TripStop>[];
+          final next = info?.nextStop;
 
           final pickupPt = LatLng(stop.pickupLat, stop.pickupLng);
           final dropPt = LatLng(dropoff.dropoffLat, dropoff.dropoffLng);
@@ -45,15 +53,22 @@ class TrackingPage extends ConsumerWidget {
               : LatLng(info!.riderLat!, info.riderLng!);
 
           final markers = <RushMapMarker>[
-            RushMapMarker(
-              point: pickupPt,
-              icon: Icons.storefront_rounded,
-            ),
-            RushMapMarker(
-              point: dropPt,
-              icon: Icons.location_on_rounded,
-              color: AppColors.primaryDark,
-            ),
+            if (stops.isEmpty) ...[
+              RushMapMarker(point: pickupPt, icon: Icons.storefront_rounded),
+              RushMapMarker(
+                point: dropPt,
+                icon: Icons.location_on_rounded,
+                color: AppColors.primaryDark,
+              ),
+            ],
+            for (final s in stops)
+              RushMapMarker(
+                point: LatLng(s.lat, s.lng),
+                icon: s.isPickup
+                    ? Icons.storefront_rounded
+                    : Icons.location_on_rounded,
+                color: s == next ? AppColors.primaryDark : AppColors.primaryLight,
+              ),
             if (riderPt != null)
               RushMapMarker(
                 point: riderPt,
@@ -61,15 +76,11 @@ class TrackingPage extends ConsumerWidget {
               ),
           ];
 
+          // Rider → every stop still to visit.
           final route = <LatLng>[
             if (riderPt != null) riderPt,
-            if (status == OrderStatus.pickedUp ||
-                status == OrderStatus.delivered)
-              dropPt
-            else ...[
-              pickupPt,
-              dropPt,
-            ],
+            for (final s in stops)
+              if (!s.done) LatLng(s.lat, s.lng),
           ];
 
           return ListView(
@@ -80,10 +91,10 @@ class TrackingPage extends ConsumerWidget {
                 center: riderPt ?? pickupPt,
                 zoom: 14,
                 markers: markers,
-                route: route.length >= 2 ? route : [pickupPt, dropPt],
-                badge: status == OrderStatus.delivered
-                    ? 'Delivered'
-                    : 'Live tracking',
+                route: route.length >= 2
+                    ? route
+                    : (status.isActive ? [pickupPt, dropPt] : const []),
+                badge: status.isActive ? l10n.trackingTitle : status.label(l10n),
               ),
               const SizedBox(height: 16),
               RushCard(
@@ -109,17 +120,20 @@ class TrackingPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            switch (status) {
-                              OrderStatus.delivered => l10n.statusDelivered,
-                              OrderStatus.pickedUp => l10n.riderOnTheWay,
-                              OrderStatus.driverAssigned =>
-                                l10n.statusDriverAssigned,
-                              _ => l10n.searchingRider,
-                            },
+                            _headline(l10n, status, next),
                             style: context.textTheme.titleMedium,
                           ),
+                          if (next != null)
+                            Text(next.address, style: context.textTheme.bodySmall),
+                          if (next != null && !next.isPickup)
+                            Text(
+                              l10n.deliveryCodeHint,
+                              style: context.textTheme.bodySmall
+                                  ?.copyWith(color: AppColors.primaryDeep),
+                            ),
                           if (info?.etaMinutes != null &&
-                              status != OrderStatus.delivered)
+                              next != null &&
+                              !next.isPickup)
                             Text(
                               '${l10n.arrivalEstimate}: ${l10n.minutesShort('${info!.etaMinutes}')}',
                               style: context.textTheme.bodySmall,
@@ -135,40 +149,23 @@ class TrackingPage extends ConsumerWidget {
               if (driver != null)
                 DriverCard(
                   driver: driver,
-                  onCall: () => context.showSnackBar(l10n.callingNotAvailable),
+                  onCall: driver.phone.isEmpty
+                      ? null
+                      : () => launchUrl(Uri(scheme: 'tel', path: driver.phone)),
                 )
               else
                 const SizedBox.shrink(),
               const SizedBox(height: 16),
-              RushCard(
-                child: RouteSummary(
-                  from: stop.pickupAddress,
-                  to: dropoff.dropoffAddress,
-                  maxLines: 2,
-                ),
-              ),
-              if (o.stops.length > 1) ...[
-                const SizedBox(height: 12),
+              if (stops.isEmpty)
                 RushCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (var i = 0; i < o.stops.length; i++) ...[
-                        Text(
-                          'Drop-off ${i + 1}',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.primaryDeep,
-                            fontSize: 12,
-                          ),
-                        ),
-                        Text(o.stops[i].dropoffAddress),
-                        if (i < o.stops.length - 1) const SizedBox(height: 8),
-                      ],
-                    ],
+                  child: RouteSummary(
+                    from: stop.pickupAddress,
+                    to: dropoff.dropoffAddress,
+                    maxLines: 2,
                   ),
-                ),
-              ],
+                )
+              else
+                _StopsCard(stops: stops, next: next),
               const SizedBox(height: 20),
               PrimaryButton(
                 label: l10n.orderDetails,

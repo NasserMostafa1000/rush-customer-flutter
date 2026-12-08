@@ -39,40 +39,47 @@ final orderProvider =
   return result.getOrThrow();
 });
 
+/// Reload one order everywhere it is shown.
+void refreshOrder(Ref ref, String id) {
+  ref
+    ..invalidate(orderProvider(id))
+    ..invalidate(ordersListProvider);
+}
+
 /// Adaptive tracking poll: faster while the rider is moving, slower when idle
 /// or delivered — keeps thousands of concurrent customers from hammering API.
+/// A dropped connection only delays the next try; the last position stays.
 final trackingProvider =
     StreamProvider.autoDispose.family<TrackingInfo, String>((ref, id) async* {
   final repo = ref.watch(ordersRepositoryProvider);
   TrackingInfo? previous;
-  var delay = const Duration(seconds: 3);
+  var disposed = false;
+  ref.onDispose(() => disposed = true);
 
-  while (true) {
-    try {
-      final result = await repo.tracking(id);
-      final info = result.getOrThrow();
+  while (!disposed) {
+    var delay = const Duration(seconds: 8);
+    final result = await repo.tracking(id);
+    if (disposed) return;
+    final info = result.fold((_) => null, (i) => i);
+    if (info != null) {
       yield info;
-
       final prev = previous;
-      if (info.status == OrderStatus.delivered) {
-        delay = const Duration(seconds: 30);
-      } else if (prev != null &&
-          prev.riderLat != null &&
-          info.riderLat != null) {
-        final moved = (prev.riderLat! - info.riderLat!).abs() > 0.00008 ||
-            (prev.riderLng! - info.riderLng!).abs() > 0.00008;
-        delay = moved
-            ? const Duration(seconds: 2)
-            : const Duration(seconds: 6);
-      } else if (info.riderLat == null) {
-        delay = const Duration(seconds: 5);
-      } else {
-        delay = const Duration(seconds: 3);
-      }
       previous = info;
-    } catch (e) {
-      delay = const Duration(seconds: 8);
-      rethrow;
+      if (prev != null &&
+          (prev.status != info.status || prev.nextStop != info.nextStop)) {
+        refreshOrder(ref, id);
+      }
+      if (!info.status.isActive) return;
+
+      if (info.riderLat == null) {
+        delay = const Duration(seconds: 5);
+      } else if (prev?.riderLat == null) {
+        delay = const Duration(seconds: 3);
+      } else {
+        final moved = (prev!.riderLat! - info.riderLat!).abs() > 0.00008 ||
+            (prev.riderLng! - info.riderLng!).abs() > 0.00008;
+        delay = Duration(seconds: moved ? 2 : 5);
+      }
     }
     await Future<void>.delayed(delay);
   }

@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../home/domain/entities/delivery_service.dart';
+import 'trip_stop.dart';
 
 part 'delivery_order_request.dart';
 
@@ -166,7 +167,8 @@ class DriverInfo extends Equatable {
     this.vehicleModel,
     this.vehicleColor,
     this.plateNumber,
-    this.rating = 4.9,
+    this.rating,
+    this.ratingsCount = 0,
   });
 
   final String id;
@@ -177,7 +179,9 @@ class DriverInfo extends Equatable {
   final String? vehicleModel;
   final String? vehicleColor;
   final String? plateNumber;
-  final double rating;
+  /// Average stars from customers; null until the first rating.
+  final double? rating;
+  final int ratingsCount;
 
   @override
   List<Object?> get props => [

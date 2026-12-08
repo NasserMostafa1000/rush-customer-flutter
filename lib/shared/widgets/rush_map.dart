@@ -57,7 +57,12 @@ class _RushMapState extends State<RushMap> {
     );
   }
 
-  double _hueFor(Color color) {
+  double _hueFor(RushMapMarker marker) {
+    // The driver must stand out from the pickup and drop-off pins.
+    if (marker.icon == Icons.navigation_rounded) {
+      return gmaps.BitmapDescriptor.hueAzure;
+    }
+    final color = marker.color;
     if (color == AppColors.primaryDark) {
       return gmaps.BitmapDescriptor.hueGreen;
     }
@@ -92,7 +97,7 @@ class _RushMapState extends State<RushMap> {
                     markerId: gmaps.MarkerId('marker_$i'),
                     position: _toGoogle(widget.markers[i].point),
                     icon: gmaps.BitmapDescriptor.defaultMarkerWithHue(
-                      _hueFor(widget.markers[i].color),
+                      _hueFor(widget.markers[i]),
                     ),
                   ),
               },
