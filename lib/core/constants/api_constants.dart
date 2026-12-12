@@ -41,6 +41,7 @@ abstract final class ApiConstants {
   static String orderPaymentStatus(String id) => '/orders/$id/payment-status';
   static String orderCancel(String id) => '/orders/$id/cancel';
   static String orderRate(String id) => '/orders/$id/rate';
+  static String orderDropoff(String id) => '/orders/$id/dropoff';
 
   // ── Addresses ────────────────────────────────────────────────────────────
   static const String addresses = '/addresses';

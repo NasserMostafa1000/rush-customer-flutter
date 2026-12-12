@@ -27,6 +27,11 @@ class DeliveryOrder extends Equatable {
     this.promoCode,
     this.transactionId,
     this.paidAt,
+    this.canChangeDropoff = false,
+    this.pricingBreakdown,
+    this.locationChangeFee,
+    this.locationChangeKm,
+    this.dropoffWaitStartedAt,
   });
 
   final String id;
@@ -54,6 +59,11 @@ class DeliveryOrder extends Equatable {
   final String? promoCode;
   final String? transactionId;
   final DateTime? paidAt;
+  final bool canChangeDropoff;
+  final LocationChangePricing? pricingBreakdown;
+  final double? locationChangeFee;
+  final double? locationChangeKm;
+  final DateTime? dropoffWaitStartedAt;
 
   ServiceKind get kind => ServiceKind.fromId(serviceId);
   bool get canCancel => status.isCancellable;
@@ -73,6 +83,14 @@ class DeliveryOrder extends Equatable {
     DateTime? deliveredAt,
     String? transactionId,
     DateTime? paidAt,
+    List<OrderStop>? stops,
+    double? subtotal,
+    double? total,
+    bool? canChangeDropoff,
+    LocationChangePricing? pricingBreakdown,
+    double? locationChangeFee,
+    double? locationChangeKm,
+    DateTime? dropoffWaitStartedAt,
   }) {
     return DeliveryOrder(
       id: id,
@@ -81,11 +99,11 @@ class DeliveryOrder extends Equatable {
       status: status ?? this.status,
       paymentMethod: paymentMethod,
       payer: payer,
-      subtotal: subtotal,
+      subtotal: subtotal ?? this.subtotal,
       discount: discount,
       tip: tip,
-      total: total,
-      stops: stops,
+      total: total ?? this.total,
+      stops: stops ?? this.stops,
       createdAt: createdAt,
       distanceKm: distanceKm,
       estimatedPickupMinutes: estimatedPickupMinutes,
@@ -100,6 +118,11 @@ class DeliveryOrder extends Equatable {
       promoCode: promoCode,
       transactionId: transactionId ?? this.transactionId,
       paidAt: paidAt ?? this.paidAt,
+      canChangeDropoff: canChangeDropoff ?? this.canChangeDropoff,
+      pricingBreakdown: pricingBreakdown ?? this.pricingBreakdown,
+      locationChangeFee: locationChangeFee ?? this.locationChangeFee,
+      locationChangeKm: locationChangeKm ?? this.locationChangeKm,
+      dropoffWaitStartedAt: dropoffWaitStartedAt ?? this.dropoffWaitStartedAt,
     );
   }
 
@@ -129,6 +152,11 @@ class DeliveryOrder extends Equatable {
         promoCode,
         transactionId,
         paidAt,
+        canChangeDropoff,
+        pricingBreakdown,
+        locationChangeFee,
+        locationChangeKm,
+        dropoffWaitStartedAt,
       ];
 }
 

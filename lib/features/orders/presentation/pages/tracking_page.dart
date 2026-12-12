@@ -16,6 +16,7 @@ import '../../../../shared/widgets/rush_map.dart';
 import '../../domain/entities/delivery_order.dart';
 import '../../domain/entities/trip_stop.dart';
 import '../providers/orders_providers.dart';
+import '../widgets/change_dropoff_flow.dart';
 import '../widgets/order_widgets.dart';
 
 part 'tracking_stops.dart';
@@ -166,6 +167,10 @@ class TrackingPage extends ConsumerWidget {
                 )
               else
                 _StopsCard(stops: stops, next: next),
+              if (o.canChangeDropoff) ...[
+                const SizedBox(height: 16),
+                ChangeDropoffButton(order: o),
+              ],
               const SizedBox(height: 20),
               PrimaryButton(
                 label: l10n.orderDetails,

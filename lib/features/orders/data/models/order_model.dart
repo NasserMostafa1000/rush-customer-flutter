@@ -1,6 +1,7 @@
 import '../../../../core/utils/json_utils.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../domain/entities/delivery_order.dart';
+import '../../domain/entities/location_change.dart';
 import '../../domain/entities/trip_stop.dart';
 
 /// JSON mapping for orders (Rush-Backend `OrderService::present`).
@@ -46,7 +47,19 @@ abstract final class OrderModel {
       promoCode: Json.toStringOrNull(j['promo_code']),
       transactionId: Json.toStringOrNull(receipt['transaction_id']),
       paidAt: Json.toDate(receipt['paid_at']),
+      canChangeDropoff: j['can_change_dropoff'] == true,
+      pricingBreakdown: _pricingBreakdown(j['pricing_breakdown']),
+      locationChangeFee: Json.toDoubleOrNull(j['location_change_fee']),
+      locationChangeKm: Json.toDoubleOrNull(j['location_change_km']),
+      dropoffWaitStartedAt: Json.toDate(j['dropoff_wait_started_at']),
     );
+  }
+
+  static LocationChangePricing? _pricingBreakdown(Object? raw) {
+    if (raw == null) return null;
+    final map = raw is Map<String, dynamic> ? raw : Json.asMap(raw);
+    if (map.isEmpty) return null;
+    return LocationChangePricing.fromJson(map);
   }
 
   static DriverInfo driverFromJson(Map<String, dynamic> j) {
@@ -127,6 +140,7 @@ abstract final class OrderModel {
   static OrderStop _stopFromJson(Map<String, dynamic> d) {
     final pref = d['delivery_preference']?.toString();
     return OrderStop(
+      id: d['id'] == null ? null : (d['id']).toString(),
       pickupAddress: (d['pickup_address'] ?? '').toString(),
       dropoffAddress: (d['dropoff_address'] ?? '').toString(),
       pickupLat: Json.toDouble(d['pickup_latitude']),
@@ -149,6 +163,8 @@ abstract final class OrderModel {
       pickupApartmentNumber: Json.toStringOrNull(d['pickup_apartment_number']),
       dropoffBuildingName: Json.toStringOrNull(d['dropoff_building_name']),
       dropoffApartmentNumber: Json.toStringOrNull(d['dropoff_apartment_number']),
+      pickupArrivedAt: Json.toDate(d['pickup_arrived_at']),
+      dropoffArrivedAt: Json.toDate(d['dropoff_arrived_at']),
       vehicle: d['transportation'] == 'car' ? VehicleType.car : VehicleType.motorcycle,
       speed: d['delivery_speed'] == 'rush' ? DeliverySpeed.rush : DeliverySpeed.standard,
       preference: _preferenceFromCode(pref),

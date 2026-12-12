@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../home/domain/entities/delivery_service.dart';
+import 'location_change.dart';
 import 'trip_stop.dart';
 
 part 'delivery_order_request.dart';
@@ -73,6 +74,7 @@ enum Payer { sender, receiver }
 /// several stops sharing one dropoff-per-leg structure.
 class OrderStop extends Equatable {
   const OrderStop({
+    this.id,
     required this.pickupAddress,
     required this.dropoffAddress,
     required this.pickupLat,
@@ -95,11 +97,15 @@ class OrderStop extends Equatable {
     this.pickupApartmentNumber,
     this.dropoffBuildingName,
     this.dropoffApartmentNumber,
+    this.pickupArrivedAt,
+    this.dropoffArrivedAt,
     this.vehicle = VehicleType.motorcycle,
     this.speed = DeliverySpeed.standard,
     this.preference,
   });
 
+  /// Backend `order_details.id` (string for safe JSON ints).
+  final String? id;
   final String pickupAddress;
   final String dropoffAddress;
   final double pickupLat;
@@ -122,12 +128,15 @@ class OrderStop extends Equatable {
   final String? pickupApartmentNumber;
   final String? dropoffBuildingName;
   final String? dropoffApartmentNumber;
+  final DateTime? pickupArrivedAt;
+  final DateTime? dropoffArrivedAt;
   final VehicleType vehicle;
   final DeliverySpeed speed;
   final DeliveryPreference? preference;
 
   @override
   List<Object?> get props => [
+        id,
         pickupAddress,
         dropoffAddress,
         pickupLat,
@@ -150,6 +159,8 @@ class OrderStop extends Equatable {
         pickupApartmentNumber,
         dropoffBuildingName,
         dropoffApartmentNumber,
+        pickupArrivedAt,
+        dropoffArrivedAt,
         vehicle,
         speed,
         preference,

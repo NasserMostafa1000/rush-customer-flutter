@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "375189815692",
+    "project_id": "rush-app-b639b",
+    "storage_bucket": "rush-app-b639b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:375189815692:android:34da302b131f62803696a9",
+        "android_client_info": {
+          "package_name": "ae.rush.rush_customer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "375189815692-g62brefqt3idapgflbcrh0i95mne7b6b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ae.rush.rush_customer",
+            "certificate_hash": "99b5ccdfb49c6cfbc1242793af2dafb88ab2eee2"
+          }
+        },
+        {
+          "client_id": "375189815692-7d43vdgu4r1d2ijhrbnahshkmaef92hk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBvxY4LNjwakFfEno_Kx0jQ9j8M-stgZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "375189815692-7d43vdgu4r1d2ijhrbnahshkmaef92hk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "375189815692-aj7m1ea3e5jtieeci3neon4ssqqdffsf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "ae.rush.rush-driver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:375189815692:android:153238c596971d643696a9",
+        "android_client_info": {
+          "package_name": "ae.rush.rush_driver"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "375189815692-ec897ml340s1a9j8cd676hor0gmbv69c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ae.rush.rush_driver",
+            "certificate_hash": "99b5ccdfb49c6cfbc1242793af2dafb88ab2eee2"
+          }
+        },
+        {
+          "client_id": "375189815692-7d43vdgu4r1d2ijhrbnahshkmaef92hk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBvxY4LNjwakFfEno_Kx0jQ9j8M-stgZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "375189815692-7d43vdgu4r1d2ijhrbnahshkmaef92hk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "375189815692-aj7m1ea3e5jtieeci3neon4ssqqdffsf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "ae.rush.rush-driver"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -7,14 +7,19 @@ import '../../../../core/helpers/result_mapper.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../../../core/utils/typedefs.dart';
 import '../../domain/entities/delivery_order.dart';
+import '../../domain/entities/location_change.dart';
 import '../../domain/repositories/orders_repository.dart';
+import '../datasources/orders_remote_data_source.dart';
 import '../models/order_model.dart';
 
 /// Backend-backed [OrdersRepository] (Rush-Backend `/orders`).
 class OrdersRepositoryImpl implements OrdersRepository {
-  const OrdersRepositoryImpl(this._dio);
+  OrdersRepositoryImpl(Dio dio)
+      : _dio = dio,
+        _remote = OrdersRemoteDataSource(dio);
 
   final Dio _dio;
+  final OrdersRemoteDataSource _remote;
 
   @override
   ResultFuture<List<DeliveryOrder>> list({OrderScope? scope, String? search}) {
@@ -39,10 +44,7 @@ class OrdersRepositoryImpl implements OrdersRepository {
     return ResultMapper.guard(() => _fetch(id));
   }
 
-  Future<DeliveryOrder> _fetch(String id) async {
-    final res = await _dio.get<Map<String, dynamic>>(ApiConstants.order(id));
-    return OrderModel.fromJson(Json.asMap(res.data?['order']));
-  }
+  Future<DeliveryOrder> _fetch(String id) => _remote.fetchOrder(id);
 
   @override
   ResultFuture<TrackingInfo> tracking(String id) {
@@ -100,5 +102,13 @@ class OrdersRepositoryImpl implements OrdersRepository {
       );
       return _fetch(id);
     });
+  }
+
+  @override
+  ResultFuture<ChangeDropoffResult> changeDropoff(
+    String id,
+    ChangeDropoffRequest request,
+  ) {
+    return ResultMapper.guard(() => _remote.changeDropoff(id, request));
   }
 }

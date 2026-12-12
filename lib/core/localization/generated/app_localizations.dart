@@ -1136,6 +1136,24 @@ abstract class AppLocalizations {
   /// **'Track order'**
   String get trackOrder;
 
+  String get changeDropoff;
+
+  String get changeDropoffHint;
+
+  String get changeDropoffConfirmTitle;
+
+  String get confirmChangeDropoff;
+
+  String locationChangeFeeEstimate(String fee);
+
+  String locationChangeExtraKm(String km);
+
+  String get newOrderTotal;
+
+  String get dropoffUpdated;
+
+  String dropoffUpdatedWithFee(String fee, String total);
+
   /// No description provided for @offersRewards.
   ///
   /// In en, this message translates to:

@@ -7,6 +7,7 @@ import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../data/repositories/mock_orders_repository.dart';
 import '../../data/repositories/orders_repository_impl.dart';
 import '../../domain/entities/delivery_order.dart';
+import '../../domain/entities/location_change.dart';
 import '../../domain/repositories/orders_repository.dart';
 
 final ordersRepositoryProvider = Provider<OrdersRepository>((ref) {
@@ -121,6 +122,15 @@ class OrderActions {
     final order = (await _repo.rate(id, rating, comment)).getOrThrow();
     _ref.invalidate(orderProvider(id));
     return order;
+  }
+
+  Future<ChangeDropoffResult> changeDropoff(
+    String id,
+    ChangeDropoffRequest request,
+  ) async {
+    final result = (await _repo.changeDropoff(id, request)).getOrThrow();
+    _patchOrderProviders(result.order);
+    return result;
   }
 }
 

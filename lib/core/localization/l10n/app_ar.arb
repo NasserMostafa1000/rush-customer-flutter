@@ -173,6 +173,31 @@
   "orderNow": "اطلب الآن",
   "activeOrder": "طلب جارٍ",
   "trackOrder": "تتبع الطلب",
+  "changeDropoff": "تغيير موقع التسليم",
+  "changeDropoffHint": "وصل السائق إلى التسليم. يمكنك تحديث عنوان التسليم مرة واحدة. قد تُضاف رسوم للمسافة الإضافية.",
+  "changeDropoffConfirmTitle": "تأكيد موقع التسليم الجديد",
+  "confirmChangeDropoff": "تحديث التسليم",
+  "locationChangeFeeEstimate": "رسوم الموقع التقديرية: {fee}",
+  "@locationChangeFeeEstimate": {
+    "placeholders": {
+      "fee": { "type": "String" }
+    }
+  },
+  "locationChangeExtraKm": "مسافة إضافية: {km} كم",
+  "@locationChangeExtraKm": {
+    "placeholders": {
+      "km": { "type": "String" }
+    }
+  },
+  "newOrderTotal": "الإجمالي الجديد",
+  "dropoffUpdated": "تم تحديث موقع التسليم",
+  "dropoffUpdatedWithFee": "تم التحديث · رسوم {fee} · إجمالي {total}",
+  "@dropoffUpdatedWithFee": {
+    "placeholders": {
+      "fee": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
   "offersRewards": "العروض والمكافآت",
   "offersBody": "اكسب نقاطاً مع كل توصيلة واستبدلها عند الدفع.",
   "pointsCount": "{count} نقطة",

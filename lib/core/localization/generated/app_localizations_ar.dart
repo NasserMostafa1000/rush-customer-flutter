@@ -554,6 +554,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trackOrder => 'تتبع الطلب';
 
   @override
+  String get changeDropoff => 'تغيير موقع التسليم';
+
+  @override
+  String get changeDropoffHint =>
+      'وصل السائق إلى التسليم. يمكنك تحديث عنوان التسليم مرة واحدة. قد تُضاف رسوم للمسافة الإضافية.';
+
+  @override
+  String get changeDropoffConfirmTitle => 'تأكيد موقع التسليم الجديد';
+
+  @override
+  String get confirmChangeDropoff => 'تحديث التسليم';
+
+  @override
+  String locationChangeFeeEstimate(String fee) {
+    return 'رسوم الموقع التقديرية: $fee';
+  }
+
+  @override
+  String locationChangeExtraKm(String km) {
+    return 'مسافة إضافية: $km كم';
+  }
+
+  @override
+  String get newOrderTotal => 'الإجمالي الجديد';
+
+  @override
+  String get dropoffUpdated => 'تم تحديث موقع التسليم';
+
+  @override
+  String dropoffUpdatedWithFee(String fee, String total) {
+    return 'تم التحديث · رسوم $fee · إجمالي $total';
+  }
+
+  @override
   String get offersRewards => 'العروض والمكافآت';
 
   @override

@@ -284,4 +284,91 @@ class MockOrdersRepository implements OrdersRepository {
     e.order = _advance(e).copyWith(rating: rating, ratingComment: comment);
     return Right(e.order);
   }
+
+  @override
+  ResultFuture<ChangeDropoffResult> changeDropoff(
+    String id,
+    ChangeDropoffRequest request,
+  ) async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    final entry = _find(id);
+    if (entry == null) {
+      return const Left(ServerFailure(message: 'Order not found'));
+    }
+    final order = _advance(entry);
+    if (!order.canChangeDropoff) {
+      return const Left(
+        ServerFailure(message: 'Drop-off cannot be changed for this order.'),
+      );
+    }
+
+    final fee = order.pricingBreakdown?.locationChangeFee ??
+        order.locationChangeFee ??
+        12.0;
+    final newSubtotal = order.subtotal + fee;
+    final newTotal = order.total + fee;
+    final stops = [
+      for (var i = 0; i < order.stops.length; i++)
+        if (i == order.stops.length - 1)
+          OrderStop(
+            id: order.stops[i].id,
+            pickupAddress: order.stops[i].pickupAddress,
+            dropoffAddress:
+                request.dropoffAddress ?? order.stops[i].dropoffAddress,
+            pickupLat: order.stops[i].pickupLat,
+            pickupLng: order.stops[i].pickupLng,
+            dropoffLat: request.dropoffLatitude,
+            dropoffLng: request.dropoffLongitude,
+            senderName: order.stops[i].senderName,
+            senderPhone: order.stops[i].senderPhone,
+            receiverName: order.stops[i].receiverName,
+            receiverPhone: order.stops[i].receiverPhone,
+            storeName: order.stops[i].storeName,
+            shoppingRequest: order.stops[i].shoppingRequest,
+            isAlreadyPaid: order.stops[i].isAlreadyPaid,
+            expectedOrderValue: order.stops[i].expectedOrderValue,
+            packageSize: order.stops[i].packageSize,
+            insideThePackage: order.stops[i].insideThePackage,
+            pickupNotes: order.stops[i].pickupNotes,
+            dropoffNotes:
+                request.dropoffNotes ?? order.stops[i].dropoffNotes,
+            pickupBuildingName: order.stops[i].pickupBuildingName,
+            pickupApartmentNumber: order.stops[i].pickupApartmentNumber,
+            dropoffBuildingName: request.dropoffBuildingName ??
+                order.stops[i].dropoffBuildingName,
+            dropoffApartmentNumber: request.dropoffApartmentNumber ??
+                order.stops[i].dropoffApartmentNumber,
+            pickupArrivedAt: order.stops[i].pickupArrivedAt,
+            dropoffArrivedAt: order.stops[i].dropoffArrivedAt,
+            vehicle: order.stops[i].vehicle,
+            speed: order.stops[i].speed,
+            preference: order.stops[i].preference,
+          )
+        else
+          order.stops[i],
+    ];
+
+    entry.order = order.copyWith(
+      stops: stops,
+      subtotal: newSubtotal,
+      total: newTotal,
+      canChangeDropoff: false,
+      pricingBreakdown: null,
+      locationChangeFee: fee,
+      locationChangeKm: order.locationChangeKm ?? 1.5,
+    );
+
+    return Right(
+      (
+        order: entry.order,
+        locationChange: LocationChangePricing(
+          extraKm: order.locationChangeKm ?? 1.5,
+          perKmRate: 8,
+          locationChangeFee: fee,
+          newSubtotal: newSubtotal,
+          newTotal: newTotal,
+        ),
+      ),
+    );
+  }
 }

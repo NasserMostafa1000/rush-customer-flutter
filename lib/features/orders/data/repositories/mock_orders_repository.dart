@@ -9,6 +9,7 @@ import '../../../../shared/models/place.dart';
 import '../../../addresses/data/datasources/places_catalog.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../domain/entities/delivery_order.dart';
+import '../../domain/entities/location_change.dart';
 import '../../domain/repositories/orders_repository.dart';
 
 part 'mock_orders_repository_impl.dart';

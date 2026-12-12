@@ -560,6 +560,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trackOrder => 'Track order';
 
   @override
+  String get changeDropoff => 'Change delivery location';
+
+  @override
+  String get changeDropoffHint =>
+      'Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.';
+
+  @override
+  String get changeDropoffConfirmTitle => 'Confirm new drop-off';
+
+  @override
+  String get confirmChangeDropoff => 'Update drop-off';
+
+  @override
+  String locationChangeFeeEstimate(String fee) {
+    return 'Estimated location fee: $fee';
+  }
+
+  @override
+  String locationChangeExtraKm(String km) {
+    return 'Extra distance: $km km';
+  }
+
+  @override
+  String get newOrderTotal => 'New total';
+
+  @override
+  String get dropoffUpdated => 'Drop-off location updated';
+
+  @override
+  String dropoffUpdatedWithFee(String fee, String total) {
+    return 'Drop-off updated · fee $fee · new total $total';
+  }
+
+  @override
   String get offersRewards => 'Offers & Rewards';
 
   @override

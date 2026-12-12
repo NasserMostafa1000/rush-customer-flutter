@@ -239,6 +239,31 @@
   "orderNow": "Order now",
   "activeOrder": "Active order",
   "trackOrder": "Track order",
+  "changeDropoff": "Change delivery location",
+  "changeDropoffHint": "Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.",
+  "changeDropoffConfirmTitle": "Confirm new drop-off",
+  "confirmChangeDropoff": "Update drop-off",
+  "locationChangeFeeEstimate": "Estimated location fee: {fee}",
+  "@locationChangeFeeEstimate": {
+    "placeholders": {
+      "fee": { "type": "String" }
+    }
+  },
+  "locationChangeExtraKm": "Extra distance: {km} km",
+  "@locationChangeExtraKm": {
+    "placeholders": {
+      "km": { "type": "String" }
+    }
+  },
+  "newOrderTotal": "New total",
+  "dropoffUpdated": "Drop-off location updated",
+  "dropoffUpdatedWithFee": "Drop-off updated · fee {fee} · new total {total}",
+  "@dropoffUpdatedWithFee": {
+    "placeholders": {
+      "fee": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
   "offersRewards": "Offers & Rewards",
   "offersBody": "Earn points on every delivery and redeem them at checkout.",
   "pointsCount": "{count} points",

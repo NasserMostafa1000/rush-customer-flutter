@@ -12,6 +12,7 @@ import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../domain/entities/delivery_order.dart';
 import '../providers/orders_providers.dart';
+import '../widgets/change_dropoff_flow.dart';
 import '../widgets/order_sheets.dart';
 import '../widgets/order_widgets.dart';
 
@@ -94,6 +95,10 @@ class OrderDetailPage extends ConsumerWidget {
                     ? null
                     : () => launchUrl(Uri(scheme: 'tel', path: o.driver!.phone)),
               ),
+              const SizedBox(height: 16),
+            ],
+            if (o.canChangeDropoff) ...[
+              ChangeDropoffButton(order: o),
               const SizedBox(height: 16),
             ],
             RushCard(
