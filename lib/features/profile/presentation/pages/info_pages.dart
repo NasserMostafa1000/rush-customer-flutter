@@ -257,7 +257,7 @@ class AboutPage extends ConsumerWidget {
           Text(
             l10n.termsTagline,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.grey400, fontSize: 12),
+            style: const TextStyle(color: AppColors.black, fontSize: 12),
           ),
         ],
       ),

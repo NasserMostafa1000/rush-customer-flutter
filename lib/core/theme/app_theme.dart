@@ -13,17 +13,15 @@ abstract final class AppTheme {
   static ThemeData get dark => _build(Brightness.dark);
 
   /// Status / nav bars inherit the same surface as [scaffoldBackgroundColor].
+  // The screens are white in both themes, so the status bar is always white
+  // with dark icons (light icons vanished when the phone was in dark mode).
   static SystemUiOverlayStyle systemUiFor(Brightness brightness) {
-    final isDark = brightness == Brightness.dark;
-    final background =
-        isDark ? AppColors.darkBackground : AppColors.lightBackground;
-    final iconBrightness = isDark ? Brightness.light : Brightness.dark;
-    return SystemUiOverlayStyle(
-      statusBarColor: background,
-      statusBarIconBrightness: iconBrightness,
-      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-      systemNavigationBarColor: background,
-      systemNavigationBarIconBrightness: iconBrightness,
+    return const SystemUiOverlayStyle(
+      statusBarColor: AppColors.white,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+      systemNavigationBarColor: AppColors.white,
+      systemNavigationBarIconBrightness: Brightness.dark,
       systemNavigationBarDividerColor: Colors.transparent,
     );
   }

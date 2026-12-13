@@ -10,18 +10,27 @@ Future<File?> pickPhoto(BuildContext context) async {
   final l10n = context.l10n;
   final source = await showModalBottomSheet<ImageSource>(
     context: context,
+    backgroundColor: Colors.white,
     builder: (sheet) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
-            title: Text(l10n.takePhoto),
+            leading:
+                const Icon(Icons.photo_camera_outlined, color: Colors.black),
+            title: Text(
+              l10n.takePhoto,
+              style: const TextStyle(color: Colors.black),
+            ),
             onTap: () => Navigator.pop(sheet, ImageSource.camera),
           ),
           ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
-            title: Text(l10n.chooseFromGallery),
+            leading:
+                const Icon(Icons.photo_library_outlined, color: Colors.black),
+            title: Text(
+              l10n.chooseFromGallery,
+              style: const TextStyle(color: Colors.black),
+            ),
             onTap: () => Navigator.pop(sheet, ImageSource.gallery),
           ),
         ],

@@ -11,7 +11,6 @@ import 'core/routing/app_router.dart';
 import 'core/routing/route_paths.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/theme/app_theme.dart';
-import 'core/theme/theme_provider.dart';
 import 'features/authentication/presentation/providers/auth_providers.dart';
 
 /// Root application widget.
@@ -67,7 +66,6 @@ class _RushAppState extends ConsumerState<RushApp> {
     });
 
     final router = ref.watch(appRouterProvider);
-    final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
 
     return MaterialApp.router(
@@ -75,7 +73,9 @@ class _RushAppState extends ConsumerState<RushApp> {
       debugShowCheckedModeBanner: AppConfig.showDebugBanner,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: themeMode,
+      // The screens are designed white; dark mode hid text (white on white),
+      // so the app always uses the light theme.
+      themeMode: ThemeMode.light,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

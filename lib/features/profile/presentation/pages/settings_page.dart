@@ -5,7 +5,6 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/theme_provider.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
@@ -21,7 +20,6 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final locale = ref.watch(localeProvider);
-    final themeMode = ref.watch(themeModeProvider);
     final user = ref.watch(currentUserProvider);
 
     Widget section(String title, Widget child) => Padding(
@@ -66,29 +64,18 @@ class SettingsPage extends ConsumerWidget {
                   title: l10n.english,
                   subtitle: l10n.englishDirectionHint,
                   selected: locale.languageCode == AppConstants.englishLocale,
-                  onTap: () => changeAppLanguage(ref, AppConstants.englishLocale),
+                  onTap: () =>
+                      changeAppLanguage(ref, AppConstants.englishLocale),
                 ),
                 const SizedBox(height: 10),
                 _LanguageCard(
                   title: l10n.arabic,
                   subtitle: l10n.arabicDirectionHint,
                   selected: locale.languageCode == AppConstants.arabicLocale,
-                  onTap: () => changeAppLanguage(ref, AppConstants.arabicLocale),
+                  onTap: () =>
+                      changeAppLanguage(ref, AppConstants.arabicLocale),
                 ),
               ],
-            ),
-          ),
-          section(
-            l10n.themeLabel,
-            SegmentedButton<ThemeMode>(
-              segments: [
-                ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight)),
-                ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
-                ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem)),
-              ],
-              selected: {themeMode},
-              onSelectionChanged: (s) =>
-                  ref.read(themeModeProvider.notifier).setThemeMode(s.first),
             ),
           ),
           if (user != null) ...[
@@ -99,7 +86,10 @@ class SettingsPage extends ConsumerWidget {
                 value: user.pushEnabled,
                 onChanged: (v) =>
                     ref.read(profileActionsProvider).update(pushEnabled: v),
-                title: Text(l10n.pushNotifications, style: context.textTheme.titleSmall),
+                title: Text(
+                  l10n.pushNotifications,
+                  style: context.textTheme.titleSmall,
+                ),
               ),
             ),
             const SizedBox(height: 28),
@@ -115,7 +105,9 @@ class SettingsPage extends ConsumerWidget {
                   cancelLabel: l10n.cancel,
                   destructive: true,
                 );
-                if (ok) await ref.read(authControllerProvider.notifier).signOut();
+                if (ok) {
+                  await ref.read(authControllerProvider.notifier).signOut();
+                }
               },
             ),
             const SizedBox(height: 10),
@@ -129,7 +121,9 @@ class SettingsPage extends ConsumerWidget {
                   cancelLabel: l10n.cancel,
                   destructive: true,
                 );
-                if (ok) await ref.read(authControllerProvider.notifier).signOut();
+                if (ok) {
+                  await ref.read(authControllerProvider.notifier).signOut();
+                }
               },
               child: Text(
                 l10n.deleteAccount,

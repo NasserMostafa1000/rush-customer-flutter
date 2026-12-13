@@ -152,7 +152,7 @@ class _RemoteLegalPage extends ConsumerWidget {
                     content.footerTagline,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      color: AppColors.grey400,
+                      color: AppColors.black,
                       fontSize: 12,
                     ),
                   ),

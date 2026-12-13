@@ -101,9 +101,7 @@ class AppTextField extends StatelessWidget {
               text: label,
               style: context.textTheme.labelLarge?.copyWith(
                 fontSize: 13,
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? AppColors.grey50
-                    : AppColors.black,
+                color: AppColors.black,
               ),
               children: [
                 if (required)

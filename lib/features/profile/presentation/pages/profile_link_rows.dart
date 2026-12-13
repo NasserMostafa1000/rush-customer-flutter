@@ -19,7 +19,7 @@ class _LinkRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = destructive ? AppColors.error : AppColors.grey900;
+    final color = destructive ? AppColors.error : AppColors.black;
     final iconColor = destructive ? AppColors.error : AppColors.grey700;
     return InkWell(
       onTap: onTap,
