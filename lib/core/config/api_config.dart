@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'env_config.dart';
 
 /// Single source of truth for Rush-Backend base URLs.
@@ -30,15 +32,22 @@ abstract final class ApiConfig {
   static String get emulatorLoopback => _url(emulatorHost);
 
   static String get staging => 'https://staging-api.rush.ae$apiPrefix';
-  static String get production => 'https://api.rush.ae$apiPrefix';
+  static String get production => 'https://api.rushapp.ae$apiPrefix';
 
   /// Resolved base URL for the current [Environment].
+  ///
+  /// Store and TestFlight builds are compiled without `--dart-define=ENV`, so a
+  /// release build uses the live API. Local debug builds keep the emulator URL
+  /// unless `ENV` or `API_BASE_URL` is passed.
   static String resolve(Environment environment) {
     if (baseUrlOverride.isNotEmpty) {
       return _normalizeBase(baseUrlOverride);
     }
     if (hostOverride.isNotEmpty) {
       return _url(hostOverride);
+    }
+    if (environment == Environment.development && kReleaseMode) {
+      return production;
     }
     return switch (environment) {
       Environment.development => emulatorLoopback,

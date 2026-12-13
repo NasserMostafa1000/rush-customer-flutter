@@ -116,9 +116,21 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       if (!mounted) return;
       setState(() {
         _googleLoading = false;
-        _error = e.toString();
+        _error = _googleSignInMessage(e);
       });
     }
+  }
+
+  String _googleSignInMessage(Object error) {
+    final text = error.toString();
+    final setupMissing = text.contains('GIDClientID') ||
+        text.contains('No active configuration') ||
+        text.contains('URL schemes');
+    if (!setupMissing) return text;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    return arabic
+        ? 'تعذر فتح تسجيل جوجل. إعداد الدخول غير مكتمل.'
+        : 'Google sign-in could not start. The sign-in setup is incomplete.';
   }
 
   void _continueAsGuest() {
