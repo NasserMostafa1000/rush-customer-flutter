@@ -178,6 +178,7 @@ extension _LocationPickerFields on _LocationPickerPageState {
         l10n.addressLine,
         style: context.textTheme.labelLarge?.copyWith(
           fontWeight: FontWeight.w700,
+          color: AppColors.black,
         ),
       ),
       const SizedBox(height: 8),

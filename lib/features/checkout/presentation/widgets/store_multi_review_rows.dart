@@ -83,7 +83,11 @@ class _StoreMultiReviewStepState extends ConsumerState<StoreMultiReviewStep> {
               Text(
                 context.l10n.applyPromoCode,
                 style:
-                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+                    const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 18,
+                      color: AppColors.black,
+                    ),
               ),
               const SizedBox(height: 12),
               AppTextField(

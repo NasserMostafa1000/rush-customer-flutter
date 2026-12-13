@@ -89,7 +89,10 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
           ),
           const SizedBox(height: 24),
         ],
-        Text(l10n.promoCode, style: context.textTheme.titleMedium),
+        Text(
+          l10n.promoCode,
+          style: context.textTheme.titleMedium?.copyWith(color: AppColors.black),
+        ),
         const SizedBox(height: 10),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

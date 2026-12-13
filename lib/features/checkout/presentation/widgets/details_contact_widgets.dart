@@ -28,7 +28,12 @@ class _ContactCard extends StatelessWidget {
             children: [
               Icon(icon, color: AppColors.primary),
               const SizedBox(width: 10),
-              Text(title, style: context.textTheme.titleSmall),
+              Text(
+                title,
+                style: context.textTheme.titleSmall?.copyWith(
+                  color: AppColors.black,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 14),

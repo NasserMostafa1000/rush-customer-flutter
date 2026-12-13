@@ -39,7 +39,7 @@ extension _DetailsStepSections on DetailsStep {
     final stop = draft.stops.first;
     final labelStyle = context.textTheme.titleSmall?.copyWith(
       fontWeight: FontWeight.w800,
-      color: AppColors.grey900,
+      color: AppColors.black,
     );
     final starStyle = context.textTheme.titleSmall?.copyWith(
       color: AppColors.primary,

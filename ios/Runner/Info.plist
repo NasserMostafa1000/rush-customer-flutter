@@ -6,6 +6,10 @@
 	<true/>
 	<key>GMSApiKey</key>
 	<string>$(GOOGLE_MAPS_API_KEY)</string>
+	<key>GIDClientID</key>
+	<string>375189815692-g49nd8l2l0rjeilr3irr5m5h6ul83ldc.apps.googleusercontent.com</string>
+	<key>GIDServerClientID</key>
+	<string>375189815692-7d43vdgu4r1d2ijhrbnahshkmaef92hk.apps.googleusercontent.com</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -83,6 +87,14 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>rush</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.375189815692-g49nd8l2l0rjeilr3irr5m5h6ul83ldc</string>
 			</array>
 		</dict>
 	</array>

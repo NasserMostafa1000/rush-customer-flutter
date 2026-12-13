@@ -171,7 +171,10 @@ class _StoreMultiOrderLegStepState
                   const SizedBox(height: 14),
                   Text(
                     l10n.whatsInsideRequired,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.black,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   AppTextField(
@@ -197,14 +200,20 @@ class _StoreMultiOrderLegStepState
                       const SizedBox(width: 6),
                       Text(
                         l10n.receiverDetails,
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.black,
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
                   Text(
                     l10n.fullNameRequired,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.black,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   AppTextField(
@@ -220,7 +229,10 @@ class _StoreMultiOrderLegStepState
                   const SizedBox(height: 12),
                   Text(
                     l10n.mobileNumberRequired,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.black,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   AppTextField(

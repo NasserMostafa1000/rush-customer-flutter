@@ -27,5 +27,13 @@ void main() {
     expect(field.style?.fontWeight, FontWeight.w600);
     expect(AppTextStyles.input.color, AppColors.grey900);
     expect(find.text('501234567'), findsOneWidget);
+
+    final label = tester.widget<Text>(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Text && widget.textSpan?.toPlainText() == 'Mobile',
+      ),
+    );
+    expect(label.textSpan?.style?.color, AppColors.black);
   });
 }

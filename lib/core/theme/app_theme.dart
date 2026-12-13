@@ -142,7 +142,12 @@ abstract final class AppTheme {
           color: isDark ? AppColors.grey400 : AppColors.grey500,
           fontWeight: FontWeight.w500,
         ),
-        labelStyle: baseText.bodyMedium?.copyWith(color: AppColors.grey700),
+        labelStyle: baseText.bodyMedium?.copyWith(
+          color: isDark ? AppColors.grey50 : AppColors.black,
+        ),
+        floatingLabelStyle: baseText.bodyMedium?.copyWith(
+          color: isDark ? AppColors.grey50 : AppColors.black,
+        ),
         border: inputBorder(border),
         enabledBorder: inputBorder(border),
         focusedBorder: inputBorder(AppColors.primary, 1.5),

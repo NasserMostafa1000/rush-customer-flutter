@@ -160,7 +160,11 @@ class _CreateTicketPageState extends _CreateTicketLogic {
               const SizedBox(height: 18),
               Text(
                 l10n.orderNumberOptional,
-                style: const TextStyle(color: AppColors.grey500, fontSize: 12),
+                style: const TextStyle(
+                  color: AppColors.black,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 6),
               TextFormField(

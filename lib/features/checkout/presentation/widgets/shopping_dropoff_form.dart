@@ -135,6 +135,7 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                         l10n.dropoffLocation,
                         style: context.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w800,
+                          color: AppColors.black,
                         ),
                       ),
                     ],
@@ -162,6 +163,7 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                           l10n.dropoffNotesOptional,
                           style: context.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w700,
+                            color: AppColors.black,
                           ),
                         ),
                       ),
@@ -198,7 +200,9 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                   const SizedBox(height: 12),
                   Text(
                     l10n.fullNameRequired,
-                    style: context.textTheme.labelLarge,
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: AppColors.black,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   AppTextField(
@@ -211,7 +215,9 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                   const SizedBox(height: 12),
                   Text(
                     l10n.mobileNumberRequired,
-                    style: context.textTheme.labelLarge,
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: AppColors.black,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   _UaePhoneRow(

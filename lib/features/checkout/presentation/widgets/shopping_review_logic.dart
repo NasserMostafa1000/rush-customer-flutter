@@ -34,6 +34,7 @@ abstract class _ShoppingReviewLogic extends ConsumerState<ShoppingReviewStep> {
                 context.l10n.applyPromoCode,
                 style: context.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
+                  color: AppColors.black,
                 ),
               ),
               const SizedBox(height: 12),

@@ -126,6 +126,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                         l10n.pickupLocation,
                         style: context.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w800,
+                          color: AppColors.black,
                         ),
                       ),
                     ],
@@ -153,6 +154,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                           l10n.pickupNotesOptional,
                           style: context.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w700,
+                            color: AppColors.black,
                           ),
                         ),
                       ),
@@ -189,7 +191,9 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                   const SizedBox(height: 12),
                   Text(
                     l10n.fullNameRequired,
-                    style: context.textTheme.labelLarge,
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: AppColors.black,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   AppTextField(
@@ -202,7 +206,9 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                   const SizedBox(height: 12),
                   Text(
                     l10n.mobileNumberRequired,
-                    style: context.textTheme.labelLarge,
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: AppColors.black,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   _UaePhoneRow(

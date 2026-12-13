@@ -201,6 +201,7 @@ class _ShoppingPackageNotesStepState
                       l10n.deliveryNotes,
                       style: context.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
+                        color: AppColors.black,
                       ),
                     ),
                   ),
