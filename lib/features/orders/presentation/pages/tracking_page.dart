@@ -13,10 +13,12 @@ import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../../shared/widgets/rush_map.dart';
+import '../../../home/domain/entities/delivery_service.dart';
 import '../../domain/entities/delivery_order.dart';
 import '../../domain/entities/trip_stop.dart';
 import '../providers/orders_providers.dart';
 import '../widgets/change_dropoff_flow.dart';
+import '../widgets/driver_card_sheet.dart';
 import '../widgets/order_widgets.dart';
 
 part 'tracking_stops.dart';
@@ -55,11 +57,16 @@ class TrackingPage extends ConsumerWidget {
 
           final markers = <RushMapMarker>[
             if (stops.isEmpty) ...[
-              RushMapMarker(point: pickupPt, icon: Icons.storefront_rounded),
+              RushMapMarker(
+                point: pickupPt,
+                icon: Icons.storefront_rounded,
+                kind: MapMarkerKind.store,
+              ),
               RushMapMarker(
                 point: dropPt,
                 icon: Icons.location_on_rounded,
                 color: AppColors.primaryDark,
+                kind: MapMarkerKind.person,
               ),
             ],
             for (final s in stops)
@@ -69,11 +76,18 @@ class TrackingPage extends ConsumerWidget {
                     ? Icons.storefront_rounded
                     : Icons.location_on_rounded,
                 color: s == next ? AppColors.primaryDark : AppColors.primaryLight,
+                kind: s.isPickup ? MapMarkerKind.store : MapMarkerKind.person,
               ),
             if (riderPt != null)
               RushMapMarker(
                 point: riderPt,
                 icon: Icons.navigation_rounded,
+                kind: driver?.vehicle == VehicleType.car
+                    ? MapMarkerKind.car
+                    : MapMarkerKind.motorcycle,
+                onTap: driver == null
+                    ? null
+                    : () => showDriverCard(context, driver),
               ),
           ];
 

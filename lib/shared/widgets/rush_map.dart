@@ -5,6 +5,9 @@ import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import 'package:latlong2/latlong.dart';
 
 import '../../core/theme/app_colors.dart';
+import 'map_marker_icons.dart';
+
+export 'map_marker_icons.dart' show MapMarkerKind;
 
 /// Google Maps (requires the Maps API key in the Android/iOS native config).
 class RushMap extends StatefulWidget {
@@ -35,7 +38,70 @@ class RushMap extends StatefulWidget {
   State<RushMap> createState() => _RushMapState();
 }
 
-class _RushMapState extends State<RushMap> {
+class _RushMapState extends State<RushMap>
+    with SingleTickerProviderStateMixin {
+  // Vehicle glides between GPS updates instead of jumping.
+  late final AnimationController _glide = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  )..addListener(() => setState(() {}));
+  LatLng? _vehicleFrom;
+  LatLng? _vehicleTo;
+  Timer? _waveTimer;
+  int _frame = 0;
+
+  RushMapMarker? get _vehicle {
+    for (final m in widget.markers) {
+      if (m.kind == MapMarkerKind.car || m.kind == MapMarkerKind.motorcycle) {
+        return m;
+      }
+    }
+    return null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _vehicleTo = _vehicle?.point;
+    _loadIcons();
+  }
+
+  Future<void> _loadIcons() async {
+    final kinds = {for (final m in widget.markers) m.kind};
+    for (final k in kinds) {
+      await MapMarkerIcons.load(k);
+    }
+    if (!mounted) return;
+    setState(() {});
+    final waving = kinds.contains(MapMarkerKind.person);
+    if (waving && _waveTimer == null) {
+      _waveTimer = Timer.periodic(const Duration(milliseconds: 650), (_) {
+        if (mounted) setState(() => _frame++);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _waveTimer?.cancel();
+    _glide.dispose();
+    super.dispose();
+  }
+
+  LatLng _vehicleNow(LatLng target) {
+    final from = _vehicleFrom;
+    if (from == null || !_glide.isAnimating) return target;
+    final t = Curves.easeInOut.transform(_glide.value);
+    return LatLng(
+      from.latitude + (target.latitude - from.latitude) * t,
+      from.longitude + (target.longitude - from.longitude) * t,
+    );
+  }
+
+  gmaps.BitmapDescriptor _iconFor(RushMapMarker m) =>
+      MapMarkerIcons.cached(m.kind, _frame) ??
+      gmaps.BitmapDescriptor.defaultMarkerWithHue(_hueFor(m));
+
   final Completer<gmaps.GoogleMapController> _controller =
       Completer<gmaps.GoogleMapController>();
 
@@ -45,6 +111,13 @@ class _RushMapState extends State<RushMap> {
   @override
   void didUpdateWidget(covariant RushMap oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final next = _vehicle?.point;
+    if (next != null && _vehicleTo != null && next != _vehicleTo) {
+      _vehicleFrom = _vehicleNow(_vehicleTo!);
+      _glide.forward(from: 0);
+    }
+    _vehicleTo = next;
+    _loadIcons();
     if (oldWidget.center == widget.center) return;
     _moveTo(widget.center);
   }
@@ -95,10 +168,17 @@ class _RushMapState extends State<RushMap> {
                 for (var i = 0; i < widget.markers.length; i++)
                   gmaps.Marker(
                     markerId: gmaps.MarkerId('marker_$i'),
-                    position: _toGoogle(widget.markers[i].point),
-                    icon: gmaps.BitmapDescriptor.defaultMarkerWithHue(
-                      _hueFor(widget.markers[i]),
+                    position: _toGoogle(
+                      identical(widget.markers[i], _vehicle)
+                          ? _vehicleNow(widget.markers[i].point)
+                          : widget.markers[i].point,
                     ),
+                    icon: _iconFor(widget.markers[i]),
+                    anchor: widget.markers[i].kind == MapMarkerKind.pin
+                        ? const Offset(0.5, 1)
+                        : const Offset(0.5, 0.5),
+                    zIndexInt: identical(widget.markers[i], _vehicle) ? 2 : 1,
+                    onTap: widget.markers[i].onTap,
                   ),
               },
               polylines: widget.route.length >= 2
@@ -196,7 +276,13 @@ class RushMapMarker {
     required this.point,
     required this.icon,
     this.color = AppColors.primary,
+    this.kind = MapMarkerKind.pin,
+    this.onTap,
   });
+
+  /// Drawn icon (store, waving person, car, motorcycle) or a plain pin.
+  final MapMarkerKind kind;
+  final VoidCallback? onTap;
 
   final LatLng point;
   final IconData icon;

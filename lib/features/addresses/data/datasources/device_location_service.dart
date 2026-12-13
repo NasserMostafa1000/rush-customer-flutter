@@ -28,12 +28,22 @@ class DeviceLocationService {
         return (place: PlacesCatalog.currentLocation, fromGps: false);
       }
 
-      final pos = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 8),
-        ),
-      );
+      // A slow first fix (common on iPhone) used to time out and fall back
+      // to a default place; wait longer, then use the last known fix.
+      Position? pos;
+      try {
+        pos = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.best,
+            timeLimit: Duration(seconds: 20),
+          ),
+        );
+      } on Object {
+        pos = await Geolocator.getLastKnownPosition();
+      }
+      if (pos == null) {
+        return (place: PlacesCatalog.currentLocation, fromGps: false);
+      }
       return (
         place: PlacesCatalog.placeFromCoordinates(
           pos.latitude,

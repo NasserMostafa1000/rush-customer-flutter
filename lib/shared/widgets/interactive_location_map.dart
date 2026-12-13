@@ -72,6 +72,8 @@ class _InteractiveLocationMapState extends State<InteractiveLocationMap> {
             if (_programmaticMove) return;
             widget.onMoveEnd?.call();
           },
+          // Blue dot shows where the user really is while picking a pin.
+          myLocationEnabled: true,
           myLocationButtonEnabled: false,
           zoomControlsEnabled: false,
           mapToolbarEnabled: false,

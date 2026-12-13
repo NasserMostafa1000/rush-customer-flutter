@@ -1244,6 +1244,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehicleLabel => 'Vehicle';
 
   @override
+  String get yourDriver => 'Your driver';
+
+  @override
+  String get noRatingsYet => 'No ratings yet';
+
+  @override
+  String ratingsCountLabel(int count) {
+    return '$count ratings';
+  }
+
+  @override
   String get plateLabel => 'Plate';
 
   @override

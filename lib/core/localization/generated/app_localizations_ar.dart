@@ -1230,6 +1230,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vehicleLabel => 'المركبة';
 
   @override
+  String get yourDriver => 'السائق الخاص بك';
+
+  @override
+  String get noRatingsYet => 'لا توجد تقييمات بعد';
+
+  @override
+  String ratingsCountLabel(int count) {
+    return '$count تقييم';
+  }
+
+  @override
   String get plateLabel => 'اللوحة';
 
   @override

@@ -2396,6 +2396,24 @@ abstract class AppLocalizations {
   /// **'Vehicle'**
   String get vehicleLabel;
 
+  /// No description provided for @yourDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver'**
+  String get yourDriver;
+
+  /// No description provided for @noRatingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet'**
+  String get noRatingsYet;
+
+  /// No description provided for @ratingsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ratings'**
+  String ratingsCountLabel(int count);
+
   /// No description provided for @plateLabel.
   ///
   /// In en, this message translates to:
