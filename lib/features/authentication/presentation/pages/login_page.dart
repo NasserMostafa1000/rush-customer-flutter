@@ -79,6 +79,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   Future<void> _continueWithGoogle() async {
     if (_googleLoading) return;
+    if (!_formKey.currentState!.validate()) return;
+    final phone = Formatters.uaePhone(_phone.text);
     setState(() {
       _error = null;
       _googleLoading = true;
@@ -90,35 +92,36 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         setState(() => _googleLoading = false);
         return;
       }
-      String? phone;
-      if (Formatters.isValidUaeMobile(_phone.text)) {
-        phone = Formatters.uaePhone(_phone.text);
-      }
-      final result = await ref.read(authRepositoryProvider).login(
-            provider: AuthProvider.google,
-            phone: phone,
-            socialToken: google.idToken,
-            userType: _type.name,
-            inviteCode: ref
-                .read(sharedPreferencesProvider)
-                .getString(StorageKeys.pendingInviteCode),
-          );
+      final result = await ref.read(authRepositoryProvider).lookupPhone(phone);
       if (!mounted) return;
       result.fold(
         (failure) => setState(() {
           _googleLoading = false;
           _error = authFailureText(context.l10n, failure);
         }),
-        (session) {
-          if (sessionIsDriver(session)) {
-            setState(() {
-              _googleLoading = false;
-              _error = context.l10n.driverAccountUseDriverApp;
-            });
+        (lookup) {
+          setState(() => _googleLoading = false);
+          if (!lookup.exists) {
+            setState(() => _error = context.l10n.accountNotFound);
             return;
           }
-          ref.read(authControllerProvider.notifier).signIn(session);
-          context.go(RoutePaths.home);
+          if (lookup.isDriver) {
+            setState(() => _error = context.l10n.driverAccountUseDriverApp);
+            return;
+          }
+          context.push(
+            RoutePaths.otp,
+            extra: OtpArgs(
+              phone: phone,
+              userType: lookup.userType == 'store' ? UserType.store : _type,
+              name: google.name ?? _storeName.text.trim(),
+              inviteCode: ref
+                      .read(sharedPreferencesProvider)
+                      .getString(StorageKeys.pendingInviteCode) ??
+                  '',
+              googleToken: google.idToken,
+            ),
+          );
         },
       );
     } catch (e) {

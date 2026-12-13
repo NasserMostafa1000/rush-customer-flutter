@@ -15,6 +15,7 @@ class AuthRemoteDataSource {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? userType,
     String? inviteCode,
   }) async {
@@ -24,6 +25,7 @@ class AuthRemoteDataSource {
         'login_provider_name': provider.name,
         if (phone != null) 'phone': phone,
         if (socialToken != null) 'token': socialToken,
+        if (otpToken != null) 'otp_token': otpToken,
         if (userType != null) 'user_type': userType,
         if (inviteCode != null && inviteCode.isNotEmpty)
           'invite_code': inviteCode,
@@ -80,6 +82,7 @@ class AuthRemoteDataSource {
     required String name,
     String? phone,
     String? socialToken,
+    String? otpToken,
     UserType userType = UserType.personal,
     String? inviteCode,
     String? preferredLanguage,
@@ -94,6 +97,7 @@ class AuthRemoteDataSource {
         'user_type': userType.name,
         if (phone != null) 'phone': phone,
         if (socialToken != null) 'token': socialToken,
+        if (otpToken != null) 'otp_token': otpToken,
         if (inviteCode != null && inviteCode.isNotEmpty)
           'invite_code': inviteCode,
         if (preferredLanguage != null) 'preferred_language': preferredLanguage,

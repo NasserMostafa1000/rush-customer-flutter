@@ -26,6 +26,7 @@ class MockAuthRepository implements AuthRepository {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? userType,
     String? inviteCode,
   }) async {
@@ -70,6 +71,7 @@ class MockAuthRepository implements AuthRepository {
     required String name,
     String? phone,
     String? socialToken,
+    String? otpToken,
     UserType userType = UserType.personal,
     String? inviteCode,
     String? preferredLanguage,

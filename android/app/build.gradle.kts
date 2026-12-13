@@ -19,6 +19,11 @@ val googleMapsApiKey: String =
         ?: mapsProps.getProperty("GOOGLE_MAPS_API_KEY")
         ?: System.getenv("GOOGLE_MAPS_API_KEY")
         ?: ""
+if (googleMapsApiKey.isBlank()) {
+    throw GradleException(
+        "GOOGLE_MAPS_API_KEY is missing. Add it to android/maps.properties before building.",
+    )
+}
 
 android {
     namespace = "ae.rush.rush_customer"

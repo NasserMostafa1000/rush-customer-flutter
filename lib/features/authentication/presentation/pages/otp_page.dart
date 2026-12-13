@@ -28,6 +28,7 @@ class OtpArgs {
     this.inviteCode = '',
     this.licenseNumber,
     this.licensePhotoPath,
+    this.googleToken,
   });
 
   final String phone;
@@ -39,6 +40,9 @@ class OtpArgs {
   /// Store sign-up only.
   final String? licenseNumber;
   final String? licensePhotoPath;
+
+  /// Google ID token. When set, the verified phone finishes a Google login.
+  final String? googleToken;
 }
 
 /// Verify your number via Firebase Phone Auth, then create/login the Rush session.
