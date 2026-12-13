@@ -73,7 +73,10 @@ class _RushMapState extends State<RushMap>
     }
     if (!mounted) return;
     setState(() {});
-    final waving = kinds.contains(MapMarkerKind.person);
+    // Recipient bobs and the vehicle halo pulses.
+    final waving = kinds.any(
+      (k) => k == MapMarkerKind.person || MapMarkerIcons.isVehicle(k),
+    );
     if (waving && _waveTimer == null) {
       _waveTimer = Timer.periodic(const Duration(milliseconds: 650), (_) {
         if (mounted) setState(() => _frame++);
@@ -174,9 +177,9 @@ class _RushMapState extends State<RushMap>
                           : widget.markers[i].point,
                     ),
                     icon: _iconFor(widget.markers[i]),
-                    anchor: widget.markers[i].kind == MapMarkerKind.pin
-                        ? const Offset(0.5, 1)
-                        : const Offset(0.5, 0.5),
+                    anchor: MapMarkerIcons.isVehicle(widget.markers[i].kind)
+                        ? const Offset(0.5, 0.5)
+                        : const Offset(0.5, 1),
                     zIndexInt: identical(widget.markers[i], _vehicle) ? 2 : 1,
                     onTap: widget.markers[i].onTap,
                   ),
