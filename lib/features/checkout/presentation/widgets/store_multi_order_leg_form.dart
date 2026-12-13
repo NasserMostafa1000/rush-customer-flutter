@@ -13,7 +13,9 @@ class _StoreMultiOrderLegStepState
         ref.read(orderDraftProvider(widget.serviceId)).stops[widget.orderIndex];
     _details = TextEditingController(text: stop.details);
     _name = TextEditingController(text: stop.legReceiverName);
-    _phone = TextEditingController(text: stop.legReceiverPhone);
+    _phone = TextEditingController(
+      text: UaeMobileInputFormatter.localDigits(stop.legReceiverPhone),
+    );
   }
 
   @override
@@ -238,7 +240,9 @@ class _StoreMultiOrderLegStepState
                   AppTextField(
                     controller: _phone,
                     keyboardType: TextInputType.phone,
-                    hint: l10n.phoneHint,
+                    hint: '5X XXX XXXX',
+                    prefixText: '+971',
+                    inputFormatters: const [UaeMobileInputFormatter()],
                     onChanged: (v) => notifier.setStop(
                       widget.orderIndex,
                       _stop.copyWith(legReceiverPhone: v),

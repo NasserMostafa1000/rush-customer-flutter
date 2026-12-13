@@ -162,10 +162,7 @@ class _UaePhoneRow extends StatelessWidget {
               required: true,
               hint: '5X XXX XXXX',
               keyboardType: TextInputType.phone,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9 ]')),
-                LengthLimitingTextInputFormatter(12),
-              ],
+              inputFormatters: const [UaeMobileInputFormatter()],
               onChanged: onChanged,
               validator: (v) => Formatters.isValidUaeMobile(v ?? '')
                   ? null

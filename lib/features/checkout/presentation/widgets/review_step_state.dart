@@ -91,7 +91,8 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
         ],
         Text(
           l10n.promoCode,
-          style: context.textTheme.titleMedium?.copyWith(color: AppColors.black),
+          style:
+              context.textTheme.titleMedium?.copyWith(color: AppColors.black),
         ),
         const SizedBox(height: 10),
         Row(

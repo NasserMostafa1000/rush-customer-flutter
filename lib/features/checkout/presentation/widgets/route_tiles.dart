@@ -148,9 +148,13 @@ extension _RouteReceiverFields on RouteStep {
       AppTextField(
         label: l10n.mobileNumber,
         required: true,
-        hint: '+971 5X XXX XXXX',
-        initialValue: draft.receiverPhone,
+        hint: '5X XXX XXXX',
+        prefixText: '+971',
+        initialValue: UaeMobileInputFormatter.localDigits(draft.receiverPhone),
         keyboardType: TextInputType.phone,
+        inputFormatters: const [UaeMobileInputFormatter()],
+        validator: (v) =>
+            Formatters.isValidUaeMobile(v ?? '') ? null : l10n.invalidPhone,
         onChanged: (v) => notifier.update((d) => d.copyWith(receiverPhone: v)),
       ),
       const SizedBox(height: 12),

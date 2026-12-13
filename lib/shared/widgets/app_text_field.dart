@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/extensions/context_extensions.dart';
+import '../../core/helpers/formatters.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 
@@ -22,6 +23,7 @@ class AppTextField extends StatelessWidget {
     this.prefix,
     this.suffix,
     this.prefixIcon,
+    this.prefixText,
     this.readOnly = false,
     this.onTap,
     this.inputFormatters,
@@ -45,6 +47,9 @@ class AppTextField extends StatelessWidget {
   final Widget? prefix;
   final Widget? suffix;
   final IconData? prefixIcon;
+
+  /// Fixed text shown before the input (e.g. `+971`), always visible.
+  final String? prefixText;
   final bool readOnly;
   final VoidCallback? onTap;
   final List<TextInputFormatter>? inputFormatters;
@@ -83,9 +88,17 @@ class AppTextField extends StatelessWidget {
         prefix: prefix,
         suffixIcon: suffix,
         counterText: counterText ?? (maxLength == null ? null : ''),
-        prefixIcon: prefixIcon == null
-            ? null
-            : Icon(prefixIcon, size: 20, color: AppColors.grey500),
+        prefixIcon: prefixText != null
+            ? Padding(
+                padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
+                child: Text(prefixText!, style: AppTextStyles.input),
+              )
+            : prefixIcon == null
+                ? null
+                : Icon(prefixIcon, size: 20, color: AppColors.grey500),
+        prefixIconConstraints: prefixText != null
+            ? const BoxConstraints(minWidth: 0, minHeight: 0)
+            : null,
       ),
     );
 
@@ -138,22 +151,29 @@ class PhoneField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Stored numbers arrive as +9715…; the field shows only the local part.
+    final local = UaeMobileInputFormatter.localDigits(controller.text);
+    if (local != controller.text) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (controller.text != local) controller.text = local;
+      });
+    }
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AppTextField(
         controller: controller,
         label: label,
-        hint: context.l10n.phoneHint,
+        hint: '5X XXX XXXX',
         required: true,
         keyboardType: TextInputType.phone,
         textInputAction: textInputAction,
         onChanged: onChanged,
-        validator: validator,
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[0-9 ]')),
-          LengthLimitingTextInputFormatter(12),
-        ],
-        prefix: null,
+        validator: validator ??
+            (v) => Formatters.isValidUaeMobile(v ?? '')
+                ? null
+                : context.l10n.invalidPhone,
+        prefixText: '+971',
+        inputFormatters: const [UaeMobileInputFormatter()],
       ),
     );
   }

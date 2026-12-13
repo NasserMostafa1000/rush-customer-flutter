@@ -48,9 +48,11 @@ class _ContactCard extends StatelessWidget {
           AppTextField(
             label: l10n.phoneLabel,
             required: true,
-            hint: '+971 5X XXX XXXX',
-            initialValue: phone,
+            hint: '5X XXX XXXX',
+            prefixText: '+971',
+            initialValue: UaeMobileInputFormatter.localDigits(phone),
             keyboardType: TextInputType.phone,
+            inputFormatters: const [UaeMobileInputFormatter()],
             textInputAction: TextInputAction.next,
             validator: (v) => _phoneValidator(context, v),
             onChanged: onPhone,
