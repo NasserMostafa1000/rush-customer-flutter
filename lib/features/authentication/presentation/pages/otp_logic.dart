@@ -179,6 +179,7 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
                   provider: AuthProvider.phone,
                   phone: args.phone,
                   socialToken: idToken,
+                  userType: args.userType.name,
                 );
       if (!mounted) return;
 
@@ -194,6 +195,7 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
           provider: AuthProvider.phone,
           phone: args.phone,
           socialToken: idToken,
+          userType: args.userType.name,
         );
         if (!mounted) return;
       }

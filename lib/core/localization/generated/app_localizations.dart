@@ -746,6 +746,18 @@ abstract class AppLocalizations {
   /// **'No account found for this Google account. Create an account first.'**
   String get accountNotFoundGoogle;
 
+  /// No description provided for @accountIsStore.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is registered as a store account. Choose Store to sign in.'**
+  String get accountIsStore;
+
+  /// No description provided for @accountIsPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is registered as a customer account. Choose Customer to sign in.'**
+  String get accountIsPersonal;
+
   /// No description provided for @driverAccountUseDriverApp.
   ///
   /// In en, this message translates to:

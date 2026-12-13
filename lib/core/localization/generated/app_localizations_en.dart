@@ -346,6 +346,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'No account found for this Google account. Create an account first.';
 
   @override
+  String get accountIsStore =>
+      'This number is registered as a store account. Choose Store to sign in.';
+
+  @override
+  String get accountIsPersonal =>
+      'This number is registered as a customer account. Choose Customer to sign in.';
+
+  @override
   String get driverAccountUseDriverApp =>
       'This is a driver account. Sign in from the Rush Driver app.';
 

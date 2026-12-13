@@ -122,6 +122,8 @@
   "invalidPhone": "Enter a valid UAE mobile number",
   "accountNotFound": "No account found for this number. Create an account first.",
   "accountNotFoundGoogle": "No account found for this Google account. Create an account first.",
+  "accountIsStore": "This number is registered as a store account. Choose Store to sign in.",
+  "accountIsPersonal": "This number is registered as a customer account. Choose Customer to sign in.",
   "driverAccountUseDriverApp": "This is a driver account. Sign in from the Rush Driver app.",
   "loginFailed": "Could not sign in. Check the number and try again.",
   "appleSignInUnavailable": "Apple sign-in is not available yet.",

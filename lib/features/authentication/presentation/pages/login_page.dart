@@ -42,6 +42,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     super.dispose();
   }
 
+  /// The number belongs to the other account type (store vs customer).
+  String _wrongTypeText(String actual) => actual == 'store'
+      ? context.l10n.accountIsStore
+      : context.l10n.accountIsPersonal;
+
   /// Sign In: existing phone → OTP. Unknown numbers stay here.
   Future<void> _continue() async {
     if (_checkingPhone) return;
@@ -63,6 +68,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         }
         if (lookup.isDriver) {
           setState(() => _error = context.l10n.driverAccountUseDriverApp);
+          return;
+        }
+        if (lookup.userType != null && lookup.userType != _type.name) {
+          setState(() => _error = _wrongTypeText(lookup.userType!));
           return;
         }
         context.push(
@@ -107,6 +116,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           }
           if (lookup.isDriver) {
             setState(() => _error = context.l10n.driverAccountUseDriverApp);
+            return;
+          }
+          if (lookup.userType != null && lookup.userType != _type.name) {
+            setState(() => _error = _wrongTypeText(lookup.userType!));
             return;
           }
           context.push(

@@ -344,6 +344,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يوجد حساب مرتبط بجوجل. أنشئ حساباً أولاً.';
 
   @override
+  String get accountIsStore =>
+      'هذا الرقم مسجّل كحساب متجر. اختر «متجر» لتسجيل الدخول.';
+
+  @override
+  String get accountIsPersonal =>
+      'هذا الرقم مسجّل كحساب عميل. اختر «عميل» لتسجيل الدخول.';
+
+  @override
   String get driverAccountUseDriverApp =>
       'هذا حساب سائق. سجّل الدخول من تطبيق Rush Driver.';
 
