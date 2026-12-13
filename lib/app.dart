@@ -71,6 +71,8 @@ class _RushAppState extends ConsumerState<RushApp> {
     trLanguage = locale.languageCode;
 
     return MaterialApp.router(
+      // Remount when language changes so every screen picks up the new text.
+      key: ValueKey('rush-customer-${locale.languageCode}'),
       title: AppConfig.displayName,
       debugShowCheckedModeBanner: AppConfig.showDebugBanner,
       theme: AppTheme.light,

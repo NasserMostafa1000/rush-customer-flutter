@@ -19,4 +19,15 @@ const Map<String, String> _ar = {
   'Go home': 'العودة للرئيسية',
   'Google sign-in could not start. The sign-in setup is incomplete.':
       'تعذر فتح تسجيل جوجل. إعداد الدخول غير مكتمل.',
+  // Generic errors
+  'No internet connection': 'لا يوجد اتصال بالإنترنت',
+  'Network error': 'خطأ في الشبكة',
+  'Connection timed out': 'انتهت مهلة الاتصال',
+  'Server error': 'خطأ في الخادم',
+  'Unauthorized': 'انتهت الجلسة، سجّل الدخول مرة أخرى',
+  'Authentication failed': 'فشل تسجيل الدخول',
+  'An unexpected error occurred': 'حدث خطأ غير متوقع',
+  'Failed to parse response': 'تعذر قراءة رد الخادم',
+  'Cache error': 'خطأ في التخزين المؤقت',
+  'Missing Firebase ID token': 'تعذر التحقق من الرقم، حاول مرة أخرى',
 };

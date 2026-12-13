@@ -1,17 +1,23 @@
 import 'package:equatable/equatable.dart';
 
+import '../localization/tr.dart';
+
 /// Domain-level failure types returned by use cases / repositories.
 ///
 /// Prefer returning [Failure] via `Either<Failure, T>` (dartz) over throwing
 /// in the domain and presentation layers.
 sealed class Failure extends Equatable {
-  const Failure({required this.message, this.code});
+  const Failure({required String message, this.code}) : rawMessage = message;
 
-  final String message;
+  /// Message as produced (usually English or from the API).
+  final String rawMessage;
+
+  /// Shown to the user: generic English messages follow the app language.
+  String get message => tr(rawMessage);
   final String? code;
 
   @override
-  List<Object?> get props => [message, code];
+  List<Object?> get props => [rawMessage, code];
 }
 
 final class ServerFailure extends Failure {

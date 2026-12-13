@@ -23,8 +23,8 @@ String authFailureText(AppLocalizations l10n, Failure failure) {
     return l10n.accountNotFoundGoogle;
   }
   if (failure.message.trim().isEmpty ||
-      failure.message == 'Unauthorized' ||
-      failure.message == 'Authentication failed') {
+      failure.rawMessage == 'Unauthorized' ||
+      failure.rawMessage == 'Authentication failed') {
     return l10n.loginFailed;
   }
   return failure.message;
