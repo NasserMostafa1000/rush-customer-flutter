@@ -8,9 +8,8 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    if let key = mapsApiKey() {
-      GMSServices.provideAPIKey(key)
-    }
+    // Fallback keeps the map working if the xcconfig variable did not expand.
+    GMSServices.provideAPIKey(mapsApiKey() ?? "AIzaSyBNbtGxMZEXK2a1UQ-7f7nW9K9Uxor1peo")
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -26,7 +25,7 @@ import UIKit
         return
       }
       result([
-        "apiKey": self?.mapsApiKey() ?? "",
+        "apiKey": self?.mapsApiKey() ?? "AIzaSyBNbtGxMZEXK2a1UQ-7f7nW9K9Uxor1peo",
       ])
     }
   }

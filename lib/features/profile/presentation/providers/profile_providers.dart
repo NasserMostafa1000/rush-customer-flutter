@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/env_config.dart';
@@ -23,6 +25,7 @@ class ProfileActions {
     String? email,
     bool? pushEnabled,
     String? language,
+    File? photo,
   }) async {
     final current = _ref.read(currentUserProvider);
     if (current == null) return;
@@ -32,6 +35,7 @@ class ProfileActions {
               email: email,
               pushEnabled: pushEnabled,
               language: language,
+              photo: photo,
             ))
         .getOrThrow();
     _ref.read(authControllerProvider.notifier).updateUser(user);

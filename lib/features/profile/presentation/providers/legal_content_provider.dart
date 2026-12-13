@@ -89,8 +89,7 @@ class LegalDocument extends Equatable {
     final localesRaw = Json.asMap(json['locales']);
     final locales = <String, LegalLocaleContent>{};
     for (final entry in localesRaw.entries) {
-      locales[entry.key] =
-          LegalLocaleContent.fromJson(Json.asMap(entry.value));
+      locales[entry.key] = LegalLocaleContent.fromJson(Json.asMap(entry.value));
     }
     return LegalDocument(
       audience: (json['audience'] ?? '').toString(),
@@ -128,7 +127,8 @@ final legalDocumentProvider =
       exp != null &&
       DateTime.now().millisecondsSinceEpoch <= exp) {
     try {
-      final doc = LegalDocument.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final doc =
+          LegalDocument.fromJson(jsonDecode(raw) as Map<String, dynamic>);
       mem.put(memKey, doc, ttl: const Duration(minutes: 30));
       return doc;
     } catch (_) {}

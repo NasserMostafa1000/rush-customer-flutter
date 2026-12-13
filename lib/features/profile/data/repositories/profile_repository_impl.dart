@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
@@ -22,17 +24,31 @@ class ProfileRepositoryImpl implements ProfileRepository {
     String? email,
     bool? pushEnabled,
     String? language,
+    File? photo,
   }) {
     return ResultMapper.guard(() async {
-      final res = await _dio.patch<Map<String, dynamic>>(
-        ApiConstants.profile,
-        data: {
-          if (name != null) 'name': name,
-          if (email != null && email.isNotEmpty) 'email': email,
-          if (pushEnabled != null) 'push_notifications_enabled': pushEnabled,
-          if (language != null) 'preferred_language': language,
-        },
-      );
+      final fields = <String, dynamic>{
+        if (name != null) 'name': name,
+        if (email != null && email.isNotEmpty) 'email': email,
+        if (pushEnabled != null) 'push_notifications_enabled': pushEnabled,
+        if (language != null) 'preferred_language': language,
+      };
+      // A new photo goes up as multipart (POST is accepted on the same route).
+      final res = photo == null
+          ? await _dio.patch<Map<String, dynamic>>(
+              ApiConstants.profile,
+              data: fields,
+            )
+          : await _dio.post<Map<String, dynamic>>(
+              ApiConstants.profile,
+              data: FormData.fromMap({
+                ...fields,
+                'profile_image': await MultipartFile.fromFile(
+                  photo.path,
+                  filename: photo.uri.pathSegments.last,
+                ),
+              }),
+            );
       final data = res.data ?? <String, dynamic>{};
       return AppUserModel.fromJson(Json.asMap(data['user'] ?? data));
     });
@@ -87,6 +103,7 @@ class MockProfileRepository implements ProfileRepository {
     String? email,
     bool? pushEnabled,
     String? language,
+    File? photo,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 350));
     return Right(

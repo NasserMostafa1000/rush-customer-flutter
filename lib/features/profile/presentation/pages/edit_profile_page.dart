@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/helpers/image_pick_helper.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/common_widgets.dart';
@@ -22,6 +23,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
   late final TextEditingController _name;
   late final TextEditingController _email;
   bool _saving = false;
+  bool _uploading = false;
 
   @override
   void initState() {
@@ -29,6 +31,39 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     final user = ref.read(currentUserProvider);
     _name = TextEditingController(text: user?.name ?? '');
     _email = TextEditingController(text: user?.email ?? '');
+    _refreshUser();
+  }
+
+  /// Latest account from the server (e.g. email linked from Google).
+  Future<void> _refreshUser() async {
+    final me = await ref.read(authRepositoryProvider).me();
+    if (!mounted) return;
+    me.fold((_) {}, (u) {
+      ref.read(authControllerProvider.notifier).updateUser(u);
+      if (_email.text.trim().isEmpty && (u.email ?? '').isNotEmpty) {
+        _email.text = u.email!;
+      }
+    });
+  }
+
+  Future<void> _changePhoto() async {
+    final l10n = context.l10n;
+    final file = await pickPhoto(context);
+    if (file == null || !mounted) return;
+    setState(() => _uploading = true);
+    try {
+      await ref.read(profileActionsProvider).update(photo: file);
+      if (!mounted) return;
+      context.showSnackBar(l10n.profileUpdated);
+    } on Object catch (e) {
+      if (!mounted) return;
+      context.showSnackBar(
+        e.toString().replaceFirst('Exception: ', ''),
+        isError: true,
+      );
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
   }
 
   @override
@@ -86,7 +121,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                 ),
                 const SizedBox(width: 14),
                 TextButton(
-                  onPressed: () => context.showSnackBar(l10n.comingSoon),
+                  onPressed: _uploading ? null : _changePhoto,
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.primaryDeep,
                     padding: EdgeInsets.zero,
