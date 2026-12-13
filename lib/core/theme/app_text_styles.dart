@@ -119,6 +119,15 @@ abstract final class AppTextStyles {
     color: AppColors.grey700,
   );
 
+  /// Typed text inside every input. Dark enough to read on white fields.
+  static const TextStyle input = TextStyle(
+    fontFamily: _fontFamily,
+    color: AppColors.grey900,
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    height: 1.3,
+  );
+
   static const TextTheme textTheme = TextTheme(
     displayLarge: displayLarge,
     displayMedium: displayMedium,

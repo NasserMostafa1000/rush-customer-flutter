@@ -82,6 +82,8 @@ abstract class _ShoppingReviewLogic extends ConsumerState<ShoppingReviewStep> {
         content: TextField(
           controller: controller,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          cursorColor: AppColors.primary,
+          style: AppTextStyles.input,
           decoration: InputDecoration(hintText: context.l10n.tipLabel),
           autofocus: true,
         ),

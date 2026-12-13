@@ -342,6 +342,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'No account found for this number. Create an account first.';
 
   @override
+  String get accountNotFoundGoogle =>
+      'No account found for this Google account. Create an account first.';
+
+  @override
+  String get driverAccountUseDriverApp =>
+      'This is a driver account. Sign in from the Rush Driver app.';
+
+  @override
+  String get loginFailed =>
+      'Could not sign in. Check the number and try again.';
+
+  @override
+  String get appleSignInUnavailable => 'Apple sign-in is not available yet.';
+
+  @override
   String get mustAcceptTerms => 'Please accept the terms to continue';
 
   @override

@@ -10,6 +10,7 @@ class AppUser extends Equatable {
     required this.phone,
     this.email,
     this.userType = UserType.personal,
+    this.isDriver = false,
     this.language = 'en',
     this.loyaltyPoints = 0,
     this.aedPerPoint = 0.1,
@@ -25,6 +26,9 @@ class AppUser extends Equatable {
   final String phone;
   final String? email;
   final UserType userType;
+
+  /// True when this session belongs to a driver account.
+  final bool isDriver;
   final String language;
   final int loyaltyPoints;
 
@@ -57,6 +61,7 @@ class AppUser extends Equatable {
       phone: phone ?? this.phone,
       email: email ?? this.email,
       userType: userType,
+      isDriver: isDriver,
       language: language ?? this.language,
       loyaltyPoints: loyaltyPoints ?? this.loyaltyPoints,
       aedPerPoint: aedPerPoint,
@@ -75,6 +80,7 @@ class AppUser extends Equatable {
         phone,
         email,
         userType,
+        isDriver,
         language,
         loyaltyPoints,
         aedPerPoint,
@@ -99,3 +105,21 @@ class AuthSession extends Equatable {
 
 /// Supported sign-in providers (backend `login_provider_name`).
 enum AuthProvider { phone, google, apple }
+
+/// Result of `POST /auth/phone/check`, including the account role when known.
+class PhoneAccountLookup extends Equatable {
+  const PhoneAccountLookup({
+    required this.exists,
+    this.userType,
+  });
+
+  final bool exists;
+  final String? userType;
+
+  bool get isDriver => userType == 'driver';
+  bool get isCustomer =>
+      exists && (userType == null || userType == 'personal' || userType == 'store');
+
+  @override
+  List<Object?> get props => [exists, userType];
+}

@@ -36,6 +36,14 @@ class AuthRemoteDataSource {
     required String phone,
     String? userType,
   }) async {
+    final lookup = await lookupPhone(phone, userType: userType);
+    return lookup.exists;
+  }
+
+  Future<PhoneAccountLookup> lookupPhone(
+    String phone, {
+    String? userType,
+  }) async {
     final res = await _dio.post<Map<String, dynamic>>(
       ApiConstants.phoneCheck,
       data: {
@@ -44,7 +52,27 @@ class AuthRemoteDataSource {
       },
     );
     final data = res.data ?? <String, dynamic>{};
-    return data['exists'] == true;
+    final exists = data['exists'] == true;
+    final reported = Json.toStringOrNull(data['user_type']);
+    if (!exists || reported != null || userType != null) {
+      return PhoneAccountLookup(
+        exists: exists,
+        userType: reported ?? (exists ? userType : null),
+      );
+    }
+
+    // Live API may only return `exists`. Probe the role so login can tell
+    // a driver number apart from a missing customer account.
+    for (final role in const ['driver', 'store', 'personal']) {
+      final roleRes = await _dio.post<Map<String, dynamic>>(
+        ApiConstants.phoneCheck,
+        data: {'phone': phone, 'user_type': role},
+      );
+      if (roleRes.data?['exists'] == true) {
+        return PhoneAccountLookup(exists: true, userType: role);
+      }
+    }
+    return const PhoneAccountLookup(exists: true);
   }
 
   Future<AuthSession> register({

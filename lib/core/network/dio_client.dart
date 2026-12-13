@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/env_config.dart';
 import '../constants/api_constants.dart';
+import '../localization/locale_provider.dart';
 import 'access_token_provider.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
@@ -54,8 +55,18 @@ final authTokenProvider = Provider<String? Function()>((ref) {
 });
 
 final dioProvider = Provider<Dio>((ref) {
+  ref.watch(localeProvider);
   final client = DioClient.create(
     tokenProvider: ref.watch(authTokenProvider),
+  );
+  client.dio.interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) {
+        options.headers[ApiConstants.headerAcceptLanguage] =
+            ref.read(localeProvider).languageCode;
+        handler.next(options);
+      },
+    ),
   );
   return client.dio;
 });

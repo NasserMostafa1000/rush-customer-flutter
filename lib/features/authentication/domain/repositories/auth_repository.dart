@@ -17,6 +17,9 @@ abstract interface class AuthRepository {
     String? userType,
   });
 
+  /// Looks up whether the phone belongs to a customer, store, or driver.
+  ResultFuture<PhoneAccountLookup> lookupPhone(String phone);
+
   /// `POST /auth/register`
   ResultFuture<AuthSession> register({
     required AuthProvider provider,

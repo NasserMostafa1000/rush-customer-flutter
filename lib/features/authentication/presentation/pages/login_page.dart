@@ -13,6 +13,7 @@ import '../../../../shared/widgets/app_text_field.dart';
 import '../../../onboarding/presentation/providers/onboarding_providers.dart';
 import '../../data/google_sign_in.dart';
 import '../../domain/entities/app_user.dart';
+import '../auth_messages.dart';
 import '../providers/auth_providers.dart';
 import '../widgets/auth_widgets.dart';
 import 'otp_page.dart';
@@ -50,24 +51,25 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _error = null;
       _checkingPhone = true;
     });
-    final result = await ref.read(authRepositoryProvider).phoneExists(
-          phone: phone,
-          userType: _type.name,
-        );
+    final result = await ref.read(authRepositoryProvider).lookupPhone(phone);
     if (!mounted) return;
     setState(() => _checkingPhone = false);
     result.fold(
-      (failure) => setState(() => _error = failure.message),
-      (exists) {
-        if (!exists) {
+      (failure) => setState(() => _error = authFailureText(context.l10n, failure)),
+      (lookup) {
+        if (!lookup.exists) {
           setState(() => _error = context.l10n.accountNotFound);
+          return;
+        }
+        if (lookup.isDriver) {
+          setState(() => _error = context.l10n.driverAccountUseDriverApp);
           return;
         }
         context.push(
           RoutePaths.otp,
           extra: OtpArgs(
             phone: phone,
-            userType: _type,
+            userType: lookup.userType == 'store' ? UserType.store : _type,
             name: _storeName.text.trim(),
           ),
         );
@@ -105,9 +107,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       result.fold(
         (failure) => setState(() {
           _googleLoading = false;
-          _error = failure.message;
+          _error = authFailureText(context.l10n, failure);
         }),
         (session) {
+          if (sessionIsDriver(session)) {
+            setState(() {
+              _googleLoading = false;
+              _error = context.l10n.driverAccountUseDriverApp;
+            });
+            return;
+          }
           ref.read(authControllerProvider.notifier).signIn(session);
           context.go(RoutePaths.home);
         },
@@ -209,7 +218,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         errorBuilder: (_, __, ___) =>
                             const Icon(Icons.apple, size: 24),
                       ),
-                      onPressed: _continue,
+                      onPressed: () => setState(
+                        () => _error = l10n.appleSignInUnavailable,
+                      ),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 14),

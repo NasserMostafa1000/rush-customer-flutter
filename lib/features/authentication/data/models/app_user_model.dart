@@ -12,6 +12,7 @@ abstract final class AppUserModel {
       email: Json.toStringOrNull(json['email']),
       userType:
           json['user_type'] == 'store' ? UserType.store : UserType.personal,
+      isDriver: json['user_type'] == 'driver',
       language: (json['preferred_language'] ?? 'en').toString(),
       loyaltyPoints: Json.toInt(json['loyalty_points']),
       aedPerPoint: Json.toDouble(loyalty['aed_per_point'], 0.1),
@@ -28,7 +29,7 @@ abstract final class AppUserModel {
         'name': user.name,
         'phone': user.phone,
         'email': user.email,
-        'user_type': user.userType.name,
+        'user_type': user.isDriver ? 'driver' : user.userType.name,
         'preferred_language': user.language,
         'loyalty_points': user.loyaltyPoints,
         'loyalty': {'aed_per_point': user.aedPerPoint},

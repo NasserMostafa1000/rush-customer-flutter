@@ -172,12 +172,35 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
             );
       if (!mounted) return;
 
-      sessionResult.fold(
+      var outcome = sessionResult;
+      final alreadyExists = outcome.fold(
+        (failure) =>
+            failure.code == 'account_exists' ||
+            failure.message.toLowerCase().contains('already exists'),
+        (_) => false,
+      );
+      if (args.isRegister && alreadyExists) {
+        outcome = await repo.login(
+          provider: AuthProvider.phone,
+          phone: args.phone,
+          socialToken: idToken,
+        );
+        if (!mounted) return;
+      }
+
+      outcome.fold(
         (failure) => setState(() {
           _loading = false;
-          _error = failure.message;
+          _error = authFailureText(context.l10n, failure);
         }),
         (session) {
+          if (sessionIsDriver(session)) {
+            setState(() {
+              _loading = false;
+              _error = context.l10n.driverAccountUseDriverApp;
+            });
+            return;
+          }
           ref.read(authControllerProvider.notifier).signIn(session);
           context.go(RoutePaths.home);
         },

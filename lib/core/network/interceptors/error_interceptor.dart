@@ -30,7 +30,10 @@ class ErrorInterceptor extends Interceptor {
           requestOptions: response.requestOptions,
           response: response,
           type: DioExceptionType.badResponse,
-          error: const UnauthorizedException(),
+          error: UnauthorizedException(
+            message: _extractMessage(response.data) ?? 'Unauthorized',
+            code: _extractCode(response.data),
+          ),
         ),
       );
       return;
@@ -47,6 +50,7 @@ class ErrorInterceptor extends Interceptor {
           error: ServerException(
             message: message,
             statusCode: statusCode,
+            code: _extractCode(response.data),
           ),
         ),
       );
@@ -73,6 +77,7 @@ class ErrorInterceptor extends Interceptor {
               err.message ??
               'Server error',
           statusCode: err.response?.statusCode,
+          code: _extractCode(err.response?.data),
         ),
       DioExceptionType.cancel =>
         const ServerException(message: 'Request cancelled'),
@@ -86,6 +91,14 @@ class ErrorInterceptor extends Interceptor {
       if (message is String) return message;
     }
     if (data is String && data.isNotEmpty) return data;
+    return null;
+  }
+
+  String? _extractCode(dynamic data) {
+    if (data is Map<String, dynamic>) {
+      final code = data['code'] ?? data['error_code'];
+      if (code is String && code.isNotEmpty) return code;
+    }
     return null;
   }
 }

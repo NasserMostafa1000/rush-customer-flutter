@@ -134,6 +134,8 @@ class StoreMultiConfirmRouteStep extends ConsumerWidget {
                         content: TextField(
                           controller: controller,
                           keyboardType: TextInputType.number,
+                          cursorColor: AppColors.primary,
+                          style: AppTextStyles.input,
                           decoration: const InputDecoration(prefixText: 'AED '),
                         ),
                         actions: [

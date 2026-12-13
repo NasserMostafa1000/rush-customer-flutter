@@ -36,9 +36,10 @@ class CacheException implements Exception {
 }
 
 class UnauthorizedException implements Exception {
-  const UnauthorizedException({this.message = 'Unauthorized'});
+  const UnauthorizedException({this.message = 'Unauthorized', this.code});
 
   final String message;
+  final String? code;
 
   @override
   String toString() => 'UnauthorizedException($message)';

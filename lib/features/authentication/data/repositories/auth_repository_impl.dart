@@ -40,6 +40,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  ResultFuture<PhoneAccountLookup> lookupPhone(String phone) {
+    return ResultMapper.guard(() => _remote.lookupPhone(phone));
+  }
+
+  @override
   ResultFuture<AuthSession> register({
     required AuthProvider provider,
     required String name,

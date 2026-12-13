@@ -12,6 +12,7 @@ import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/entities/app_user.dart';
+import '../auth_messages.dart';
 import '../providers/auth_providers.dart';
 import '../widgets/auth_widgets.dart';
 

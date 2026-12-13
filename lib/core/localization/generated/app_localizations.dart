@@ -740,6 +740,30 @@ abstract class AppLocalizations {
   /// **'No account found for this number. Create an account first.'**
   String get accountNotFound;
 
+  /// No description provided for @accountNotFoundGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'No account found for this Google account. Create an account first.'**
+  String get accountNotFoundGoogle;
+
+  /// No description provided for @driverAccountUseDriverApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a driver account. Sign in from the Rush Driver app.'**
+  String get driverAccountUseDriverApp;
+
+  /// No description provided for @loginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in. Check the number and try again.'**
+  String get loginFailed;
+
+  /// No description provided for @appleSignInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple sign-in is not available yet.'**
+  String get appleSignInUnavailable;
+
   /// No description provided for @mustAcceptTerms.
   ///
   /// In en, this message translates to:
@@ -1136,22 +1160,58 @@ abstract class AppLocalizations {
   /// **'Track order'**
   String get trackOrder;
 
+  /// No description provided for @changeDropoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Change delivery location'**
   String get changeDropoff;
 
+  /// No description provided for @changeDropoffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.'**
   String get changeDropoffHint;
 
+  /// No description provided for @changeDropoffConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new drop-off'**
   String get changeDropoffConfirmTitle;
 
+  /// No description provided for @confirmChangeDropoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Update drop-off'**
   String get confirmChangeDropoff;
 
+  /// No description provided for @locationChangeFeeEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated location fee: {fee}'**
   String locationChangeFeeEstimate(String fee);
 
+  /// No description provided for @locationChangeExtraKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra distance: {km} km'**
   String locationChangeExtraKm(String km);
 
+  /// No description provided for @newOrderTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'New total'**
   String get newOrderTotal;
 
+  /// No description provided for @dropoffUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop-off location updated'**
   String get dropoffUpdated;
 
+  /// No description provided for @dropoffUpdatedWithFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop-off updated · fee {fee} · new total {total}'**
   String dropoffUpdatedWithFee(String fee, String total);
 
   /// No description provided for @offersRewards.

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/widgets/photo_upload_box.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
@@ -164,6 +165,8 @@ class _CreateTicketPageState extends _CreateTicketLogic {
               const SizedBox(height: 6),
               TextFormField(
                 controller: _orderId,
+                cursorColor: AppColors.primary,
+                style: AppTextStyles.input,
                 decoration: _fieldDecoration(
                   hint: l10n.orderNumberHintShort,
                   prefix: '# ',
@@ -182,6 +185,8 @@ class _CreateTicketPageState extends _CreateTicketLogic {
             const SizedBox(height: 6),
             TextFormField(
               controller: _description,
+              cursorColor: AppColors.primary,
+              style: AppTextStyles.input,
               maxLines: 6,
               maxLength: _maxDescription,
               onChanged: (_) => setState(() {}),

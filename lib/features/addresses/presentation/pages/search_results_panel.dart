@@ -186,6 +186,8 @@ extension _LocationPickerFields on _LocationPickerPageState {
         maxLines: 3,
         minLines: 2,
         textInputAction: TextInputAction.next,
+        cursorColor: AppColors.primary,
+        style: AppTextStyles.input,
         decoration: InputDecoration(
           hintText: l10n.enterAddressManually,
           filled: true,
@@ -222,6 +224,8 @@ extension _LocationPickerFields on _LocationPickerPageState {
             child: TextField(
               controller: _building,
               textInputAction: TextInputAction.next,
+              cursorColor: AppColors.primary,
+              style: AppTextStyles.input,
               decoration: InputDecoration(
                 labelText: l10n.buildingName,
                 filled: true,
@@ -237,6 +241,8 @@ extension _LocationPickerFields on _LocationPickerPageState {
             child: TextField(
               controller: _apartment,
               textInputAction: TextInputAction.done,
+              cursorColor: AppColors.primary,
+              style: AppTextStyles.input,
               decoration: InputDecoration(
                 labelText: l10n.apartmentNumber,
                 filled: true,

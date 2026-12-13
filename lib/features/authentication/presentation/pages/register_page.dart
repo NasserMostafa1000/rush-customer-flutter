@@ -14,6 +14,8 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../onboarding/presentation/providers/onboarding_providers.dart';
 import '../../domain/entities/app_user.dart';
+import '../auth_messages.dart';
+import '../providers/auth_providers.dart';
 import '../widgets/auth_widgets.dart';
 import 'otp_page.dart';
 
@@ -38,6 +40,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   );
   UserType _type = UserType.personal;
   File? _licensePhoto;
+  bool _checkingPhone = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -61,21 +65,43 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     }
   }
 
-  void _submit() {
+  Future<void> _submit() async {
+    if (_checkingPhone) return;
     if (!_formKey.currentState!.validate()) return;
     final isStore = _type == UserType.store;
     if (isStore && _licensePhoto == null) {
       context.showSnackBar(context.l10n.licencePhotoRequired, isError: true);
       return;
     }
+    final phone = Formatters.uaePhone(_phone.text);
+    setState(() {
+      _error = null;
+      _checkingPhone = true;
+    });
+    final result = await ref.read(authRepositoryProvider).lookupPhone(phone);
+    if (!mounted) return;
+    setState(() => _checkingPhone = false);
+    final lookup = result.fold(
+      (failure) {
+        setState(() => _error = authFailureText(context.l10n, failure));
+        return null;
+      },
+      (value) => value,
+    );
+    if (lookup == null) return;
+    if (lookup.isDriver) {
+      setState(() => _error = context.l10n.driverAccountUseDriverApp);
+      return;
+    }
+
     final displayName = isStore ? _storeName.text.trim() : _name.text.trim();
     context.push(
       RoutePaths.otp,
       extra: OtpArgs(
-        phone: Formatters.uaePhone(_phone.text),
-        isRegister: true,
+        phone: phone,
+        isRegister: !lookup.exists,
         name: displayName,
-        userType: _type,
+        userType: lookup.userType == 'store' ? UserType.store : _type,
         inviteCode: _inviteCode.text.trim().toUpperCase(),
         licenseNumber: isStore ? _licence.text.trim() : null,
         licensePhotoPath: isStore ? _licensePhoto?.path : null,
@@ -160,8 +186,19 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       textInputAction: TextInputAction.done,
                     ),
                     const SizedBox(height: 28),
+                    if (_error != null) ...[
+                      Text(
+                        _error!,
+                        style: const TextStyle(
+                          color: AppColors.error,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     AuthPillButton(
                       label: l10n.createAccount,
+                      loading: _checkingPhone,
                       onPressed: _submit,
                     ),
                     const SizedBox(height: 12),

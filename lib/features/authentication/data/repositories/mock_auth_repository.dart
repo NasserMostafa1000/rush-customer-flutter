@@ -43,10 +43,25 @@ class MockAuthRepository implements AuthRepository {
     required String phone,
     String? userType,
   }) async {
+    final lookup = await lookupPhone(phone);
+    return lookup.map((value) {
+      if (!value.exists) return false;
+      if (userType == null) return true;
+      return value.userType == userType;
+    });
+  }
+
+  @override
+  ResultFuture<PhoneAccountLookup> lookupPhone(String phone) async {
     await Future<void>.delayed(const Duration(milliseconds: 250));
     // Demo customer only — any other number must create an account.
     final exists = _digits(phone) == _digits(_demoUser.phone);
-    return Right(exists);
+    return Right(
+      PhoneAccountLookup(
+        exists: exists,
+        userType: exists ? UserType.personal.name : null,
+      ),
+    );
   }
 
   @override

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/extensions/context_extensions.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_text_styles.dart';
 
 /// Labelled text field (label above the input, like the Figma forms).
 class AppTextField extends StatelessWidget {
@@ -75,6 +76,8 @@ class AppTextField extends StatelessWidget {
       autofocus: autofocus,
       textAlign: textAlign ?? TextAlign.start,
       inputFormatters: inputFormatters,
+      cursorColor: AppColors.primary,
+      style: AppTextStyles.input,
       decoration: InputDecoration(
         hintText: hint,
         prefix: prefix,

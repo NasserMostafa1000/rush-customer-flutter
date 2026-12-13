@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/models/place.dart';
 import '../../../../shared/widgets/interactive_location_map.dart';
 import '../../../../shared/widgets/primary_button.dart';
@@ -101,6 +102,8 @@ class _LocationPickerPageState extends _LocationPickerLogic {
                             child: TextField(
                               controller: _search,
                               focusNode: _searchFocus,
+                              cursorColor: AppColors.primary,
+                              style: AppTextStyles.input,
                               decoration: InputDecoration(
                                 hintText: l10n.searchOrPickOnMap,
                                 prefixIcon: const Icon(Icons.search_rounded),

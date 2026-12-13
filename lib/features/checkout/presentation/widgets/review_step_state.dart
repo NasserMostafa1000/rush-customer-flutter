@@ -98,6 +98,8 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
               child: TextField(
                 controller: _promo,
                 textCapitalization: TextCapitalization.characters,
+                cursorColor: AppColors.primary,
+                style: AppTextStyles.input,
                 decoration: InputDecoration(
                   hintText: l10n.enterPromo,
                   prefixIcon: const Icon(Icons.confirmation_number_outlined),
@@ -171,6 +173,8 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
                       controller: controller,
                       keyboardType:
                           const TextInputType.numberWithOptions(decimal: true),
+                      cursorColor: AppColors.primary,
+                      style: AppTextStyles.input,
                       decoration: InputDecoration(hintText: l10n.tipLabel),
                       autofocus: true,
                     ),

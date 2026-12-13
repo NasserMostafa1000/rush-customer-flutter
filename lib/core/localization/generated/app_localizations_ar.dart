@@ -340,6 +340,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountNotFound => 'لا يوجد حساب بهذا الرقم. أنشئ حساباً أولاً.';
 
   @override
+  String get accountNotFoundGoogle =>
+      'لا يوجد حساب مرتبط بجوجل. أنشئ حساباً أولاً.';
+
+  @override
+  String get driverAccountUseDriverApp =>
+      'هذا حساب سائق. سجّل الدخول من تطبيق Rush Driver.';
+
+  @override
+  String get loginFailed => 'تعذر تسجيل الدخول. تأكد من الرقم وحاول مرة أخرى.';
+
+  @override
+  String get appleSignInUnavailable => 'تسجيل الدخول عبر Apple غير متاح بعد.';
+
+  @override
   String get mustAcceptTerms => 'يرجى الموافقة على الشروط للمتابعة';
 
   @override

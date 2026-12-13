@@ -52,6 +52,7 @@ abstract final class AppTheme {
       onError: AppColors.white,
       surface: surface,
       onSurface: onSurface,
+      onSurfaceVariant: isDark ? AppColors.grey300 : AppColors.grey700,
       outline: border,
       outlineVariant: border,
       surfaceContainerHighest: fill,
@@ -62,7 +63,9 @@ abstract final class AppTheme {
             bodyColor: AppColors.darkOnSurface,
             displayColor: AppColors.darkOnBackground,
           )
-        : AppTextStyles.textTheme;
+        : AppTextStyles.textTheme.copyWith(
+            bodyLarge: AppTextStyles.input,
+          );
 
     final roundedShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
@@ -135,8 +138,11 @@ abstract final class AppTheme {
         filled: true,
         fillColor: isDark ? AppColors.grey800 : AppColors.white,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        hintStyle: baseText.bodyMedium?.copyWith(color: AppColors.grey400),
-        labelStyle: baseText.bodyMedium?.copyWith(color: AppColors.grey500),
+        hintStyle: baseText.bodyMedium?.copyWith(
+          color: isDark ? AppColors.grey400 : AppColors.grey500,
+          fontWeight: FontWeight.w500,
+        ),
+        labelStyle: baseText.bodyMedium?.copyWith(color: AppColors.grey700),
         border: inputBorder(border),
         enabledBorder: inputBorder(border),
         focusedBorder: inputBorder(AppColors.primary, 1.5),

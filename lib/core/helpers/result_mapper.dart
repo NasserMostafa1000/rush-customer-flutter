@@ -23,7 +23,7 @@ abstract final class ResultMapper {
       return NetworkFailure(message: error.message);
     }
     if (error is UnauthorizedException) {
-      return AuthFailure(message: error.message);
+      return AuthFailure(message: error.message, code: error.code);
     }
     if (error is CacheException) {
       return CacheFailure(message: error.message);
