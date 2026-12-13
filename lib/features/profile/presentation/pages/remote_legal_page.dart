@@ -49,7 +49,7 @@ class _RemoteLegalPage extends ConsumerWidget {
             Center(
               child: FilledButton(
                 onPressed: () => ref.invalidate(legalDocumentProvider(query)),
-                child: const Text('Retry'),
+                child: Text(tr('Retry')),
               ),
             ),
           ],

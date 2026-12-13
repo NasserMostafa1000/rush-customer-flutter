@@ -76,14 +76,14 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                       ),
                     ),
                     if (pickup != null)
-                      const Align(
-                        alignment: Alignment(-0.35, -0.15),
-                        child: _MapPinLabel(label: 'Pickup'),
+                      Align(
+                        alignment: const Alignment(-0.35, -0.15),
+                        child: _MapPinLabel(label: tr('Pickup')),
                       ),
                     if (dropoff != null)
-                      const Align(
-                        alignment: Alignment(0.35, 0.2),
-                        child: _MapPinLabel(label: 'Dropoff'),
+                      Align(
+                        alignment: const Alignment(0.35, 0.2),
+                        child: _MapPinLabel(label: tr('Dropoff')),
                       ),
                     Positioned(
                       top: top + 8,

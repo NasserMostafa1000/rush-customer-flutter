@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/localization/tr.dart';
 import '../../features/addresses/domain/entities/saved_address.dart';
 import '../../features/addresses/presentation/pages/add_edit_address_page.dart';
 import '../../features/addresses/presentation/pages/addresses_page.dart';
@@ -156,7 +157,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final args = state.extra;
           final pickerArgs = args is LocationPickerArgs
               ? args
-              : const LocationPickerArgs(title: 'Location');
+              : LocationPickerArgs(title: tr('Location'));
           return LocationPickerPage(args: pickerArgs);
         },
       ),
@@ -199,9 +200,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.addressEdit,
         name: RouteNames.addressEdit,
         builder: (context, state) {
-          final existing = state.extra is SavedAddress
-              ? state.extra! as SavedAddress
-              : null;
+          final existing =
+              state.extra is SavedAddress ? state.extra! as SavedAddress : null;
           return AddEditAddressPage(existing: existing);
         },
       ),
@@ -279,13 +279,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             children: [
               const Icon(Icons.link_off_rounded, size: 48),
               const SizedBox(height: 12),
-              Text('Page not found', style: Theme.of(context).textTheme.titleLarge),
+              Text(tr('Page not found'),
+                  style: Theme.of(context).textTheme.titleLarge,),
               const SizedBox(height: 8),
               Text(state.uri.toString(), textAlign: TextAlign.center),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => context.go(RoutePaths.home),
-                child: const Text('Go home'),
+                child: Text(tr('Go home')),
               ),
             ],
           ),

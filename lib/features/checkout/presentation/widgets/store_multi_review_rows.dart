@@ -154,13 +154,13 @@ class _StoreMultiReviewStepState extends ConsumerState<StoreMultiReviewStep> {
           TextSpan(
             children: [
               TextSpan(
-                text: 'Order ',
+                text: tr('Order '),
                 style: context.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
               TextSpan(
-                text: 'Confirmed',
+                text: tr('Confirmed'),
                 style: context.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                   color: AppColors.primary,

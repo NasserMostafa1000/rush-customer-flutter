@@ -136,7 +136,7 @@ class StoreMultiConfirmRouteStep extends ConsumerWidget {
                           keyboardType: TextInputType.number,
                           cursorColor: AppColors.primary,
                           style: AppTextStyles.input,
-                          decoration: const InputDecoration(prefixText: 'AED '),
+                          decoration: InputDecoration(prefixText: tr('AED ')),
                         ),
                         actions: [
                           TextButton(

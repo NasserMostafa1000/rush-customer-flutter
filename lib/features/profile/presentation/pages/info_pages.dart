@@ -7,6 +7,7 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/locale_provider.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';

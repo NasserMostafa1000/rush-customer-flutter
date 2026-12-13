@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/config/app_config.dart';
 import 'core/localization/generated/app_localizations.dart';
 import 'core/localization/locale_provider.dart';
+import 'core/localization/tr.dart';
 import 'core/network/session_expiry.dart';
 import 'core/routing/app_router.dart';
 import 'core/routing/route_paths.dart';
@@ -67,6 +68,7 @@ class _RushAppState extends ConsumerState<RushApp> {
 
     final router = ref.watch(appRouterProvider);
     final locale = ref.watch(localeProvider);
+    trLanguage = locale.languageCode;
 
     return MaterialApp.router(
       title: AppConfig.displayName,

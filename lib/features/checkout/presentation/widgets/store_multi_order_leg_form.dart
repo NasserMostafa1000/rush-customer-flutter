@@ -182,7 +182,7 @@ class _StoreMultiOrderLegStepState
                   AppTextField(
                     controller: _details,
                     maxLines: 3,
-                    hint: 'Type...',
+                    hint: tr('Type...'),
                     onChanged: (v) => notifier.setStop(
                       widget.orderIndex,
                       _stop.copyWith(details: v),

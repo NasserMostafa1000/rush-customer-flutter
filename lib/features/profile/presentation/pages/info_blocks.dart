@@ -133,10 +133,10 @@ class PrivacyPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return const _RemoteLegalPage(
+    return _RemoteLegalPage(
       audience: 'customer',
       doc: 'privacy',
-      fallbackTitle: 'Privacy Policy',
+      fallbackTitle: tr('Privacy Policy'),
       icon: Icons.shield_outlined,
     );
   }
@@ -148,10 +148,10 @@ class TermsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return const _RemoteLegalPage(
+    return _RemoteLegalPage(
       audience: 'customer',
       doc: 'terms',
-      fallbackTitle: 'Terms of Service & Disclaimer',
+      fallbackTitle: tr('Terms of Service & Disclaimer'),
       icon: Icons.assignment_turned_in_outlined,
     );
   }

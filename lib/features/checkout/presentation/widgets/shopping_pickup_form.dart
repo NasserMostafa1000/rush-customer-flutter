@@ -72,9 +72,9 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                       ),
                     ),
                     if (pickup != null)
-                      const Align(
-                        alignment: Alignment(0, -0.1),
-                        child: _MapPinLabel(label: 'Pickup'),
+                      Align(
+                        alignment: const Alignment(0, -0.1),
+                        child: _MapPinLabel(label: tr('Pickup')),
                       ),
                     Positioned(
                       top: top + 8,
