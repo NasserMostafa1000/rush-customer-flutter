@@ -126,7 +126,7 @@
   "accountIsPersonal": "This number is registered as a customer account. Choose Customer to sign in.",
   "driverAccountUseDriverApp": "This is a driver account. Sign in from the Rush Driver app.",
   "loginFailed": "Could not sign in. Check the number and try again.",
-  "appleSignInUnavailable": "Apple sign-in is not available yet.",
+  "appleSignInUnavailable": "Apple sign-in is available on iPhone only.",
   "mustAcceptTerms": "Please accept the terms to continue",
   "signInRequired": "Sign in to place your order",
   "homeFastSafe": "Fast, Safe.",

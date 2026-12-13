@@ -112,7 +112,7 @@
   "accountIsPersonal": "هذا الرقم مسجّل كحساب عميل. اختر «عميل» لتسجيل الدخول.",
   "driverAccountUseDriverApp": "هذا حساب سائق. سجّل الدخول من تطبيق Rush Driver.",
   "loginFailed": "تعذر تسجيل الدخول. تأكد من الرقم وحاول مرة أخرى.",
-  "appleSignInUnavailable": "تسجيل الدخول عبر Apple غير متاح بعد.",
+  "appleSignInUnavailable": "تسجيل الدخول عبر Apple متاح على الآيفون فقط.",
   "mustAcceptTerms": "يرجى الموافقة على الشروط للمتابعة",
   "signInRequired": "سجّل الدخول لإتمام طلبك",
   "homeFastSafe": "سريع وآمن.",

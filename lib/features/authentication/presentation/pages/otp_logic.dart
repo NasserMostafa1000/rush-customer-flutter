@@ -156,7 +156,7 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
       final googleToken = args.googleToken;
       final sessionResult = googleToken != null
           ? await repo.login(
-              provider: AuthProvider.google,
+              provider: args.socialProvider,
               phone: args.phone,
               socialToken: googleToken,
               otpToken: idToken,

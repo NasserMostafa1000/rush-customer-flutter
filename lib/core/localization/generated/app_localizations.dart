@@ -773,7 +773,7 @@ abstract class AppLocalizations {
   /// No description provided for @appleSignInUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Apple sign-in is not available yet.'**
+  /// **'Apple sign-in is available on iPhone only.'**
   String get appleSignInUnavailable;
 
   /// No description provided for @mustAcceptTerms.

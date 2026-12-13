@@ -359,7 +359,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginFailed => 'تعذر تسجيل الدخول. تأكد من الرقم وحاول مرة أخرى.';
 
   @override
-  String get appleSignInUnavailable => 'تسجيل الدخول عبر Apple غير متاح بعد.';
+  String get appleSignInUnavailable =>
+      'تسجيل الدخول عبر Apple متاح على الآيفون فقط.';
 
   @override
   String get mustAcceptTerms => 'يرجى الموافقة على الشروط للمتابعة';

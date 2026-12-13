@@ -29,6 +29,7 @@ class OtpArgs {
     this.licenseNumber,
     this.licensePhotoPath,
     this.googleToken,
+    this.socialProvider = AuthProvider.google,
   });
 
   final String phone;
@@ -43,6 +44,9 @@ class OtpArgs {
 
   /// Google ID token. When set, the verified phone finishes a Google login.
   final String? googleToken;
+
+  /// Which provider issued [googleToken] (Google or Apple).
+  final AuthProvider socialProvider;
 }
 
 /// Verify your number via Firebase Phone Auth, then create/login the Rush session.

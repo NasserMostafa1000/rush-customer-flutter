@@ -362,7 +362,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not sign in. Check the number and try again.';
 
   @override
-  String get appleSignInUnavailable => 'Apple sign-in is not available yet.';
+  String get appleSignInUnavailable =>
+      'Apple sign-in is available on iPhone only.';
 
   @override
   String get mustAcceptTerms => 'Please accept the terms to continue';

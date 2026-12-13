@@ -11,6 +11,7 @@ import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../onboarding/presentation/providers/onboarding_providers.dart';
+import '../../data/apple_sign_in.dart';
 import '../../data/google_sign_in.dart';
 import '../../domain/entities/app_user.dart';
 import '../auth_messages.dart';
@@ -60,7 +61,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     if (!mounted) return;
     setState(() => _checkingPhone = false);
     result.fold(
-      (failure) => setState(() => _error = authFailureText(context.l10n, failure)),
+      (failure) =>
+          setState(() => _error = authFailureText(context.l10n, failure)),
       (lookup) {
         if (!lookup.exists) {
           setState(() => _error = context.l10n.accountNotFound);
@@ -86,7 +88,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     );
   }
 
-  Future<void> _continueWithGoogle() async {
+  Future<void> _continueWithGoogle() =>
+      _continueWithSocial(AuthProvider.google);
+
+  /// Google and Apple share one flow: same account checks, then the SMS code.
+  Future<void> _continueWithSocial(AuthProvider provider) async {
+    if (provider == AuthProvider.apple && !appleSignInSupported) {
+      setState(() => _error = context.l10n.appleSignInUnavailable);
+      return;
+    }
     if (_googleLoading) return;
     if (!_formKey.currentState!.validate()) return;
     final phone = Formatters.uaePhone(_phone.text);
@@ -95,7 +105,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _googleLoading = true;
     });
     try {
-      final google = await signInWithGoogle();
+      final google = provider == AuthProvider.apple
+          ? await signInWithApple()
+          : await signInWithGoogle();
       if (!mounted) return;
       if (google == null) {
         setState(() => _googleLoading = false);
@@ -133,6 +145,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       .getString(StorageKeys.pendingInviteCode) ??
                   '',
               googleToken: google.idToken,
+              socialProvider: provider,
             ),
           );
         },
@@ -234,9 +247,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         errorBuilder: (_, __, ___) =>
                             const Icon(Icons.apple, size: 24),
                       ),
-                      onPressed: () => setState(
-                        () => _error = l10n.appleSignInUnavailable,
-                      ),
+                      onPressed: _googleLoading
+                          ? null
+                          : () => _continueWithSocial(AuthProvider.apple),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 14),
