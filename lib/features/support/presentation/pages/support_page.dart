@@ -19,7 +19,7 @@ class SupportPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final authed = ref.watch(authControllerProvider).isAuthenticated;
-    final tickets = ref.watch(ticketsProvider(null)).value ?? const [];
+    final tickets = ref.watch(ticketsProvider(null)).valueOrNull ?? const [];
     final unread = ref.watch(unreadNotificationsCountProvider);
     final top = MediaQuery.paddingOf(context).top;
 

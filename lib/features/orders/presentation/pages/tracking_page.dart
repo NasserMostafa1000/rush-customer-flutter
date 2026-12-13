@@ -39,7 +39,7 @@ class TrackingPage extends ConsumerWidget {
         value: order,
         onRetry: () => ref.invalidate(orderProvider(orderId)),
         data: (o) {
-          final info = tracking.value;
+          final info = tracking.valueOrNull;
           final status = info?.status ?? o.status;
           final driver = info?.driver ?? o.driver;
           final stop = o.firstStop;

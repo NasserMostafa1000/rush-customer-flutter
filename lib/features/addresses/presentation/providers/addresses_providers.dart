@@ -27,7 +27,7 @@ class AddressesNotifier extends AsyncNotifier<List<SavedAddress>> {
     final saved = isNew
         ? (await _repo.add(address)).getOrThrow()
         : (await _repo.update(address)).getOrThrow();
-    final current = state.value ?? [];
+    final current = state.valueOrNull ?? [];
     state = AsyncData(
       isNew
           ? [...current, saved]
@@ -38,7 +38,7 @@ class AddressesNotifier extends AsyncNotifier<List<SavedAddress>> {
   Future<void> remove(int id) async {
     (await _repo.delete(id)).getOrThrow();
     state = AsyncData([
-      for (final a in state.value ?? <SavedAddress>[])
+      for (final a in state.valueOrNull ?? <SavedAddress>[])
         if (a.id != id) a,
     ]);
   }

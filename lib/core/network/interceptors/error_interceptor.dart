@@ -4,8 +4,16 @@ import '../../errors/exceptions.dart';
 
 /// Maps Dio errors into typed data-layer exceptions.
 class ErrorInterceptor extends Interceptor {
+  ErrorInterceptor({this.onUnauthorized});
+
+  /// Called when the API rejects the current session.
+  final void Function()? onUnauthorized;
+
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
+    if (err.response?.statusCode == 401) {
+      onUnauthorized?.call();
+    }
     final exception = _mapException(err);
     handler.reject(
       DioException(
@@ -25,6 +33,7 @@ class ErrorInterceptor extends Interceptor {
     final statusCode = response.statusCode ?? 0;
 
     if (statusCode == 401) {
+      onUnauthorized?.call();
       handler.reject(
         DioException(
           requestOptions: response.requestOptions,

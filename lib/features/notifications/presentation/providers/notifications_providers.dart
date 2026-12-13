@@ -23,7 +23,7 @@ class NotificationsNotifier extends AsyncNotifier<List<AppNotification>> {
   }
 
   Future<void> markRead(String id) async {
-    final current = state.value ?? [];
+    final current = state.valueOrNull ?? [];
     state = AsyncData([
       for (final n in current) n.id == id ? n.copyWith(isRead: true) : n,
     ]);
@@ -31,7 +31,7 @@ class NotificationsNotifier extends AsyncNotifier<List<AppNotification>> {
   }
 
   Future<void> markAllRead() async {
-    final current = state.value ?? [];
+    final current = state.valueOrNull ?? [];
     state = AsyncData([for (final n in current) n.copyWith(isRead: true)]);
     await _repo.markAllRead();
   }
@@ -43,6 +43,6 @@ final notificationsProvider =
 );
 
 final unreadNotificationsCountProvider = Provider<int>((ref) {
-  final items = ref.watch(notificationsProvider).value ?? const [];
+  final items = ref.watch(notificationsProvider).valueOrNull ?? const [];
   return items.where((n) => !n.isRead).length;
 });

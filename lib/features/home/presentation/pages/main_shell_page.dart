@@ -15,7 +15,7 @@ class MainShellPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final activeCount = ref.watch(activeOrdersProvider).value?.length ?? 0;
+    final activeCount = ref.watch(activeOrdersProvider).valueOrNull?.length ?? 0;
     final index = navigationShell.currentIndex;
     final bottom = MediaQuery.paddingOf(context).bottom;
 

@@ -8,6 +8,7 @@ import 'access_token_provider.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
 import 'interceptors/logging_interceptor.dart';
+import 'session_expiry.dart';
 
 /// Central Dio HTTP client factory.
 ///
@@ -21,6 +22,7 @@ class DioClient {
 
   factory DioClient.create({
     String? Function()? tokenProvider,
+    void Function()? onUnauthorized,
   }) {
     final dio = Dio(
       BaseOptions(
@@ -39,7 +41,7 @@ class DioClient {
 
     dio.interceptors.addAll([
       AuthInterceptor(tokenProvider: tokenProvider),
-      ErrorInterceptor(),
+      ErrorInterceptor(onUnauthorized: onUnauthorized),
       if (EnvConfig.enableLogging) LoggingInterceptor(),
     ]);
 
@@ -58,6 +60,7 @@ final dioProvider = Provider<Dio>((ref) {
   ref.watch(localeProvider);
   final client = DioClient.create(
     tokenProvider: ref.watch(authTokenProvider),
+    onUnauthorized: () => ref.read(sessionExpiryProvider).notify(),
   );
   client.dio.interceptors.add(
     InterceptorsWrapper(

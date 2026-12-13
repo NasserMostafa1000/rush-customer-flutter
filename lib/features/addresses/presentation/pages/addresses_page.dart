@@ -116,7 +116,7 @@ class AddressesPage extends ConsumerWidget {
           );
         },
       ),
-      floatingActionButton: addresses.value?.isEmpty ?? true
+      floatingActionButton: addresses.valueOrNull?.isEmpty ?? true
           ? null
           : FloatingActionButton.extended(
               onPressed: () => context.push(RoutePaths.addressEdit),

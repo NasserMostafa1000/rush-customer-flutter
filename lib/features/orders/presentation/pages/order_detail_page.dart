@@ -52,7 +52,7 @@ class OrderDetailPage extends ConsumerWidget {
     final l10n = context.l10n;
     final order = ref.watch(orderProvider(orderId));
     // Live while active: the poll reloads this order when the trip moves.
-    if (order.value?.status.isActive ?? false) {
+    if (order.valueOrNull?.status.isActive ?? false) {
       ref.watch(trackingProvider(orderId));
     }
 

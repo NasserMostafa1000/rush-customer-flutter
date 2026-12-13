@@ -85,16 +85,24 @@ class AuthController extends Notifier<AuthState> {
     state = AuthState(status: AuthStatus.authenticated, user: user);
   }
 
+  bool _signingOut = false;
+
   Future<void> signOut() async {
-    if (state.isAuthenticated) {
-      await ref.read(pushNotificationServiceProvider).unregisterCurrentToken();
-      // Best effort — never block logout on network failures.
-      await ref.read(authRepositoryProvider).logout();
+    if (_signingOut) return;
+    _signingOut = true;
+    try {
+      if (state.isAuthenticated) {
+        await ref.read(pushNotificationServiceProvider).unregisterCurrentToken();
+        // Best effort — never block logout on network failures.
+        await ref.read(authRepositoryProvider).logout();
+      }
+      ref.read(accessTokenProvider.notifier).set(null);
+      ref.read(sharedPreferencesProvider).remove(StorageKeys.userJson);
+      ref.read(sharedPreferencesProvider).remove(StorageKeys.guestMode);
+      state = const AuthState(status: AuthStatus.unauthenticated);
+    } finally {
+      _signingOut = false;
     }
-    ref.read(accessTokenProvider.notifier).set(null);
-    ref.read(sharedPreferencesProvider).remove(StorageKeys.userJson);
-    ref.read(sharedPreferencesProvider).remove(StorageKeys.guestMode);
-    state = const AuthState(status: AuthStatus.unauthenticated);
   }
 }
 

@@ -88,7 +88,7 @@ class ProfilePage extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
             _SavedAddressesBlock(
-              addresses: ref.watch(addressesProvider).value ?? const [],
+              addresses: ref.watch(addressesProvider).valueOrNull ?? const [],
             ),
             const SizedBox(height: 18),
             _SectionCard(

@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/config/app_config.dart';
 import 'core/localization/generated/app_localizations.dart';
 import 'core/localization/locale_provider.dart';
+import 'core/network/session_expiry.dart';
 import 'core/routing/app_router.dart';
+import 'core/routing/route_paths.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
@@ -24,6 +26,7 @@ class _RushAppState extends ConsumerState<RushApp> {
   @override
   void initState() {
     super.initState();
+    ref.read(sessionExpiryProvider).onExpired = _onSessionExpired;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final push = ref.read(pushNotificationServiceProvider);
       await push.start();
@@ -31,6 +34,28 @@ class _RushAppState extends ConsumerState<RushApp> {
         await push.registerCurrentToken();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    ref.read(sessionExpiryProvider).onExpired = null;
+    super.dispose();
+  }
+
+  Future<void> _onSessionExpired() async {
+    if (!mounted) return;
+    if (!ref.read(authControllerProvider).isAuthenticated) return;
+    await ref.read(authControllerProvider.notifier).signOut();
+    if (!mounted) return;
+    final router = ref.read(appRouterProvider);
+    final path = router.state.uri.path;
+    if (path == RoutePaths.login ||
+        path == RoutePaths.register ||
+        path == RoutePaths.otp ||
+        path == RoutePaths.splash) {
+      return;
+    }
+    router.go(RoutePaths.login);
   }
 
   @override
