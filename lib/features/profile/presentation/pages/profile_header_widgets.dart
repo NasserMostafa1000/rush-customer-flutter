@@ -69,10 +69,12 @@ class _IdentityCard extends StatelessWidget {
     required this.phone,
     required this.photoUrl,
     required this.onEdit,
+    this.email,
   });
 
   final String name;
   final String phone;
+  final String? email;
   final String? photoUrl;
   final VoidCallback onEdit;
 
@@ -125,6 +127,20 @@ class _IdentityCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (email != null && email!.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          email!,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.grey500,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 8),
                     GestureDetector(
                       onTap: onEdit,

@@ -83,6 +83,7 @@ class ProfilePage extends ConsumerWidget {
             _IdentityCard(
               name: user.name,
               phone: user.phone,
+              email: user.email,
               photoUrl: user.profileImageUrl,
               onEdit: () => context.push(RoutePaths.editProfile),
             ),
