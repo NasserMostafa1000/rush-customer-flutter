@@ -163,6 +163,7 @@ class _LocationPickerPageState extends _LocationPickerLogic {
           ),
           if (!searching && keyboard == 0)
             Positioned(
+              key: const ValueKey('loc_fab'),
               right: 16,
               bottom: sheetHeight + 12 + keyboard,
               child: FloatingActionButton.small(
@@ -181,6 +182,9 @@ class _LocationPickerPageState extends _LocationPickerLogic {
             ),
           if (!searching)
             Positioned(
+              // Keyed so the GPS button hiding with the keyboard does not
+              // remount this sheet (which dropped the text field focus).
+              key: const ValueKey('address_sheet'),
               left: 0,
               right: 0,
               bottom: keyboard,

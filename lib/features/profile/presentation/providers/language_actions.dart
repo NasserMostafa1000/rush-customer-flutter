@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/localization/locale_provider.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
 import 'profile_providers.dart';
 
 /// Updates local UI locale and, when signed in, persists `preferred_language`
@@ -14,6 +15,8 @@ Future<void> changeAppLanguage(WidgetRef ref, String languageCode) async {
 
   try {
     await ref.read(profileActionsProvider).updateLanguage(languageCode);
+    // Server now returns notifications in the new language.
+    ref.invalidate(notificationsProvider);
   } on Object {
     // Locale already changed locally; backend sync is best-effort.
   }
