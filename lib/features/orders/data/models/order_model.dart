@@ -122,6 +122,14 @@ abstract final class OrderModel {
       nextStop: j['next_stop'] is Map
           ? _tripStopFromJson(Json.asMap(j['next_stop']))
           : null,
+      queue: j['queue'] is Map
+          ? QueueInfo(
+              position: Json.toInt(Json.asMap(j['queue'])['position'], 2),
+              ahead: Json.toInt(Json.asMap(j['queue'])['ahead'], 1),
+              startsInMinutes:
+                  Json.toInt(Json.asMap(j['queue'])['starts_in_minutes'], 0),
+            )
+          : null,
       progress: switch (status) {
         OrderStatus.delivered => 1,
         OrderStatus.pickedUp => 0.55,

@@ -2189,4 +2189,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get deliveryCodeHint =>
       'سيصل للمستلم كود برسالة SMS ليعطيه للسائق عند التسليم.';
+
+  @override
+  String get queueTitle => 'طلبك في طابور السائق';
+
+  @override
+  String queuePosition(int position) {
+    return 'رقم $position';
+  }
+
+  @override
+  String queueAhead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قدّام طلبك $count طلبات السائق هيخلّصها الأول.',
+      one: 'قدّام طلبك طلب واحد السائق هيخلّصه الأول.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String queueStartsIn(int minutes) {
+    return 'هيتحرك لمكان الاستلام بعد حوالي $minutes دقيقة';
+  }
+
+  @override
+  String get queueLiveSoon => 'التتبع المباشر هيفتح لوحده أول ما ييجي دورك.';
 }

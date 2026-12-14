@@ -45,6 +45,10 @@ class TrackingPage extends ConsumerWidget {
           final info = tracking.valueOrNull;
           final status = info?.status ?? o.status;
           final driver = info?.driver ?? o.driver;
+          // Waiting behind the driver's other orders: no live map yet.
+          if (info?.queue case final queue?) {
+            return _QueueView(queue: queue, driverName: driver?.name);
+          }
           final stop = o.firstStop;
           final dropoff = o.lastStop;
           final stops = info?.stops ?? const <TripStop>[];
@@ -205,6 +209,93 @@ class TrackingPage extends ConsumerWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// Shown while the order waits in the driver's queue.
+class _QueueView extends StatelessWidget {
+  const _QueueView({required this.queue, this.driverName});
+
+  final QueueInfo queue;
+  final String? driverName;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
+      children: [
+        Center(
+          child: Container(
+            width: 132,
+            height: 132,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.primary.withValues(alpha: 0.12),
+              border: Border.all(color: AppColors.primary, width: 3),
+            ),
+            child: Text(
+              l10n.queuePosition(queue.position),
+              style: const TextStyle(
+                fontSize: 40,
+                fontWeight: FontWeight.w900,
+                color: AppColors.primaryDark,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 24),
+        Text(
+          l10n.queueTitle,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+        ),
+        if (driverName != null && driverName!.trim().isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(
+            driverName!,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+        ],
+        const SizedBox(height: 16),
+        Text(
+          l10n.queueAhead(queue.ahead),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 15),
+        ),
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.schedule_rounded, color: AppColors.primaryDark),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.queueStartsIn(queue.startsInMinutes),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          l10n.queueLiveSoon,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+        ),
+      ],
     );
   }
 }

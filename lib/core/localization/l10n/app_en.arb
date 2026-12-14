@@ -980,5 +980,13 @@
     }
   },
   "newDriver": "New driver",
-  "deliveryCodeHint": "The receiver gets an SMS code to give the driver at delivery."
+  "deliveryCodeHint": "The receiver gets an SMS code to give the driver at delivery.",
+  "queueTitle": "You are in the driver's queue",
+  "queuePosition": "#{position}",
+  "@queuePosition": {"placeholders": {"position": {"type": "int"}}},
+  "queueAhead": "{count, plural, =1{The driver has 1 order to finish before yours.} other{The driver has {count} orders to finish before yours.}}",
+  "@queueAhead": {"placeholders": {"count": {"type": "int"}}},
+  "queueStartsIn": "He will head to your pickup in about {minutes} min",
+  "@queueStartsIn": {"placeholders": {"minutes": {"type": "int"}}},
+  "queueLiveSoon": "Live tracking opens automatically when your turn comes."
 }

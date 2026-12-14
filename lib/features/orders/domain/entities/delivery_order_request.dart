@@ -178,6 +178,7 @@ class TrackingInfo extends Equatable {
     this.progress = 0,
     this.stops = const [],
     this.nextStop,
+    this.queue,
   });
 
   final String orderId;
@@ -196,8 +197,13 @@ class TrackingInfo extends Equatable {
   /// Where the driver is heading now; null before accept and after delivery.
   final TripStop? nextStop;
 
+  /// Set while the order waits behind others in the driver's queue:
+  /// no live tracking until its turn.
+  final QueueInfo? queue;
+
   @override
   List<Object?> get props => [
+        queue,
         orderId,
         status,
         driver,
@@ -268,3 +274,24 @@ class CreateOrderRequest extends Equatable {
 }
 
 enum OrderScope { active, history }
+
+/// Place of an accepted Standard order in its driver's queue.
+class QueueInfo extends Equatable {
+  const QueueInfo({
+    required this.position,
+    required this.ahead,
+    required this.startsInMinutes,
+  });
+
+  /// 1-based place among the driver's orders (2 = next after the current).
+  final int position;
+
+  /// Orders the driver finishes before heading to this pickup.
+  final int ahead;
+
+  /// Estimated minutes until the driver starts toward the pickup.
+  final int startsInMinutes;
+
+  @override
+  List<Object?> get props => [position, ahead, startsInMinutes];
+}

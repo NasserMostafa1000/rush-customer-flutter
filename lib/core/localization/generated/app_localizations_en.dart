@@ -2219,4 +2219,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deliveryCodeHint =>
       'The receiver gets an SMS code to give the driver at delivery.';
+
+  @override
+  String get queueTitle => 'You are in the driver\'s queue';
+
+  @override
+  String queuePosition(int position) {
+    return '#$position';
+  }
+
+  @override
+  String queueAhead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The driver has $count orders to finish before yours.',
+      one: 'The driver has 1 order to finish before yours.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String queueStartsIn(int minutes) {
+    return 'He will head to your pickup in about $minutes min';
+  }
+
+  @override
+  String get queueLiveSoon =>
+      'Live tracking opens automatically when your turn comes.';
 }

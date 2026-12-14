@@ -4183,6 +4183,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The receiver gets an SMS code to give the driver at delivery.'**
   String get deliveryCodeHint;
+
+  /// No description provided for @queueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in the driver\'s queue'**
+  String get queueTitle;
+
+  /// No description provided for @queuePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'#{position}'**
+  String queuePosition(int position);
+
+  /// No description provided for @queueAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The driver has 1 order to finish before yours.} other{The driver has {count} orders to finish before yours.}}'**
+  String queueAhead(int count);
+
+  /// No description provided for @queueStartsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'He will head to your pickup in about {minutes} min'**
+  String queueStartsIn(int minutes);
+
+  /// No description provided for @queueLiveSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Live tracking opens automatically when your turn comes.'**
+  String get queueLiveSoon;
 }
 
 class _AppLocalizationsDelegate
