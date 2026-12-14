@@ -230,6 +230,7 @@ class CreateOrderRequest extends Equatable {
     this.distanceKm,
     this.promoCode,
     this.invoicePhotoPath,
+    this.baseFee = 0,
     this.loyaltyPointsToRedeem = 0,
     this.scheduledAt,
     this.estimatedPickupMinutes,
@@ -247,6 +248,9 @@ class CreateOrderRequest extends Equatable {
   final double total;
   final double? distanceKm;
   final String? promoCode;
+
+  /// Minimum order fee already inside [subtotal] (server adds it otherwise).
+  final double baseFee;
 
   /// Local path of the store invoice photo (personal shopping).
   final String? invoicePhotoPath;

@@ -174,6 +174,22 @@ abstract final class MapMarkerIcons {
           [light, dark],
         ),
     );
+    // Heading arrow above the disc. The marker is rotated to the bearing,
+    // so "up" here is the direction the driver is moving.
+    final arrow = Path()
+      ..moveTo(c.dx, c.dy - r - 13)
+      ..lineTo(c.dx - 8, c.dy - r - 1)
+      ..lineTo(c.dx + 8, c.dy - r - 1)
+      ..close();
+    canvas.drawShadow(arrow, const Color(0xFF000000), 2, false);
+    canvas.drawPath(arrow, Paint()..color = dark);
+    canvas.drawPath(
+      arrow,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
     _paintIcon(canvas, _icon(kind), c, r * 1.15, Colors.white);
     return _finish(recorder, w, w);
   }

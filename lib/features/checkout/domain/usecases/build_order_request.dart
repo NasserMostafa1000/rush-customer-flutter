@@ -82,6 +82,7 @@ class BuildOrderRequest {
       paymentMethod: draft.paymentMethod,
       payer: draft.payer,
       subtotal: price.subtotal,
+      baseFee: price.minOrderFee,
       discount: price.discount,
       tip: price.tip,
       total: price.total,

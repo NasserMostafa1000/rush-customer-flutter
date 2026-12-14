@@ -60,6 +60,8 @@ class DeliveryService extends Equatable {
     required this.standardPrice,
     required this.rushPrice,
     this.currency = 'AED',
+    this.minOrderFee = 0,
+    this.appCommission = 5,
   });
 
   final int id;
@@ -72,6 +74,12 @@ class DeliveryService extends Equatable {
   final double rushPrice;
   final String currency;
 
+  /// Dashboard fixed fee added to every order on top of the km price.
+  final double minOrderFee;
+
+  /// Dashboard platform fee per order.
+  final double appCommission;
+
   ServiceKind get kind => ServiceKind.fromId(id);
 
   /// Per-kilometre rate for the selected delivery speed.
@@ -79,7 +87,8 @@ class DeliveryService extends Equatable {
       speed == DeliverySpeed.rush ? rushPrice : standardPrice;
 
   @override
-  List<Object?> get props => [id, name, standardPrice, rushPrice, currency];
+  List<Object?> get props =>
+      [id, name, standardPrice, rushPrice, currency, minOrderFee, appCommission];
 }
 
 /// Vehicle option from `GET /transportations` (car / motorcycle).

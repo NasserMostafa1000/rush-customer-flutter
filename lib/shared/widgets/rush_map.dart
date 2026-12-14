@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -44,10 +45,15 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
   // Vehicle glides between GPS updates instead of jumping.
   late final AnimationController _glide = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1500),
+    // About one GPS interval, linear: the car keeps moving instead of
+    // stopping and starting at every update.
+    duration: const Duration(milliseconds: 2000),
   )..addListener(() => setState(() {}));
   LatLng? _vehicleFrom;
   LatLng? _vehicleTo;
+  // Heading in degrees from north, turned smoothly with the glide.
+  double _bearingFrom = 0;
+  double _bearingTo = 0;
   Timer? _waveTimer;
   int _frame = 0;
 
@@ -95,11 +101,29 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
   LatLng _vehicleNow(LatLng target) {
     final from = _vehicleFrom;
     if (from == null || !_glide.isAnimating) return target;
-    final t = Curves.easeInOut.transform(_glide.value);
+    final t = _glide.value;
     return LatLng(
       from.latitude + (target.latitude - from.latitude) * t,
       from.longitude + (target.longitude - from.longitude) * t,
     );
+  }
+
+  double _bearingNow() {
+    if (!_glide.isAnimating) return _bearingTo;
+    var diff = _bearingTo - _bearingFrom;
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+    return (_bearingFrom + diff * _glide.value) % 360;
+  }
+
+  static double _bearing(LatLng a, LatLng b) {
+    final lat1 = a.latitude * math.pi / 180;
+    final lat2 = b.latitude * math.pi / 180;
+    final dLng = (b.longitude - a.longitude) * math.pi / 180;
+    final y = math.sin(dLng) * math.cos(lat2);
+    final x = math.cos(lat1) * math.sin(lat2) -
+        math.sin(lat1) * math.cos(lat2) * math.cos(dLng);
+    return (math.atan2(y, x) * 180 / math.pi + 360) % 360;
   }
 
   gmaps.BitmapDescriptor _iconFor(RushMapMarker m) =>
@@ -118,6 +142,11 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
     final next = _vehicle?.point;
     if (next != null && _vehicleTo != null && next != _vehicleTo) {
       _vehicleFrom = _vehicleNow(_vehicleTo!);
+      // Turn only on real movement (~3 m), not GPS jitter.
+      final moved = (next.latitude - _vehicleFrom!.latitude).abs() +
+          (next.longitude - _vehicleFrom!.longitude).abs();
+      _bearingFrom = _bearingNow();
+      if (moved > 0.00003) _bearingTo = _bearing(_vehicleFrom!, next);
       _glide.forward(from: 0);
     }
     _vehicleTo = next;
@@ -182,6 +211,11 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
                         ? const Offset(0.5, 0.5)
                         : const Offset(0.5, 1),
                     zIndexInt: identical(widget.markers[i], _vehicle) ? 2 : 1,
+                    // Vehicle points where it is heading (arrow on the icon).
+                    rotation: identical(widget.markers[i], _vehicle)
+                        ? _bearingNow()
+                        : 0,
+                    flat: identical(widget.markers[i], _vehicle),
                     onTap: widget.markers[i].onTap,
                   ),
               },

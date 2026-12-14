@@ -991,5 +991,6 @@
   "queueLiveSoon": "Live tracking opens automatically when your turn comes.",
   "collectGoodsTitle": "Collect the goods value from the receiver",
   "collectGoodsSubtitle": "The driver takes the price of the goods in cash, whoever pays the delivery.",
-  "whichReceiverPaysGoods": "Which receiver pays for the goods?"
+  "whichReceiverPaysGoods": "Which receiver pays for the goods?",
+  "minOrderFeeLabel": "Minimum order fee"
 }

@@ -745,5 +745,6 @@
   "queueLiveSoon": "التتبع المباشر هيفتح لوحده أول ما ييجي دورك.",
   "collectGoodsTitle": "تحصيل ثمن البضاعة من المستلم",
   "collectGoodsSubtitle": "السائق هياخد ثمن البضاعة كاش من المستلم، مهما كان مين اللي بيدفع التوصيل.",
-  "whichReceiverPaysGoods": "مين من المستلمين هيدفع ثمن البضاعة؟"
+  "whichReceiverPaysGoods": "مين من المستلمين هيدفع ثمن البضاعة؟",
+  "minOrderFeeLabel": "أقل سعر للطلب"
 }

@@ -96,7 +96,7 @@ extension _RoutePriceSummary on RouteStep {
               Text(
                 l10n.routePricingHint(
                   l10n.pricePerKmRate(context.money(price.perKmRate)),
-                  context.money(PricingRules.appCommission),
+                  context.money(price.appCommission),
                 ),
                 style: context.textTheme.bodySmall?.copyWith(
                   color: AppColors.grey600,
@@ -104,6 +104,11 @@ extension _RoutePriceSummary on RouteStep {
                 ),
               ),
               const SizedBox(height: 10),
+              if (price.minOrderFee > 0)
+                _PriceLine(
+                  label: l10n.minOrderFeeLabel,
+                  value: context.money(price.minOrderFee),
+                ),
               _PriceLine(
                 label: l10n.distanceCharge(
                   context.money(price.perKmRate),

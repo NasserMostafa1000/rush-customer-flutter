@@ -99,6 +99,11 @@ class CostSummaryCard extends StatelessWidget {
               label: l10n.serviceFee,
               value: l10n.pricePerKmRate(context.money(price.perKmRate)),
             ),
+            if (price.minOrderFee > 0)
+              SummaryRow(
+                label: l10n.minOrderFeeLabel,
+                value: context.money(price.minOrderFee),
+              ),
             SummaryRow(
               label: l10n.distanceCharge(
                 context.money(price.perKmRate),

@@ -32,6 +32,7 @@ class PriceBreakdown extends Equatable {
     required this.distanceKm,
     required this.perKmRate,
     required this.baseFee,
+    this.minOrderFee = 0,
     required this.distanceFee,
     required this.vehicleFee,
     required this.appCommission,
@@ -53,6 +54,9 @@ class PriceBreakdown extends Equatable {
   /// Same as [distanceFee] (distance × per-km rate). Kept for older call sites.
   final double baseFee;
 
+  /// Dashboard fixed fee added to every order once the route is known.
+  final double minOrderFee;
+
   /// `perKmRate × billableKm`.
   final double distanceFee;
 
@@ -71,7 +75,8 @@ class PriceBreakdown extends Equatable {
   final int estimatedPickupMinutes;
   final int estimatedDeliveryMinutes;
 
-  double get deliveryFee => distanceFee + vehicleFee + appCommission;
+  double get deliveryFee =>
+      minOrderFee + distanceFee + vehicleFee + appCommission;
   double get discount => promoDiscount + loyaltyDiscount;
 
   double get subtotal => deliveryFee + shoppingFee + orderValue;
@@ -84,6 +89,7 @@ class PriceBreakdown extends Equatable {
         distanceKm,
         perKmRate,
         baseFee,
+        minOrderFee,
         distanceFee,
         vehicleFee,
         appCommission,
@@ -138,13 +144,14 @@ class CalculatePrice {
     final vehicleFee = vehicleSurcharges[draft.vehicle] ??
         PricingDefaults.surchargeFor(draft.vehicle);
 
-    const appCommission = PricingRules.appCommission;
+    final appCommission = service.appCommission;
+    final minOrderFee = hasRoute ? service.minOrderFee : 0.0;
 
     final orderValue = (draft.isShopping && !draft.alreadyPaid)
         ? (draft.expectedValue ?? 0)
         : 0.0;
 
-    final fee = distanceCharge + vehicleFee + appCommission;
+    final fee = minOrderFee + distanceCharge + vehicleFee + appCommission;
 
     var promo = 0.0;
     final code = draft.promoCode?.trim().toUpperCase();
@@ -173,6 +180,7 @@ class CalculatePrice {
       distanceKm: _round(distance),
       perKmRate: _round(perKm),
       baseFee: distanceCharge,
+      minOrderFee: _round(minOrderFee),
       distanceFee: distanceCharge,
       vehicleFee: _round(vehicleFee),
       appCommission: appCommission,

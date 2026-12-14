@@ -2257,4 +2257,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whichReceiverPaysGoods => 'Which receiver pays for the goods?';
+
+  @override
+  String get minOrderFeeLabel => 'Minimum order fee';
 }

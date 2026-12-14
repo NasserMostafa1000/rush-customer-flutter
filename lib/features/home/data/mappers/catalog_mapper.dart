@@ -15,6 +15,8 @@ abstract final class CatalogMapper {
       rushPrice:
           Json.toDouble(json['rushing_time_price'], fallback.rushPrice),
       currency: (json['currency'] ?? 'AED').toString(),
+      minOrderFee: Json.toDouble(json['min_order_fee'], 0),
+      appCommission: Json.toDouble(json['app_commission'], 5),
     );
   }
 

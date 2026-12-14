@@ -4231,6 +4231,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Which receiver pays for the goods?'**
   String get whichReceiverPaysGoods;
+
+  /// No description provided for @minOrderFeeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum order fee'**
+  String get minOrderFeeLabel;
 }
 
 class _AppLocalizationsDelegate
