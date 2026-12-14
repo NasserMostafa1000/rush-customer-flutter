@@ -1871,8 +1871,38 @@ abstract class AppLocalizations {
   /// No description provided for @collectFromReceiverHint.
   ///
   /// In en, this message translates to:
-  /// **'The driver takes the cash from the receiver on delivery'**
+  /// **'The driver collects the cash from the receiver on delivery'**
   String get collectFromReceiverHint;
+
+  /// No description provided for @willYouPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Will you pay?'**
+  String get willYouPay;
+
+  /// No description provided for @youPayOnlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay the delivery online now'**
+  String get youPayOnlineHint;
+
+  /// No description provided for @chooseWhoPaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose online payment or let the receiver pay'**
+  String get chooseWhoPaysHint;
+
+  /// No description provided for @goodsAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods amount to collect (optional)'**
+  String get goodsAmountLabel;
+
+  /// No description provided for @goodsAmountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver collects it from the receiver and it is added to your balance'**
+  String get goodsAmountHint;
 
   /// No description provided for @whichReceiverPays.
   ///

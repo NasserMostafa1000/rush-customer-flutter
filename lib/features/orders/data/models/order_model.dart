@@ -247,5 +247,6 @@ abstract final class OrderModel {
         if (s.insideThePackage != null)
           'inside_the_package': s.insideThePackage,
         'collect_payment': s.collectPayment,
+        if (s.collectAmount != null) 'collect_amount': s.collectAmount,
       };
 }

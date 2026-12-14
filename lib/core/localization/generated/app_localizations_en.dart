@@ -963,7 +963,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collectFromReceiverHint =>
-      'The driver takes the cash from the receiver on delivery';
+      'The driver collects the cash from the receiver on delivery';
+
+  @override
+  String get willYouPay => 'Will you pay?';
+
+  @override
+  String get youPayOnlineHint => 'You pay the delivery online now';
+
+  @override
+  String get chooseWhoPaysHint =>
+      'Choose online payment or let the receiver pay';
+
+  @override
+  String get goodsAmountLabel => 'Goods amount to collect (optional)';
+
+  @override
+  String get goodsAmountHint =>
+      'The driver collects it from the receiver and it is added to your balance';
 
   @override
   String get whichReceiverPays => 'Which receiver pays?';

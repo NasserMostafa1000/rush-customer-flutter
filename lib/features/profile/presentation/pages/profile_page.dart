@@ -125,6 +125,13 @@ class ProfilePage extends ConsumerWidget {
                 _LinkRow(
                   title: l10n.myWallet,
                   icon: Icons.account_balance_wallet_outlined,
+                  trailing: Text(
+                    context.money(user.walletBalance),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.primaryDeep,
+                    ),
+                  ),
                   onTap: () => context.push(RoutePaths.payments),
                 ),
                 const Divider(height: 1),

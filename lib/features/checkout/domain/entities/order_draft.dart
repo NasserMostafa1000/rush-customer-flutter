@@ -98,6 +98,8 @@ class OrderDraft extends Equatable {
     this.paymentMethod = PaymentMethod.card,
     this.payer = Payer.sender,
     this.collectStopIndex = 0,
+    this.collectAmount,
+    this.youPay = true,
     this.promoCode,
     this.useLoyalty = false,
     this.tip = 0,
@@ -125,6 +127,12 @@ class OrderDraft extends Equatable {
 
   /// Stop whose receiver pays the driver when [payer] is receiver.
   final int collectStopIndex;
+
+  /// Goods value the driver collects from that receiver for the sender.
+  final double? collectAmount;
+
+  /// "Will you pay?" switch: on = the customer pays online.
+  final bool youPay;
   final String? promoCode;
   final bool useLoyalty;
   final double tip;
@@ -166,6 +174,9 @@ class OrderDraft extends Equatable {
     PaymentMethod? paymentMethod,
     Payer? payer,
     int? collectStopIndex,
+    double? collectAmount,
+    bool clearCollectAmount = false,
+    bool? youPay,
     String? promoCode,
     bool clearPromo = false,
     bool? useLoyalty,
@@ -194,6 +205,9 @@ class OrderDraft extends Equatable {
       paymentMethod: paymentMethod ?? this.paymentMethod,
       payer: payer ?? this.payer,
       collectStopIndex: collectStopIndex ?? this.collectStopIndex,
+      collectAmount:
+          clearCollectAmount ? null : collectAmount ?? this.collectAmount,
+      youPay: youPay ?? this.youPay,
       promoCode: clearPromo ? null : promoCode ?? this.promoCode,
       useLoyalty: useLoyalty ?? this.useLoyalty,
       tip: tip ?? this.tip,
@@ -222,6 +236,8 @@ class OrderDraft extends Equatable {
         paymentMethod,
         payer,
         collectStopIndex,
+        collectAmount,
+        youPay,
         promoCode,
         useLoyalty,
         tip,

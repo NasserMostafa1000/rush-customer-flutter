@@ -21,6 +21,7 @@ abstract final class AppUserModel {
       pushEnabled: json['push_notifications_enabled'] as bool? ?? true,
       profileImageUrl: Json.toStringOrNull(json['profile_image_url']),
       hasPassword: json['has_password'] as bool? ?? false,
+      walletBalance: Json.toDouble(json['wallet_balance'], 0),
     );
   }
 
@@ -38,5 +39,6 @@ abstract final class AppUserModel {
         'push_notifications_enabled': user.pushEnabled,
         'profile_image_url': user.profileImageUrl,
         'has_password': user.hasPassword,
+        'wallet_balance': user.walletBalance,
       };
 }

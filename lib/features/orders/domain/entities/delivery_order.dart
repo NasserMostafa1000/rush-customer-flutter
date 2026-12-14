@@ -92,6 +92,7 @@ class OrderStop extends Equatable {
     this.packageSize,
     this.insideThePackage,
     this.collectPayment = false,
+    this.collectAmount,
     this.pickupNotes,
     this.dropoffNotes,
     this.pickupBuildingName,
@@ -126,6 +127,9 @@ class OrderStop extends Equatable {
 
   /// This receiver pays the driver in cash (payer = receiver).
   final bool collectPayment;
+
+  /// Goods value to collect from this receiver for the sender.
+  final double? collectAmount;
   final String? pickupNotes;
   final String? dropoffNotes;
   final String? pickupBuildingName;

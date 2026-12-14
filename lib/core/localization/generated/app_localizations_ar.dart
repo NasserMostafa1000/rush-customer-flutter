@@ -951,7 +951,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get collectFromReceiverHint =>
-      'السائق هياخد الفلوس كاش من المستلم وقت التسليم';
+      'السائق هيحصّل الفلوس كاش من المستلم وقت التسليم';
+
+  @override
+  String get willYouPay => 'هتدفع انت؟';
+
+  @override
+  String get youPayOnlineHint => 'هتدفع التوصيل أونلاين دلوقتي';
+
+  @override
+  String get chooseWhoPaysHint => 'اختار الدفع أونلاين أو إن المستلم يدفع';
+
+  @override
+  String get goodsAmountLabel => 'مبلغ البضاعة المطلوب تحصيله (اختياري)';
+
+  @override
+  String get goodsAmountHint => 'السائق هيحصّله من المستلم ويتضاف لرصيدك';
 
   @override
   String get whichReceiverPays => 'مين من المستلمين هيدفع؟';

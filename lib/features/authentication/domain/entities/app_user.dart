@@ -19,6 +19,7 @@ class AppUser extends Equatable {
     this.pushEnabled = true,
     this.profileImageUrl,
     this.hasPassword = false,
+    this.walletBalance = 0,
   });
 
   final String id;
@@ -41,6 +42,9 @@ class AppUser extends Equatable {
 
   /// True when the account already has a login password on the backend.
   final bool hasPassword;
+
+  /// AED owed to the user: goods value drivers collected on their behalf.
+  final double walletBalance;
 
   double get loyaltyValue => loyaltyPoints * aedPerPoint;
 
@@ -70,6 +74,7 @@ class AppUser extends Equatable {
       pushEnabled: pushEnabled ?? this.pushEnabled,
       profileImageUrl: profileImageUrl ?? this.profileImageUrl,
       hasPassword: hasPassword ?? this.hasPassword,
+      walletBalance: walletBalance,
     );
   }
 
@@ -88,6 +93,7 @@ class AppUser extends Equatable {
         inviteCode,
         pushEnabled,
         profileImageUrl,
+        walletBalance,
         hasPassword,
       ];
 }

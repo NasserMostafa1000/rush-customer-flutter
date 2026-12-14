@@ -207,61 +207,100 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
         if (!draft.isShopping) ...[
           const SizedBox(height: 24),
           Text(l10n.paymentLabel, style: context.textTheme.titleMedium),
-          const SizedBox(height: 10),
+          const SizedBox(height: 4),
+          // "Will you pay?" on → the customer pays online. Off → online or
+          // the chosen receiver pays the driver in cash.
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: draft.youPay,
+            onChanged: (on) => notifier.update(
+              (d) => d.copyWith(
+                youPay: on,
+                paymentMethod: PaymentMethod.card,
+                payer: Payer.sender,
+              ),
+            ),
+            title: Text(l10n.willYouPay),
+            subtitle: Text(
+              draft.youPay ? l10n.youPayOnlineHint : l10n.chooseWhoPaysHint,
+            ),
+          ),
+          const SizedBox(height: 6),
           SelectableCard(
             compact: true,
             selected: draft.paymentMethod == PaymentMethod.card,
-            onTap: () => notifier
-                .update((d) => d.copyWith(paymentMethod: PaymentMethod.card)),
+            onTap: () => notifier.update(
+              (d) => d.copyWith(
+                paymentMethod: PaymentMethod.card,
+                payer: Payer.sender,
+              ),
+            ),
             icon: Icons.credit_card_rounded,
             title: l10n.payWithCard,
-            subtitle: '•••• 4242',
           ),
-          const SizedBox(height: 10),
-          SelectableCard(
-            compact: true,
-            selected: draft.paymentMethod == PaymentMethod.cash,
-            onTap: () => notifier
-                .update((d) => d.copyWith(paymentMethod: PaymentMethod.cash)),
-            icon: Icons.payments_rounded,
-            title: l10n.payWithCash,
-          ),
-          if (draft.paymentMethod == PaymentMethod.cash &&
-              (draft.kind == ServiceKind.sendPackage ||
-                  draft.kind == ServiceKind.receivePackage)) ...[
+          if (!draft.youPay) ...[
             const SizedBox(height: 10),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              value: draft.payer == Payer.receiver,
-              onChanged: (on) => notifier.update(
-                (d) => d.copyWith(payer: on ? Payer.receiver : Payer.sender),
+            SelectableCard(
+              compact: true,
+              selected: draft.payer == Payer.receiver &&
+                  draft.paymentMethod == PaymentMethod.cash,
+              onTap: () => notifier.update(
+                (d) => d.copyWith(
+                  paymentMethod: PaymentMethod.cash,
+                  payer: Payer.receiver,
+                ),
               ),
-              title: Text(l10n.collectFromReceiver),
-              subtitle: Text(l10n.collectFromReceiverHint),
+              icon: Icons.payments_rounded,
+              title: l10n.collectFromReceiver,
+              subtitle: l10n.collectFromReceiverHint,
             ),
-            if (draft.payer == Payer.receiver && draft.stops.length > 1) ...[
-              const SizedBox(height: 6),
-              Text(
-                l10n.whichReceiverPays,
-                style: context.textTheme.titleSmall,
-              ),
-              const SizedBox(height: 8),
-              for (final (i, s) in draft.stops.indexed) ...[
-                SelectableCard(
-                  compact: true,
-                  selected: draft.collectStopIndex == i,
-                  onTap: () => notifier
-                      .update((d) => d.copyWith(collectStopIndex: i)),
-                  icon: Icons.person_rounded,
-                  title: s.legReceiverName.trim().isNotEmpty
-                      ? s.legReceiverName.trim()
-                      : draft.receiverName.trim().isNotEmpty
-                          ? draft.receiverName.trim()
-                          : '#${i + 1}',
-                  subtitle: s.dropoff?.fullAddress,
+            if (draft.payer == Payer.receiver &&
+                draft.paymentMethod == PaymentMethod.cash) ...[
+              if (draft.stops.length > 1) ...[
+                const SizedBox(height: 14),
+                Text(
+                  l10n.whichReceiverPays,
+                  style: context.textTheme.titleSmall,
                 ),
                 const SizedBox(height: 8),
+                for (final (i, s) in draft.stops.indexed) ...[
+                  SelectableCard(
+                    compact: true,
+                    selected: draft.collectStopIndex == i,
+                    onTap: () =>
+                        notifier.update((d) => d.copyWith(collectStopIndex: i)),
+                    icon: Icons.person_rounded,
+                    title: s.legReceiverName.trim().isNotEmpty
+                        ? s.legReceiverName.trim()
+                        : draft.receiverName.trim().isNotEmpty
+                            ? draft.receiverName.trim()
+                            : '#${i + 1}',
+                    subtitle: s.dropoff?.fullAddress,
+                  ),
+                  const SizedBox(height: 8),
+                ],
               ],
+              const SizedBox(height: 12),
+              TextFormField(
+                initialValue: draft.collectAmount == null
+                    ? ''
+                    : draft.collectAmount!.toStringAsFixed(2),
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  labelText: l10n.goodsAmountLabel,
+                  helperText: l10n.goodsAmountHint,
+                  suffixText: l10n.currencyAed,
+                ),
+                onChanged: (v) {
+                  final amount = double.tryParse(v.trim());
+                  notifier.update(
+                    (d) => amount == null || amount <= 0
+                        ? d.copyWith(clearCollectAmount: true)
+                        : d.copyWith(collectAmount: amount),
+                  );
+                },
+              ),
             ],
           ],
           const SizedBox(height: 24),
