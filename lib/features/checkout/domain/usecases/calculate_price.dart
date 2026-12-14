@@ -145,7 +145,8 @@ class CalculatePrice {
         PricingDefaults.surchargeFor(draft.vehicle);
 
     final appCommission = service.appCommission;
-    final minOrderFee = hasRoute ? service.minOrderFee : 0.0;
+    // Shown from the start so the customer sees the minimum before the route.
+    final minOrderFee = service.minOrderFee;
 
     final orderValue = (draft.isShopping && !draft.alreadyPaid)
         ? (draft.expectedValue ?? 0)

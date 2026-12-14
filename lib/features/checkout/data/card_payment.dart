@@ -13,6 +13,8 @@ abstract final class CardPayment {
   /// Why the last attempt failed (Stripe's own text), shown to the customer.
   static String? lastError;
 
+  static String? _appliedKey;
+
   static Future<CardPaymentResult> payLastCreated() async {
     final p = lastCreated;
     lastCreated = null;
@@ -29,13 +31,16 @@ abstract final class CardPayment {
       return CardPaymentResult.notNeeded;
     }
     try {
-      if (Stripe.publishableKey != key) {
+      // Reading Stripe.publishableKey before it is set throws
+      // StripeConfigException, so remember the applied key ourselves.
+      if (_appliedKey != key) {
         Stripe.publishableKey = key;
         // Bank pages (3-D Secure / OTP) opened outside the app return
         // through rush:// (registered in Info.plist); Stripe consumes the
         // URL itself, so the app's router never sees it.
         Stripe.urlScheme = 'rush';
         await Stripe.instance.applySettings();
+        _appliedKey = key;
       }
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(

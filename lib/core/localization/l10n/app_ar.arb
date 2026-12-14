@@ -746,5 +746,6 @@
   "collectGoodsTitle": "تحصيل ثمن البضاعة من المستلم",
   "collectGoodsSubtitle": "السائق هياخد ثمن البضاعة كاش من المستلم، مهما كان مين اللي بيدفع التوصيل.",
   "whichReceiverPaysGoods": "مين من المستلمين هيدفع ثمن البضاعة؟",
-  "minOrderFeeLabel": "أقل سعر للطلب"
+  "minOrderFeeLabel": "أقل سعر للطلب",
+  "minOrderFeeHint": "أقل سعر للطلب {amount} بيتضاف على سعر الكيلومترات."
 }

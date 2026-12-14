@@ -4237,6 +4237,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum order fee'**
   String get minOrderFeeLabel;
+
+  /// No description provided for @minOrderFeeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum order fee {amount} is added to the per-km price.'**
+  String minOrderFeeHint(String amount);
 }
 
 class _AppLocalizationsDelegate

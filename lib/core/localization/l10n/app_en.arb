@@ -992,5 +992,7 @@
   "collectGoodsTitle": "Collect the goods value from the receiver",
   "collectGoodsSubtitle": "The driver takes the price of the goods in cash, whoever pays the delivery.",
   "whichReceiverPaysGoods": "Which receiver pays for the goods?",
-  "minOrderFeeLabel": "Minimum order fee"
+  "minOrderFeeLabel": "Minimum order fee",
+  "minOrderFeeHint": "Minimum order fee {amount} is added to the per-km price.",
+  "@minOrderFeeHint": {"placeholders": {"amount": {"type": "String"}}}
 }

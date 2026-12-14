@@ -103,6 +103,17 @@ extension _RoutePriceSummary on RouteStep {
                   height: 1.35,
                 ),
               ),
+              if (price.minOrderFee > 0) ...[
+                const SizedBox(height: 6),
+                Text(
+                  l10n.minOrderFeeHint(context.money(price.minOrderFee)),
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: AppColors.primaryDark,
+                    fontWeight: FontWeight.w700,
+                    height: 1.35,
+                  ),
+                ),
+              ],
               const SizedBox(height: 10),
               if (price.minOrderFee > 0)
                 _PriceLine(

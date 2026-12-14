@@ -2229,4 +2229,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get minOrderFeeLabel => 'أقل سعر للطلب';
+
+  @override
+  String minOrderFeeHint(String amount) {
+    return 'أقل سعر للطلب $amount بيتضاف على سعر الكيلومترات.';
+  }
 }
