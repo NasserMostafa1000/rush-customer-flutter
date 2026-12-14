@@ -4,10 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/models/place.dart';
 import '../../../../shared/widgets/app_text_field.dart';
-import '../../../../shared/widgets/map_canvas.dart';
+import '../../../../shared/widgets/interactive_location_map.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import '../../data/datasources/device_location_service.dart';
+import '../../data/datasources/google_places_service.dart';
 import '../../data/datasources/places_catalog.dart';
 import '../../domain/entities/saved_address.dart';
 import '../providers/addresses_providers.dart';
@@ -32,6 +35,9 @@ class _AddEditAddressPageState extends ConsumerState<AddEditAddressPage> {
   late double _lat;
   late double _lng;
   bool _saving = false;
+  bool _locating = false;
+  bool _mapMovedByUser = false;
+  int _geocodeId = 0;
 
   @override
   void initState() {
@@ -42,6 +48,11 @@ class _AddEditAddressPageState extends ConsumerState<AddEditAddressPage> {
     _label = e?.label ?? AddressLabel.home;
     _lat = e?.latitude ?? PlacesCatalog.currentLocation.latitude;
     _lng = e?.longitude ?? PlacesCatalog.currentLocation.longitude;
+    // A new address starts at where the user really is.
+    if (e == null) {
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _useCurrentLocation());
+    }
   }
 
   @override
@@ -49,6 +60,49 @@ class _AddEditAddressPageState extends ConsumerState<AddEditAddressPage> {
     _address.dispose();
     _notes.dispose();
     super.dispose();
+  }
+
+  String get _lang => Localizations.localeOf(context).languageCode;
+
+  void _onMapMoved(double lat, double lng) {
+    _mapMovedByUser = true;
+    _lat = lat;
+    _lng = lng;
+  }
+
+  Future<void> _onMapIdle() async {
+    if (!_mapMovedByUser) return;
+    _mapMovedByUser = false;
+    await _fillAddress(_lat, _lng);
+  }
+
+  Future<void> _fillAddress(double lat, double lng) async {
+    final id = ++_geocodeId;
+    final place = await GooglePlacesService.instance
+        .reverseGeocode(lat, lng, languageCode: _lang);
+    if (!mounted || id != _geocodeId || place == null) return;
+    setState(() => _address.text = place.address);
+  }
+
+  Future<void> _useCurrentLocation() async {
+    setState(() => _locating = true);
+    final result = await const DeviceLocationService().resolveCurrent(
+      currentLocationLabel: context.l10n.currentLocation,
+    );
+    if (!mounted) return;
+    setState(() => _locating = false);
+    if (!result.fromGps) {
+      context.showSnackBar(
+        context.l10n.locationPermissionDenied,
+        isError: true,
+      );
+      return;
+    }
+    setState(() {
+      _lat = result.place.latitude;
+      _lng = result.place.longitude;
+    });
+    await _fillAddress(_lat, _lng);
   }
 
   Future<void> _pickOnMap() async {
@@ -112,7 +166,48 @@ class _AddEditAddressPageState extends ConsumerState<AddEditAddressPage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
-            MapCanvas(height: 160, pickup: MapPoint(_lat, _lng)),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: SizedBox(
+                height: 260,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: InteractiveLocationMap(
+                        latitude: _lat,
+                        longitude: _lng,
+                        onMoved: _onMapMoved,
+                        onMoveEnd: _onMapIdle,
+                        embedded: true,
+                      ),
+                    ),
+                    PositionedDirectional(
+                      end: 12,
+                      bottom: 12,
+                      child: Material(
+                        color: AppColors.white,
+                        shape: const CircleBorder(),
+                        elevation: 3,
+                        child: IconButton(
+                          onPressed: _locating ? null : _useCurrentLocation,
+                          icon: _locating
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Icon(
+                                  Icons.my_location_rounded,
+                                  color: AppColors.primary,
+                                ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
             const SizedBox(height: 20),
             Wrap(
               spacing: 8,

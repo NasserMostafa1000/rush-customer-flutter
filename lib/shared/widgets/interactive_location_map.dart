@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 
@@ -13,12 +15,16 @@ class InteractiveLocationMap extends StatefulWidget {
     required this.longitude,
     required this.onMoved,
     this.onMoveEnd,
+    this.embedded = false,
   });
 
   final double latitude;
   final double longitude;
   final void Function(double latitude, double longitude) onMoved;
   final VoidCallback? onMoveEnd;
+
+  /// Inside a scrolling page: the map keeps its own drag gestures.
+  final bool embedded;
 
   @override
   State<InteractiveLocationMap> createState() => _InteractiveLocationMapState();
@@ -27,7 +33,11 @@ class InteractiveLocationMap extends StatefulWidget {
 class _InteractiveLocationMapState extends State<InteractiveLocationMap> {
   final Completer<gmaps.GoogleMapController> _controller =
       Completer<gmaps.GoogleMapController>();
-  bool _programmaticMove = false;
+
+  /// True only while the camera is moving because the user touched the map.
+  /// Moves made by code (search result, my-location) must never be reported
+  /// back, or a mid-animation point overwrites the chosen address.
+  bool _userGesture = false;
 
   @override
   void didUpdateWidget(covariant InteractiveLocationMap oldWidget) {
@@ -35,14 +45,13 @@ class _InteractiveLocationMapState extends State<InteractiveLocationMap> {
     final moved = oldWidget.latitude != widget.latitude ||
         oldWidget.longitude != widget.longitude;
     if (!moved || !_controller.isCompleted) return;
-    _programmaticMove = true;
+    _userGesture = false;
     _controller.future.then((controller) async {
       await controller.animateCamera(
         gmaps.CameraUpdate.newLatLng(
           gmaps.LatLng(widget.latitude, widget.longitude),
         ),
       );
-      _programmaticMove = false;
     });
   }
 
@@ -51,33 +60,44 @@ class _InteractiveLocationMapState extends State<InteractiveLocationMap> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        gmaps.GoogleMap(
-          initialCameraPosition: gmaps.CameraPosition(
-            target: gmaps.LatLng(widget.latitude, widget.longitude),
-            zoom: 15.2,
+        Listener(
+          onPointerDown: (_) => _userGesture = true,
+          child: gmaps.GoogleMap(
+            initialCameraPosition: gmaps.CameraPosition(
+              target: gmaps.LatLng(widget.latitude, widget.longitude),
+              zoom: 15.2,
+            ),
+            onMapCreated: (controller) {
+              if (!_controller.isCompleted) {
+                _controller.complete(controller);
+              }
+            },
+            onCameraMove: (position) {
+              if (!_userGesture) return;
+              widget.onMoved(
+                position.target.latitude,
+                position.target.longitude,
+              );
+            },
+            onCameraIdle: () {
+              if (!_userGesture) return;
+              _userGesture = false;
+              widget.onMoveEnd?.call();
+            },
+            gestureRecognizers: widget.embedded
+                ? <Factory<OneSequenceGestureRecognizer>>{
+                    const Factory<OneSequenceGestureRecognizer>(
+                      EagerGestureRecognizer.new,
+                    ),
+                  }
+                : const <Factory<OneSequenceGestureRecognizer>>{},
+            // Blue dot shows where the user really is while picking a pin.
+            myLocationEnabled: true,
+            myLocationButtonEnabled: false,
+            zoomControlsEnabled: false,
+            mapToolbarEnabled: false,
+            compassEnabled: false,
           ),
-          onMapCreated: (controller) {
-            if (!_controller.isCompleted) {
-              _controller.complete(controller);
-            }
-          },
-          onCameraMove: (position) {
-            if (_programmaticMove) return;
-            widget.onMoved(
-              position.target.latitude,
-              position.target.longitude,
-            );
-          },
-          onCameraIdle: () {
-            if (_programmaticMove) return;
-            widget.onMoveEnd?.call();
-          },
-          // Blue dot shows where the user really is while picking a pin.
-          myLocationEnabled: true,
-          myLocationButtonEnabled: false,
-          zoomControlsEnabled: false,
-          mapToolbarEnabled: false,
-          compassEnabled: false,
         ),
         const IgnorePointer(
           child: Center(
