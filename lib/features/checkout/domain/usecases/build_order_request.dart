@@ -22,8 +22,8 @@ class BuildOrderRequest {
         OrderStop(
           collectPayment: draft.payer == Payer.receiver &&
               i == draft.collectStopIndex.clamp(0, draft.stops.length - 1),
-          collectAmount: draft.payer == Payer.receiver &&
-                  i == draft.collectStopIndex.clamp(0, draft.stops.length - 1) &&
+          collectAmount: draft.collectGoods &&
+                  i == draft.goodsStopIndex.clamp(0, draft.stops.length - 1) &&
                   (draft.collectAmount ?? 0) > 0
               ? draft.collectAmount
               : null,

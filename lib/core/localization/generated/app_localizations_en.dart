@@ -2247,4 +2247,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get queueLiveSoon =>
       'Live tracking opens automatically when your turn comes.';
+
+  @override
+  String get collectGoodsTitle => 'Collect the goods value from the receiver';
+
+  @override
+  String get collectGoodsSubtitle =>
+      'The driver takes the price of the goods in cash, whoever pays the delivery.';
+
+  @override
+  String get whichReceiverPaysGoods => 'Which receiver pays for the goods?';
 }

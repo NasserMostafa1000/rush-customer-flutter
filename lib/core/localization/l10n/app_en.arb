@@ -988,5 +988,8 @@
   "@queueAhead": {"placeholders": {"count": {"type": "int"}}},
   "queueStartsIn": "He will head to your pickup in about {minutes} min",
   "@queueStartsIn": {"placeholders": {"minutes": {"type": "int"}}},
-  "queueLiveSoon": "Live tracking opens automatically when your turn comes."
+  "queueLiveSoon": "Live tracking opens automatically when your turn comes.",
+  "collectGoodsTitle": "Collect the goods value from the receiver",
+  "collectGoodsSubtitle": "The driver takes the price of the goods in cash, whoever pays the delivery.",
+  "whichReceiverPaysGoods": "Which receiver pays for the goods?"
 }

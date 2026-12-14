@@ -4213,6 +4213,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Live tracking opens automatically when your turn comes.'**
   String get queueLiveSoon;
+
+  /// No description provided for @collectGoodsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect the goods value from the receiver'**
+  String get collectGoodsTitle;
+
+  /// No description provided for @collectGoodsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver takes the price of the goods in cash, whoever pays the delivery.'**
+  String get collectGoodsSubtitle;
+
+  /// No description provided for @whichReceiverPaysGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Which receiver pays for the goods?'**
+  String get whichReceiverPaysGoods;
 }
 
 class _AppLocalizationsDelegate

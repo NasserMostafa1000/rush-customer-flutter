@@ -2216,4 +2216,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get queueLiveSoon => 'التتبع المباشر هيفتح لوحده أول ما ييجي دورك.';
+
+  @override
+  String get collectGoodsTitle => 'تحصيل ثمن البضاعة من المستلم';
+
+  @override
+  String get collectGoodsSubtitle =>
+      'السائق هياخد ثمن البضاعة كاش من المستلم، مهما كان مين اللي بيدفع التوصيل.';
+
+  @override
+  String get whichReceiverPaysGoods => 'مين من المستلمين هيدفع ثمن البضاعة؟';
 }

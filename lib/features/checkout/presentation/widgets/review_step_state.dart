@@ -296,29 +296,10 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
                   const SizedBox(height: 8),
                 ],
               ],
-              const SizedBox(height: 12),
-              TextFormField(
-                initialValue: draft.collectAmount == null
-                    ? ''
-                    : draft.collectAmount!.toStringAsFixed(2),
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(
-                  labelText: l10n.goodsAmountLabel,
-                  helperText: l10n.goodsAmountHint,
-                  suffixText: l10n.currencyAed,
-                ),
-                onChanged: (v) {
-                  final amount = double.tryParse(v.trim());
-                  notifier.update(
-                    (d) => amount == null || amount <= 0
-                        ? d.copyWith(clearCollectAmount: true)
-                        : d.copyWith(collectAmount: amount),
-                  );
-                },
-              ),
             ],
           ],
+          const SizedBox(height: 20),
+          _GoodsSection(draft: draft, notifier: notifier),
           const SizedBox(height: 24),
           CostSummaryCard(price: price),
         ] else ...[
@@ -360,6 +341,103 @@ class _ReviewSectionHeader extends StatelessWidget {
       title,
       style:
           context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+    );
+  }
+}
+
+/// Goods value the driver collects from a receiver for the sender.
+/// Independent of who pays the shipping (online, sender cash, receiver).
+class _GoodsSection extends StatelessWidget {
+  const _GoodsSection({required this.draft, required this.notifier});
+
+  final OrderDraft draft;
+  final OrderDraftNotifier notifier;
+
+  String _receiverLabel(int i, StopDraft s) {
+    if (s.legReceiverName.trim().isNotEmpty) return s.legReceiverName.trim();
+    if (draft.receiverName.trim().isNotEmpty) return draft.receiverName.trim();
+    return '#${i + 1}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SwitchListTile.adaptive(
+          contentPadding: EdgeInsets.zero,
+          value: draft.collectGoods,
+          onChanged: (on) => notifier.update(
+            (d) => on
+                ? d.copyWith(collectGoods: true)
+                : d.copyWith(collectGoods: false, clearCollectAmount: true),
+          ),
+          title: Text(l10n.collectGoodsTitle),
+          subtitle: Text(l10n.collectGoodsSubtitle),
+        ),
+        if (draft.collectGoods) ...[
+          if (draft.stops.length > 1) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.whichReceiverPaysGoods,
+              style: context.textTheme.titleSmall,
+            ),
+            const SizedBox(height: 8),
+            for (final (i, s) in draft.stops.indexed) ...[
+              SelectableCard(
+                compact: true,
+                selected: draft.goodsStopIndex == i,
+                onTap: () =>
+                    notifier.update((d) => d.copyWith(goodsStopIndex: i)),
+                icon: Icons.person_rounded,
+                title: _receiverLabel(i, s),
+                subtitle: s.dropoff?.fullAddress,
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+          const SizedBox(height: 8),
+          TextFormField(
+            initialValue: draft.collectAmount == null
+                ? ''
+                : draft.collectAmount!.toStringAsFixed(2),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: l10n.goodsAmountLabel,
+              suffixText: l10n.currencyAed,
+            ),
+            onChanged: (v) {
+              final amount = double.tryParse(v.trim());
+              notifier.update(
+                (d) => amount == null || amount <= 0
+                    ? d.copyWith(clearCollectAmount: true)
+                    : d.copyWith(collectAmount: amount),
+              );
+            },
+          ),
+          const SizedBox(height: 8),
+          // Full hint as its own text: helperText cut it to one line.
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.info_outline_rounded,
+                size: 18,
+                color: AppColors.grey500,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.goodsAmountHint,
+                  style: context.textTheme.bodySmall
+                      ?.copyWith(color: AppColors.grey500, height: 1.4),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }

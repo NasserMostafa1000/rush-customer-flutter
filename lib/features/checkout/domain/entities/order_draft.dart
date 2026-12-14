@@ -99,6 +99,8 @@ class OrderDraft extends Equatable {
     this.payer = Payer.sender,
     this.collectStopIndex = 0,
     this.collectAmount,
+    this.collectGoods = false,
+    this.goodsStopIndex = 0,
     this.youPay = true,
     this.promoCode,
     this.useLoyalty = false,
@@ -128,8 +130,14 @@ class OrderDraft extends Equatable {
   /// Stop whose receiver pays the driver when [payer] is receiver.
   final int collectStopIndex;
 
-  /// Goods value the driver collects from that receiver for the sender.
+  /// Goods value the driver collects for the sender, whoever pays shipping.
   final double? collectAmount;
+
+  /// "Collect the goods value from a receiver" switch.
+  final bool collectGoods;
+
+  /// Stop whose receiver hands over the goods value.
+  final int goodsStopIndex;
 
   /// "Will you pay?" switch: on = the customer pays online.
   final bool youPay;
@@ -176,6 +184,8 @@ class OrderDraft extends Equatable {
     int? collectStopIndex,
     double? collectAmount,
     bool clearCollectAmount = false,
+    bool? collectGoods,
+    int? goodsStopIndex,
     bool? youPay,
     String? promoCode,
     bool clearPromo = false,
@@ -207,6 +217,8 @@ class OrderDraft extends Equatable {
       collectStopIndex: collectStopIndex ?? this.collectStopIndex,
       collectAmount:
           clearCollectAmount ? null : collectAmount ?? this.collectAmount,
+      collectGoods: collectGoods ?? this.collectGoods,
+      goodsStopIndex: goodsStopIndex ?? this.goodsStopIndex,
       youPay: youPay ?? this.youPay,
       promoCode: clearPromo ? null : promoCode ?? this.promoCode,
       useLoyalty: useLoyalty ?? this.useLoyalty,
@@ -237,6 +249,8 @@ class OrderDraft extends Equatable {
         payer,
         collectStopIndex,
         collectAmount,
+        collectGoods,
+        goodsStopIndex,
         youPay,
         promoCode,
         useLoyalty,
