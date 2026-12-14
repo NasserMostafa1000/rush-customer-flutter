@@ -957,6 +957,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get willYouPay => 'هتدفع انت؟';
 
   @override
+  String get bankContacting => 'بنتواصل مع البنك بتاعك…';
+
+  @override
+  String get bankVerifying => 'بنتأكد من الدفع بأمان…';
+
+  @override
+  String get bankAlmostDone => 'خلاص تقريبًا…';
+
+  @override
+  String get bankPaymentConfirmed => 'تم تأكيد الدفع';
+
+  @override
+  String get bankRedirecting => 'بنوديك على طلبك';
+
+  @override
+  String get bankDontClose => 'متقفلش التطبيق لو سمحت';
+
+  @override
+  String get bankSecuredByStripe => 'مؤمّن بواسطة Stripe';
+
+  @override
+  String get bankStillConfirming =>
+      'البنك لسه بيأكد الدفع، هنبلغك أول ما يخلص.';
+
+  @override
   String get paymentNotCompleted => 'الدفع ماكملش، الطلب مستني الدفع.';
 
   @override

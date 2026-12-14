@@ -14,6 +14,7 @@ import '../../data/card_payment.dart';
 import '../../domain/entities/order_draft.dart';
 import '../../domain/order_flow_policy.dart';
 import '../providers/checkout_providers.dart';
+import '../widgets/bank_confirmation_dialog.dart';
 import '../widgets/checkout_shared_widgets.dart';
 import '../widgets/delivery_route_steps.dart';
 import '../widgets/details_review_steps.dart';
@@ -100,6 +101,15 @@ class _CreateOrderPageState extends _CreateOrderValidation {
         context.showSnackBar(l10n.paymentNotCompleted, isError: true);
         context.go(RoutePaths.orderDetailPath(order.id));
         return;
+      }
+      if (paid == CardPaymentResult.paid) {
+        final confirmed = await showBankConfirmation(context, order.id);
+        if (!mounted) return;
+        if (!confirmed) {
+          context.showSnackBar(l10n.bankStillConfirming);
+          context.go(RoutePaths.orderDetailPath(order.id));
+          return;
+        }
       }
       context.go(RoutePaths.orderConfirmedPath(order.id));
     } on Object catch (e) {

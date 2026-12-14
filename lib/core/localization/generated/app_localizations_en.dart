@@ -969,6 +969,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get willYouPay => 'Will you pay?';
 
   @override
+  String get bankContacting => 'Contacting your bank…';
+
+  @override
+  String get bankVerifying => 'Verifying the payment securely…';
+
+  @override
+  String get bankAlmostDone => 'Almost done…';
+
+  @override
+  String get bankPaymentConfirmed => 'Payment confirmed';
+
+  @override
+  String get bankRedirecting => 'Taking you to your order';
+
+  @override
+  String get bankDontClose => 'Please don’t close the app';
+
+  @override
+  String get bankSecuredByStripe => 'Secured by Stripe';
+
+  @override
+  String get bankStillConfirming =>
+      'Your bank is still confirming. We’ll notify you once it’s done.';
+
+  @override
   String get paymentNotCompleted =>
       'Payment was not completed. Your order is waiting for payment.';
 

@@ -1880,6 +1880,54 @@ abstract class AppLocalizations {
   /// **'Will you pay?'**
   String get willYouPay;
 
+  /// No description provided for @bankContacting.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacting your bank…'**
+  String get bankContacting;
+
+  /// No description provided for @bankVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying the payment securely…'**
+  String get bankVerifying;
+
+  /// No description provided for @bankAlmostDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost done…'**
+  String get bankAlmostDone;
+
+  /// No description provided for @bankPaymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get bankPaymentConfirmed;
+
+  /// No description provided for @bankRedirecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking you to your order'**
+  String get bankRedirecting;
+
+  /// No description provided for @bankDontClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Please don’t close the app'**
+  String get bankDontClose;
+
+  /// No description provided for @bankSecuredByStripe.
+  ///
+  /// In en, this message translates to:
+  /// **'Secured by Stripe'**
+  String get bankSecuredByStripe;
+
+  /// No description provided for @bankStillConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank is still confirming. We’ll notify you once it’s done.'**
+  String get bankStillConfirming;
+
   /// No description provided for @paymentNotCompleted.
   ///
   /// In en, this message translates to:
