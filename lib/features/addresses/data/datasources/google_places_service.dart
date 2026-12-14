@@ -4,10 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import 'package:latlong2/latlong.dart';
-
 import '../../../../shared/models/place.dart';
-import '../../../../shared/services/road_route.dart';
 
 /// One row of search-as-you-type results.
 class PlaceSuggestion {
@@ -72,6 +69,44 @@ class GooglePlacesService {
     } on Object catch (e) {
       debugPrint('GooglePlacesService config unavailable: $e');
       return false;
+    }
+  }
+
+  /// Encoded street polyline through [points] (lat,lng pairs) in order,
+  /// from Google Routes API; null when unavailable.
+  Future<String?> roadPolyline(List<(double, double)> points) async {
+    if (points.length < 2 || !await _ensureConfig()) return null;
+    Map<String, dynamic> wp((double, double) p) => {
+          'location': {
+            'latLng': {'latitude': p.$1, 'longitude': p.$2},
+          },
+        };
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        'https://routes.googleapis.com/directions/v2:computeRoutes',
+        data: {
+          'origin': wp(points.first),
+          'destination': wp(points.last),
+          if (points.length > 2)
+            'intermediates': [
+              for (final p in points.sublist(1, points.length - 1)) wp(p),
+            ],
+          'travelMode': 'DRIVE',
+        },
+        options: Options(
+          headers: {
+            ..._headers!,
+            'X-Goog-FieldMask': 'routes.polyline.encodedPolyline',
+          },
+        ),
+      );
+      final routes = (res.data?['routes'] as List?) ?? const [];
+      if (routes.isEmpty) return null;
+      return ((routes.first as Map)['polyline'] as Map?)?['encodedPolyline']
+          as String?;
+    } on DioException catch (e) {
+      debugPrint('Routes failed: ${e.response?.data ?? e.message}');
+      return null;
     }
   }
 
@@ -183,35 +218,11 @@ class GooglePlacesService {
     double toLng, {
     bool twoWheeler = false,
   }) async {
+    if (!await _ensureConfig()) return null;
     final key = '${fromLat.toStringAsFixed(5)},${fromLng.toStringAsFixed(5)}'
         '>${toLat.toStringAsFixed(5)},${toLng.toStringAsFixed(5)}:$twoWheeler';
     final cached = _routeCache[key];
     if (cached != null) return cached;
-    final google = await _googleDistanceKm(
-      fromLat,
-      fromLng,
-      toLat,
-      toLng,
-      twoWheeler: twoWheeler,
-    );
-    if (google != null) return _routeCache[key] = google;
-    // Google unavailable (key restricted / API off): free OSRM road routing.
-    final osrm = await fetchRoadRoute([
-      LatLng(fromLat, fromLng),
-      LatLng(toLat, toLng),
-    ]);
-    if (osrm == null || osrm.distanceMeters <= 0) return null;
-    return _routeCache[key] = osrm.distanceMeters / 1000;
-  }
-
-  Future<double?> _googleDistanceKm(
-    double fromLat,
-    double fromLng,
-    double toLat,
-    double toLng, {
-    required bool twoWheeler,
-  }) async {
-    if (!await _ensureConfig()) return null;
     Map<String, dynamic> waypoint(double lat, double lng) => {
           'location': {
             'latLng': {'latitude': lat, 'longitude': lng},
@@ -249,7 +260,9 @@ class GooglePlacesService {
           km = null;
         }
       }
-      return km ?? await request('DRIVE');
+      km ??= await request('DRIVE');
+      if (km != null) _routeCache[key] = km;
+      return km;
     } on DioException catch (e) {
       debugPrint('Routes failed: ${e.response?.data ?? e.message}');
       return null;

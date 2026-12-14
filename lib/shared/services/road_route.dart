@@ -1,46 +1,9 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
-/// Road geometry and length through waypoints (free OSRM routing).
-class RoadRoute {
-  const RoadRoute(this.points, this.distanceMeters);
-  final List<LatLng> points;
-  final double distanceMeters;
-}
-
-final Dio _dio = Dio(
-  BaseOptions(
-    connectTimeout: const Duration(seconds: 8),
-    receiveTimeout: const Duration(seconds: 8),
-  ),
-);
-
-/// Street route through [points] in order; null when unavailable.
-Future<RoadRoute?> fetchRoadRoute(List<LatLng> points) async {
-  if (points.length < 2) return null;
-  final coords =
-      points.map((p) => '${p.longitude},${p.latitude}').join(';');
-  try {
-    final res = await _dio.get<Map<String, dynamic>>(
-      'https://router.project-osrm.org/route/v1/driving/$coords',
-      queryParameters: {'overview': 'full', 'geometries': 'polyline'},
-    );
-    final routes = (res.data?['routes'] as List?) ?? const [];
-    if (routes.isEmpty) return null;
-    final r = routes.first as Map;
-    return RoadRoute(
-      decodePolyline((r['geometry'] as String?) ?? ''),
-      ((r['distance'] as num?) ?? 0).toDouble(),
-    );
-  } on DioException catch (e) {
-    debugPrint('Road route failed: ${e.message}');
-    return null;
-  }
-}
+import '../../features/addresses/data/datasources/google_places_service.dart';
 
 String _k(LatLng p, int d) =>
     '${p.latitude.toStringAsFixed(d)},${p.longitude.toStringAsFixed(d)}';
@@ -52,13 +15,14 @@ final _roadRouteProvider =
   ref.onDispose(timer.cancel);
   final pts = key.split('>').map((s) {
     final p = s.split(',');
-    return LatLng(double.parse(p[0]), double.parse(p[1]));
+    return (double.parse(p[0]), double.parse(p[1]));
   }).toList();
-  return (await fetchRoadRoute(pts))?.points;
+  final encoded = await GooglePlacesService.instance.roadPolyline(pts);
+  return encoded == null ? null : decodePolyline(encoded);
 });
 
-/// Line following the streets through [path]; the straight [path] until the
-/// road geometry arrives (or if routing is unavailable).
+/// Line following the streets through [path] (Google Routes API); the
+/// straight [path] until the road geometry arrives or if it's unavailable.
 List<LatLng> roadLine(WidgetRef ref, List<LatLng> path) {
   if (path.length < 2) return path;
   // First point is the moving rider: coarse key so it doesn't refetch often.
@@ -71,7 +35,7 @@ List<LatLng> roadLine(WidgetRef ref, List<LatLng> path) {
   return [path.first, ...pts];
 }
 
-/// Google/OSRM encoded polyline → points.
+/// Google encoded polyline → points.
 List<LatLng> decodePolyline(String encoded) {
   final points = <LatLng>[];
   var index = 0;
