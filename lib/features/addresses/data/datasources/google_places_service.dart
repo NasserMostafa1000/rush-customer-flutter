@@ -4,7 +4,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'package:latlong2/latlong.dart';
+
 import '../../../../shared/models/place.dart';
+import '../../../../shared/services/road_route.dart';
 
 /// One row of search-as-you-type results.
 class PlaceSuggestion {
@@ -180,11 +183,35 @@ class GooglePlacesService {
     double toLng, {
     bool twoWheeler = false,
   }) async {
-    if (!await _ensureConfig()) return null;
     final key = '${fromLat.toStringAsFixed(5)},${fromLng.toStringAsFixed(5)}'
         '>${toLat.toStringAsFixed(5)},${toLng.toStringAsFixed(5)}:$twoWheeler';
     final cached = _routeCache[key];
     if (cached != null) return cached;
+    final google = await _googleDistanceKm(
+      fromLat,
+      fromLng,
+      toLat,
+      toLng,
+      twoWheeler: twoWheeler,
+    );
+    if (google != null) return _routeCache[key] = google;
+    // Google unavailable (key restricted / API off): free OSRM road routing.
+    final osrm = await fetchRoadRoute([
+      LatLng(fromLat, fromLng),
+      LatLng(toLat, toLng),
+    ]);
+    if (osrm == null || osrm.distanceMeters <= 0) return null;
+    return _routeCache[key] = osrm.distanceMeters / 1000;
+  }
+
+  Future<double?> _googleDistanceKm(
+    double fromLat,
+    double fromLng,
+    double toLat,
+    double toLng, {
+    required bool twoWheeler,
+  }) async {
+    if (!await _ensureConfig()) return null;
     Map<String, dynamic> waypoint(double lat, double lng) => {
           'location': {
             'latLng': {'latitude': lat, 'longitude': lng},
@@ -222,9 +249,7 @@ class GooglePlacesService {
           km = null;
         }
       }
-      km ??= await request('DRIVE');
-      if (km != null) _routeCache[key] = km;
-      return km;
+      return km ?? await request('DRIVE');
     } on DioException catch (e) {
       debugPrint('Routes failed: ${e.response?.data ?? e.message}');
       return null;

@@ -9,6 +9,7 @@ import '../../../../core/helpers/formatters.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/services/road_route.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
@@ -108,8 +109,10 @@ class TrackingPage extends ConsumerWidget {
                 zoom: 14,
                 markers: markers,
                 route: route.length >= 2
-                    ? route
-                    : (status.isActive ? [pickupPt, dropPt] : const []),
+                    ? roadLine(ref, route)
+                    : (status.isActive
+                        ? roadLine(ref, [pickupPt, dropPt])
+                        : const []),
                 badge:
                     status.isActive ? l10n.trackingTitle : status.label(l10n),
               ),
