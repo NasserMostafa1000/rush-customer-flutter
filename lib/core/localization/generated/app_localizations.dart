@@ -1880,10 +1880,16 @@ abstract class AppLocalizations {
   /// **'Will you pay?'**
   String get willYouPay;
 
+  /// No description provided for @payCashToDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay cash to the driver'**
+  String get payCashToDriver;
+
   /// No description provided for @youPayOnlineHint.
   ///
   /// In en, this message translates to:
-  /// **'You pay the delivery online now'**
+  /// **'You pay the delivery online or in cash to the driver'**
   String get youPayOnlineHint;
 
   /// No description provided for @chooseWhoPaysHint.

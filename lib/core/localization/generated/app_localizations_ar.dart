@@ -957,7 +957,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get willYouPay => 'هتدفع انت؟';
 
   @override
-  String get youPayOnlineHint => 'هتدفع التوصيل أونلاين دلوقتي';
+  String get payCashToDriver => 'كاش للسائق';
+
+  @override
+  String get youPayOnlineHint => 'هتدفع التوصيل أونلاين أو كاش للسائق';
 
   @override
   String get chooseWhoPaysHint => 'اختار الدفع أونلاين أو إن المستلم يدفع';

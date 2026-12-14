@@ -969,7 +969,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get willYouPay => 'Will you pay?';
 
   @override
-  String get youPayOnlineHint => 'You pay the delivery online now';
+  String get payCashToDriver => 'Pay cash to the driver';
+
+  @override
+  String get youPayOnlineHint =>
+      'You pay the delivery online or in cash to the driver';
 
   @override
   String get chooseWhoPaysHint =>

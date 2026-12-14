@@ -238,6 +238,22 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
             icon: Icons.credit_card_rounded,
             title: l10n.payWithCard,
           ),
+          if (draft.youPay) ...[
+            // Sender pays the driver in cash (app takes its commission).
+            const SizedBox(height: 10),
+            SelectableCard(
+              compact: true,
+              selected: draft.paymentMethod == PaymentMethod.cash,
+              onTap: () => notifier.update(
+                (d) => d.copyWith(
+                  paymentMethod: PaymentMethod.cash,
+                  payer: Payer.sender,
+                ),
+              ),
+              icon: Icons.payments_rounded,
+              title: l10n.payCashToDriver,
+            ),
+          ],
           if (!draft.youPay) ...[
             const SizedBox(height: 10),
             SelectableCard(
