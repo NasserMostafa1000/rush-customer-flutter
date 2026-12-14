@@ -27,12 +27,21 @@ abstract final class CardPayment {
     try {
       if (Stripe.publishableKey != key) {
         Stripe.publishableKey = key;
+        // Bank pages (3-D Secure / OTP) opened outside the app return
+        // through rush:// (registered in Info.plist); Stripe consumes the
+        // URL itself, so the app's router never sees it.
+        Stripe.urlScheme = 'rush';
         await Stripe.instance.applySettings();
       }
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
           paymentIntentClientSecret: secret,
           merchantDisplayName: 'Rush',
+          // iOS needs it to come back from a bank page in Safari. Android runs
+          // 3-D Secure in Stripe's own screen and returns by itself.
+          returnURL: defaultTargetPlatform == TargetPlatform.iOS
+              ? 'rush://stripe-redirect'
+              : null,
         ),
       );
       await Stripe.instance.presentPaymentSheet();
