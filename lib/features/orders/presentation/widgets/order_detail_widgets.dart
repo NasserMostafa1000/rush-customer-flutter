@@ -65,7 +65,15 @@ class OrderTimeline extends StatelessWidget {
     final l10n = context.l10n;
     final steps = [
       (OrderStatus.awaitingDriver, l10n.orderConfirmed),
-      (OrderStatus.driverAssigned, l10n.statusDriverAssigned),
+      // While the rider heads to a pickup, say which one (1 of 2…), not a
+      // generic "assigned"; the drop-off row only becomes current after.
+      (
+        OrderStatus.driverAssigned,
+        order.status == OrderStatus.driverAssigned &&
+                (order.nextStop?.isPickup ?? false)
+            ? l10n.headingTo(tripStopLabel(l10n, order.nextStop!))
+            : l10n.statusDriverAssigned,
+      ),
       (OrderStatus.pickedUp, l10n.statusPickedUp),
       (OrderStatus.delivered, l10n.statusDelivered),
     ];
