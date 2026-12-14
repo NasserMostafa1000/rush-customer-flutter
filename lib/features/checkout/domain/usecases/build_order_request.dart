@@ -18,8 +18,10 @@ class BuildOrderRequest {
     final sharedNotes = draft.notes.trim().isEmpty ? null : draft.notes.trim();
 
     final stops = [
-      for (final s in draft.stops)
+      for (final (i, s) in draft.stops.indexed)
         OrderStop(
+          collectPayment: draft.payer == Payer.receiver &&
+              i == draft.collectStopIndex.clamp(0, draft.stops.length - 1),
           pickupAddress: s.pickup!.fullAddress,
           dropoffAddress: s.dropoff!.fullAddress,
           pickupLat: s.pickup!.latitude,

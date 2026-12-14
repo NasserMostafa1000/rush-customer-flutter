@@ -959,6 +959,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payWithCash => 'Cash on delivery';
 
   @override
+  String get collectFromReceiver => 'Collect payment from the receiver';
+
+  @override
+  String get collectFromReceiverHint =>
+      'The driver takes the cash from the receiver on delivery';
+
+  @override
+  String get whichReceiverPays => 'Which receiver pays?';
+
+  @override
   String get whoPays => 'Who pays?';
 
   @override

@@ -226,6 +226,44 @@ class _ReviewStepState extends ConsumerState<ReviewStep> {
             icon: Icons.payments_rounded,
             title: l10n.payWithCash,
           ),
+          if (draft.paymentMethod == PaymentMethod.cash &&
+              (draft.kind == ServiceKind.sendPackage ||
+                  draft.kind == ServiceKind.receivePackage)) ...[
+            const SizedBox(height: 10),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              value: draft.payer == Payer.receiver,
+              onChanged: (on) => notifier.update(
+                (d) => d.copyWith(payer: on ? Payer.receiver : Payer.sender),
+              ),
+              title: Text(l10n.collectFromReceiver),
+              subtitle: Text(l10n.collectFromReceiverHint),
+            ),
+            if (draft.payer == Payer.receiver && draft.stops.length > 1) ...[
+              const SizedBox(height: 6),
+              Text(
+                l10n.whichReceiverPays,
+                style: context.textTheme.titleSmall,
+              ),
+              const SizedBox(height: 8),
+              for (final (i, s) in draft.stops.indexed) ...[
+                SelectableCard(
+                  compact: true,
+                  selected: draft.collectStopIndex == i,
+                  onTap: () => notifier
+                      .update((d) => d.copyWith(collectStopIndex: i)),
+                  icon: Icons.person_rounded,
+                  title: s.legReceiverName.trim().isNotEmpty
+                      ? s.legReceiverName.trim()
+                      : draft.receiverName.trim().isNotEmpty
+                          ? draft.receiverName.trim()
+                          : '#${i + 1}',
+                  subtitle: s.dropoff?.fullAddress,
+                ),
+                const SizedBox(height: 8),
+              ],
+            ],
+          ],
           const SizedBox(height: 24),
           CostSummaryCard(price: price),
         ] else ...[

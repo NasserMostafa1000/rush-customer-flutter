@@ -246,5 +246,6 @@ abstract final class OrderModel {
         'receiver_phone': s.receiverPhone,
         if (s.insideThePackage != null)
           'inside_the_package': s.insideThePackage,
+        'collect_payment': s.collectPayment,
       };
 }

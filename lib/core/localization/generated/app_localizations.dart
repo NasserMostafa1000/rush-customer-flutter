@@ -1862,6 +1862,24 @@ abstract class AppLocalizations {
   /// **'Cash on delivery'**
   String get payWithCash;
 
+  /// No description provided for @collectFromReceiver.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect payment from the receiver'**
+  String get collectFromReceiver;
+
+  /// No description provided for @collectFromReceiverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver takes the cash from the receiver on delivery'**
+  String get collectFromReceiverHint;
+
+  /// No description provided for @whichReceiverPays.
+  ///
+  /// In en, this message translates to:
+  /// **'Which receiver pays?'**
+  String get whichReceiverPays;
+
   /// No description provided for @whoPays.
   ///
   /// In en, this message translates to:

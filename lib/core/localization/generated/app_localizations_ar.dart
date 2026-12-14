@@ -947,6 +947,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get payWithCash => 'الدفع نقداً عند التسليم';
 
   @override
+  String get collectFromReceiver => 'التحصيل من المستلم';
+
+  @override
+  String get collectFromReceiverHint =>
+      'السائق هياخد الفلوس كاش من المستلم وقت التسليم';
+
+  @override
+  String get whichReceiverPays => 'مين من المستلمين هيدفع؟';
+
+  @override
   String get whoPays => 'من يدفع؟';
 
   @override
