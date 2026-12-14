@@ -2195,7 +2195,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusPickedUp.
   ///
   /// In en, this message translates to:
-  /// **'On the way'**
+  /// **'On the way to drop-off'**
   String get statusPickedUp;
 
   /// No description provided for @statusDelivered.

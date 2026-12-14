@@ -541,7 +541,7 @@
   "statusConfirmed": "Confirmed",
   "statusAwaitingDriver": "Waiting for driver",
   "statusDriverAssigned": "Rider assigned",
-  "statusPickedUp": "On the way",
+  "statusPickedUp": "On the way to drop-off",
   "statusDelivered": "Delivered",
   "statusCancelled": "Cancelled",
   "statusScheduled": "Scheduled",

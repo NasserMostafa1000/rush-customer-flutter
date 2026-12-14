@@ -1,8 +1,6 @@
 part of 'tracking_page.dart';
 
-String _stopLabel(AppLocalizations l10n, TripStop s) => s.isPickup
-    ? (s.total > 1 ? l10n.stopPickupN(s.index, s.total) : l10n.stopPickup)
-    : (s.total > 1 ? l10n.stopDropoffN(s.index, s.total) : l10n.stopDropoff);
+String _stopLabel(AppLocalizations l10n, TripStop s) => tripStopLabel(l10n, s);
 
 /// "On the way to pickup", "On the way to drop-off 1 of 2 · Sara"…
 String _headline(AppLocalizations l10n, OrderStatus status, TripStop? next) {
@@ -12,7 +10,7 @@ String _headline(AppLocalizations l10n, OrderStatus status, TripStop? next) {
   return switch (status) {
     OrderStatus.delivered => l10n.statusDelivered,
     OrderStatus.cancelled => l10n.statusCancelled,
-    OrderStatus.pickedUp => l10n.riderOnTheWay,
+    OrderStatus.pickedUp => l10n.headingTo(l10n.stopDropoff),
     OrderStatus.driverAssigned => l10n.statusDriverAssigned,
     OrderStatus.pendingPayment => l10n.statusPendingPayment,
     _ => l10n.searchingRider,

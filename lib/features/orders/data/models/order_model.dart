@@ -16,8 +16,9 @@ abstract final class OrderModel {
       serviceId: Json.toInt(j['service_id'], 1),
       serviceName: (j['service_name'] ?? '').toString(),
       status: _parseStatus(j),
-      paymentMethod:
-          j['payment_method'] == 'cash' ? PaymentMethod.cash : PaymentMethod.card,
+      paymentMethod: j['payment_method'] == 'cash'
+          ? PaymentMethod.cash
+          : PaymentMethod.card,
       payer: j['payer'] == 'receiver' ? Payer.receiver : Payer.sender,
       subtotal: Json.toDouble(j['subtotal']),
       discount: Json.toDouble(j['discount_amount']) +
@@ -25,10 +26,12 @@ abstract final class OrderModel {
       tip: Json.toDouble(j['tip_amount']),
       total: Json.toDouble(j['total']),
       stops: details,
-      createdAt: Json.toDate(j['ordered_at'] ?? j['created_at']) ?? DateTime.now(),
+      createdAt:
+          Json.toDate(j['ordered_at'] ?? j['created_at']) ?? DateTime.now(),
       distanceKm: Json.toDoubleOrNull(j['distance_km']),
       estimatedPickupMinutes: Json.toIntOrNull(j['estimated_pickup_minutes']),
-      estimatedDeliveryMinutes: Json.toIntOrNull(j['estimated_delivery_minutes']),
+      estimatedDeliveryMinutes:
+          Json.toIntOrNull(j['estimated_delivery_minutes']),
       scheduledAt: Json.toDate(j['scheduled_pickup_at']),
       deliveredAt: Json.toDate(j['delivered_at']),
       rating: Json.toIntOrNull(j['rating']),
@@ -52,6 +55,9 @@ abstract final class OrderModel {
       locationChangeFee: Json.toDoubleOrNull(j['location_change_fee']),
       locationChangeKm: Json.toDoubleOrNull(j['location_change_km']),
       dropoffWaitStartedAt: Json.toDate(j['dropoff_wait_started_at']),
+      nextStop: j['next_stop'] is Map
+          ? _tripStopFromJson(Json.asMap(j['next_stop']))
+          : null,
     );
   }
 
@@ -162,11 +168,16 @@ abstract final class OrderModel {
       pickupBuildingName: Json.toStringOrNull(d['pickup_building_name']),
       pickupApartmentNumber: Json.toStringOrNull(d['pickup_apartment_number']),
       dropoffBuildingName: Json.toStringOrNull(d['dropoff_building_name']),
-      dropoffApartmentNumber: Json.toStringOrNull(d['dropoff_apartment_number']),
+      dropoffApartmentNumber:
+          Json.toStringOrNull(d['dropoff_apartment_number']),
       pickupArrivedAt: Json.toDate(d['pickup_arrived_at']),
       dropoffArrivedAt: Json.toDate(d['dropoff_arrived_at']),
-      vehicle: d['transportation'] == 'car' ? VehicleType.car : VehicleType.motorcycle,
-      speed: d['delivery_speed'] == 'rush' ? DeliverySpeed.rush : DeliverySpeed.standard,
+      vehicle: d['transportation'] == 'car'
+          ? VehicleType.car
+          : VehicleType.motorcycle,
+      speed: d['delivery_speed'] == 'rush'
+          ? DeliverySpeed.rush
+          : DeliverySpeed.standard,
       preference: _preferenceFromCode(pref),
     );
   }
@@ -191,7 +202,8 @@ abstract final class OrderModel {
       if (r.scheduledAt != null)
         'scheduled_pickup_at': r.scheduledAt!.toUtc().toIso8601String(),
       if (r.distanceKm != null) 'distance_km': r.distanceKm,
-      if (r.promoCode != null && r.promoCode!.isNotEmpty) 'promo_code': r.promoCode,
+      if (r.promoCode != null && r.promoCode!.isNotEmpty)
+        'promo_code': r.promoCode,
       if (r.loyaltyPointsToRedeem > 0)
         'loyalty_points_to_redeem': r.loyaltyPointsToRedeem,
       if (r.estimatedPickupMinutes != null)
@@ -232,6 +244,7 @@ abstract final class OrderModel {
         'sender_phone': s.senderPhone,
         'receiver_name': s.receiverName,
         'receiver_phone': s.receiverPhone,
-        if (s.insideThePackage != null) 'inside_the_package': s.insideThePackage,
+        if (s.insideThePackage != null)
+          'inside_the_package': s.insideThePackage,
       };
 }

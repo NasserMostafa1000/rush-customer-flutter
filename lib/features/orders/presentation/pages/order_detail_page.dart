@@ -70,7 +70,8 @@ class OrderDetailPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(o.kind.title(l10n), style: context.textTheme.titleLarge),
+                      Text(o.kind.title(l10n),
+                          style: context.textTheme.titleLarge,),
                       Text(
                         '${l10n.orderIdLabel} ${o.id}',
                         style: context.textTheme.bodySmall,
@@ -78,7 +79,10 @@ class OrderDetailPage extends ConsumerWidget {
                     ],
                   ),
                 ),
-                StatusChip(label: o.status.label(l10n), color: o.status.color),
+                StatusChip(
+                  label: orderProgressLabel(l10n, o.status, o.nextStop),
+                  color: o.status.color,
+                ),
               ],
             ),
             const SizedBox(height: 20),
@@ -93,7 +97,8 @@ class OrderDetailPage extends ConsumerWidget {
                 driver: o.driver!,
                 onCall: o.driver!.phone.isEmpty
                     ? null
-                    : () => launchUrl(Uri(scheme: 'tel', path: o.driver!.phone)),
+                    : () =>
+                        launchUrl(Uri(scheme: 'tel', path: o.driver!.phone)),
               ),
               const SizedBox(height: 16),
             ],
@@ -105,7 +110,8 @@ class OrderDetailPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.orderTimeline, style: context.textTheme.titleMedium),
+                  Text(l10n.orderTimeline,
+                      style: context.textTheme.titleMedium,),
                   const SizedBox(height: 14),
                   OrderTimeline(order: o),
                 ],
@@ -147,7 +153,8 @@ class OrderDetailPage extends ConsumerWidget {
                       ),
                     SummaryRow(
                       label: l10n.receiverDetails,
-                      value: '${o.stops[i].receiverName} · ${o.stops[i].receiverPhone}',
+                      value:
+                          '${o.stops[i].receiverName} · ${o.stops[i].receiverPhone}',
                     ),
                     if (i != o.stops.length - 1) const Divider(height: 24),
                   ],
@@ -168,7 +175,9 @@ class OrderDetailPage extends ConsumerWidget {
                       label: l10n.distanceLabel,
                       value: l10n.distanceKm(Formatters.km(o.distanceKm!)),
                     ),
-                  SummaryRow(label: l10n.stepDelivery, value: context.money(o.subtotal)),
+                  SummaryRow(
+                      label: l10n.stepDelivery,
+                      value: context.money(o.subtotal),),
                   if (o.discount > 0)
                     SummaryRow(
                       label: l10n.discountLabel,
@@ -176,7 +185,8 @@ class OrderDetailPage extends ConsumerWidget {
                       valueColor: AppColors.success,
                     ),
                   if (o.tip > 0)
-                    SummaryRow(label: l10n.tipLabel, value: context.money(o.tip)),
+                    SummaryRow(
+                        label: l10n.tipLabel, value: context.money(o.tip),),
                   SummaryRow(
                     label: l10n.paymentMethod,
                     value: o.paymentMethod == PaymentMethod.card

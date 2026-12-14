@@ -1141,7 +1141,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusDriverAssigned => 'Rider assigned';
 
   @override
-  String get statusPickedUp => 'On the way';
+  String get statusPickedUp => 'On the way to drop-off';
 
   @override
   String get statusDelivered => 'Delivered';

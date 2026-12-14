@@ -32,6 +32,7 @@ class DeliveryOrder extends Equatable {
     this.locationChangeFee,
     this.locationChangeKm,
     this.dropoffWaitStartedAt,
+    this.nextStop,
   });
 
   final String id;
@@ -64,6 +65,9 @@ class DeliveryOrder extends Equatable {
   final double? locationChangeFee;
   final double? locationChangeKm;
   final DateTime? dropoffWaitStartedAt;
+
+  /// Where the driver is heading now (pickup N of M, or the drop-off).
+  final TripStop? nextStop;
 
   ServiceKind get kind => ServiceKind.fromId(serviceId);
   bool get canCancel => status.isCancellable;
@@ -123,6 +127,7 @@ class DeliveryOrder extends Equatable {
       locationChangeFee: locationChangeFee ?? this.locationChangeFee,
       locationChangeKm: locationChangeKm ?? this.locationChangeKm,
       dropoffWaitStartedAt: dropoffWaitStartedAt ?? this.dropoffWaitStartedAt,
+      nextStop: nextStop,
     );
   }
 
@@ -157,6 +162,7 @@ class DeliveryOrder extends Equatable {
         locationChangeFee,
         locationChangeKm,
         dropoffWaitStartedAt,
+        nextStop,
       ];
 }
 
@@ -191,8 +197,16 @@ class TrackingInfo extends Equatable {
   final TripStop? nextStop;
 
   @override
-  List<Object?> get props =>
-      [orderId, status, driver, riderLat, riderLng, etaMinutes, stops, nextStop];
+  List<Object?> get props => [
+        orderId,
+        status,
+        driver,
+        riderLat,
+        riderLng,
+        etaMinutes,
+        stops,
+        nextStop,
+      ];
 }
 
 /// Payload for `POST /orders`.

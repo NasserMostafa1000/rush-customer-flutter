@@ -1127,7 +1127,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusDriverAssigned => 'تم تعيين مندوب';
 
   @override
-  String get statusPickedUp => 'في الطريق';
+  String get statusPickedUp => 'في الطريق إلى مكان التسليم';
 
   @override
   String get statusDelivered => 'تم التسليم';

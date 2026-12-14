@@ -75,7 +75,8 @@ class TrackingPage extends ConsumerWidget {
                 icon: s.isPickup
                     ? Icons.storefront_rounded
                     : Icons.location_on_rounded,
-                color: s == next ? AppColors.primaryDark : AppColors.primaryLight,
+                color:
+                    s == next ? AppColors.primaryDark : AppColors.primaryLight,
                 kind: s.isPickup ? MapMarkerKind.store : MapMarkerKind.person,
               ),
             if (riderPt != null)
@@ -109,7 +110,8 @@ class TrackingPage extends ConsumerWidget {
                 route: route.length >= 2
                     ? route
                     : (status.isActive ? [pickupPt, dropPt] : const []),
-                badge: status.isActive ? l10n.trackingTitle : status.label(l10n),
+                badge:
+                    status.isActive ? l10n.trackingTitle : status.label(l10n),
               ),
               const SizedBox(height: 16),
               RushCard(
@@ -139,7 +141,8 @@ class TrackingPage extends ConsumerWidget {
                             style: context.textTheme.titleMedium,
                           ),
                           if (next != null)
-                            Text(next.address, style: context.textTheme.bodySmall),
+                            Text(next.address,
+                                style: context.textTheme.bodySmall,),
                           if (next != null && !next.isPickup)
                             Text(
                               l10n.deliveryCodeHint,
@@ -156,7 +159,11 @@ class TrackingPage extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    StatusChip(label: status.label(l10n), color: status.color),
+                    StatusChip(
+                      label:
+                          orderProgressLabel(l10n, status, next ?? o.nextStop),
+                      color: status.color,
+                    ),
                   ],
                 ),
               ),

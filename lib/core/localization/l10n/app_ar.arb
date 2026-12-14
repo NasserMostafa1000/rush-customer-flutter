@@ -379,7 +379,7 @@
   "statusConfirmed": "مؤكد",
   "statusAwaitingDriver": "في انتظار السائق",
   "statusDriverAssigned": "تم تعيين مندوب",
-  "statusPickedUp": "في الطريق",
+  "statusPickedUp": "في الطريق إلى مكان التسليم",
   "statusDelivered": "تم التسليم",
   "statusCancelled": "ملغي",
   "statusScheduled": "مجدول",

@@ -9,8 +9,29 @@ import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../domain/entities/delivery_order.dart';
+import '../../domain/entities/trip_stop.dart';
 
 part 'order_detail_widgets.dart';
+
+/// "pickup 2 of 3" or "drop-off" (an order has one drop-off, maybe many pickups).
+String tripStopLabel(AppLocalizations l10n, TripStop s) {
+  if (!s.isPickup) {
+    return s.total > 1 ? l10n.stopDropoffN(s.index, s.total) : l10n.stopDropoff;
+  }
+  return s.total > 1 ? l10n.stopPickupN(s.index, s.total) : l10n.stopPickup;
+}
+
+/// Live status text: where the driver is heading now instead of "On the way".
+String orderProgressLabel(
+  AppLocalizations l10n,
+  OrderStatus status,
+  TripStop? next,
+) {
+  final active =
+      status == OrderStatus.driverAssigned || status == OrderStatus.pickedUp;
+  if (active && next != null) return l10n.headingTo(tripStopLabel(l10n, next));
+  return status.label(l10n);
+}
 
 extension OrderStatusUi on OrderStatus {
   String label(AppLocalizations l10n) => switch (this) {
@@ -181,7 +202,8 @@ class OrderCard extends StatelessWidget {
                       order.scheduledAt != null &&
                               order.status == OrderStatus.confirmed
                           ? l10n.statusScheduled
-                          : order.status.label(l10n),
+                          : orderProgressLabel(
+                              l10n, order.status, order.nextStop,),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
