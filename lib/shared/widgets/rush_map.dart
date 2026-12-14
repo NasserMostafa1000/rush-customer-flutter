@@ -47,7 +47,7 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
     vsync: this,
     // About one GPS interval, linear: the car keeps moving instead of
     // stopping and starting at every update.
-    duration: const Duration(milliseconds: 2000),
+    duration: const Duration(milliseconds: 1000),
   )..addListener(() => setState(() {}));
   LatLng? _vehicleFrom;
   LatLng? _vehicleTo;
@@ -113,7 +113,9 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
     var diff = _bearingTo - _bearingFrom;
     if (diff > 180) diff -= 360;
     if (diff < -180) diff += 360;
-    return (_bearingFrom + diff * _glide.value) % 360;
+    // Turns in the first quarter of the glide, like Google Maps.
+    final t = math.min(1.0, _glide.value * 4);
+    return (_bearingFrom + diff * t) % 360;
   }
 
   static double _bearing(LatLng a, LatLng b) {
