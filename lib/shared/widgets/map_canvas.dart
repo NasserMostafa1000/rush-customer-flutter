@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../services/road_route.dart';
 import 'rush_map.dart';
 
 /// A lat/lng pair used by [MapCanvas] without pulling in a map SDK at call sites.
@@ -13,7 +15,7 @@ class MapPoint {
 }
 
 /// Real Google Map surface used in checkout / address flows.
-class MapCanvas extends StatelessWidget {
+class MapCanvas extends ConsumerWidget {
   const MapCanvas({
     super.key,
     this.pickup,
@@ -44,7 +46,7 @@ class MapCanvas extends StatelessWidget {
   LatLng _toLatLng(MapPoint p) => LatLng(p.latitude, p.longitude);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final points = <MapPoint>[
       if (pickup != null) pickup!,
       if (dropoff != null) dropoff!,
@@ -84,7 +86,7 @@ class MapCanvas extends StatelessWidget {
     final map = RushMap(
       center: center,
       markers: markers,
-      route: route.length >= 2 ? route : const [],
+      route: route.length >= 2 ? roadLine(ref, route) : const [],
       height: height.isFinite ? height : 220,
       zoom: simplified ? 14.2 : 13.5,
       interactive: interactive,
