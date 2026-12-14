@@ -10,9 +10,13 @@ abstract final class CardPayment {
   /// `payment` object returned by `POST /orders` (client secret + key).
   static Map<String, dynamic>? lastCreated;
 
+  /// Why the last attempt failed (Stripe's own text), shown to the customer.
+  static String? lastError;
+
   static Future<CardPaymentResult> payLastCreated() async {
     final p = lastCreated;
     lastCreated = null;
+    lastError = null;
     final secret = p?['client_secret'] as String?;
     final key = p?['publishable_key'] as String?;
     if (p == null ||
@@ -48,11 +52,13 @@ abstract final class CardPayment {
       return CardPaymentResult.paid;
     } on StripeException catch (e) {
       debugPrint('Stripe: ${e.error.code} ${e.error.message}');
+      lastError = e.error.localizedMessage ?? e.error.message;
       return e.error.code == FailureCode.Canceled
           ? CardPaymentResult.cancelled
           : CardPaymentResult.failed;
     } on Object catch (e) {
       debugPrint('Stripe error: $e');
+      lastError = e.toString();
       return CardPaymentResult.failed;
     }
   }

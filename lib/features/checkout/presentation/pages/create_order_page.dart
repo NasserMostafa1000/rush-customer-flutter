@@ -98,7 +98,13 @@ class _CreateOrderPageState extends _CreateOrderValidation {
       if (!mounted) return;
       if (paid == CardPaymentResult.cancelled ||
           paid == CardPaymentResult.failed) {
-        context.showSnackBar(l10n.paymentNotCompleted, isError: true);
+        final why = paid == CardPaymentResult.failed ? CardPayment.lastError : null;
+        context.showSnackBar(
+          why == null || why.trim().isEmpty
+              ? l10n.paymentNotCompleted
+              : '${l10n.paymentNotCompleted}\n$why',
+          isError: true,
+        );
         context.go(RoutePaths.orderDetailPath(order.id));
         return;
       }
