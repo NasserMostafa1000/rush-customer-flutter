@@ -171,6 +171,68 @@ class GooglePlacesService {
     }
   }
 
+  /// Driving distance in km along real streets (Google Routes API).
+  /// Returns null when the API is unavailable, so callers can fall back.
+  Future<double?> drivingDistanceKm(
+    double fromLat,
+    double fromLng,
+    double toLat,
+    double toLng, {
+    bool twoWheeler = false,
+  }) async {
+    if (!await _ensureConfig()) return null;
+    final key = '${fromLat.toStringAsFixed(5)},${fromLng.toStringAsFixed(5)}'
+        '>${toLat.toStringAsFixed(5)},${toLng.toStringAsFixed(5)}:$twoWheeler';
+    final cached = _routeCache[key];
+    if (cached != null) return cached;
+    Map<String, dynamic> waypoint(double lat, double lng) => {
+          'location': {
+            'latLng': {'latitude': lat, 'longitude': lng},
+          },
+        };
+    Future<double?> request(String mode) async {
+      final res = await _dio.post<Map<String, dynamic>>(
+        'https://routes.googleapis.com/directions/v2:computeRoutes',
+        data: {
+          'origin': waypoint(fromLat, fromLng),
+          'destination': waypoint(toLat, toLng),
+          'travelMode': mode,
+        },
+        options: Options(
+          headers: {
+            ..._headers!,
+            'X-Goog-FieldMask': 'routes.distanceMeters',
+          },
+        ),
+      );
+      final routes = (res.data?['routes'] as List?) ?? const [];
+      if (routes.isEmpty) return null;
+      final meters =
+          ((routes.first as Map)['distanceMeters'] as num?)?.toDouble();
+      return meters == null ? null : meters / 1000;
+    }
+
+    try {
+      double? km;
+      if (twoWheeler) {
+        // Motorcycle routing is not offered everywhere; fall back to car roads.
+        try {
+          km = await request('TWO_WHEELER');
+        } on DioException {
+          km = null;
+        }
+      }
+      km ??= await request('DRIVE');
+      if (km != null) _routeCache[key] = km;
+      return km;
+    } on DioException catch (e) {
+      debugPrint('Routes failed: ${e.response?.data ?? e.message}');
+      return null;
+    }
+  }
+
+  final Map<String, double> _routeCache = {};
+
   /// Street address for a map pin.
   Future<Place?> reverseGeocode(
     double latitude,

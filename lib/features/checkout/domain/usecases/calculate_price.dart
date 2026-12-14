@@ -108,6 +108,7 @@ class CalculatePrice {
     required int availablePoints,
     required double aedPerPoint,
     Map<VehicleType, double> vehicleSurcharges = const {},
+    double? roadDistanceKm,
   }) {
     var distance = 0.0;
     for (final s in draft.stops) {
@@ -122,6 +123,8 @@ class CalculatePrice {
         );
       }
     }
+    // Real street distance (Google Routes) replaces the estimate when known.
+    if (roadDistanceKm != null && roadDistanceKm > 0) distance = roadDistanceKm;
 
     // Dashboard service price = rate per kilometre.
     final perKm = service.priceFor(draft.speed);
@@ -137,8 +140,9 @@ class CalculatePrice {
 
     const appCommission = PricingRules.appCommission;
 
-    final orderValue =
-        (draft.isShopping && !draft.alreadyPaid) ? (draft.expectedValue ?? 0) : 0.0;
+    final orderValue = (draft.isShopping && !draft.alreadyPaid)
+        ? (draft.expectedValue ?? 0)
+        : 0.0;
 
     final fee = distanceCharge + vehicleFee + appCommission;
 

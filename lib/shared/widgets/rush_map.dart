@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 import 'package:latlong2/latlong.dart';
@@ -38,8 +40,7 @@ class RushMap extends StatefulWidget {
   State<RushMap> createState() => _RushMapState();
 }
 
-class _RushMapState extends State<RushMap>
-    with SingleTickerProviderStateMixin {
+class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
   // Vehicle glides between GPS updates instead of jumping.
   late final AnimationController _glide = AnimationController(
     vsync: this,
@@ -199,6 +200,14 @@ class _RushMapState extends State<RushMap>
               mapToolbarEnabled: false,
               compassEnabled: false,
               liteModeEnabled: !interactive,
+              // Inside scrolling pages the map must win the drag, or it feels frozen.
+              gestureRecognizers: interactive
+                  ? <Factory<OneSequenceGestureRecognizer>>{
+                      const Factory<OneSequenceGestureRecognizer>(
+                        EagerGestureRecognizer.new,
+                      ),
+                    }
+                  : const <Factory<OneSequenceGestureRecognizer>>{},
               scrollGesturesEnabled: interactive,
               zoomGesturesEnabled: interactive,
               tiltGesturesEnabled: interactive,

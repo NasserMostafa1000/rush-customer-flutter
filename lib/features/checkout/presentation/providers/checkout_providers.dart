@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/models/place.dart';
+import '../../../addresses/data/datasources/google_places_service.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
@@ -168,6 +169,44 @@ final draftServiceProvider =
   return PricingDefaults.forKind(ServiceKind.fromId(serviceId));
 });
 
+/// Route legs of the draft as a stable key: "lat,lng>lat,lng|...#vehicle".
+final _draftLegsKeyProvider =
+    Provider.autoDispose.family<String, int>((ref, serviceId) {
+  final draft = ref.watch(orderDraftProvider(serviceId));
+  final legs = [
+    for (final s in draft.stops)
+      if (s.pickup != null && s.dropoff != null)
+        '${s.pickup!.latitude},${s.pickup!.longitude}>'
+            '${s.dropoff!.latitude},${s.dropoff!.longitude}',
+  ];
+  return '${legs.join('|')}#${draft.vehicle.code}';
+});
+
+/// Total street distance of the draft (Google Routes), null until known.
+final draftRoadDistanceProvider =
+    FutureProvider.autoDispose.family<double?, int>((ref, serviceId) async {
+  final key = ref.watch(_draftLegsKeyProvider(serviceId));
+  final parts = key.split('#');
+  if (parts.first.isEmpty) return null;
+  final twoWheeler = parts.last == VehicleType.motorcycle.code;
+  var total = 0.0;
+  for (final leg in parts.first.split('|')) {
+    final ends = leg.split('>');
+    final a = ends.first.split(',').map(double.parse).toList();
+    final b = ends.last.split(',').map(double.parse).toList();
+    final km = await GooglePlacesService.instance.drivingDistanceKm(
+      a[0],
+      a[1],
+      b[0],
+      b[1],
+      twoWheeler: twoWheeler,
+    );
+    if (km == null) return null; // keep the estimate rather than a partial sum
+    total += km;
+  }
+  return total;
+});
+
 const _calculatePrice = CalculatePrice();
 const _buildRequest = BuildOrderRequest();
 
@@ -188,6 +227,8 @@ final draftPriceProvider =
     availablePoints: user?.loyaltyPoints ?? 0,
     aedPerPoint: aedPerPoint,
     vehicleSurcharges: surcharges,
+    roadDistanceKm:
+        ref.watch(draftRoadDistanceProvider(serviceId)).asData?.value,
   );
 });
 
