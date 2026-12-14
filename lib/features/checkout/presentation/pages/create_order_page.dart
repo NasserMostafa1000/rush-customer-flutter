@@ -10,6 +10,7 @@ import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../../orders/presentation/widgets/order_widgets.dart';
+import '../../data/card_payment.dart';
 import '../../domain/entities/order_draft.dart';
 import '../../domain/order_flow_policy.dart';
 import '../providers/checkout_providers.dart';
@@ -91,6 +92,15 @@ class _CreateOrderPageState extends _CreateOrderValidation {
       }
       final order = await submitOrderDraft(ref, widget.serviceId);
       if (!mounted) return;
+      // Card orders: pay now with Stripe; the webhook confirms the order.
+      final paid = await CardPayment.payLastCreated();
+      if (!mounted) return;
+      if (paid == CardPaymentResult.cancelled ||
+          paid == CardPaymentResult.failed) {
+        context.showSnackBar(l10n.paymentNotCompleted, isError: true);
+        context.go(RoutePaths.orderDetailPath(order.id));
+        return;
+      }
       context.go(RoutePaths.orderConfirmedPath(order.id));
     } on Object catch (e) {
       if (!mounted) return;

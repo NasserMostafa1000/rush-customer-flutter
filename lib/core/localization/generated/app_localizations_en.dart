@@ -969,6 +969,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get willYouPay => 'Will you pay?';
 
   @override
+  String get paymentNotCompleted =>
+      'Payment was not completed. Your order is waiting for payment.';
+
+  @override
   String get payCashToDriver => 'Pay cash to the driver';
 
   @override

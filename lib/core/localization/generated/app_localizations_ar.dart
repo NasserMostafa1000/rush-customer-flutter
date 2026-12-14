@@ -957,6 +957,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get willYouPay => 'هتدفع انت؟';
 
   @override
+  String get paymentNotCompleted => 'الدفع ماكملش، الطلب مستني الدفع.';
+
+  @override
   String get payCashToDriver => 'كاش للسائق';
 
   @override

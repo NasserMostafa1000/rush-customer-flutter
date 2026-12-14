@@ -6,6 +6,7 @@ import '../../../../core/constants/api_constants.dart';
 import '../../../../core/helpers/result_mapper.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../../../core/utils/typedefs.dart';
+import '../../../checkout/data/card_payment.dart';
 import '../../domain/entities/delivery_order.dart';
 import '../../domain/entities/location_change.dart';
 import '../../domain/repositories/orders_repository.dart';
@@ -75,6 +76,8 @@ class OrdersRepositoryImpl implements OrdersRepository {
             : Options(contentType: Headers.multipartFormDataContentType),
       );
       final body = res.data ?? <String, dynamic>{};
+      CardPayment.lastCreated =
+          body['payment'] is Map ? Json.asMap(body['payment']) : null;
       return OrderModel.fromJson(Json.asMap(body['order'] ?? body));
     });
   }

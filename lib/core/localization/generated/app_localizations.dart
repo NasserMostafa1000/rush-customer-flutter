@@ -1880,6 +1880,12 @@ abstract class AppLocalizations {
   /// **'Will you pay?'**
   String get willYouPay;
 
+  /// No description provided for @paymentNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment was not completed. Your order is waiting for payment.'**
+  String get paymentNotCompleted;
+
   /// No description provided for @payCashToDriver.
   ///
   /// In en, this message translates to:
