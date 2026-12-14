@@ -1,12 +1,51 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/constants/api_constants.dart';
+import '../../core/network/dio_client.dart';
 import '../../features/addresses/data/datasources/google_places_service.dart';
 
 String _k(LatLng p, int d) =>
     '${p.latitude.toStringAsFixed(d)},${p.longitude.toStringAsFixed(d)}';
+
+/// Street route through [points] from our backend (server Google key), then
+/// directly from Google with the app key. Null when both fail.
+Future<({double km, List<LatLng> points})?> fetchRoadRoute(
+  Ref ref,
+  List<(double, double)> points,
+) async {
+  try {
+    final res = await ref.read(dioProvider).post<Map<String, dynamic>>(
+      ApiConstants.routePreview,
+      data: {
+        'points': [
+          for (final p in points) [p.$1, p.$2],
+        ],
+      },
+    );
+    final data = res.data?['data'] as Map?;
+    final encoded = data?['polyline'] as String?;
+    final km = (data?['distance_km'] as num?)?.toDouble();
+    if (encoded != null && encoded.isNotEmpty && km != null) {
+      return (km: km, points: decodePolyline(encoded));
+    }
+  } on DioException catch (e) {
+    debugPrint('Backend route failed: ${e.response?.data ?? e.message}');
+  }
+  final encoded = await GooglePlacesService.instance.roadPolyline(points);
+  if (encoded == null) return null;
+  final pts = decodePolyline(encoded);
+  var meters = 0.0;
+  const d = Distance();
+  for (var i = 1; i < pts.length; i++) {
+    meters += d.as(LengthUnit.Meter, pts[i - 1], pts[i]);
+  }
+  return (km: meters / 1000, points: pts);
+}
 
 final _roadRouteProvider =
     FutureProvider.autoDispose.family<List<LatLng>?, String>((ref, key) async {
@@ -17,8 +56,7 @@ final _roadRouteProvider =
     final p = s.split(',');
     return (double.parse(p[0]), double.parse(p[1]));
   }).toList();
-  final encoded = await GooglePlacesService.instance.roadPolyline(pts);
-  return encoded == null ? null : decodePolyline(encoded);
+  return (await fetchRoadRoute(ref, pts))?.points;
 });
 
 /// Line following the streets through [path] (Google Routes API); the

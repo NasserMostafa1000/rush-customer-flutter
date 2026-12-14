@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../shared/models/place.dart';
+import '../../../../shared/services/road_route.dart';
 import '../../../addresses/data/datasources/google_places_service.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/presentation/providers/home_providers.dart';
@@ -194,13 +195,16 @@ final draftRoadDistanceProvider =
     final ends = leg.split('>');
     final a = ends.first.split(',').map(double.parse).toList();
     final b = ends.last.split(',').map(double.parse).toList();
-    final km = await GooglePlacesService.instance.drivingDistanceKm(
-      a[0],
-      a[1],
-      b[0],
-      b[1],
-      twoWheeler: twoWheeler,
-    );
+    // Backend (server key) first, same source the server prices with.
+    final km = (await fetchRoadRoute(ref, [(a[0], a[1]), (b[0], b[1])]))
+            ?.km ??
+        await GooglePlacesService.instance.drivingDistanceKm(
+          a[0],
+          a[1],
+          b[0],
+          b[1],
+          twoWheeler: twoWheeler,
+        );
     if (km == null) return null; // keep the estimate rather than a partial sum
     total += km;
   }

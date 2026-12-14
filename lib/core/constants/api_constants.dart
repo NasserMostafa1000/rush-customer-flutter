@@ -31,6 +31,7 @@ abstract final class ApiConstants {
   static const String password = '/auth/password';
   static const String location = '/auth/location';
   static const String deviceTokens = '/auth/device-tokens';
+  static const String routePreview = '/routes/preview';
   static const String acceptTerms = '/auth/terms/accept';
 
   // ── Orders ───────────────────────────────────────────────────────────────
