@@ -32,22 +32,16 @@ class _StoreMultiOrderLegStepState
   Future<void> _pickCustomerLocation() async {
     final draft = ref.read(orderDraftProvider(widget.serviceId));
     final stop = draft.stops[widget.orderIndex];
-    final isSend = draft.kind == ServiceKind.sendPackage;
     final place = await context.push<Place>(
       RoutePaths.locationPicker,
       extra: LocationPickerArgs(
-        title:
-            isSend ? context.l10n.dropoffLocation : context.l10n.pickupLocation,
-        initial: isSend ? stop.dropoff : stop.pickup,
+        title: context.l10n.dropoffLocation,
+        initial: stop.dropoff,
       ),
     );
     if (place == null || !mounted) return;
     final notifier = ref.read(orderDraftProvider(widget.serviceId).notifier);
-    if (isSend) {
-      notifier.setDropoff(widget.orderIndex, place);
-    } else {
-      notifier.setPickup(widget.orderIndex, place);
-    }
+    notifier.setDropoff(widget.orderIndex, place);
   }
 
   /// The store's own place: pickup when sending, drop-off when receiving.
@@ -55,22 +49,16 @@ class _StoreMultiOrderLegStepState
   Future<void> _pickStoreLocation() async {
     final draft = ref.read(orderDraftProvider(widget.serviceId));
     final stop = draft.stops[widget.orderIndex];
-    final isSend = draft.kind == ServiceKind.sendPackage;
     final place = await context.push<Place>(
       RoutePaths.locationPicker,
       extra: LocationPickerArgs(
-        title:
-            isSend ? context.l10n.pickupLocation : context.l10n.dropoffLocation,
-        initial: isSend ? stop.pickup : stop.dropoff,
+        title: context.l10n.pickupLocation,
+        initial: stop.pickup,
       ),
     );
     if (place == null || !mounted) return;
     final notifier = ref.read(orderDraftProvider(widget.serviceId).notifier);
-    if (isSend) {
-      notifier.setPickup(widget.orderIndex, place);
-    } else {
-      notifier.setDropoff(widget.orderIndex, place);
-    }
+    notifier.setPickup(widget.orderIndex, place);
   }
 
   @override
@@ -81,9 +69,10 @@ class _StoreMultiOrderLegStepState
     final stop = draft.stops[widget.orderIndex];
     final totalSteps = draft.stops.length + 2;
     final stepNo = widget.orderIndex + 1;
-    final isSend = draft.kind == ServiceKind.sendPackage;
-    final customerPlace = isSend ? stop.dropoff : stop.pickup;
-    final storePlace = isSend ? stop.pickup : stop.dropoff;
+    // Multi orders (send and receive): one shared pickup where all orders
+    // are collected, then one drop-off per customer.
+    final customerPlace = stop.dropoff;
+    final storePlace = stop.pickup;
 
     Widget placeField(
       String label,
@@ -208,20 +197,16 @@ class _StoreMultiOrderLegStepState
                   // The store place is asked once (order 1) and shared by all.
                   if (widget.orderIndex == 0) ...[
                     placeField(
-                      isSend ? l10n.pickupLocation : l10n.dropoffLocation,
-                      isSend
-                          ? l10n.enterPickupLocation
-                          : l10n.enterDropoffLocation,
+                      l10n.pickupLocation,
+                      l10n.enterPickupLocation,
                       storePlace,
                       _pickStoreLocation,
                     ),
                     const SizedBox(height: 14),
                   ],
                   placeField(
-                    isSend ? l10n.dropoffLocation : l10n.pickupLocation,
-                    isSend
-                        ? l10n.enterDropoffLocation
-                        : l10n.enterPickupLocation,
+                    l10n.dropoffLocation,
+                    l10n.enterDropoffLocation,
                     customerPlace,
                     _pickCustomerLocation,
                   ),

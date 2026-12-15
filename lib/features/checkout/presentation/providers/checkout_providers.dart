@@ -84,12 +84,13 @@ class OrderDraftNotifier extends AutoDisposeFamilyNotifier<OrderDraft, int> {
     final existing = [...state.stops];
     final sharedPickup = existing.first.pickup;
     final sharedDropoff = existing.first.dropoff;
-    final isSend = state.kind == ServiceKind.sendPackage;
+    // Multi orders: one shared pickup; only requestDelivery shares drop-off.
+    final sharesPickup = state.kind != ServiceKind.requestDelivery;
     while (existing.length < count) {
       existing.add(
         StopDraft(
-          pickup: isSend ? sharedPickup : null,
-          dropoff: isSend ? null : sharedDropoff,
+          pickup: sharesPickup ? sharedPickup : null,
+          dropoff: sharesPickup ? null : sharedDropoff,
         ),
       );
     }
@@ -109,9 +110,9 @@ class OrderDraftNotifier extends AutoDisposeFamilyNotifier<OrderDraft, int> {
     state = state.copyWith(stops: stops);
   }
 
-  /// Store Send Multiple → shared pickup (store). Otherwise per-leg.
+  /// Store multi orders (send / receive) → one shared pickup. Otherwise per-leg.
   void setPickup(int index, Place place) {
-    if (state.isMultiStop && state.kind == ServiceKind.sendPackage) {
+    if (state.isMultiStop && state.kind != ServiceKind.requestDelivery) {
       state = state.copyWith(
         stops: [for (final s in state.stops) s.copyWith(pickup: place)],
       );
@@ -120,12 +121,9 @@ class OrderDraftNotifier extends AutoDisposeFamilyNotifier<OrderDraft, int> {
     }
   }
 
-  /// Store Receive Multiple / legacy requestDelivery → shared drop-off.
-  /// Store Send Multiple → per-order customer drop-off.
+  /// Legacy requestDelivery → shared drop-off. Multi orders → one per customer.
   void setDropoff(int index, Place place) {
-    if (state.isMultiStop &&
-        (state.kind == ServiceKind.receivePackage ||
-            state.kind == ServiceKind.requestDelivery)) {
+    if (state.isMultiStop && state.kind == ServiceKind.requestDelivery) {
       state = state.copyWith(
         stops: [for (final s in state.stops) s.copyWith(dropoff: place)],
       );
@@ -136,7 +134,10 @@ class OrderDraftNotifier extends AutoDisposeFamilyNotifier<OrderDraft, int> {
 
   void addStop() {
     if (state.stops.length >= OrderFlowPolicy.maxMultiOrders) return;
-    final dropoff = state.stops.first.dropoff;
+    // Only requestDelivery shares its drop-off; multi orders share the pickup.
+    final dropoff = state.kind == ServiceKind.requestDelivery
+        ? state.stops.first.dropoff
+        : null;
     final pickup = state.stops.first.pickup;
     state = state.copyWith(
       stops: [
@@ -196,8 +197,7 @@ final draftRoadDistanceProvider =
     final a = ends.first.split(',').map(double.parse).toList();
     final b = ends.last.split(',').map(double.parse).toList();
     // Backend (server key) first, same source the server prices with.
-    final km = (await fetchRoadRoute(ref, [(a[0], a[1]), (b[0], b[1])]))
-            ?.km ??
+    final km = (await fetchRoadRoute(ref, [(a[0], a[1]), (b[0], b[1])]))?.km ??
         await GooglePlacesService.instance.drivingDistanceKm(
           a[0],
           a[1],
