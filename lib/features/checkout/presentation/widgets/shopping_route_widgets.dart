@@ -193,10 +193,14 @@ class ShoppingPackageNotesStep extends ConsumerStatefulWidget {
     super.key,
     required this.serviceId,
     required this.onBack,
+    this.formKey,
   });
 
   final int serviceId;
   final VoidCallback onBack;
+
+  /// Send-a-Package flow: adds the required "What's inside?" field.
+  final GlobalKey<FormState>? formKey;
 
   @override
   ConsumerState<ShoppingPackageNotesStep> createState() =>

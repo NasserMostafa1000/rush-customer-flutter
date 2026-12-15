@@ -170,7 +170,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
     final pickupLook = !_isShopping &&
         !_isMulti &&
         !gateLook &&
-        (pkgStep >= 1 && pkgStep <= 3);
+        (pkgStep >= 1 && pkgStep <= 4);
 
     final showPackageProgress =
         !_isShopping && !_isMulti && !gateLook && !_needsStoreGate

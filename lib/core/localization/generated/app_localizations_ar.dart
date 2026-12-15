@@ -2258,4 +2258,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get standardTimeNote =>
       'وقت التوصيل هيظهر بعد إنشاء الطلب وربط سائق بيه، حسب الطلبات اللي عند السائق.';
+
+  @override
+  String get stepPackage => 'الشحنة';
 }

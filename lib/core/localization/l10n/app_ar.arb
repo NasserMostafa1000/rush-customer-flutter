@@ -754,5 +754,6 @@
   "senderLabel": "المرسل",
   "receiverLabel": "المستلم",
   "estimatedDeliveryAfterPickup": "التوصيل المتوقع: {minutes} دقيقة بعد الاستلام.",
-  "standardTimeNote": "وقت التوصيل هيظهر بعد إنشاء الطلب وربط سائق بيه، حسب الطلبات اللي عند السائق."
+  "standardTimeNote": "وقت التوصيل هيظهر بعد إنشاء الطلب وربط سائق بيه، حسب الطلبات اللي عند السائق.",
+  "stepPackage": "الشحنة"
 }

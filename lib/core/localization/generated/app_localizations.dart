@@ -4285,6 +4285,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.'**
   String get standardTimeNote;
+
+  /// No description provided for @stepPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Package'**
+  String get stepPackage;
 }
 
 class _AppLocalizationsDelegate

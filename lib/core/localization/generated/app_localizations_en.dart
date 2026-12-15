@@ -2290,4 +2290,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get standardTimeNote =>
       'Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.';
+
+  @override
+  String get stepPackage => 'Package';
 }
