@@ -11,18 +11,19 @@ class SkylineBackdrop extends StatelessWidget {
 
   static const _green = Color(0xFF8DBF3A);
 
-  // Black silhouette on a light background → green, background transparent.
+  // Black silhouette → green; anything lighter than mid-grey (the checker
+  // background of the source image) becomes fully transparent.
   static const _tint = ColorFilter.matrix(<double>[
     0, 0, 0, 0, 0x8D, //
     0, 0, 0, 0, 0xBF, //
     0, 0, 0, 0, 0x3A, //
-    -0.33, -0.33, -0.33, 0, 255, //
+    -0.6, -0.6, -0.6, 0, 255, //
   ]);
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final waveHeight = size.height * 0.11;
+    final waveHeight = size.height * 0.085;
     return Stack(
       children: [
         // Light green wash from the top, as in Figma.
@@ -40,16 +41,16 @@ class SkylineBackdrop extends StatelessWidget {
         Positioned(
           left: 0,
           right: 0,
-          bottom: waveHeight * 0.55,
+          bottom: waveHeight * 0.35,
           child: Opacity(
-            opacity: 0.16,
+            opacity: 0.22,
             child: ColorFiltered(
               colorFilter: _tint,
               child: Image.asset(
                 AssetPaths.uaeSkyline,
                 width: size.width,
-                height: size.height * 0.16,
-                fit: BoxFit.contain,
+                height: size.height * 0.27,
+                fit: BoxFit.fitWidth,
                 alignment: Alignment.bottomCenter,
                 errorBuilder: (_, __, ___) => const SizedBox.shrink(),
               ),
@@ -98,18 +99,18 @@ class _WavesPainter extends CustomPainter {
 
     wave(
       0,
-      [0.30, 0.05, 0.35, 0.10, 0.30],
+      [0.35, 0.15, 0.40, 0.15, 0.35],
+      SkylineBackdrop._green.withValues(alpha: 0.07),
+    );
+    wave(
+      0,
+      [0.60, 0.40, 0.55, 0.38, 0.55],
       SkylineBackdrop._green.withValues(alpha: 0.10),
     );
     wave(
       0,
-      [0.55, 0.30, 0.50, 0.25, 0.45],
+      [0.80, 0.68, 0.82, 0.66, 0.78],
       SkylineBackdrop._green.withValues(alpha: 0.14),
-    );
-    wave(
-      0,
-      [0.75, 0.60, 0.80, 0.55, 0.70],
-      SkylineBackdrop._green.withValues(alpha: 0.18),
     );
   }
 
