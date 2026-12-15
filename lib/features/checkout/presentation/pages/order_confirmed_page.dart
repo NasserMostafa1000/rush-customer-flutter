@@ -61,7 +61,6 @@ class OrderConfirmedPage extends ConsumerWidget {
                         ),
                         const Spacer(),
                         const AiAssistantButton(),
-                        const SizedBox(width: 8),
                         _RoundIcon(
                           icon: Icons.headset_mic_outlined,
                           onTap: () => context.push(RoutePaths.support),

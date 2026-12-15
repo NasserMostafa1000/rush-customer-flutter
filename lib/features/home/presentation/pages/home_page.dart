@@ -112,7 +112,6 @@ class HomePage extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     const AiAssistantButton(),
-                    const SizedBox(width: 8),
                     _CircleAction(
                       icon: Icons.headset_mic_outlined,
                       onTap: () => context.push(RoutePaths.support),

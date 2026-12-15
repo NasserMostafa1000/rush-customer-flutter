@@ -71,7 +71,6 @@ class _OrdersPageState extends ConsumerState<OrdersPage>
                     ),
                     const Spacer(),
                     const AiAssistantButton(),
-                    const SizedBox(width: 8),
                     _RoundIconButton(
                       icon: Icons.headset_mic_outlined,
                       onTap: () => context.push(RoutePaths.support),

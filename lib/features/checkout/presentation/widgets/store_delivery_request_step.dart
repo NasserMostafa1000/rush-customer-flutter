@@ -48,7 +48,6 @@ class StoreDeliveryRequestStep extends ConsumerWidget {
             ),
             const Spacer(),
             const AiAssistantButton(),
-            const SizedBox(width: 8),
             CheckoutRoundIconButton(
               icon: Icons.headset_mic_outlined,
               onTap: () => context.push(RoutePaths.support),
