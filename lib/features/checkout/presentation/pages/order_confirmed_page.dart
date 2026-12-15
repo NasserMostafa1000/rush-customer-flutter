@@ -12,6 +12,7 @@ import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../../orders/presentation/providers/orders_providers.dart';
+import '../../../payments/data/open_receipt.dart';
 
 part 'order_confirmed_rows.dart';
 
@@ -275,8 +276,7 @@ class OrderConfirmedPage extends ConsumerWidget {
                           label: l10n.downloadReceipt,
                           icon: Icons.download_rounded,
                           variant: RushButtonVariant.outlined,
-                          onPressed: () =>
-                              context.showSnackBar(l10n.comingSoon),
+                          onPressed: () => openOrderReceipt(context, ref, o.id),
                         ),
                       ],
                     ),
