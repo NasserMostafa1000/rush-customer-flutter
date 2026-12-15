@@ -6,7 +6,8 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../orders/presentation/providers/orders_providers.dart';
 
-/// Figma bottom bar: floating pill · Home · Orders · Profile (with labels).
+/// Figma bottom bar: floating pill · Home · Orders · Profile (icons only;
+/// the label stays for screen readers).
 class MainShellPage extends ConsumerWidget {
   const MainShellPage({super.key, required this.navigationShell});
 
@@ -15,7 +16,8 @@ class MainShellPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final activeCount = ref.watch(activeOrdersProvider).valueOrNull?.length ?? 0;
+    final activeCount =
+        ref.watch(activeOrdersProvider).valueOrNull?.length ?? 0;
     final index = navigationShell.currentIndex;
     final bottom = MediaQuery.paddingOf(context).bottom;
 
@@ -23,14 +25,14 @@ class MainShellPage extends ConsumerWidget {
       body: navigationShell,
       extendBody: true,
       bottomNavigationBar: Padding(
-        padding: EdgeInsets.fromLTRB(24, 0, 24, 10 + bottom),
+        padding: EdgeInsets.fromLTRB(28, 0, 28, 10 + bottom),
         child: Material(
           color: AppColors.white,
           elevation: 10,
           shadowColor: AppColors.black.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(40),
           child: SizedBox(
-            height: 72,
+            height: 60,
             child: Row(
               children: [
                 Expanded(
@@ -96,28 +98,19 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.primaryDeep : AppColors.grey800;
+    const color = AppColors.grey900;
     final child = AnimatedContainer(
       duration: const Duration(milliseconds: 180),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      width: 52,
+      height: 44,
       decoration: BoxDecoration(
         color: selected ? AppColors.primarySoft : Colors.transparent,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(14),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(selected ? selectedIcon : icon, size: 22, color: color),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: color,
-            ),
-          ),
-        ],
+      child: Semantics(
+        label: label,
+        selected: selected,
+        child: Icon(selected ? selectedIcon : icon, size: 24, color: color),
       ),
     );
 
