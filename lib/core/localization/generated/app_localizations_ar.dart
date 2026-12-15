@@ -2234,4 +2234,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String minOrderFeeHint(String amount) {
     return 'أقل سعر للطلب $amount بيتضاف على سعر الكيلومترات.';
   }
+
+  @override
+  String get officeNumber => 'رقم المكتب';
+
+  @override
+  String get placeTypeTitle => 'المكان ده منزل ولا عمل؟';
+
+  @override
+  String get placeDetailsHint => 'ساعد السائق يوصلك: اسم المبنى ورقم الوحدة.';
+
+  @override
+  String get senderLabel => 'المرسل';
 }

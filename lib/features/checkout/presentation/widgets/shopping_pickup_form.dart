@@ -22,20 +22,27 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
     super.dispose();
   }
 
-  Future<void> _pickLocation() async {
-    final draft = ref.read(orderDraftProvider(widget.serviceId));
+  /// Map pick with home / work, building and apartment or office number.
+  /// [preset] comes from a saved Home / Work row.
+  Future<void> _pickLocation([Place? preset]) async {
+    final current =
+        ref.read(orderDraftProvider(widget.serviceId)).stops.first.pickup;
+    final initial = preset == null
+        ? current
+        : preset.latitude != 0
+            ? preset
+            : current;
     final place = await context.push<Place>(
       RoutePaths.locationPicker,
       extra: LocationPickerArgs(
         title: context.l10n.pickupLocation,
-        initial: draft.stops.first.pickup,
+        initial: initial,
+        askPlaceType: true,
+        placeType: preset?.placeType,
       ),
     );
-    if (place != null) {
-      ref
-          .read(orderDraftProvider(widget.serviceId).notifier)
-          .setPickup(0, place);
-    }
+    if (place == null || !mounted) return;
+    ref.read(orderDraftProvider(widget.serviceId).notifier).setPickup(0, place);
   }
 
   @override
@@ -51,7 +58,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
       child: Column(
         children: [
           Expanded(
-            flex: 38,
+            flex: 30,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return Stack(
@@ -94,7 +101,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
             ),
           ),
           Expanded(
-            flex: 62,
+            flex: 70,
             child: Material(
               color: AppColors.white,
               borderRadius:
@@ -146,6 +153,8 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                     validator: (_) =>
                         pickup == null ? l10n.fieldRequired : null,
                   ),
+                  const SizedBox(height: 10),
+                  _SavedPlacesList(onPick: _pickLocation),
                   const SizedBox(height: 16),
                   Row(
                     children: [
@@ -183,15 +192,17 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    l10n.senderDetails,
+                    l10n.senderLabel,
                     style: context.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     l10n.fullNameRequired,
                     style: context.textTheme.labelLarge?.copyWith(
+                      fontSize: 12,
                       color: AppColors.black,
                     ),
                   ),
@@ -207,6 +218,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                   Text(
                     l10n.mobileNumberRequired,
                     style: context.textTheme.labelLarge?.copyWith(
+                      fontSize: 12,
                       color: AppColors.black,
                     ),
                   ),

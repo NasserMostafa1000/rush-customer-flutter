@@ -101,18 +101,6 @@ class DetailsStep extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          if (isPackage) ...[
-            _ContactCard(
-              title: l10n.senderDetails,
-              icon: Icons.outbox_rounded,
-              name: draft.senderName,
-              phone: draft.senderPhone,
-              onName: (v) => notifier.update((d) => d.copyWith(senderName: v)),
-              onPhone: (v) =>
-                  notifier.update((d) => d.copyWith(senderPhone: v)),
-            ),
-            const SizedBox(height: 16),
-          ],
           _ContactCard(
             title: l10n.receiverDetails,
             icon: Icons.move_to_inbox_rounded,

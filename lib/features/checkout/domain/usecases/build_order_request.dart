@@ -45,6 +45,10 @@ class BuildOrderRequest {
           dropoffApartmentNumber: s.dropoff!.apartmentNumber.trim().isEmpty
               ? null
               : s.dropoff!.apartmentNumber.trim(),
+          pickupPlaceType:
+              s.pickup!.placeType.isEmpty ? null : s.pickup!.placeType,
+          dropoffPlaceType:
+              s.dropoff!.placeType.isEmpty ? null : s.dropoff!.placeType,
           senderName: isPackage ? draft.senderName : _storeOr(s, 'Store'),
           senderPhone: Formatters.uaePhone(
             isPackage ? draft.senderPhone : draft.receiverPhone,

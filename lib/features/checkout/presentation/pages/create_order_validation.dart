@@ -43,8 +43,13 @@ abstract class _CreateOrderValidation extends _CreateOrderFlowBase {
     }
 
     final pkgIndex = _needsStoreGate ? _step - 1 : _step;
-    if (pkgIndex == 1) return draft.routeComplete;
-    if (pkgIndex == 2) {
+    if (pkgIndex == 1) {
+      return draft.stops.first.pickup != null &&
+          filled(draft.senderName) &&
+          phoneOk(draft.senderPhone);
+    }
+    if (pkgIndex == 2) return draft.routeComplete;
+    if (pkgIndex == 3) {
       final isPackage = OrderFlowPolicy.isPackageService(draft.kind);
       if (isPackage &&
           (!filled(draft.senderName) ||

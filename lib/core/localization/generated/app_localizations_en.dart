@@ -2265,4 +2265,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String minOrderFeeHint(String amount) {
     return 'Minimum order fee $amount is added to the per-km price.';
   }
+
+  @override
+  String get officeNumber => 'Office number';
+
+  @override
+  String get placeTypeTitle => 'Is this place home or work?';
+
+  @override
+  String get placeDetailsHint =>
+      'Help the driver find you: building and unit number.';
+
+  @override
+  String get senderLabel => 'Sender';
 }

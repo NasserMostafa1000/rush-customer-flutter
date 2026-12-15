@@ -7,6 +7,16 @@ abstract class _LocationPickerLogic extends ConsumerState<LocationPickerPage> {
   final _address = TextEditingController();
   final _building = TextEditingController();
   final _apartment = TextEditingController();
+
+  /// `home` or `work` when [LocationPickerArgs.askPlaceType].
+  late String _placeType = widget.args.placeType ??
+      ((widget.args.initial?.placeType ?? '').isEmpty
+          ? 'home'
+          : widget.args.initial!.placeType);
+
+  String get _typeForPlace => widget.args.askPlaceType
+      ? _placeType
+      : (widget.args.initial?.placeType ?? '');
   final _searchFocus = FocusNode();
   late double _lat;
   late double _lng;
@@ -71,6 +81,7 @@ abstract class _LocationPickerLogic extends ConsumerState<LocationPickerPage> {
       longitude: lng,
       buildingName: _building.text.trim(),
       apartmentNumber: _apartment.text.trim(),
+      placeType: _typeForPlace,
     );
   }
 
@@ -207,6 +218,7 @@ abstract class _LocationPickerLogic extends ConsumerState<LocationPickerPage> {
         longitude: result.place.longitude,
         buildingName: _building.text.trim(),
         apartmentNumber: _apartment.text.trim(),
+        placeType: _typeForPlace,
       ),
     );
   }

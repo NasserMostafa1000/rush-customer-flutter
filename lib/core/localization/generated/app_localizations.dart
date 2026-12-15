@@ -4243,6 +4243,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum order fee {amount} is added to the per-km price.'**
   String minOrderFeeHint(String amount);
+
+  /// No description provided for @officeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Office number'**
+  String get officeNumber;
+
+  /// No description provided for @placeTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this place home or work?'**
+  String get placeTypeTitle;
+
+  /// No description provided for @placeDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Help the driver find you: building and unit number.'**
+  String get placeDetailsHint;
+
+  /// No description provided for @senderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender'**
+  String get senderLabel;
 }
 
 class _AppLocalizationsDelegate

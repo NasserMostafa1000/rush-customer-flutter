@@ -994,5 +994,9 @@
   "whichReceiverPaysGoods": "Which receiver pays for the goods?",
   "minOrderFeeLabel": "Minimum order fee",
   "minOrderFeeHint": "Minimum order fee {amount} is added to the per-km price.",
-  "@minOrderFeeHint": {"placeholders": {"amount": {"type": "String"}}}
+  "@minOrderFeeHint": {"placeholders": {"amount": {"type": "String"}}},
+  "officeNumber": "Office number",
+  "placeTypeTitle": "Is this place home or work?",
+  "placeDetailsHint": "Help the driver find you: building and unit number.",
+  "senderLabel": "Sender"
 }

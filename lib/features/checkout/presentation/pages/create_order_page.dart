@@ -57,11 +57,20 @@ class _CreateOrderPageState extends _CreateOrderValidation {
       if (!_validateShoppingStep(draft)) return;
     } else {
       final pkgIndex = _needsStoreGate ? _step - 1 : _step;
-      if (pkgIndex == 1 && !draft.routeComplete) {
+      if (pkgIndex == 1) {
+        if (!(_formKey.currentState?.validate() ?? false)) return;
+        if (draft.stops.first.pickup == null ||
+            draft.senderName.trim().isEmpty ||
+            !Formatters.isValidUaeMobile(draft.senderPhone)) {
+          context.showSnackBar(l10n.fieldRequired, isError: true);
+          return;
+        }
+      }
+      if (pkgIndex == 2 && !draft.routeComplete) {
         context.showSnackBar(l10n.routeRequired, isError: true);
         return;
       }
-      if (pkgIndex == 2) {
+      if (pkgIndex == 3) {
         if (!(_formKey.currentState?.validate() ?? false)) return;
         if (OrderFlowPolicy.isPackageService(draft.kind) &&
             !draft.termsAccepted) {
@@ -147,6 +156,9 @@ class _CreateOrderPageState extends _CreateOrderValidation {
     final confirmMulti =
         _isMulti && safeStep == steps.length - 2; // confirm route
     final gateLook = _onGate;
+    final pkgStep = _needsStoreGate ? _step - 1 : _step;
+    // Package pickup page is full-bleed (map header), like Figma.
+    final pickupLook = !_isShopping && !_isMulti && !gateLook && pkgStep == 1;
 
     final showPackageProgress =
         !_isShopping && !_isMulti && !gateLook && !_needsStoreGate
@@ -169,7 +181,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
         backgroundColor: detailsLook || reviewLook || gateLook
             ? const Color(0xFFF7F7F5)
             : null,
-        appBar: immersiveShopping || immersiveMulti || gateLook
+        appBar: immersiveShopping || immersiveMulti || gateLook || pickupLook
             ? null
             : AppBar(
                 leading: BackButton(onPressed: _back),
@@ -178,11 +190,12 @@ class _CreateOrderPageState extends _CreateOrderValidation {
         body: SkylineBackdrop(
           child: Column(
             children: [
-              if (showPackageProgress)
+              if (showPackageProgress && !pickupLook)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                   child: StepProgress(
-                    current: _needsStoreGate ? (_step - 1).clamp(0, 3) : _step,
+                    // Pickup and route share the Route label.
+                    current: const [0, 1, 1, 2, 3][pkgStep.clamp(0, 4)],
                     labels: [
                       l10n.stepDelivery,
                       l10n.stepRoute,

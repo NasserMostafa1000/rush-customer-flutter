@@ -99,6 +99,8 @@ class OrderStop extends Equatable {
     this.pickupApartmentNumber,
     this.dropoffBuildingName,
     this.dropoffApartmentNumber,
+    this.pickupPlaceType,
+    this.dropoffPlaceType,
     this.pickupArrivedAt,
     this.dropoffArrivedAt,
     this.vehicle = VehicleType.motorcycle,
@@ -136,6 +138,10 @@ class OrderStop extends Equatable {
   final String? pickupApartmentNumber;
   final String? dropoffBuildingName;
   final String? dropoffApartmentNumber;
+
+  /// `home` or `work`: the unit number is an apartment or an office.
+  final String? pickupPlaceType;
+  final String? dropoffPlaceType;
   final DateTime? pickupArrivedAt;
   final DateTime? dropoffArrivedAt;
   final VehicleType vehicle;
@@ -167,6 +173,8 @@ class OrderStop extends Equatable {
         pickupApartmentNumber,
         dropoffBuildingName,
         dropoffApartmentNumber,
+        pickupPlaceType,
+        dropoffPlaceType,
         pickupArrivedAt,
         dropoffArrivedAt,
         vehicle,

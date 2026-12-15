@@ -14,13 +14,16 @@ import '../../../../shared/models/place.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/map_canvas.dart';
 import '../../../../shared/widgets/photo_upload_box.dart';
+import '../../../addresses/domain/entities/saved_address.dart';
 import '../../../addresses/presentation/pages/location_picker_page.dart';
+import '../../../addresses/presentation/providers/addresses_providers.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../domain/usecases/calculate_price.dart';
 import '../providers/checkout_providers.dart';
 import 'checkout_shared_widgets.dart';
 
+part 'pickup_place_sheet.dart';
 part 'shopping_confirm_route_step.dart';
 part 'shopping_dropoff_form.dart';
 part 'shopping_form_widgets.dart';

@@ -11,6 +11,7 @@ class Place extends Equatable {
     required this.longitude,
     this.buildingName = '',
     this.apartmentNumber = '',
+    this.placeType = '',
   });
 
   final String name;
@@ -20,11 +21,16 @@ class Place extends Equatable {
   final String buildingName;
   final String apartmentNumber;
 
+  /// `home` or `work` (empty when not chosen). For work the
+  /// [apartmentNumber] is the office number.
+  final String placeType;
+
   /// Address line including building / apartment when present.
   String get fullAddress {
     final parts = <String>[
       if (buildingName.trim().isNotEmpty) buildingName.trim(),
-      if (apartmentNumber.trim().isNotEmpty) 'Apt ${apartmentNumber.trim()}',
+      if (apartmentNumber.trim().isNotEmpty)
+        '${placeType == 'work' ? 'Office' : 'Apt'} ${apartmentNumber.trim()}',
       address.trim(),
     ];
     return parts.where((p) => p.isNotEmpty).join(', ');
@@ -37,6 +43,7 @@ class Place extends Equatable {
     double? longitude,
     String? buildingName,
     String? apartmentNumber,
+    String? placeType,
   }) {
     return Place(
       name: name ?? this.name,
@@ -45,10 +52,18 @@ class Place extends Equatable {
       longitude: longitude ?? this.longitude,
       buildingName: buildingName ?? this.buildingName,
       apartmentNumber: apartmentNumber ?? this.apartmentNumber,
+      placeType: placeType ?? this.placeType,
     );
   }
 
   @override
-  List<Object?> get props =>
-      [name, address, latitude, longitude, buildingName, apartmentNumber];
+  List<Object?> get props => [
+        name,
+        address,
+        latitude,
+        longitude,
+        buildingName,
+        apartmentNumber,
+        placeType,
+      ];
 }

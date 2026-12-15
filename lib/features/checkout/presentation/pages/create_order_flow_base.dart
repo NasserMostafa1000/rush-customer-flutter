@@ -126,6 +126,12 @@ abstract class _CreateOrderFlowBase extends ConsumerState<CreateOrderPage> {
 
   List<Widget> _packageCoreSteps({required int deliveryStepOffset}) => [
         DeliveryStep(serviceId: widget.serviceId),
+        // Figma: pickup page (location, home/work, notes, sender).
+        ShoppingPickupStep(
+          serviceId: widget.serviceId,
+          formKey: _formKey,
+          onBack: _back,
+        ),
         RouteStep(serviceId: widget.serviceId),
         DetailsStep(serviceId: widget.serviceId, formKey: _formKey),
         ReviewStep(serviceId: widget.serviceId),

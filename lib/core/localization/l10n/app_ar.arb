@@ -747,5 +747,9 @@
   "collectGoodsSubtitle": "السائق هياخد ثمن البضاعة كاش من المستلم، مهما كان مين اللي بيدفع التوصيل.",
   "whichReceiverPaysGoods": "مين من المستلمين هيدفع ثمن البضاعة؟",
   "minOrderFeeLabel": "أقل سعر للطلب",
-  "minOrderFeeHint": "أقل سعر للطلب {amount} بيتضاف على سعر الكيلومترات."
+  "minOrderFeeHint": "أقل سعر للطلب {amount} بيتضاف على سعر الكيلومترات.",
+  "officeNumber": "رقم المكتب",
+  "placeTypeTitle": "المكان ده منزل ولا عمل؟",
+  "placeDetailsHint": "ساعد السائق يوصلك: اسم المبنى ورقم الوحدة.",
+  "senderLabel": "المرسل"
 }

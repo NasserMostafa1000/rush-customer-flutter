@@ -219,6 +219,46 @@ extension _LocationPickerFields on _LocationPickerPageState {
         onChanged: (_) => onAddressChanged(),
       ),
       const SizedBox(height: 12),
+      if (widget.args.askPlaceType) ...[
+        // Home: apartment + building. Work: office + building.
+        Row(
+          children: [
+            for (final (type, icon, label) in [
+              ('home', Icons.home_outlined, l10n.labelHome),
+              ('work', Icons.work_outline_rounded, l10n.labelWork),
+            ]) ...[
+              if (type == 'work') const SizedBox(width: 10),
+              Expanded(
+                child: ChoiceChip(
+                  showCheckmark: false,
+                  avatar: Icon(icon, size: 18, color: AppColors.primary),
+                  label: SizedBox(
+                    width: double.infinity,
+                    child: Text(label, textAlign: TextAlign.center),
+                  ),
+                  selected: _placeType == type,
+                  selectedColor: AppColors.primarySoft,
+                  backgroundColor: AppColors.white,
+                  side: BorderSide(
+                    color: _placeType == type
+                        ? AppColors.primary
+                        : AppColors.grey300,
+                  ),
+                  labelStyle: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.black,
+                  ),
+                  onSelected: (_) {
+                    _placeType = type;
+                    onAddressChanged();
+                  },
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 12),
+      ],
       Row(
         children: [
           Expanded(
@@ -245,7 +285,9 @@ extension _LocationPickerFields on _LocationPickerPageState {
               cursorColor: AppColors.primary,
               style: AppTextStyles.input,
               decoration: InputDecoration(
-                labelText: l10n.apartmentNumber,
+                labelText: widget.args.askPlaceType && _placeType == 'work'
+                    ? l10n.officeNumber
+                    : l10n.apartmentNumber,
                 filled: true,
                 fillColor: const Color(0xFFF7F8F4),
                 border: OutlineInputBorder(

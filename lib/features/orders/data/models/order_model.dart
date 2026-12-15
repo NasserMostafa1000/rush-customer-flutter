@@ -175,6 +175,8 @@ abstract final class OrderModel {
       dropoffNotes: Json.toStringOrNull(d['dropoff_notes']),
       pickupBuildingName: Json.toStringOrNull(d['pickup_building_name']),
       pickupApartmentNumber: Json.toStringOrNull(d['pickup_apartment_number']),
+      pickupPlaceType: Json.toStringOrNull(d['pickup_place_type']),
+      dropoffPlaceType: Json.toStringOrNull(d['dropoff_place_type']),
       dropoffBuildingName: Json.toStringOrNull(d['dropoff_building_name']),
       dropoffApartmentNumber:
           Json.toStringOrNull(d['dropoff_apartment_number']),
@@ -241,6 +243,9 @@ abstract final class OrderModel {
           'dropoff_building_name': s.dropoffBuildingName,
         if (s.dropoffApartmentNumber != null)
           'dropoff_apartment_number': s.dropoffApartmentNumber,
+        if (s.pickupPlaceType != null) 'pickup_place_type': s.pickupPlaceType,
+        if (s.dropoffPlaceType != null)
+          'dropoff_place_type': s.dropoffPlaceType,
         if (s.packageSize != null) 'package_size': s.packageSize,
         if (s.pickupNotes != null) 'pickup_notes': s.pickupNotes,
         if (s.dropoffNotes != null) 'dropoff_notes': s.dropoffNotes,

@@ -21,10 +21,21 @@ part 'search_results_panel.dart';
 
 /// Arguments for [LocationPickerPage] (passed via `GoRouter.extra`).
 class LocationPickerArgs {
-  const LocationPickerArgs({required this.title, this.initial});
+  const LocationPickerArgs({
+    required this.title,
+    this.initial,
+    this.askPlaceType = false,
+    this.placeType,
+  });
 
   final String title;
   final Place? initial;
+
+  /// Order pickup / drop-off: ask home or work; work shows office number.
+  final bool askPlaceType;
+
+  /// Home / work preselected (e.g. the saved Work row was tapped).
+  final String? placeType;
 }
 
 /// Location picker: map drag · search · current GPS · manual address ·
