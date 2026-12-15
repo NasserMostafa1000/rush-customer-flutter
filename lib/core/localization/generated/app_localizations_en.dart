@@ -2306,4 +2306,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whoPaysDelivery => 'Who pays the delivery?';
+
+  @override
+  String get pickOnMap => 'Choose a new place on the map';
 }

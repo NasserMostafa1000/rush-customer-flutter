@@ -45,6 +45,89 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
     ref.read(orderDraftProvider(widget.serviceId).notifier).setPickup(0, place);
   }
 
+  /// Field / map tap: choose one of the saved addresses, or a new place on
+  /// the map. A saved address already has lat/lng, building and flat.
+  Future<void> _choosePickup() async {
+    final saved = ref.read(addressesProvider).valueOrNull ?? const [];
+    if (saved.isEmpty) return _pickLocation();
+    final l10n = context.l10n;
+    final choice = await showModalBottomSheet<Object>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(ctx).height * 0.6,
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            children: [
+              Text(
+                l10n.savedAddresses,
+                style: ctx.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final a in saved)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    switch (a.label) {
+                      AddressLabel.home => Icons.home_outlined,
+                      AddressLabel.work => Icons.work_outline_rounded,
+                      AddressLabel.other => Icons.location_on_outlined,
+                    },
+                    color: AppColors.primary,
+                  ),
+                  title: Text(
+                    a.toPlace().fullAddress,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  onTap: () => Navigator.pop(ctx, a),
+                ),
+              const Divider(),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(
+                  Icons.add_location_alt_outlined,
+                  color: AppColors.primary,
+                ),
+                title: Text(
+                  l10n.pickOnMap,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
+                onTap: () => Navigator.pop(ctx, 'map'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice is SavedAddress) {
+      ref
+          .read(orderDraftProvider(widget.serviceId).notifier)
+          .setPickup(0, choice.toPlace());
+    } else {
+      await _pickLocation();
+    }
+  }
+
+  /// Home / Work row: a saved one is used as is; otherwise pick on the map.
+  void _onSavedRow(Place p) {
+    if (p.latitude != 0) {
+      ref.read(orderDraftProvider(widget.serviceId).notifier).setPickup(0, p);
+    } else {
+      _pickLocation(p);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -67,7 +150,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                     Positioned.fill(
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
-                        onTap: _pickLocation,
+                        onTap: _choosePickup,
                         child: MapCanvas(
                           height: constraints.maxHeight,
                           radius: 0,
@@ -145,7 +228,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                     required: true,
                     hint: l10n.enterPickupLocation,
                     initialValue: pickup?.fullAddress,
-                    onTap: _pickLocation,
+                    onTap: _choosePickup,
                     suffix: const Icon(
                       Icons.map_outlined,
                       color: AppColors.primary,
@@ -154,7 +237,7 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                         pickup == null ? l10n.fieldRequired : null,
                   ),
                   const SizedBox(height: 10),
-                  _SavedPlacesList(onPick: _pickLocation),
+                  _SavedPlacesList(onPick: _onSavedRow),
                   const SizedBox(height: 16),
                   Row(
                     children: [

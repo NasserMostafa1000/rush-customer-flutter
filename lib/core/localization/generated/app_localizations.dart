@@ -4315,6 +4315,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who pays the delivery?'**
   String get whoPaysDelivery;
+
+  /// No description provided for @pickOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new place on the map'**
+  String get pickOnMap;
 }
 
 class _AppLocalizationsDelegate

@@ -21,6 +21,8 @@ SavedAddress _fromJson(Map<String, dynamic> j) {
     latitude: Json.toDouble(j['latitude']),
     longitude: Json.toDouble(j['longitude']),
     notes: Json.toStringOrNull(j['notes']),
+    buildingName: (j['building_name'] ?? '').toString(),
+    apartmentNumber: (j['apartment_number'] ?? '').toString(),
   );
 }
 
@@ -30,6 +32,8 @@ Map<String, dynamic> _toJson(SavedAddress a) => {
       'latitude': a.latitude,
       'longitude': a.longitude,
       if (a.notes != null && a.notes!.isNotEmpty) 'notes': a.notes,
+      if (a.buildingName.isNotEmpty) 'building_name': a.buildingName,
+      if (a.apartmentNumber.isNotEmpty) 'apartment_number': a.apartmentNumber,
     };
 
 /// Backend-backed repository (`/addresses`).

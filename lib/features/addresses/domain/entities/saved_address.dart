@@ -12,6 +12,8 @@ class SavedAddress extends Equatable {
     required this.latitude,
     required this.longitude,
     this.notes,
+    this.buildingName = '',
+    this.apartmentNumber = '',
   });
 
   final int id;
@@ -20,12 +22,17 @@ class SavedAddress extends Equatable {
   final double latitude;
   final double longitude;
   final String? notes;
+  final String buildingName;
+  final String apartmentNumber;
 
   Place toPlace() => Place(
         name: label.name,
         address: address,
         latitude: latitude,
         longitude: longitude,
+        buildingName: buildingName,
+        apartmentNumber: apartmentNumber,
+        placeType: label == AddressLabel.other ? '' : label.name,
       );
 
   SavedAddress copyWith({
@@ -42,9 +49,20 @@ class SavedAddress extends Equatable {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       notes: notes ?? this.notes,
+      buildingName: buildingName,
+      apartmentNumber: apartmentNumber,
     );
   }
 
   @override
-  List<Object?> get props => [id, label, address, latitude, longitude, notes];
+  List<Object?> get props => [
+        id,
+        label,
+        address,
+        latitude,
+        longitude,
+        notes,
+        buildingName,
+        apartmentNumber,
+      ];
 }

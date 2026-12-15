@@ -2274,4 +2274,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whoPaysDelivery => 'مين هيدفع التوصيل؟';
+
+  @override
+  String get pickOnMap => 'اختار مكان جديد على الخريطة';
 }

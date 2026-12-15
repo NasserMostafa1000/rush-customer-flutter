@@ -759,5 +759,6 @@
   "payReceiverCashLine": "كاش عند التسليم · المستلم يدفع عند الاستلام",
   "paySenderCashLine": "كاش · انت بتدفع للسائق عند الاستلام منك",
   "totalDeliveryFee": "إجمالي رسوم التوصيل",
-  "whoPaysDelivery": "مين هيدفع التوصيل؟"
+  "whoPaysDelivery": "مين هيدفع التوصيل؟",
+  "pickOnMap": "اختار مكان جديد على الخريطة"
 }
