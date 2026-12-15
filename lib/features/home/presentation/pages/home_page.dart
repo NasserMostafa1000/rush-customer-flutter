@@ -170,6 +170,7 @@ class HomePage extends ConsumerWidget {
                 child: _LinkTile(
                   scale: s,
                   icon: Icons.local_shipping_outlined,
+                  image: AssetPaths.trackPackageIcon,
                   title: l10n.trackPackage,
                   body: l10n.trackPackageBody,
                   onTap: () => context.go(RoutePaths.orders),

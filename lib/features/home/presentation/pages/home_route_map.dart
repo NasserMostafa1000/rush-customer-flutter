@@ -200,6 +200,7 @@ class _LinkTile extends StatelessWidget {
   const _LinkTile({
     required this.scale,
     required this.icon,
+    this.image,
     required this.title,
     required this.body,
     required this.onTap,
@@ -207,6 +208,9 @@ class _LinkTile extends StatelessWidget {
 
   final double scale;
   final IconData icon;
+
+  /// Figma icon artwork; falls back to [icon].
+  final String? image;
   final String title;
   final String body;
   final VoidCallback onTap;
@@ -230,7 +234,16 @@ class _LinkTile extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 12 * s),
           child: Row(
             children: [
-              Icon(icon, color: AppColors.primary, size: 20 * s),
+              if (image != null)
+                Image.asset(
+                  image!,
+                  width: 22 * s,
+                  height: 22 * s,
+                  errorBuilder: (_, __, ___) =>
+                      Icon(icon, color: AppColors.primary, size: 20 * s),
+                )
+              else
+                Icon(icon, color: AppColors.primary, size: 20 * s),
               SizedBox(width: 14 * s),
               Expanded(
                 child: Column(

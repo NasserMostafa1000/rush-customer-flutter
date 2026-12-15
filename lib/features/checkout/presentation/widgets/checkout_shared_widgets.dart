@@ -101,29 +101,22 @@ class CheckoutBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: context.colorScheme.surface,
-        border: useFigmaStyle
-            ? null
-            : Border(top: BorderSide(color: context.colorScheme.outline)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-          child: useFigmaStyle
-              ? CheckoutContinueButton(
-                  label: label,
-                  loading: loading,
-                  onPressed: onNext,
-                )
-              : PrimaryButton(
-                  label: label,
-                  loading: loading,
-                  onPressed: onNext,
-                ),
-        ),
+    // Figma: the button floats over the skyline backdrop, no white strip.
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+        child: useFigmaStyle
+            ? CheckoutContinueButton(
+                label: label,
+                loading: loading,
+                onPressed: onNext,
+              )
+            : PrimaryButton(
+                label: label,
+                loading: loading,
+                onPressed: onNext,
+              ),
       ),
     );
   }
