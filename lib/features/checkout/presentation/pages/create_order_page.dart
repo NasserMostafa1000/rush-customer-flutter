@@ -180,7 +180,12 @@ class _CreateOrderPageState extends _CreateOrderValidation {
       if (reviewLook) return l10n.goToPay;
       if (confirmLook || confirmMulti) return l10n.confirmRoute;
       if (pickupLook && pkgStep == 3) return l10n.confirmRoute;
-      if (pickupLook && pkgStep == 5) return l10n.goToPay;
+      if (pickupLook && pkgStep == 5) {
+        // Cash (sender or receiver) skips online payment.
+        return draft.paymentMethod == PaymentMethod.cash
+            ? l10n.placeOrder
+            : l10n.goToPay;
+      }
       if (safeStep == steps.length - 1) return l10n.placeOrder;
       return l10n.continueLabel;
     }
