@@ -13,7 +13,11 @@ import '../../../profile/presentation/providers/language_actions.dart';
 part 'home_header_widgets.dart';
 part 'home_route_map.dart';
 
-/// Home — Figma Home (hero + Deliver / Track / History).
+/// Home — Figma Home, one fixed screen (no scroll): hero, Deliver card,
+/// Track / History tiles and the route map behind the bottom bar.
+///
+/// Every position is a fraction of the screen measured on the Figma frame,
+/// and sizes scale with the width, so any phone shows the same layout.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -29,177 +33,164 @@ class HomePage extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: _bg,
-      body: Stack(
-        children: [
-          // Figma: the route map fills the bottom of the page behind the cards.
-          const Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: _HomeRouteMap(height: 300),
-          ),
-          RefreshIndicator(
-            color: AppColors.primary,
-            onRefresh: () async {},
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Stack(
-                    clipBehavior: Clip.none,
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final h = box.maxHeight;
+          // Figma frame is 268 wide; everything scales from it.
+          final s = (box.maxWidth / 268).clamp(1.0, 1.8);
+          final side = box.maxWidth * 0.03 + 6;
+          double y(double f) => h * f;
+
+          return Stack(
+            children: [
+              // Hero photo, top ~half of the screen.
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: y(0.50),
+                child: Image.asset(
+                  AssetPaths.homeHeroScooter,
+                  fit: BoxFit.cover,
+                  alignment: const Alignment(0.45, 0.1),
+                  filterQuality: FilterQuality.high,
+                  gaplessPlayback: true,
+                  errorBuilder: (_, __, ___) =>
+                      Container(color: AppColors.primarySoft),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: y(0.36),
+                height: y(0.15),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [_bg.withValues(alpha: 0), _bg],
+                    ),
+                  ),
+                ),
+              ),
+              // Route map behind the bottom part of the screen.
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: y(0.24),
+                child: _HomeRouteMap(height: y(0.24)),
+              ),
+              // Top bar.
+              Positioned(
+                top: top + 8,
+                left: 16,
+                right: 16,
+                child: Row(
+                  children: [
+                    Image.asset(
+                      AssetPaths.logoWordmark,
+                      height: 22 * s,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => const Text(
+                        'RUSH',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontStyle: FontStyle.italic,
+                          color: AppColors.primary,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    _LangPill(
+                      label: isAr ? 'Ar' : l10n.langEnglishShort,
+                      isArabic: isAr,
+                      onTap: () => changeAppLanguage(ref, isAr ? 'en' : 'ar'),
+                    ),
+                    const SizedBox(width: 8),
+                    _CircleAction(
+                      icon: Icons.headset_mic_outlined,
+                      onTap: () => context.push(RoutePaths.support),
+                    ),
+                    const SizedBox(width: 8),
+                    _CircleAction(
+                      icon: Icons.notifications_none_rounded,
+                      badgeCount: unread,
+                      onTap: () => context.push(RoutePaths.notifications),
+                    ),
+                  ],
+                ),
+              ),
+              // Headline.
+              PositionedDirectional(
+                start: side + 4,
+                end: box.maxWidth * 0.3,
+                top: y(0.225),
+                child: Text.rich(
+                  TextSpan(
                     children: [
-                      // Hero photo — bias to bottom-right so the scooter stays fully visible
-                      SizedBox(
-                        height: 330 + top,
-                        width: double.infinity,
-                        child: Image.asset(
-                          AssetPaths.homeHeroScooter,
-                          fit: BoxFit.cover,
-                          alignment: const Alignment(0.45, 0.2),
-                          filterQuality: FilterQuality.high,
-                          gaplessPlayback: true,
-                          errorBuilder: (_, __, ___) => Container(
-                            color: AppColors.primarySoft,
-                            alignment: Alignment.center,
-                            child: const Icon(
-                              Icons.two_wheeler_rounded,
-                              size: 72,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ),
+                      TextSpan(
+                        text: '${l10n.homeFastSafe}\n',
+                        style: const TextStyle(color: AppColors.grey900),
                       ),
-                      // Light fade into content (keep scooter sharp — avoid heavy blur wash)
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        height: 120,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                _bg.withValues(alpha: 0),
-                                _bg.withValues(alpha: 0.85),
-                                _bg,
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      // Top chrome
-                      Positioned(
-                        top: top + 8,
-                        left: 16,
-                        right: 16,
-                        child: Row(
-                          children: [
-                            Image.asset(
-                              AssetPaths.logoWordmark,
-                              height: 34,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => const Text(
-                                'RUSH',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w900,
-                                  fontStyle: FontStyle.italic,
-                                  color: AppColors.primary,
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ),
-                            const Spacer(),
-                            _LangPill(
-                              label: isAr ? 'Ar' : l10n.langEnglishShort,
-                              isArabic: isAr,
-                              onTap: () {
-                                final next = isAr ? 'en' : 'ar';
-                                changeAppLanguage(ref, next);
-                              },
-                            ),
-                            const SizedBox(width: 8),
-                            _CircleAction(
-                              icon: Icons.headset_mic_outlined,
-                              onTap: () => context.push(RoutePaths.support),
-                            ),
-                            const SizedBox(width: 8),
-                            _CircleAction(
-                              icon: Icons.notifications_none_rounded,
-                              badgeCount: unread,
-                              onTap: () =>
-                                  context.push(RoutePaths.notifications),
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Headline over hero (left — Figma keeps photo clear on the right)
-                      Positioned(
-                        left: 24,
-                        right: 24,
-                        bottom: 70,
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: '${l10n.homeFastSafe}\n',
-                                style: const TextStyle(
-                                  color: AppColors.grey900,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 34,
-                                  height: 1.1,
-                                ),
-                              ),
-                              TextSpan(
-                                text: l10n.homeAnywhere,
-                                style: const TextStyle(
-                                  color: _headlineGreen,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 34,
-                                  height: 1.1,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      TextSpan(
+                        text: l10n.homeAnywhere,
+                        style: const TextStyle(color: _headlineGreen),
                       ),
                     ],
                   ),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
-                  sliver: SliverList.list(
-                    children: [
-                      // Cards sit over the bottom of the hero, as in Figma.
-                      _DeliverCard(
-                        title: l10n.deliverAPackage,
-                        body: l10n.deliverAPackageBody,
-                        cta: l10n.deliverNow,
-                        onTap: () => context.push(RoutePaths.servicePicker),
-                      ),
-                      const SizedBox(height: 16),
-                      _LinkTile(
-                        icon: Icons.local_shipping_outlined,
-                        title: l10n.trackPackage,
-                        body: l10n.trackPackageBody,
-                        onTap: () => context.go(RoutePaths.orders),
-                      ),
-                      const SizedBox(height: 12),
-                      _LinkTile(
-                        icon: Icons.history_rounded,
-                        title: l10n.deliveryHistory,
-                        body: l10n.deliveryHistoryBody,
-                        onTap: () => context.go(RoutePaths.orders),
-                      ),
-                    ],
+                  style: TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 22 * s,
+                    height: 1.15,
                   ),
                 ),
-                const SliverToBoxAdapter(child: SizedBox(height: 150)),
-              ],
-            ),
-          ),
-        ],
+              ),
+              // Deliver a Package.
+              Positioned(
+                left: side,
+                right: side,
+                top: y(0.38),
+                height: y(0.165),
+                child: _DeliverCard(
+                  scale: s,
+                  title: l10n.deliverAPackage,
+                  body: l10n.deliverAPackageBody,
+                  cta: l10n.deliverNow,
+                  onTap: () => context.push(RoutePaths.servicePicker),
+                ),
+              ),
+              Positioned(
+                left: side,
+                right: side,
+                top: y(0.565),
+                height: y(0.095),
+                child: _LinkTile(
+                  scale: s,
+                  icon: Icons.local_shipping_outlined,
+                  title: l10n.trackPackage,
+                  body: l10n.trackPackageBody,
+                  onTap: () => context.go(RoutePaths.orders),
+                ),
+              ),
+              Positioned(
+                left: side,
+                right: side,
+                top: y(0.677),
+                height: y(0.095),
+                child: _LinkTile(
+                  scale: s,
+                  icon: Icons.history_rounded,
+                  title: l10n.deliveryHistory,
+                  body: l10n.deliveryHistoryBody,
+                  onTap: () => context.go(RoutePaths.orders),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

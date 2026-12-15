@@ -93,12 +93,14 @@ class _HomeRouteMap extends StatelessWidget {
 
 class _DeliverCard extends StatelessWidget {
   const _DeliverCard({
+    required this.scale,
     required this.title,
     required this.body,
     required this.cta,
     required this.onTap,
   });
 
+  final double scale;
   final String title;
   final String body;
   final String cta;
@@ -106,48 +108,54 @@ class _DeliverCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Figma: text + small pill button on one side, the box on the other.
+    final s = scale;
+    // Figma: text + pill button on one side, the box on the other.
     return Container(
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(12 * s),
         border: Border.all(color: AppColors.grey200),
         boxShadow: [
           BoxShadow(
             color: AppColors.black.withValues(alpha: 0.06),
-            blurRadius: 18,
-            offset: const Offset(0, 6),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 10, 16),
+      padding: EdgeInsetsDirectional.fromSTEB(10 * s, 8 * s, 6 * s, 8 * s),
       child: Row(
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 18,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12.5 * s,
                     color: AppColors.grey900,
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 4 * s),
                 Text(
                   body,
-                  style: const TextStyle(
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
                     color: AppColors.grey500,
-                    fontSize: 11.5,
-                    height: 1.4,
+                    fontSize: 6.2 * s,
+                    height: 1.45,
                   ),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 10 * s),
                 SizedBox(
                   width: double.infinity,
-                  height: 38,
+                  height: 20 * s,
                   child: ElevatedButton(
                     onPressed: onTap,
                     style: ElevatedButton.styleFrom(
@@ -156,11 +164,11 @@ class _DeliverCard extends StatelessWidget {
                       elevation: 0,
                       padding: EdgeInsets.zero,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(10 * s),
                       ),
-                      textStyle: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
+                      textStyle: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 7.5 * s,
                       ),
                     ),
                     child: Text(cta),
@@ -169,16 +177,16 @@ class _DeliverCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 6),
+          SizedBox(width: 10 * s),
           Image.asset(
             AssetPaths.homePackageBox,
-            width: 108,
-            height: 108,
+            width: 74 * s,
+            height: 74 * s,
             fit: BoxFit.contain,
             filterQuality: FilterQuality.high,
-            errorBuilder: (_, __, ___) => const Icon(
+            errorBuilder: (_, __, ___) => Icon(
               Icons.inventory_2_rounded,
-              size: 72,
+              size: 56 * s,
               color: AppColors.primary,
             ),
           ),
@@ -190,12 +198,14 @@ class _DeliverCard extends StatelessWidget {
 
 class _LinkTile extends StatelessWidget {
   const _LinkTile({
+    required this.scale,
     required this.icon,
     required this.title,
     required this.body,
     required this.onTap,
   });
 
+  final double scale;
   final IconData icon;
   final String title;
   final String body;
@@ -203,50 +213,56 @@ class _LinkTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = scale;
     // Figma: white card, plain green icon, arrow in a soft circle.
     return Material(
       color: AppColors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(8 * s),
         side: const BorderSide(color: AppColors.grey200),
       ),
       elevation: 3,
       shadowColor: AppColors.black.withValues(alpha: 0.12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(8 * s),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+          padding: EdgeInsets.symmetric(horizontal: 12 * s),
           child: Row(
             children: [
-              Icon(icon, color: AppColors.primary, size: 30),
-              const SizedBox(width: 16),
+              Icon(icon, color: AppColors.primary, size: 20 * s),
+              SizedBox(width: 14 * s),
               Expanded(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 11 * s,
                         color: AppColors.grey900,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    SizedBox(height: 3 * s),
                     Text(
                       body,
-                      style: const TextStyle(
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
                         color: AppColors.grey500,
-                        fontSize: 12,
+                        fontSize: 7.5 * s,
                       ),
                     ),
                   ],
                 ),
               ),
               Container(
-                width: 30,
-                height: 30,
+                width: 18 * s,
+                height: 18 * s,
                 decoration: const BoxDecoration(
                   color: AppColors.primarySoft,
                   shape: BoxShape.circle,
@@ -255,7 +271,7 @@ class _LinkTile extends StatelessWidget {
                   Directionality.of(context) == TextDirection.rtl
                       ? Icons.arrow_back_rounded
                       : Icons.arrow_forward_rounded,
-                  size: 16,
+                  size: 10 * s,
                   color: AppColors.grey900,
                 ),
               ),

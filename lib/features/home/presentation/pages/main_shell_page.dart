@@ -25,7 +25,13 @@ class MainShellPage extends ConsumerWidget {
       body: navigationShell,
       extendBody: true,
       bottomNavigationBar: Padding(
-        padding: EdgeInsets.fromLTRB(28, 0, 28, 10 + bottom),
+        // Figma: the pill is 76% of the width, centred.
+        padding: EdgeInsets.fromLTRB(
+          MediaQuery.sizeOf(context).width * 0.12,
+          0,
+          MediaQuery.sizeOf(context).width * 0.12,
+          10 + bottom,
+        ),
         child: Material(
           color: AppColors.white,
           elevation: 10,
