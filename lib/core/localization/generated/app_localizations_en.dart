@@ -2293,4 +2293,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepPackage => 'Package';
+
+  @override
+  String get payReceiverCashLine =>
+      'Cash on delivery · Receiver pays at drop-off';
+
+  @override
+  String get paySenderCashLine => 'Cash · You pay the driver at pickup';
+
+  @override
+  String get totalDeliveryFee => 'Total delivery fee';
+
+  @override
+  String get whoPaysDelivery => 'Who pays the delivery?';
 }

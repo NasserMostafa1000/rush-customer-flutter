@@ -1003,5 +1003,9 @@
   "estimatedDeliveryAfterPickup": "Estimated delivery: {minutes} min after pickup.",
   "@estimatedDeliveryAfterPickup": {"placeholders": {"minutes": {"type": "String"}}},
   "standardTimeNote": "Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.",
-  "stepPackage": "Package"
+  "stepPackage": "Package",
+  "payReceiverCashLine": "Cash on delivery · Receiver pays at drop-off",
+  "paySenderCashLine": "Cash · You pay the driver at pickup",
+  "totalDeliveryFee": "Total delivery fee",
+  "whoPaysDelivery": "Who pays the delivery?"
 }

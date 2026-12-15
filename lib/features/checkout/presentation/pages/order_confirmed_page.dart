@@ -33,7 +33,7 @@ class OrderConfirmedPage extends ConsumerWidget {
         if (!didPop) context.go(RoutePaths.home);
       },
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: const Color(0xFFF6F8F3),
         body: SafeArea(
           child: AsyncValueView<DeliveryOrder>(
             value: order,
@@ -118,6 +118,24 @@ class OrderConfirmedPage extends ConsumerWidget {
                             children: [
                               Row(
                                 children: [
+                                  Image.asset(
+                                    AssetPaths.iconOrderBox,
+                                    width: 48,
+                                    height: 48,
+                                    errorBuilder: (_, __, ___) => Container(
+                                      width: 48,
+                                      height: 48,
+                                      decoration: const BoxDecoration(
+                                        color: AppColors.primarySoft,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        Icons.inventory_2_outlined,
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
@@ -136,7 +154,8 @@ class OrderConfirmedPage extends ConsumerWidget {
                                             l10n.receivedBy(receiver),
                                             style: context.textTheme.bodySmall
                                                 ?.copyWith(
-                                              color: AppColors.grey600,
+                                              color: AppColors.primaryDark,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                         ],
@@ -149,23 +168,6 @@ class OrderConfirmedPage extends ConsumerWidget {
                                           ),
                                         ),
                                       ],
-                                    ),
-                                  ),
-                                  Image.asset(
-                                    AssetPaths.iconOrderBox,
-                                    width: 48,
-                                    height: 48,
-                                    errorBuilder: (_, __, ___) => Container(
-                                      width: 48,
-                                      height: 48,
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.primarySoft,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: const Icon(
-                                        Icons.inventory_2_outlined,
-                                        color: AppColors.primary,
-                                      ),
                                     ),
                                   ),
                                 ],
@@ -281,10 +283,50 @@ class OrderConfirmedPage extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  const _BottomPill(),
                 ],
               );
             },
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Figma: floating icon-only nav pill at the bottom.
+class _BottomPill extends StatelessWidget {
+  const _BottomPill();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget item(IconData icon, String path) => IconButton(
+          onPressed: () => context.go(path),
+          icon: Icon(icon, color: AppColors.grey800),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(56, 4, 56, 12),
+      child: Container(
+        height: 56,
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: AppColors.grey200),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withValues(alpha: 0.06),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            item(Icons.home_outlined, RoutePaths.home),
+            item(Icons.description_outlined, RoutePaths.orders),
+            item(Icons.person_outline_rounded, RoutePaths.profile),
+          ],
         ),
       ),
     );

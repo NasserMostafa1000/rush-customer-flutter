@@ -18,7 +18,6 @@ import '../providers/checkout_providers.dart';
 import '../widgets/bank_confirmation_dialog.dart';
 import '../widgets/checkout_shared_widgets.dart';
 import '../widgets/delivery_route_steps.dart';
-import '../widgets/details_review_steps.dart';
 import '../widgets/shopping_flow_steps.dart';
 import '../widgets/store_delivery_request_step.dart';
 import '../widgets/store_multi_order_steps.dart';
@@ -170,7 +169,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
     final pickupLook = !_isShopping &&
         !_isMulti &&
         !gateLook &&
-        (pkgStep >= 1 && pkgStep <= 4);
+        (pkgStep >= 1 && pkgStep <= 5);
 
     final showPackageProgress =
         !_isShopping && !_isMulti && !gateLook && !_needsStoreGate
@@ -181,6 +180,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
       if (reviewLook) return l10n.goToPay;
       if (confirmLook || confirmMulti) return l10n.confirmRoute;
       if (pickupLook && pkgStep == 3) return l10n.confirmRoute;
+      if (pickupLook && pkgStep == 5) return l10n.goToPay;
       if (safeStep == steps.length - 1) return l10n.placeOrder;
       return l10n.continueLabel;
     }

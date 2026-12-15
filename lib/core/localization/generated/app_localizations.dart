@@ -4291,6 +4291,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Package'**
   String get stepPackage;
+
+  /// No description provided for @payReceiverCashLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery · Receiver pays at drop-off'**
+  String get payReceiverCashLine;
+
+  /// No description provided for @paySenderCashLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash · You pay the driver at pickup'**
+  String get paySenderCashLine;
+
+  /// No description provided for @totalDeliveryFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Total delivery fee'**
+  String get totalDeliveryFee;
+
+  /// No description provided for @whoPaysDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays the delivery?'**
+  String get whoPaysDelivery;
 }
 
 class _AppLocalizationsDelegate

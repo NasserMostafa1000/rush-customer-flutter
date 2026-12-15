@@ -151,7 +151,16 @@ abstract class _CreateOrderFlowBase extends ConsumerState<CreateOrderPage> {
           formKey: _formKey,
           onBack: _back,
         ),
-        ReviewStep(serviceId: widget.serviceId),
+        PackageReviewStep(
+          serviceId: widget.serviceId,
+          onBack: _back,
+          onEditLocations: () =>
+              setState(() => _step = (_needsStoreGate ? 2 : 1)),
+          onEditPackage: () =>
+              setState(() => _step = (_needsStoreGate ? 5 : 4)),
+          onEditDelivery: () =>
+              setState(() => _step = (_needsStoreGate ? 1 : 0)),
+        ),
       ];
 
   void _back() {

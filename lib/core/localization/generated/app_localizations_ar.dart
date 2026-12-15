@@ -2261,4 +2261,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stepPackage => 'الشحنة';
+
+  @override
+  String get payReceiverCashLine =>
+      'كاش عند التسليم · المستلم يدفع عند الاستلام';
+
+  @override
+  String get paySenderCashLine => 'كاش · انت بتدفع للسائق عند الاستلام منك';
+
+  @override
+  String get totalDeliveryFee => 'إجمالي رسوم التوصيل';
+
+  @override
+  String get whoPaysDelivery => 'مين هيدفع التوصيل؟';
 }

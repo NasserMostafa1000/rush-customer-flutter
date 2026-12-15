@@ -19,11 +19,13 @@ import '../../../addresses/presentation/pages/location_picker_page.dart';
 import '../../../addresses/presentation/providers/addresses_providers.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
+import '../../domain/entities/order_draft.dart';
 import '../../domain/usecases/calculate_price.dart';
 import '../providers/checkout_providers.dart';
 import 'checkout_shared_widgets.dart';
 
 part 'package_confirm_route_step.dart';
+part 'package_review_step.dart';
 part 'pickup_place_sheet.dart';
 part 'shopping_confirm_route_step.dart';
 part 'shopping_dropoff_form.dart';

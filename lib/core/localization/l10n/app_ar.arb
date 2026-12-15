@@ -755,5 +755,9 @@
   "receiverLabel": "المستلم",
   "estimatedDeliveryAfterPickup": "التوصيل المتوقع: {minutes} دقيقة بعد الاستلام.",
   "standardTimeNote": "وقت التوصيل هيظهر بعد إنشاء الطلب وربط سائق بيه، حسب الطلبات اللي عند السائق.",
-  "stepPackage": "الشحنة"
+  "stepPackage": "الشحنة",
+  "payReceiverCashLine": "كاش عند التسليم · المستلم يدفع عند الاستلام",
+  "paySenderCashLine": "كاش · انت بتدفع للسائق عند الاستلام منك",
+  "totalDeliveryFee": "إجمالي رسوم التوصيل",
+  "whoPaysDelivery": "مين هيدفع التوصيل؟"
 }
