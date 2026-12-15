@@ -205,15 +205,18 @@ class _StoreMultiOrderLegStepState
                     ],
                   ),
                   const SizedBox(height: 16),
-                  placeField(
-                    isSend ? l10n.pickupLocation : l10n.dropoffLocation,
-                    isSend
-                        ? l10n.enterPickupLocation
-                        : l10n.enterDropoffLocation,
-                    storePlace,
-                    _pickStoreLocation,
-                  ),
-                  const SizedBox(height: 14),
+                  // The store place is asked once (order 1) and shared by all.
+                  if (widget.orderIndex == 0) ...[
+                    placeField(
+                      isSend ? l10n.pickupLocation : l10n.dropoffLocation,
+                      isSend
+                          ? l10n.enterPickupLocation
+                          : l10n.enterDropoffLocation,
+                      storePlace,
+                      _pickStoreLocation,
+                    ),
+                    const SizedBox(height: 14),
+                  ],
                   placeField(
                     isSend ? l10n.dropoffLocation : l10n.pickupLocation,
                     isSend
