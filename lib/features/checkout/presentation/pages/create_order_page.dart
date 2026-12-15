@@ -6,6 +6,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/skyline_backdrop.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
@@ -98,7 +99,8 @@ class _CreateOrderPageState extends _CreateOrderValidation {
       if (!mounted) return;
       if (paid == CardPaymentResult.cancelled ||
           paid == CardPaymentResult.failed) {
-        final why = paid == CardPaymentResult.failed ? CardPayment.lastError : null;
+        final why =
+            paid == CardPaymentResult.failed ? CardPayment.lastError : null;
         context.showSnackBar(
           why == null || why.trim().isEmpty
               ? l10n.paymentNotCompleted
@@ -173,39 +175,41 @@ class _CreateOrderPageState extends _CreateOrderValidation {
                 leading: BackButton(onPressed: _back),
                 title: Text(_kind.title(l10n)),
               ),
-        body: Column(
-          children: [
-            if (showPackageProgress)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                child: StepProgress(
-                  current: _needsStoreGate ? (_step - 1).clamp(0, 3) : _step,
-                  labels: [
-                    l10n.stepDelivery,
-                    l10n.stepRoute,
-                    l10n.stepDetails,
-                    l10n.stepReview,
-                  ],
-                ),
-              ),
-            Expanded(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                child: KeyedSubtree(
-                  key: ValueKey(
-                    '${_flowType.name}_${user?.userType.name}_${draftModeKey()}_$safeStep',
+        body: SkylineBackdrop(
+          child: Column(
+            children: [
+              if (showPackageProgress)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                  child: StepProgress(
+                    current: _needsStoreGate ? (_step - 1).clamp(0, 3) : _step,
+                    labels: [
+                      l10n.stepDelivery,
+                      l10n.stepRoute,
+                      l10n.stepDetails,
+                      l10n.stepReview,
+                    ],
                   ),
-                  child: steps[safeStep],
+                ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  child: KeyedSubtree(
+                    key: ValueKey(
+                      '${_flowType.name}_${user?.userType.name}_${draftModeKey()}_$safeStep',
+                    ),
+                    child: steps[safeStep],
+                  ),
                 ),
               ),
-            ),
-            CheckoutBottomBar(
-              label: ctaLabel(),
-              loading: _submitting,
-              useFigmaStyle: detailsLook || gateLook || reviewLook,
-              onNext: _canContinue(draft) ? _next : null,
-            ),
-          ],
+              CheckoutBottomBar(
+                label: ctaLabel(),
+                loading: _submitting,
+                useFigmaStyle: detailsLook || gateLook || reviewLook,
+                onNext: _canContinue(draft) ? _next : null,
+              ),
+            ],
+          ),
         ),
       ),
     );

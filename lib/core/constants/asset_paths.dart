@@ -16,6 +16,7 @@ abstract final class AssetPaths {
   static const String onboardingTracking = '$_branding/onboarding_tracking.png';
   static const String homeHeroScooter = '$_branding/home_hero_scooter.jpg';
   static const String homeRouteMap = '$_branding/home_route_map.png';
+  static const String uaeSkyline = '$_branding/uae_skyline.jpg';
   static const String homePackageBox = '$_branding/home_package_box.png';
   static const String homeReceiveBox = '$_branding/home_receive_box.png';
   static const String homeShoppingBag = '$_branding/home_shopping_bag.png';

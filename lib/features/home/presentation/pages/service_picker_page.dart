@@ -7,6 +7,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/skyline_backdrop.dart';
 import '../providers/home_providers.dart';
 
 part 'service_picker_card.dart';
@@ -80,75 +81,77 @@ class _ServicePickerPageState extends ConsumerState<ServicePickerPage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF7F7F5),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: Row(
-                children: [
-                  _RoundIconButton(
-                    icon: Icons.arrow_back_ios_new_rounded,
-                    onTap: () => context.pop(),
-                  ),
-                  const Spacer(),
-                  _RoundIconButton(
-                    icon: Icons.headset_mic_outlined,
-                    onTap: () => context.push(RoutePaths.support),
-                  ),
-                  const SizedBox(width: 8),
-                  _RoundIconButton(
-                    icon: Icons.notifications_none_rounded,
-                    onTap: () => context.push(RoutePaths.notifications),
-                    badge: true,
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                children: [
-                  for (final o in options) ...[
-                    _ServiceOptionCard(
-                      title: o.title,
-                      body: o.body,
-                      image: o.image,
-                      fallbackIcon: o.icon,
-                      selected: _selected == o.kind,
-                      onTap: () => setState(() => _selected = o.kind),
+      body: SkylineBackdrop(
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                child: Row(
+                  children: [
+                    _RoundIconButton(
+                      icon: Icons.arrow_back_ios_new_rounded,
+                      onTap: () => context.pop(),
                     ),
-                    const SizedBox(height: 14),
+                    const Spacer(),
+                    _RoundIconButton(
+                      icon: Icons.headset_mic_outlined,
+                      onTap: () => context.push(RoutePaths.support),
+                    ),
+                    const SizedBox(width: 8),
+                    _RoundIconButton(
+                      icon: Icons.notifications_none_rounded,
+                      onTap: () => context.push(RoutePaths.notifications),
+                      badge: true,
+                    ),
                   ],
-                ],
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(20, 4, 20, 16 + bottom),
-              child: SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: () => context.push(
-                    RoutePaths.createOrderPath(_selected.id),
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(28),
-                    ),
-                    textStyle: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 17,
-                    ),
-                  ),
-                  child: Text(l10n.continueLabel),
                 ),
               ),
-            ),
-          ],
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  children: [
+                    for (final o in options) ...[
+                      _ServiceOptionCard(
+                        title: o.title,
+                        body: o.body,
+                        image: o.image,
+                        fallbackIcon: o.icon,
+                        selected: _selected == o.kind,
+                        onTap: () => setState(() => _selected = o.kind),
+                      ),
+                      const SizedBox(height: 14),
+                    ],
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(20, 4, 20, 16 + bottom),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton(
+                    onPressed: () => context.push(
+                      RoutePaths.createOrderPath(_selected.id),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: AppColors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(28),
+                      ),
+                      textStyle: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                      ),
+                    ),
+                    child: Text(l10n.continueLabel),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
