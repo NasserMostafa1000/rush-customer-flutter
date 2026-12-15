@@ -17,6 +17,7 @@ abstract final class RoutePaths {
   static const String invite = '/invite/:code';
   static const String orders = '/orders';
   static const String support = '/support';
+  static const String assistant = '/assistant';
   static const String profile = '/profile';
 
   // ── Orders / checkout ────────────────────────────────────────────────────

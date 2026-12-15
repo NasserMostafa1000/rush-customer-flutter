@@ -7,6 +7,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../../../profile/presentation/providers/language_actions.dart';
 
@@ -109,6 +110,8 @@ class HomePage extends ConsumerWidget {
                       isArabic: isAr,
                       onTap: () => changeAppLanguage(ref, isAr ? 'en' : 'ar'),
                     ),
+                    const SizedBox(width: 8),
+                    const AiAssistantButton(),
                     const SizedBox(width: 8),
                     _CircleAction(
                       icon: Icons.headset_mic_outlined,

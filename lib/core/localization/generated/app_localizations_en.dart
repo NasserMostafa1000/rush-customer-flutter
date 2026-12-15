@@ -2309,4 +2309,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickOnMap => 'Choose a new place on the map';
+
+  @override
+  String get assistantTitle => 'Rush Assistant';
+
+  @override
+  String get assistantWelcome =>
+      'Hi! Ask me about your orders, tracking, prices or addresses, in Arabic or English.';
+
+  @override
+  String get assistantHint => 'Ask anything…';
+
+  @override
+  String get assistantError =>
+      'The assistant is not reachable right now. Try again.';
+
+  @override
+  String get assistantConfirm => 'Do you want me to do this?';
 }

@@ -7,6 +7,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../../shared/widgets/skyline_backdrop.dart';
 import '../providers/home_providers.dart';
 
@@ -94,6 +95,8 @@ class _ServicePickerPageState extends ConsumerState<ServicePickerPage> {
                       onTap: () => context.pop(),
                     ),
                     const Spacer(),
+                    const AiAssistantButton(),
+                    const SizedBox(width: 8),
                     _RoundIconButton(
                       icon: Icons.headset_mic_outlined,
                       onTap: () => context.push(RoutePaths.support),

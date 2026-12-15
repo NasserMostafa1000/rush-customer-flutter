@@ -4321,6 +4321,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a new place on the map'**
   String get pickOnMap;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rush Assistant'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Ask me about your orders, tracking, prices or addresses, in Arabic or English.'**
+  String get assistantWelcome;
+
+  /// No description provided for @assistantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything…'**
+  String get assistantHint;
+
+  /// No description provided for @assistantError.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is not reachable right now. Try again.'**
+  String get assistantError;
+
+  /// No description provided for @assistantConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want me to do this?'**
+  String get assistantConfirm;
 }
 
 class _AppLocalizationsDelegate

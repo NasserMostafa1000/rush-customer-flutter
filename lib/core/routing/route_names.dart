@@ -9,6 +9,7 @@ abstract final class RouteNames {
   static const String home = 'home';
   static const String orders = 'orders';
   static const String support = 'support';
+  static const String assistant = 'assistant';
   static const String profile = 'profile';
   static const String servicePicker = 'servicePicker';
   static const String createOrder = 'createOrder';

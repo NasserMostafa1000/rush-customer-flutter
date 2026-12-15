@@ -6,6 +6,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
@@ -69,6 +70,8 @@ class _OrdersPageState extends ConsumerState<OrdersPage>
                       onTap: () => context.go(RoutePaths.home),
                     ),
                     const Spacer(),
+                    const AiAssistantButton(),
+                    const SizedBox(width: 8),
                     _RoundIconButton(
                       icon: Icons.headset_mic_outlined,
                       onTap: () => context.push(RoutePaths.support),

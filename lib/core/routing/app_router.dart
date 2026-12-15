@@ -7,6 +7,7 @@ import '../../features/addresses/domain/entities/saved_address.dart';
 import '../../features/addresses/presentation/pages/add_edit_address_page.dart';
 import '../../features/addresses/presentation/pages/addresses_page.dart';
 import '../../features/addresses/presentation/pages/location_picker_page.dart';
+import '../../features/assistant/presentation/pages/assistant_page.dart';
 import '../../features/authentication/presentation/pages/login_page.dart';
 import '../../features/authentication/presentation/pages/otp_page.dart';
 import '../../features/authentication/presentation/pages/register_page.dart';
@@ -133,6 +134,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.support,
         name: RouteNames.support,
         builder: (context, state) => const SupportPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.assistant,
+        name: RouteNames.assistant,
+        builder: (context, state) => const AssistantPage(),
       ),
 
       // ── Orders / checkout ────────────────────────────────────────────────
@@ -279,8 +285,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             children: [
               const Icon(Icons.link_off_rounded, size: 48),
               const SizedBox(height: 12),
-              Text(tr('Page not found'),
-                  style: Theme.of(context).textTheme.titleLarge,),
+              Text(
+                tr('Page not found'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 8),
               Text(state.uri.toString(), textAlign: TextAlign.center),
               const SizedBox(height: 16),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/routing/route_paths.dart';
 import '../../core/theme/app_colors.dart';
+import 'ai_assistant_button.dart';
 
 /// Shared Figma chrome used across Profile / Support / Info screens.
 class RushPageChrome extends StatelessWidget {
@@ -36,17 +37,20 @@ class RushPageChrome extends StatelessWidget {
           children: [
             _RoundIcon(
               icon: Icons.arrow_back_ios_new_rounded,
-              onTap: onBack ?? () {
-                if (context.canPop()) {
-                  context.pop();
-                } else {
-                  context.go(RoutePaths.home);
-                }
-              },
+              onTap: onBack ??
+                  () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go(RoutePaths.home);
+                    }
+                  },
             ),
             const Spacer(),
             if (trailing != null) trailing!,
             if (showSupport) ...[
+              const AiAssistantButton(),
+              const SizedBox(width: 8),
               _RoundIcon(
                 icon: Icons.headset_mic_outlined,
                 onTap: () => context.push(RoutePaths.support),

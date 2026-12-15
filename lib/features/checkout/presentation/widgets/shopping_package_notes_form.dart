@@ -62,6 +62,8 @@ class _ShoppingPackageNotesStepState
                 children: [
                   _RoundBack(onTap: widget.onBack),
                   const Spacer(),
+                  const AiAssistantButton(),
+                  const SizedBox(width: 8),
                   _RoundIconBtn(
                     icon: Icons.headset_mic_outlined,
                     onTap: () => context.push(RoutePaths.support),

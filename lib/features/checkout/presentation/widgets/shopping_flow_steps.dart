@@ -11,6 +11,7 @@ import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/models/place.dart';
+import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/map_canvas.dart';
 import '../../../../shared/widgets/photo_upload_box.dart';

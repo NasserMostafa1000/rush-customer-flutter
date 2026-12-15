@@ -760,5 +760,10 @@
   "paySenderCashLine": "كاش · انت بتدفع للسائق عند الاستلام منك",
   "totalDeliveryFee": "إجمالي رسوم التوصيل",
   "whoPaysDelivery": "مين هيدفع التوصيل؟",
-  "pickOnMap": "اختار مكان جديد على الخريطة"
+  "pickOnMap": "اختار مكان جديد على الخريطة",
+  "assistantTitle": "مساعد راش",
+  "assistantWelcome": "أهلاً! اسألني عن طلباتك أو تتبعها أو الأسعار أو عناوينك، بالعربي أو بالإنجليزي.",
+  "assistantHint": "اسأل أي حاجة…",
+  "assistantError": "المساعد مش متاح دلوقتي. جرّب تاني.",
+  "assistantConfirm": "عايزني أنفّذ ده؟"
 }

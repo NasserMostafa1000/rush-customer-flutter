@@ -8,6 +8,7 @@ import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
@@ -59,6 +60,8 @@ class OrderConfirmedPage extends ConsumerWidget {
                           onTap: () => context.go(RoutePaths.home),
                         ),
                         const Spacer(),
+                        const AiAssistantButton(),
+                        const SizedBox(width: 8),
                         _RoundIcon(
                           icon: Icons.headset_mic_outlined,
                           onTap: () => context.push(RoutePaths.support),

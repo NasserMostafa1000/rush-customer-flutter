@@ -6,6 +6,7 @@ import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../home/domain/entities/delivery_service.dart';
 import '../../domain/entities/order_draft.dart';
 import '../../domain/order_flow_policy.dart';
@@ -46,6 +47,8 @@ class StoreDeliveryRequestStep extends ConsumerWidget {
               onTap: onBack,
             ),
             const Spacer(),
+            const AiAssistantButton(),
+            const SizedBox(width: 8),
             CheckoutRoundIconButton(
               icon: Icons.headset_mic_outlined,
               onTap: () => context.push(RoutePaths.support),

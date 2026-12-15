@@ -2277,4 +2277,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pickOnMap => 'اختار مكان جديد على الخريطة';
+
+  @override
+  String get assistantTitle => 'مساعد راش';
+
+  @override
+  String get assistantWelcome =>
+      'أهلاً! اسألني عن طلباتك أو تتبعها أو الأسعار أو عناوينك، بالعربي أو بالإنجليزي.';
+
+  @override
+  String get assistantHint => 'اسأل أي حاجة…';
+
+  @override
+  String get assistantError => 'المساعد مش متاح دلوقتي. جرّب تاني.';
+
+  @override
+  String get assistantConfirm => 'عايزني أنفّذ ده؟';
 }

@@ -1008,5 +1008,10 @@
   "paySenderCashLine": "Cash · You pay the driver at pickup",
   "totalDeliveryFee": "Total delivery fee",
   "whoPaysDelivery": "Who pays the delivery?",
-  "pickOnMap": "Choose a new place on the map"
+  "pickOnMap": "Choose a new place on the map",
+  "assistantTitle": "Rush Assistant",
+  "assistantWelcome": "Hi! Ask me about your orders, tracking, prices or addresses, in Arabic or English.",
+  "assistantHint": "Ask anything…",
+  "assistantError": "The assistant is not reachable right now. Try again.",
+  "assistantConfirm": "Do you want me to do this?"
 }
