@@ -44,23 +44,6 @@ class _StoreMultiOrderLegStepState
     notifier.setDropoff(widget.orderIndex, place);
   }
 
-  /// The store's own place: pickup when sending, drop-off when receiving.
-  /// Shared by every order (see [OrderDraftNotifier.setPickup]).
-  Future<void> _pickStoreLocation() async {
-    final draft = ref.read(orderDraftProvider(widget.serviceId));
-    final stop = draft.stops[widget.orderIndex];
-    final place = await context.push<Place>(
-      RoutePaths.locationPicker,
-      extra: LocationPickerArgs(
-        title: context.l10n.pickupLocation,
-        initial: stop.pickup,
-      ),
-    );
-    if (place == null || !mounted) return;
-    final notifier = ref.read(orderDraftProvider(widget.serviceId).notifier);
-    notifier.setPickup(widget.orderIndex, place);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -72,7 +55,6 @@ class _StoreMultiOrderLegStepState
     // Multi orders (send and receive): one shared pickup where all orders
     // are collected, then one drop-off per customer.
     final customerPlace = stop.dropoff;
-    final storePlace = stop.pickup;
 
     Widget placeField(
       String label,
@@ -194,16 +176,6 @@ class _StoreMultiOrderLegStepState
                     ],
                   ),
                   const SizedBox(height: 16),
-                  // The store place is asked once (order 1) and shared by all.
-                  if (widget.orderIndex == 0) ...[
-                    placeField(
-                      l10n.pickupLocation,
-                      l10n.enterPickupLocation,
-                      storePlace,
-                      _pickStoreLocation,
-                    ),
-                    const SizedBox(height: 14),
-                  ],
                   placeField(
                     l10n.dropoffLocation,
                     l10n.enterDropoffLocation,

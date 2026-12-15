@@ -11,7 +11,13 @@ abstract class _CreateOrderValidation extends _CreateOrderFlowBase {
     bool filled(String v) => v.trim().isNotEmpty;
 
     if (_isMulti) {
-      final legIndex = _step - 1;
+      // Step 1: the one shared pickup (its own page).
+      if (_step == 1) {
+        return draft.stops.first.pickup != null &&
+            filled(draft.senderName) &&
+            phoneOk(draft.senderPhone);
+      }
+      final legIndex = _step - 2;
       if (legIndex >= 0 && legIndex < draft.stops.length) {
         final stop = draft.stops[legIndex];
         return stop.pickup != null &&
@@ -76,25 +82,28 @@ abstract class _CreateOrderValidation extends _CreateOrderFlowBase {
 
   bool _validateMultiStep(OrderDraft draft) {
     final l10n = context.l10n;
-    final legIndex = _step - 1;
+    if (_step == 1) {
+      if (!(_formKey.currentState?.validate() ?? false)) return false;
+      if (draft.stops.first.pickup == null ||
+          draft.senderName.trim().isEmpty ||
+          !Formatters.isValidUaeMobile(draft.senderPhone)) {
+        context.showSnackBar(l10n.fieldRequired, isError: true);
+        return false;
+      }
+      return true;
+    }
+    final legIndex = _step - 2;
     if (legIndex >= 0 && legIndex < draft.stops.length) {
       if (!(_formKey.currentState?.validate() ?? false)) return false;
       final stop = draft.stops[legIndex];
-      final isSend = draft.kind == ServiceKind.sendPackage;
-      final place = isSend ? stop.dropoff : stop.pickup;
-      if (place == null ||
+      if (stop.dropoff == null ||
           stop.details.trim().isEmpty ||
           stop.legReceiverName.trim().isEmpty ||
           !Formatters.isValidUaeMobile(stop.legReceiverPhone)) {
         context.showSnackBar(l10n.fieldRequired, isError: true);
         return false;
       }
-      // Ensure shared store endpoint exists.
-      if (isSend && stop.pickup == null) {
-        context.showSnackBar(l10n.routeRequired, isError: true);
-        return false;
-      }
-      if (!isSend && stop.dropoff == null) {
+      if (stop.pickup == null) {
         context.showSnackBar(l10n.routeRequired, isError: true);
         return false;
       }

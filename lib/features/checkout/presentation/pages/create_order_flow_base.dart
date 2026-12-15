@@ -59,6 +59,12 @@ abstract class _CreateOrderFlowBase extends ConsumerState<CreateOrderPage> {
             serviceId: widget.serviceId,
             onBack: _back,
           ),
+          // One shared pickup where all the orders are collected.
+          ShoppingPickupStep(
+            serviceId: widget.serviceId,
+            formKey: _step == 1 ? _formKey : null,
+            onBack: _back,
+          ),
           for (var i = 0; i < count; i++)
             StoreMultiOrderLegStep(
               serviceId: widget.serviceId,
@@ -69,7 +75,7 @@ abstract class _CreateOrderFlowBase extends ConsumerState<CreateOrderPage> {
           StoreMultiConfirmRouteStep(
             serviceId: widget.serviceId,
             onBack: _back,
-            onEditOrder: (i) => setState(() => _step = 1 + i),
+            onEditOrder: (i) => setState(() => _step = 2 + i),
           ),
           StoreMultiReviewStep(
             serviceId: widget.serviceId,
@@ -83,7 +89,7 @@ abstract class _CreateOrderFlowBase extends ConsumerState<CreateOrderPage> {
   int get _legFormIndex {
     if (!_isMulti || _onGate) return -1;
     final draft = ref.read(orderDraftProvider(widget.serviceId));
-    final legStep = _step - 1;
+    final legStep = _step - 2;
     if (legStep >= 0 && legStep < draft.stops.length) return legStep;
     return -1;
   }

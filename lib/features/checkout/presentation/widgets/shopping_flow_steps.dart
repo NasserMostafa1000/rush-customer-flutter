@@ -258,7 +258,7 @@ class ShoppingPickupStep extends ConsumerStatefulWidget {
   });
 
   final int serviceId;
-  final GlobalKey<FormState> formKey;
+  final GlobalKey<FormState>? formKey;
   final VoidCallback onBack;
 
   @override
