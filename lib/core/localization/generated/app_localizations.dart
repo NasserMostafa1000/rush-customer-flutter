@@ -4267,6 +4267,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sender'**
   String get senderLabel;
+
+  /// No description provided for @receiverLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiver'**
+  String get receiverLabel;
+
+  /// No description provided for @estimatedDeliveryAfterPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated delivery: {minutes} min after pickup.'**
+  String estimatedDeliveryAfterPickup(String minutes);
+
+  /// No description provided for @standardTimeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.'**
+  String get standardTimeNote;
 }
 
 class _AppLocalizationsDelegate

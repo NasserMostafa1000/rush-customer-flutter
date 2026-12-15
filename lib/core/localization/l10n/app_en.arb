@@ -998,5 +998,9 @@
   "officeNumber": "Office number",
   "placeTypeTitle": "Is this place home or work?",
   "placeDetailsHint": "Help the driver find you: building and unit number.",
-  "senderLabel": "Sender"
+  "senderLabel": "Sender",
+  "receiverLabel": "Receiver",
+  "estimatedDeliveryAfterPickup": "Estimated delivery: {minutes} min after pickup.",
+  "@estimatedDeliveryAfterPickup": {"placeholders": {"minutes": {"type": "String"}}},
+  "standardTimeNote": "Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has."
 }

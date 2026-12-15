@@ -26,9 +26,6 @@ part 'details_step_sections.dart';
 part 'review_cost_summary.dart';
 part 'review_step_state.dart';
 
-String? _phoneValidator(BuildContext context, String? v) =>
-    Formatters.isValidUaeMobile(v ?? '') ? null : context.l10n.invalidPhone;
-
 /// Step 3 — contacts, package / shopping details, notes and preferences.
 class DetailsStep extends ConsumerWidget {
   const DetailsStep({
@@ -101,15 +98,6 @@ class DetailsStep extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          _ContactCard(
-            title: l10n.receiverDetails,
-            icon: Icons.move_to_inbox_rounded,
-            name: draft.receiverName,
-            phone: draft.receiverPhone,
-            onName: (v) => notifier.update((d) => d.copyWith(receiverName: v)),
-            onPhone: (v) =>
-                notifier.update((d) => d.copyWith(receiverPhone: v)),
-          ),
           const SizedBox(height: 24),
           if (isPackage) ..._packageSection(context, draft, notifier, l10n),
           if (draft.isMultiStop)

@@ -132,7 +132,19 @@ abstract class _CreateOrderFlowBase extends ConsumerState<CreateOrderPage> {
           formKey: _formKey,
           onBack: _back,
         ),
-        RouteStep(serviceId: widget.serviceId),
+        // Figma: drop-off page (location, home/work, notes, receiver).
+        ShoppingDropoffStep(
+          serviceId: widget.serviceId,
+          formKey: _formKey,
+          onBack: _back,
+        ),
+        PackageConfirmRouteStep(
+          serviceId: widget.serviceId,
+          onBack: _back,
+          onEditPickup: () => setState(() => _step = (_needsStoreGate ? 2 : 1)),
+          onEditDropoff: () =>
+              setState(() => _step = (_needsStoreGate ? 3 : 2)),
+        ),
         DetailsStep(serviceId: widget.serviceId, formKey: _formKey),
         ReviewStep(serviceId: widget.serviceId),
       ];

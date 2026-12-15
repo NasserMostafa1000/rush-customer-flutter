@@ -2278,4 +2278,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get senderLabel => 'Sender';
+
+  @override
+  String get receiverLabel => 'Receiver';
+
+  @override
+  String estimatedDeliveryAfterPickup(String minutes) {
+    return 'Estimated delivery: $minutes min after pickup.';
+  }
+
+  @override
+  String get standardTimeNote =>
+      'Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.';
 }

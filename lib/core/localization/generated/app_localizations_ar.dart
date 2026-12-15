@@ -2246,4 +2246,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get senderLabel => 'المرسل';
+
+  @override
+  String get receiverLabel => 'المستلم';
+
+  @override
+  String estimatedDeliveryAfterPickup(String minutes) {
+    return 'التوصيل المتوقع: $minutes دقيقة بعد الاستلام.';
+  }
+
+  @override
+  String get standardTimeNote =>
+      'وقت التوصيل هيظهر بعد إنشاء الطلب وربط سائق بيه، حسب الطلبات اللي عند السائق.';
 }

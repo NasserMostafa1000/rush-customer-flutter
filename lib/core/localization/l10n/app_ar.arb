@@ -751,5 +751,8 @@
   "officeNumber": "رقم المكتب",
   "placeTypeTitle": "المكان ده منزل ولا عمل؟",
   "placeDetailsHint": "ساعد السائق يوصلك: اسم المبنى ورقم الوحدة.",
-  "senderLabel": "المرسل"
+  "senderLabel": "المرسل",
+  "receiverLabel": "المستلم",
+  "estimatedDeliveryAfterPickup": "التوصيل المتوقع: {minutes} دقيقة بعد الاستلام.",
+  "standardTimeNote": "وقت التوصيل هيظهر بعد إنشاء الطلب وربط سائق بيه، حسب الطلبات اللي عند السائق."
 }

@@ -48,8 +48,13 @@ abstract class _CreateOrderValidation extends _CreateOrderFlowBase {
           filled(draft.senderName) &&
           phoneOk(draft.senderPhone);
     }
-    if (pkgIndex == 2) return draft.routeComplete;
-    if (pkgIndex == 3) {
+    if (pkgIndex == 2) {
+      return draft.stops.first.dropoff != null &&
+          filled(draft.receiverName) &&
+          phoneOk(draft.receiverPhone);
+    }
+    if (pkgIndex == 3) return draft.routeComplete;
+    if (pkgIndex == 4) {
       final isPackage = OrderFlowPolicy.isPackageService(draft.kind);
       if (isPackage &&
           (!filled(draft.senderName) ||

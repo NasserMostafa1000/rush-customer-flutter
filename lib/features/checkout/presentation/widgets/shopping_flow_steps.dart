@@ -23,6 +23,7 @@ import '../../domain/usecases/calculate_price.dart';
 import '../providers/checkout_providers.dart';
 import 'checkout_shared_widgets.dart';
 
+part 'package_confirm_route_step.dart';
 part 'pickup_place_sheet.dart';
 part 'shopping_confirm_route_step.dart';
 part 'shopping_dropoff_form.dart';

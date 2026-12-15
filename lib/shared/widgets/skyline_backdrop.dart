@@ -5,9 +5,12 @@ import '../../core/constants/asset_paths.dart';
 /// Figma backdrop of the order screens: faint green UAE skyline standing on
 /// soft green waves at the bottom of the page. Sits behind the content.
 class SkylineBackdrop extends StatelessWidget {
-  const SkylineBackdrop({super.key, required this.child});
+  const SkylineBackdrop({super.key, required this.child, this.enabled = true});
 
   final Widget child;
+
+  /// When false the child is shown on a plain background.
+  final bool enabled;
 
   static const _green = Color(0xFF8DBF3A);
 
@@ -22,6 +25,7 @@ class SkylineBackdrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!enabled) return child;
     final size = MediaQuery.sizeOf(context);
     final waveHeight = size.height * 0.085;
     return Stack(

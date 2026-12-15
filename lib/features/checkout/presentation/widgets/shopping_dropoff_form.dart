@@ -29,6 +29,7 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
       extra: LocationPickerArgs(
         title: context.l10n.dropoffLocation,
         initial: draft.stops.first.dropoff,
+        askPlaceType: true,
       ),
     );
     if (place != null) {
@@ -52,7 +53,7 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
       child: Column(
         children: [
           Expanded(
-            flex: 38,
+            flex: 30,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return Stack(
@@ -103,7 +104,7 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
             ),
           ),
           Expanded(
-            flex: 62,
+            flex: 70,
             child: Material(
               color: AppColors.white,
               borderRadius:
@@ -192,15 +193,17 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    l10n.receiverDetails,
+                    l10n.receiverLabel,
                     style: context.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     l10n.fullNameRequired,
                     style: context.textTheme.labelLarge?.copyWith(
+                      fontSize: 12,
                       color: AppColors.black,
                     ),
                   ),
@@ -216,6 +219,7 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                   Text(
                     l10n.mobileNumberRequired,
                     style: context.textTheme.labelLarge?.copyWith(
+                      fontSize: 12,
                       color: AppColors.black,
                     ),
                   ),

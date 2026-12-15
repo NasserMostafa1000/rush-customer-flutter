@@ -66,11 +66,20 @@ class _CreateOrderPageState extends _CreateOrderValidation {
           return;
         }
       }
-      if (pkgIndex == 2 && !draft.routeComplete) {
+      if (pkgIndex == 2) {
+        if (!(_formKey.currentState?.validate() ?? false)) return;
+        if (draft.stops.first.dropoff == null ||
+            draft.receiverName.trim().isEmpty ||
+            !Formatters.isValidUaeMobile(draft.receiverPhone)) {
+          context.showSnackBar(l10n.fieldRequired, isError: true);
+          return;
+        }
+      }
+      if (pkgIndex == 3 && !draft.routeComplete) {
         context.showSnackBar(l10n.routeRequired, isError: true);
         return;
       }
-      if (pkgIndex == 3) {
+      if (pkgIndex == 4) {
         if (!(_formKey.currentState?.validate() ?? false)) return;
         if (OrderFlowPolicy.isPackageService(draft.kind) &&
             !draft.termsAccepted) {
@@ -158,7 +167,10 @@ class _CreateOrderPageState extends _CreateOrderValidation {
     final gateLook = _onGate;
     final pkgStep = _needsStoreGate ? _step - 1 : _step;
     // Package pickup page is full-bleed (map header), like Figma.
-    final pickupLook = !_isShopping && !_isMulti && !gateLook && pkgStep == 1;
+    final pickupLook = !_isShopping &&
+        !_isMulti &&
+        !gateLook &&
+        (pkgStep >= 1 && pkgStep <= 3);
 
     final showPackageProgress =
         !_isShopping && !_isMulti && !gateLook && !_needsStoreGate
@@ -168,6 +180,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
     String ctaLabel() {
       if (reviewLook) return l10n.goToPay;
       if (confirmLook || confirmMulti) return l10n.confirmRoute;
+      if (pickupLook && pkgStep == 3) return l10n.confirmRoute;
       if (safeStep == steps.length - 1) return l10n.placeOrder;
       return l10n.continueLabel;
     }
@@ -187,7 +200,9 @@ class _CreateOrderPageState extends _CreateOrderValidation {
                 leading: BackButton(onPressed: _back),
                 title: Text(_kind.title(l10n)),
               ),
+        // Figma: skyline only on the first step (Delivery Type).
         body: SkylineBackdrop(
+          enabled: !gateLook && pkgStep == 0,
           child: Column(
             children: [
               if (showPackageProgress && !pickupLook)
@@ -195,7 +210,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                   child: StepProgress(
                     // Pickup and route share the Route label.
-                    current: const [0, 1, 1, 2, 3][pkgStep.clamp(0, 4)],
+                    current: const [0, 1, 1, 1, 2, 3][pkgStep.clamp(0, 5)],
                     labels: [
                       l10n.stepDelivery,
                       l10n.stepRoute,
