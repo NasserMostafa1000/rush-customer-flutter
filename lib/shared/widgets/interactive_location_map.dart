@@ -16,6 +16,7 @@ class InteractiveLocationMap extends StatefulWidget {
     required this.onMoved,
     this.onMoveEnd,
     this.embedded = false,
+    this.bottomInset = 0,
   });
 
   final double latitude;
@@ -25,6 +26,11 @@ class InteractiveLocationMap extends StatefulWidget {
 
   /// Inside a scrolling page: the map keeps its own drag gestures.
   final bool embedded;
+
+  /// Height of a sheet covering the bottom of the map. The camera target and
+  /// the pin both sit in the middle of the part that is still visible, so the
+  /// pin always marks the exact point that will be saved.
+  final double bottomInset;
 
   @override
   State<InteractiveLocationMap> createState() => _InteractiveLocationMapState();
@@ -92,6 +98,7 @@ class _InteractiveLocationMapState extends State<InteractiveLocationMap> {
                   }
                 : const <Factory<OneSequenceGestureRecognizer>>{},
             // Blue dot shows where the user really is while picking a pin.
+            padding: EdgeInsets.only(bottom: widget.bottomInset),
             myLocationEnabled: true,
             myLocationButtonEnabled: false,
             zoomControlsEnabled: false,
@@ -99,21 +106,29 @@ class _InteractiveLocationMapState extends State<InteractiveLocationMap> {
             compassEnabled: false,
           ),
         ),
-        const IgnorePointer(
-          child: Center(
-            child: Padding(
-              padding: EdgeInsets.only(bottom: 36),
-              child: Icon(
-                Icons.location_on_rounded,
-                size: 48,
-                color: AppColors.primary,
-                shadows: [
-                  Shadow(
-                    color: Color(0x44000000),
-                    blurRadius: 8,
-                    offset: Offset(0, 4),
-                  ),
-                ],
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          bottom: widget.bottomInset,
+          child: const IgnorePointer(
+            child: Center(
+              child: Padding(
+                // Lifts the 48px icon so its tip (not its middle) is on the
+                // camera target.
+                padding: EdgeInsets.only(bottom: 40),
+                child: Icon(
+                  Icons.location_on_rounded,
+                  size: 48,
+                  color: AppColors.primary,
+                  shadows: [
+                    Shadow(
+                      color: Color(0x44000000),
+                      blurRadius: 8,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

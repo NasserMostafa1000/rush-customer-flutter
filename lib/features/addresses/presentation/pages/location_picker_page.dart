@@ -77,6 +77,7 @@ class _LocationPickerPageState extends _LocationPickerLogic {
               longitude: _lng,
               onMoved: _onMapMoved,
               onMoveEnd: _syncFromMap,
+              bottomInset: sheetHeight,
             ),
           ),
           // Must be Positioned: a non-positioned child would make the Stack
