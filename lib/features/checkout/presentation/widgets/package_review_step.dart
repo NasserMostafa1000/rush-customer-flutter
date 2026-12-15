@@ -444,6 +444,9 @@ class _PackageReviewStepState extends ConsumerState<PackageReviewStep> {
                         ),
                       ),
                     ),
+                    if (draft.youPay &&
+                        draft.paymentMethod == PaymentMethod.card)
+                      const SavedCardPicker(),
                     payOption(
                       selected: senderCash,
                       icon: Icons.payments_outlined,

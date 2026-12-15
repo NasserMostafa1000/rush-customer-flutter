@@ -2293,4 +2293,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assistantConfirm => 'عايزني أنفّذ ده؟';
+
+  @override
+  String get saveCardTitle => 'احفظ بطاقة لدفع أسرع';
+
+  @override
+  String get saveCardBody =>
+      'بيانات بطاقتك تُدخل في نموذج Stripe الآمن. راش لا ترى ولا تحفظ رقم البطاقة الكامل أو رمز CVV، فقط النوع وآخر 4 أرقام وتاريخ الانتهاء.';
+
+  @override
+  String get saveCardConsent =>
+      'أوافق على أن تحفظ راش هذه البطاقة وتخصم منها طلباتي القادمة عند تأكيدها.';
+
+  @override
+  String get addCardSecurely => 'إضافة البطاقة بأمان';
+
+  @override
+  String get cardSecureNote => 'محمي بواسطة Stripe · يدعم 3-D Secure';
+
+  @override
+  String get cardExpiredLabel => 'منتهية';
+
+  @override
+  String get deleteCardTitle => 'حذف هذه البطاقة؟';
+
+  @override
+  String deleteCardBody(String card) {
+    return 'سيتم حذف $card من حسابك.';
+  }
+
+  @override
+  String get payWithLabel => 'الدفع بـ';
+
+  @override
+  String get newCardOption => 'بطاقة جديدة';
+
+  @override
+  String get noSavedCards => 'لا توجد بطاقات محفوظة بعد.';
 }

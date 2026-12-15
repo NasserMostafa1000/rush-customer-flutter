@@ -19,6 +19,8 @@ import '../../domain/entities/order_draft.dart';
 import '../providers/checkout_providers.dart';
 import 'checkout_shared_widgets.dart';
 
+import 'saved_card_picker.dart';
+
 part 'store_multi_confirm_step.dart';
 part 'store_multi_order_leg_form.dart';
 part 'store_multi_review_rows.dart';

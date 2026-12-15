@@ -46,6 +46,11 @@ abstract final class ApiConstants {
 
   // ── Addresses ────────────────────────────────────────────────────────────
   static const String addresses = '/addresses';
+  static const String paymentMethods = '/payment-methods';
+  static const String paymentMethodsSetup = '/payment-methods/setup-intent';
+  static String paymentMethod(String id) => '/payment-methods/$id';
+  static String paymentMethodDefault(String id) =>
+      '/payment-methods/$id/default';
   static String address(int id) => '/addresses/$id';
 
   // ── Notifications ────────────────────────────────────────────────────────

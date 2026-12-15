@@ -69,6 +69,38 @@ class _CardTile extends ConsumerWidget {
 
   final PaymentCard card;
 
+  Future<void> _act(BuildContext context, WidgetRef ref, String action) async {
+    final l10n = context.l10n;
+    final notifier = ref.read(cardsProvider.notifier);
+    if (action == 'delete') {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l10n.deleteCardTitle),
+          content: Text(l10n.deleteCardBody(card.label)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l10n.delete),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    try {
+      action == 'delete'
+          ? await notifier.remove(card.id)
+          : await notifier.makeDefault(card.id);
+    } on Object catch (e) {
+      if (context.mounted) context.showSnackBar(e.toString(), isError: true);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -84,31 +116,28 @@ class _CardTile extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(card.label, style: context.textTheme.titleSmall),
                 Text(
-                  '${card.brand} •••• ${card.last4}',
-                  style: context.textTheme.titleSmall,
+                  card.expired
+                      ? '${card.expiry} · ${l10n.cardExpiredLabel}'
+                      : card.expiry,
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: card.expired ? AppColors.error : null,
+                  ),
                 ),
-                Text(card.expiry, style: context.textTheme.bodySmall),
               ],
             ),
           ),
           if (card.isDefault)
-            StatusChip(label: l10n.defaultMethod, color: AppColors.primary)
-          else
-            PopupMenuButton<String>(
-              onSelected: (v) {
-                final notifier = ref.read(cardsProvider.notifier);
-                if (v == 'default') {
-                  notifier.makeDefault(card.id);
-                } else {
-                  notifier.remove(card.id);
-                }
-              },
-              itemBuilder: (_) => [
+            StatusChip(label: l10n.defaultMethod, color: AppColors.primary),
+          PopupMenuButton<String>(
+            onSelected: (v) => _act(context, ref, v),
+            itemBuilder: (_) => [
+              if (!card.isDefault)
                 PopupMenuItem(value: 'default', child: Text(l10n.makeDefault)),
-                PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
-              ],
-            ),
+              PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
+            ],
+          ),
         ],
       ),
     );

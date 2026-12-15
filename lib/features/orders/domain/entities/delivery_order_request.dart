@@ -228,6 +228,7 @@ class CreateOrderRequest extends Equatable {
     required this.tip,
     required this.total,
     this.distanceKm,
+    this.savedCardId,
     this.promoCode,
     this.invoicePhotoPath,
     this.baseFee = 0,
@@ -247,6 +248,9 @@ class CreateOrderRequest extends Equatable {
   final double tip;
   final double total;
   final double? distanceKm;
+
+  /// Saved Stripe card to charge (card orders); null opens the card sheet.
+  final String? savedCardId;
   final String? promoCode;
 
   /// Minimum order fee already inside [subtotal] (server adds it otherwise).
@@ -270,6 +274,7 @@ class CreateOrderRequest extends Equatable {
         tip,
         total,
         distanceKm,
+        savedCardId,
         promoCode,
         invoicePhotoPath,
         loyaltyPointsToRedeem,

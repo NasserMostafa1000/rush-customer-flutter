@@ -7,6 +7,7 @@ import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../../orders/presentation/providers/orders_providers.dart';
+import '../../../payments/presentation/providers/payments_providers.dart';
 import '../../domain/entities/order_draft.dart';
 import '../../domain/order_flow_policy.dart';
 import '../../domain/usecases/build_order_request.dart';
@@ -241,6 +242,11 @@ Future<DeliveryOrder> submitOrderDraft(WidgetRef ref, int serviceId) {
   final draft = ref.read(orderDraftProvider(serviceId));
   final service = ref.read(draftServiceProvider(serviceId));
   final price = ref.read(draftPriceProvider(serviceId));
-  final request = _buildRequest(service: service, draft: draft, price: price);
+  final request = _buildRequest(
+    service: service,
+    draft: draft,
+    price: price,
+    savedCardId: ref.read(selectedSavedCardProvider),
+  );
   return ref.read(orderActionsProvider).create(request);
 }

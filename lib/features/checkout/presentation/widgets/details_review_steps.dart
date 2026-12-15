@@ -21,6 +21,8 @@ import '../../domain/entities/order_draft.dart';
 import '../../domain/usecases/calculate_price.dart';
 import '../providers/checkout_providers.dart';
 
+import 'saved_card_picker.dart';
+
 part 'details_contact_widgets.dart';
 part 'details_step_sections.dart';
 part 'review_cost_summary.dart';

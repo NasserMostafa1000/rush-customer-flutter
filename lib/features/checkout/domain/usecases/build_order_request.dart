@@ -12,6 +12,7 @@ class BuildOrderRequest {
     required DeliveryService service,
     required OrderDraft draft,
     required PriceBreakdown price,
+    String? savedCardId,
   }) {
     final isPackage = draft.kind == ServiceKind.sendPackage ||
         draft.kind == ServiceKind.receivePackage;
@@ -88,6 +89,8 @@ class BuildOrderRequest {
       serviceName: service.name,
       stops: stops,
       paymentMethod: draft.paymentMethod,
+      savedCardId:
+          draft.paymentMethod == PaymentMethod.card ? savedCardId : null,
       payer: draft.payer,
       subtotal: price.subtotal,
       baseFee: price.minOrderFee,

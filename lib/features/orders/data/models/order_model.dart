@@ -208,6 +208,7 @@ abstract final class OrderModel {
       'total': r.total,
       'tip_amount': r.tip,
       'payment_method': r.paymentMethod.name,
+      if (r.savedCardId != null) 'saved_card_id': r.savedCardId,
       'payer': r.payer.name,
       'pickup_timing': r.scheduledAt == null ? 'asap' : 'scheduled',
       if (r.scheduledAt != null)

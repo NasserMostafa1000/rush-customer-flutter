@@ -765,5 +765,16 @@
   "assistantWelcome": "أهلاً! اسألني عن طلباتك أو تتبعها أو الأسعار أو عناوينك، بالعربي أو بالإنجليزي.",
   "assistantHint": "اسأل أي حاجة…",
   "assistantError": "المساعد مش متاح دلوقتي. جرّب تاني.",
-  "assistantConfirm": "عايزني أنفّذ ده؟"
+  "assistantConfirm": "عايزني أنفّذ ده؟",
+  "saveCardTitle": "احفظ بطاقة لدفع أسرع",
+  "saveCardBody": "بيانات بطاقتك تُدخل في نموذج Stripe الآمن. راش لا ترى ولا تحفظ رقم البطاقة الكامل أو رمز CVV، فقط النوع وآخر 4 أرقام وتاريخ الانتهاء.",
+  "saveCardConsent": "أوافق على أن تحفظ راش هذه البطاقة وتخصم منها طلباتي القادمة عند تأكيدها.",
+  "addCardSecurely": "إضافة البطاقة بأمان",
+  "cardSecureNote": "محمي بواسطة Stripe · يدعم 3-D Secure",
+  "cardExpiredLabel": "منتهية",
+  "deleteCardTitle": "حذف هذه البطاقة؟",
+  "deleteCardBody": "سيتم حذف {card} من حسابك.",
+  "payWithLabel": "الدفع بـ",
+  "newCardOption": "بطاقة جديدة",
+  "noSavedCards": "لا توجد بطاقات محفوظة بعد."
 }

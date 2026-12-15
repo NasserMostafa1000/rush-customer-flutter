@@ -246,6 +246,16 @@ class _ShoppingReviewStepState extends _ShoppingReviewLogic {
                 ),
               ),
               const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.grey200),
+                ),
+                child: const SavedCardPicker(),
+              ),
+              const SizedBox(height: 12),
               CheckoutTipCard(
                 selectedTip: draft.tip,
                 onSelect: (tip) => notifier.update((d) => d.copyWith(tip: tip)),

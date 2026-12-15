@@ -2326,4 +2326,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantConfirm => 'Do you want me to do this?';
+
+  @override
+  String get saveCardTitle => 'Save a card for faster checkout';
+
+  @override
+  String get saveCardBody =>
+      'Your card details are entered in Stripe\'s secure form. Rush never sees or stores your full card number or CVV, only the brand, last 4 digits and expiry.';
+
+  @override
+  String get saveCardConsent =>
+      'I agree that Rush may save this card and charge it for my future Rush orders when I confirm them.';
+
+  @override
+  String get addCardSecurely => 'Add card securely';
+
+  @override
+  String get cardSecureNote => 'Secured by Stripe · 3-D Secure supported';
+
+  @override
+  String get cardExpiredLabel => 'Expired';
+
+  @override
+  String get deleteCardTitle => 'Delete this card?';
+
+  @override
+  String deleteCardBody(String card) {
+    return '$card will be removed from your account.';
+  }
+
+  @override
+  String get payWithLabel => 'Pay with';
+
+  @override
+  String get newCardOption => 'New card';
+
+  @override
+  String get noSavedCards => 'No saved cards yet.';
 }

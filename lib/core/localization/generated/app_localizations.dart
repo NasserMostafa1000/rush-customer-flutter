@@ -4351,6 +4351,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do you want me to do this?'**
   String get assistantConfirm;
+
+  /// No description provided for @saveCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a card for faster checkout'**
+  String get saveCardTitle;
+
+  /// No description provided for @saveCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card details are entered in Stripe\'s secure form. Rush never sees or stores your full card number or CVV, only the brand, last 4 digits and expiry.'**
+  String get saveCardBody;
+
+  /// No description provided for @saveCardConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that Rush may save this card and charge it for my future Rush orders when I confirm them.'**
+  String get saveCardConsent;
+
+  /// No description provided for @addCardSecurely.
+  ///
+  /// In en, this message translates to:
+  /// **'Add card securely'**
+  String get addCardSecurely;
+
+  /// No description provided for @cardSecureNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Secured by Stripe · 3-D Secure supported'**
+  String get cardSecureNote;
+
+  /// No description provided for @cardExpiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get cardExpiredLabel;
+
+  /// No description provided for @deleteCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this card?'**
+  String get deleteCardTitle;
+
+  /// No description provided for @deleteCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{card} will be removed from your account.'**
+  String deleteCardBody(String card);
+
+  /// No description provided for @payWithLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with'**
+  String get payWithLabel;
+
+  /// No description provided for @newCardOption.
+  ///
+  /// In en, this message translates to:
+  /// **'New card'**
+  String get newCardOption;
+
+  /// No description provided for @noSavedCards.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved cards yet.'**
+  String get noSavedCards;
 }
 
 class _AppLocalizationsDelegate
