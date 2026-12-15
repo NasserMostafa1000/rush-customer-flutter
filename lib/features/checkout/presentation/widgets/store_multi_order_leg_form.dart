@@ -36,7 +36,8 @@ class _StoreMultiOrderLegStepState
     final place = await context.push<Place>(
       RoutePaths.locationPicker,
       extra: LocationPickerArgs(
-        title: context.l10n.dropoffLocation,
+        title:
+            isSend ? context.l10n.dropoffLocation : context.l10n.pickupLocation,
         initial: isSend ? stop.dropoff : stop.pickup,
       ),
     );
@@ -46,6 +47,29 @@ class _StoreMultiOrderLegStepState
       notifier.setDropoff(widget.orderIndex, place);
     } else {
       notifier.setPickup(widget.orderIndex, place);
+    }
+  }
+
+  /// The store's own place: pickup when sending, drop-off when receiving.
+  /// Shared by every order (see [OrderDraftNotifier.setPickup]).
+  Future<void> _pickStoreLocation() async {
+    final draft = ref.read(orderDraftProvider(widget.serviceId));
+    final stop = draft.stops[widget.orderIndex];
+    final isSend = draft.kind == ServiceKind.sendPackage;
+    final place = await context.push<Place>(
+      RoutePaths.locationPicker,
+      extra: LocationPickerArgs(
+        title:
+            isSend ? context.l10n.pickupLocation : context.l10n.dropoffLocation,
+        initial: isSend ? stop.pickup : stop.dropoff,
+      ),
+    );
+    if (place == null || !mounted) return;
+    final notifier = ref.read(orderDraftProvider(widget.serviceId).notifier);
+    if (isSend) {
+      notifier.setPickup(widget.orderIndex, place);
+    } else {
+      notifier.setDropoff(widget.orderIndex, place);
     }
   }
 
@@ -59,6 +83,52 @@ class _StoreMultiOrderLegStepState
     final stepNo = widget.orderIndex + 1;
     final isSend = draft.kind == ServiceKind.sendPackage;
     final customerPlace = isSend ? stop.dropoff : stop.pickup;
+    final storePlace = isSend ? stop.pickup : stop.dropoff;
+
+    Widget placeField(
+      String label,
+      String hint,
+      Place? place,
+      VoidCallback onTap,
+    ) =>
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(
+                  Icons.location_on_outlined,
+                  color: AppColors.primary,
+                  size: 18,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(12),
+              child: InputDecorator(
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: Text(
+                  place?.fullAddress ?? hint,
+                  style: TextStyle(
+                    color:
+                        place == null ? AppColors.grey400 : AppColors.grey900,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
 
     return Column(
       children: [
@@ -135,40 +205,22 @@ class _StoreMultiOrderLegStepState
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.location_on_outlined,
-                        color: AppColors.primary,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        l10n.dropoffLocation,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                    ],
+                  placeField(
+                    isSend ? l10n.pickupLocation : l10n.dropoffLocation,
+                    isSend
+                        ? l10n.enterPickupLocation
+                        : l10n.enterDropoffLocation,
+                    storePlace,
+                    _pickStoreLocation,
                   ),
-                  const SizedBox(height: 8),
-                  InkWell(
-                    onTap: _pickCustomerLocation,
-                    borderRadius: BorderRadius.circular(12),
-                    child: InputDecorator(
-                      decoration: InputDecoration(
-                        hintText: l10n.enterDropoffLocation,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        customerPlace?.fullAddress ?? l10n.enterDropoffLocation,
-                        style: TextStyle(
-                          color: customerPlace == null
-                              ? AppColors.grey400
-                              : AppColors.grey900,
-                        ),
-                      ),
-                    ),
+                  const SizedBox(height: 14),
+                  placeField(
+                    isSend ? l10n.dropoffLocation : l10n.pickupLocation,
+                    isSend
+                        ? l10n.enterDropoffLocation
+                        : l10n.enterPickupLocation,
+                    customerPlace,
+                    _pickCustomerLocation,
                   ),
                   const SizedBox(height: 14),
                   Text(
