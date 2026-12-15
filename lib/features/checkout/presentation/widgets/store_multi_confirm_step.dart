@@ -119,6 +119,86 @@ class StoreMultiConfirmRouteStep extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                 ],
+                // How much the driver collects from each customer (optional).
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.grey200),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.collectGoodsTitle,
+                        style: context.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.goodsAmountHint,
+                        style: context.textTheme.bodySmall?.copyWith(
+                          color: AppColors.grey500,
+                        ),
+                      ),
+                      for (final (i, s) in draft.stops.indexed) ...[
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                s.legReceiverName.trim().isNotEmpty
+                                    ? '${i + 1}. ${s.legReceiverName.trim()}'
+                                    : l10n.orderNumber(i + 1),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 130,
+                              child: TextFormField(
+                                key: ValueKey('collect-$i'),
+                                initialValue: s.collectAmount == null
+                                    ? ''
+                                    : s.collectAmount!.toStringAsFixed(0),
+                                keyboardType:
+                                    const TextInputType.numberWithOptions(
+                                  decimal: true,
+                                ),
+                                decoration: InputDecoration(
+                                  isDense: true,
+                                  hintText: '0',
+                                  suffixText: l10n.currencyAed,
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                onChanged: (v) {
+                                  final amount = double.tryParse(v.trim());
+                                  final stop = ref
+                                      .read(orderDraftProvider(serviceId))
+                                      .stops[i];
+                                  notifier.setStop(
+                                    i,
+                                    amount == null || amount <= 0
+                                        ? stop.copyWith(
+                                            clearCollectAmount: true,
+                                          )
+                                        : stop.copyWith(collectAmount: amount),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
                 CheckoutTipCard(
                   selectedTip: draft.tip,
                   onSelect: (tip) =>

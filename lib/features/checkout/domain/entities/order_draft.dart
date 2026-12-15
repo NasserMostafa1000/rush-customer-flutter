@@ -20,6 +20,7 @@ class StopDraft extends Equatable {
     this.dropoffNotes = '',
     this.legReceiverName = '',
     this.legReceiverPhone = '',
+    this.collectAmount,
   });
 
   final Place? pickup;
@@ -40,6 +41,9 @@ class StopDraft extends Equatable {
   final String legReceiverName;
   final String legReceiverPhone;
 
+  /// Multi orders: goods value the driver collects from this customer.
+  final double? collectAmount;
+
   StopDraft copyWith({
     Place? pickup,
     Place? dropoff,
@@ -49,6 +53,8 @@ class StopDraft extends Equatable {
     String? dropoffNotes,
     String? legReceiverName,
     String? legReceiverPhone,
+    double? collectAmount,
+    bool clearCollectAmount = false,
   }) {
     return StopDraft(
       pickup: pickup ?? this.pickup,
@@ -59,6 +65,8 @@ class StopDraft extends Equatable {
       dropoffNotes: dropoffNotes ?? this.dropoffNotes,
       legReceiverName: legReceiverName ?? this.legReceiverName,
       legReceiverPhone: legReceiverPhone ?? this.legReceiverPhone,
+      collectAmount:
+          clearCollectAmount ? null : (collectAmount ?? this.collectAmount),
     );
   }
 
@@ -72,6 +80,7 @@ class StopDraft extends Equatable {
         dropoffNotes,
         legReceiverName,
         legReceiverPhone,
+        collectAmount,
       ];
 }
 
