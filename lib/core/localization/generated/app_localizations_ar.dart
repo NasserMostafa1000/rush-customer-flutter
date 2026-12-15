@@ -646,7 +646,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryTypeSubtitle => 'متى تحتاج التوصيل؟';
 
   @override
-  String get rushInMinutes => 'راش';
+  String get rushInMinutes => 'راش في دقائق';
 
   @override
   String get rushInMinutesDesc => 'استلام وتوصيل بأولوية في أقصر وقت.';

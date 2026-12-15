@@ -288,7 +288,7 @@
   "stepDetails": "Details",
   "stepReview": "Review",
   "deliveryTypeSubtitle": "When do you need it delivered?",
-  "rushInMinutes": "Rush",
+  "rushInMinutes": "Rush In Minutes",
   "rushInMinutesDesc": "Priority pickup & delivery in the shortest time.",
   "standard": "Standard",
   "standardDesc": "Affordable delivery in the regular time.",

@@ -654,7 +654,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveryTypeSubtitle => 'When do you need it delivered?';
 
   @override
-  String get rushInMinutes => 'Rush';
+  String get rushInMinutes => 'Rush In Minutes';
 
   @override
   String get rushInMinutesDesc =>

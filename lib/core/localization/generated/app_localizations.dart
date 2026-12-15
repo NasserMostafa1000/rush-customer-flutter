@@ -1295,7 +1295,7 @@ abstract class AppLocalizations {
   /// No description provided for @rushInMinutes.
   ///
   /// In en, this message translates to:
-  /// **'Rush'**
+  /// **'Rush In Minutes'**
   String get rushInMinutes;
 
   /// No description provided for @rushInMinutesDesc.
