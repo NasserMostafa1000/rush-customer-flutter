@@ -207,7 +207,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
               ),
         // Figma: skyline only on the first step (Delivery Type).
         body: SkylineBackdrop(
-          enabled: !gateLook && pkgStep == 0,
+          enabled: !_isShopping && !gateLook && pkgStep == 0,
           child: Column(
             children: [
               if (showPackageProgress && !pickupLook)
