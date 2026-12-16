@@ -8,7 +8,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/profile_providers.dart';
 
 class EditProfilePage extends ConsumerStatefulWidget {
@@ -101,23 +103,34 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     final l10n = context.l10n;
     final user = ref.watch(currentUserProvider);
 
+    final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7F5),
-      appBar: AppBar(
-        title: Text(l10n.editProfile),
-        backgroundColor: const Color(0xFFF7F7F5),
+      backgroundColor: RushPageChrome.bg,
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+        child: PrimaryButton(
+          label: l10n.saveChanges,
+          loading: _saving,
+          onPressed: _save,
+        ),
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+          padding: EdgeInsets.fromLTRB(20, top + 8, 20, 24),
           children: [
+            RushPageChrome(
+              title: l10n.editProfile,
+              subtitle: l10n.editProfileSubtitle,
+              unread: ref.watch(unreadNotificationsCountProvider),
+            ),
+            const SizedBox(height: 22),
             Row(
               children: [
                 UserAvatar(
                   name: _name.text,
                   url: user?.profileImageUrl,
-                  size: 72,
+                  size: 56,
                 ),
                 const SizedBox(width: 14),
                 TextButton(
@@ -193,12 +206,6 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                   ),
                 ],
               ),
-            ),
-            const SizedBox(height: 28),
-            PrimaryButton(
-              label: l10n.saveChanges,
-              loading: _saving,
-              onPressed: _save,
             ),
           ],
         ),

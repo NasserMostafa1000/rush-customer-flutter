@@ -2386,4 +2386,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacyAgreeNotice =>
       'باستخدامك لتطبيق راش، فإنك توافق على شروط سياسة الخصوصية هذه.';
+
+  @override
+  String get editProfileSubtitle => 'حافظ على تحديث بيانات التواصل الخاصة بك.';
 }

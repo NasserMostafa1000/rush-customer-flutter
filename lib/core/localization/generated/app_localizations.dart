@@ -4513,6 +4513,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By using RUSH, you agree to the terms of this Privacy Policy.'**
   String get privacyAgreeNotice;
+
+  /// No description provided for @editProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your contact details up to date.'**
+  String get editProfileSubtitle;
 }
 
 class _AppLocalizationsDelegate

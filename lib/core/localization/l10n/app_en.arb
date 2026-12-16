@@ -1044,5 +1044,6 @@
   "redeemedToBalance": "{amount} added to your balance",
   "@redeemedToBalance": {"placeholders": {"amount": {"type": "String"}}},
   "earnPointsHint": "Earn points by inviting friends who complete their first orders.",
-  "privacyAgreeNotice": "By using RUSH, you agree to the terms of this Privacy Policy."
+  "privacyAgreeNotice": "By using RUSH, you agree to the terms of this Privacy Policy.",
+  "editProfileSubtitle": "Keep your contact details up to date."
 }

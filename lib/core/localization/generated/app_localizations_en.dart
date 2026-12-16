@@ -2419,4 +2419,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyAgreeNotice =>
       'By using RUSH, you agree to the terms of this Privacy Policy.';
+
+  @override
+  String get editProfileSubtitle => 'Keep your contact details up to date.';
 }

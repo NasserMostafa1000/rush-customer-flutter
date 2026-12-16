@@ -89,77 +89,52 @@ class _IdentityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.grey200),
-      ),
-      child: Column(
-        children: [
-          UserAvatar(name: name, url: photoUrl, size: 84),
-          const SizedBox(height: 12),
-          Row(
+    return Row(
+      children: [
+        UserAvatar(name: name, url: photoUrl, size: 60),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.grey900,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Text(
-                        maskPhone(phone),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: AppColors.grey500,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                    if (email != null && email!.isNotEmpty) ...[
-                      const SizedBox(height: 2),
-                      Directionality(
-                        textDirection: TextDirection.ltr,
-                        child: Text(
-                          email!,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: AppColors.grey500,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 8),
-                    GestureDetector(
-                      onTap: onEdit,
-                      child: Text(
-                        l10n.editProfile,
-                        style: const TextStyle(
-                          color: AppColors.primaryDeep,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                  ],
+              Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.grey900,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  maskPhone(phone),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.grey500,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              GestureDetector(
+                onTap: onEdit,
+                child: Text(
+                  l10n.editProfile,
+                  style: const TextStyle(
+                    color: AppColors.primaryDeep,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
                 ),
               ),
             ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
