@@ -13,6 +13,12 @@ abstract final class Formatters {
 
   static String km(double km) => km.toStringAsFixed(1);
 
+  /// 1765 → 1,765.
+  static String number(int n) => n.toString().replaceAllMapped(
+        RegExp(r'\B(?=(\d{3})+(?!\d))'),
+        (_) => ',',
+      );
+
   static String date(DateTime date, String locale) =>
       DateFormat.yMMMd(locale).format(date.toLocal());
 

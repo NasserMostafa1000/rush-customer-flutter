@@ -4417,6 +4417,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No saved cards yet.'**
   String get noSavedCards;
+
+  /// No description provided for @pointsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get pointsWord;
+
+  /// No description provided for @ptsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Pts'**
+  String ptsShort(String count);
 }
 
 class _AppLocalizationsDelegate

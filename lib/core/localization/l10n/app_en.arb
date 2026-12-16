@@ -1025,5 +1025,8 @@
   "@deleteCardBody": {"placeholders": {"card": {"type": "String"}}},
   "payWithLabel": "Pay with",
   "newCardOption": "New card",
-  "noSavedCards": "No saved cards yet."
+  "noSavedCards": "No saved cards yet.",
+  "pointsWord": "points",
+  "ptsShort": "{count} Pts",
+  "@ptsShort": {"placeholders": {"count": {"type": "String"}}}
 }

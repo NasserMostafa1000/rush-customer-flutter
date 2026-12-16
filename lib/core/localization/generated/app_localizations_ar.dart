@@ -2330,4 +2330,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noSavedCards => 'لا توجد بطاقات محفوظة بعد.';
+
+  @override
+  String get pointsWord => 'نقطة';
+
+  @override
+  String ptsShort(String count) {
+    return '$count نقطة';
+  }
 }

@@ -60,6 +60,10 @@ abstract final class AssetPaths {
   static const String iconOffersHeader = '$_ui/offers_header.png';
   static const String iconPromo = '$_ui/promo.png';
   static const String iconLoyaltyGift = '$_ui/loyalty_gift.png';
+  static const String iconLoyaltyMedal = '$_ui/loyalty_medal.png';
+  static const String iconRewardDiscount = '$_ui/reward_discount.png';
+  static const String iconRewardFreeDelivery = '$_ui/reward_free_delivery.png';
+  static const String supportHeadset = '$_branding/support_headset.png';
   static const String iconTipDriver = '$_ui/tip_driver.png';
   static const String iconPickupDot = '$_ui/pickup_dot.png';
   static const String iconDropoffDot = '$_ui/dropoff_dot.png';

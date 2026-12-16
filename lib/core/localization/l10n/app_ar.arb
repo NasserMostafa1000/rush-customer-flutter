@@ -776,5 +776,7 @@
   "deleteCardBody": "سيتم حذف {card} من حسابك.",
   "payWithLabel": "الدفع بـ",
   "newCardOption": "بطاقة جديدة",
-  "noSavedCards": "لا توجد بطاقات محفوظة بعد."
+  "noSavedCards": "لا توجد بطاقات محفوظة بعد.",
+  "pointsWord": "نقطة",
+  "ptsShort": "{count} نقطة"
 }

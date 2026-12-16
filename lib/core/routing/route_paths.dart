@@ -34,6 +34,8 @@ abstract final class RoutePaths {
   static const String addressEdit = '/addresses/edit';
   static const String payments = '/payments';
   static const String addCard = '/payments/add-card';
+  static const String paymentMethods = '/payments/cards';
+  static const String loyalty = '/loyalty';
   static const String notifications = '/notifications';
   static const String editProfile = '/profile/edit';
   static const String changePassword = '/profile/change-password';

@@ -1,4 +1,4 @@
-part of 'payments_page.dart';
+part of 'loyalty_page.dart';
 
 /// Invite goal set by the admin, followed by the real points history.
 class _LoyaltyHistorySection extends ConsumerWidget {

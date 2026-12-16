@@ -2363,4 +2363,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noSavedCards => 'No saved cards yet.';
+
+  @override
+  String get pointsWord => 'points';
+
+  @override
+  String ptsShort(String count) {
+    return '$count Pts';
+  }
 }

@@ -24,6 +24,8 @@ import '../../features/orders/presentation/pages/order_detail_page.dart';
 import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/orders/presentation/pages/tracking_page.dart';
 import '../../features/payments/presentation/pages/add_card_page.dart';
+import '../../features/payments/presentation/pages/loyalty_page.dart';
+import '../../features/payments/presentation/pages/payment_methods_page.dart';
 import '../../features/payments/presentation/pages/payments_page.dart';
 import '../../features/payments/presentation/pages/receipt_page.dart';
 import '../../features/profile/presentation/pages/change_password_page.dart';
@@ -215,6 +217,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.payments,
         name: RouteNames.payments,
         builder: (context, state) => const PaymentsPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.paymentMethods,
+        name: RouteNames.paymentMethods,
+        builder: (context, state) => const PaymentMethodsPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.loyalty,
+        name: RouteNames.loyalty,
+        builder: (context, state) => const LoyaltyPage(),
       ),
       GoRoute(
         path: RoutePaths.addCard,

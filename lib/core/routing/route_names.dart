@@ -22,6 +22,8 @@ abstract final class RouteNames {
   static const String addressEdit = 'addressEdit';
   static const String payments = 'payments';
   static const String addCard = 'addCard';
+  static const String paymentMethods = 'paymentMethods';
+  static const String loyalty = 'loyalty';
   static const String notifications = 'notifications';
   static const String editProfile = 'editProfile';
   static const String changePassword = 'changePassword';

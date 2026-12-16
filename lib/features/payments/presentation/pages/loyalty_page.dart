@@ -1,0 +1,432 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/constants/asset_paths.dart';
+import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/helpers/formatters.dart';
+import '../../../../core/localization/generated/app_localizations.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/rush_card.dart';
+import '../../../../shared/widgets/rush_page_chrome.dart';
+import '../../../authentication/presentation/providers/auth_providers.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
+import '../../domain/entities/loyalty_history.dart';
+import '../providers/loyalty_providers.dart';
+
+part 'loyalty_history_section.dart';
+
+/// Loyalty Point (Rush 4 · About RUSH 2): points, tier, rewards, history.
+class LoyaltyPage extends ConsumerWidget {
+  const LoyaltyPage({super.key});
+
+  static const int _platinum = 2000;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final user = ref.watch(currentUserProvider);
+    final unread = ref.watch(unreadNotificationsCountProvider);
+    final history = ref.watch(loyaltyHistoryProvider).valueOrNull;
+    final points = history?.balance ?? user?.loyaltyPoints ?? 0;
+    final toPlatinum = (_platinum - points).clamp(0, _platinum);
+    final top = MediaQuery.paddingOf(context).top;
+    final number = Formatters.number(points);
+
+    return Scaffold(
+      backgroundColor: RushPageChrome.bg,
+      body: RefreshIndicator(
+        onRefresh: () async => ref.invalidate(loyaltyHistoryProvider),
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
+          children: [
+            RushPageChrome(title: l10n.loyaltyPointTitle, unread: unread),
+            const SizedBox(height: 18),
+            _PointsCard(points: number),
+            const SizedBox(height: 14),
+            _TierCard(
+              points: points,
+              target: _platinum,
+              toNext: toPlatinum,
+            ),
+            const SizedBox(height: 22),
+            _sectionHeader(l10n.redeemYourPoints, l10n.seeAllRewards),
+            const SizedBox(height: 10),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _RewardCard(
+                      iconPath: AssetPaths.iconRewardDiscount,
+                      title: l10n.aed10Off,
+                      body: l10n.forOrdersAbove50,
+                      action: l10n.redeemPts('500'),
+                      onTap: () => context.showSnackBar(l10n.comingSoon),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _RewardCard(
+                      iconPath: AssetPaths.iconRewardFreeDelivery,
+                      title: l10n.freeDeliveryReward,
+                      body: l10n.onYourNextOrder,
+                      action: l10n.redeemPts('800'),
+                      onTap: () => context.showSnackBar(l10n.comingSoon),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+            const _LoyaltyHistorySection(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Widget _sectionHeader(String title, String? action) => Row(
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 16,
+              color: AppColors.grey900,
+            ),
+          ),
+        ),
+        if (action != null) ...[
+          Text(
+            action,
+            style: const TextStyle(
+              color: AppColors.primaryDeep,
+              fontWeight: FontWeight.w700,
+              fontSize: 11,
+            ),
+          ),
+          const Icon(
+            Icons.chevron_right_rounded,
+            size: 16,
+            color: AppColors.primaryDeep,
+          ),
+        ],
+      ],
+    );
+
+class _PointsCard extends StatelessWidget {
+  const _PointsCard({required this.points});
+
+  final String points;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      height: 112,
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 10, 12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF0E5A3A), Color(0xFF1F8A52)],
+        ),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.yourPoints,
+                  style: const TextStyle(
+                    color: AppColors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    const Icon(
+                      Icons.toll_rounded,
+                      color: Color(0xFFF6C343),
+                      size: 18,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      points,
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      l10n.pointsWord,
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Image.asset(AssetPaths.iconLoyaltyGift, height: 88),
+        ],
+      ),
+    );
+  }
+}
+
+class _TierCard extends StatelessWidget {
+  const _TierCard({
+    required this.points,
+    required this.target,
+    required this.toNext,
+  });
+
+  final int points;
+  final int target;
+  final int toNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withValues(alpha: 0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Image.asset(AssetPaths.iconLoyaltyMedal, width: 46, height: 46),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.goldMember,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: AppColors.grey900,
+                  ),
+                ),
+                Text(
+                  l10n.keepGoingPoints('$toNext'),
+                  style:
+                      const TextStyle(color: AppColors.grey500, fontSize: 11),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: (points / target).clamp(0, 1).toDouble(),
+                          minHeight: 7,
+                          backgroundColor: AppColors.grey200,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: Formatters.number(points),
+                            style: const TextStyle(
+                              color: AppColors.primaryDeep,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          TextSpan(text: ' / ${Formatters.number(target)}'),
+                        ],
+                      ),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.grey500,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, color: AppColors.grey500),
+        ],
+      ),
+    );
+  }
+}
+
+class _RewardCard extends StatelessWidget {
+  const _RewardCard({
+    required this.iconPath,
+    required this.title,
+    required this.body,
+    required this.action,
+    required this.onTap,
+  });
+
+  final String iconPath;
+  final String title;
+  final String body;
+  final String action;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withValues(alpha: 0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Image.asset(iconPath, width: 34, height: 34),
+          const SizedBox(height: 6),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 13,
+              color: AppColors.grey900,
+            ),
+          ),
+          Text(
+            body,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 10, color: AppColors.grey500),
+          ),
+          const Spacer(),
+          const SizedBox(height: 10),
+          Material(
+            color: AppColors.primarySoft,
+            borderRadius: BorderRadius.circular(20),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: onTap,
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+                child: Text(
+                  action,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 11,
+                    color: AppColors.primaryDeep,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PointsHistoryRow extends StatelessWidget {
+  const _PointsHistoryRow({
+    required this.dateLabel,
+    required this.label,
+    required this.pointsLabel,
+    required this.positive,
+    this.detail,
+  });
+
+  final String dateLabel;
+  final String label;
+  final String? detail;
+  final String pointsLabel;
+  final bool positive;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: AppColors.primarySoft,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(
+              detail == null
+                  ? Icons.card_giftcard_rounded
+                  : Icons.inventory_2_outlined,
+              color: AppColors.primary,
+              size: 18,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  detail == null ? label : '$label $detail',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    color: AppColors.grey900,
+                  ),
+                ),
+                Text(
+                  dateLabel,
+                  style:
+                      const TextStyle(color: AppColors.grey500, fontSize: 11),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            pointsLabel,
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              color: positive ? AppColors.primary : AppColors.error,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
