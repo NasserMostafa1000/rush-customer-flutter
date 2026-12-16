@@ -107,66 +107,80 @@ class _PointsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Container(
-      height: 112,
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 10, 12),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF0E5A3A), Color(0xFF1F8A52)],
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.yourPoints,
-                  style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    const Icon(
-                      Icons.toll_rounded,
-                      color: Color(0xFFF6C343),
-                      size: 18,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      points,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      l10n.pointsWord,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+    // Figma: green card image, coin + points on the start, trophy on the end.
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: SizedBox(
+        height: 100,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                'assets/images/branding/loyalty_hero_bg.png',
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-          Image.asset(AssetPaths.iconLoyaltyGift, height: 88),
-        ],
+            PositionedDirectional(
+              end: 8,
+              bottom: 0,
+              width: 140,
+              height: 100,
+              child: Image.asset(
+                'assets/images/branding/loyalty_trophy.png',
+                fit: BoxFit.contain,
+                alignment: Alignment.bottomCenter,
+              ),
+            ),
+            PositionedDirectional(
+              start: 23,
+              top: 0,
+              bottom: 0,
+              end: 150,
+              child: Row(
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 24),
+                    child: Icon(
+                      Icons.toll_rounded,
+                      color: Color(0xFFF5D76E),
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.yourPoints,
+                          style: const TextStyle(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            '$points ${l10n.pointsWord}',
+                            style: const TextStyle(
+                              color: AppColors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 28,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -201,7 +215,11 @@ class _TierCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Image.asset(AssetPaths.iconLoyaltyMedal, width: 46, height: 46),
+          Image.asset(
+            'assets/images/branding/loyalty_gold_badge.png',
+            width: 46,
+            height: 46,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
