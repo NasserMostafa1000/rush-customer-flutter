@@ -28,6 +28,7 @@ class DeliveryOrder extends Equatable {
     this.transactionId,
     this.paidAt,
     this.canChangeDropoff = false,
+    this.serverCanCancel,
     this.pricingBreakdown,
     this.locationChangeFee,
     this.locationChangeKm,
@@ -61,6 +62,9 @@ class DeliveryOrder extends Equatable {
   final String? transactionId;
   final DateTime? paidAt;
   final bool canChangeDropoff;
+
+  /// Server `can_cancel` (also true while waiting in a driver queue).
+  final bool? serverCanCancel;
   final LocationChangePricing? pricingBreakdown;
   final double? locationChangeFee;
   final double? locationChangeKm;
@@ -70,7 +74,7 @@ class DeliveryOrder extends Equatable {
   final TripStop? nextStop;
 
   ServiceKind get kind => ServiceKind.fromId(serviceId);
-  bool get canCancel => status.isCancellable;
+  bool get canCancel => serverCanCancel ?? status.isCancellable;
   bool get canRate => status == OrderStatus.delivered && rating == null;
   bool get isMultiStop => stops.length > 1;
 
@@ -91,6 +95,7 @@ class DeliveryOrder extends Equatable {
     double? subtotal,
     double? total,
     bool? canChangeDropoff,
+    bool? serverCanCancel,
     LocationChangePricing? pricingBreakdown,
     double? locationChangeFee,
     double? locationChangeKm,
@@ -123,6 +128,7 @@ class DeliveryOrder extends Equatable {
       transactionId: transactionId ?? this.transactionId,
       paidAt: paidAt ?? this.paidAt,
       canChangeDropoff: canChangeDropoff ?? this.canChangeDropoff,
+      serverCanCancel: serverCanCancel ?? this.serverCanCancel,
       pricingBreakdown: pricingBreakdown ?? this.pricingBreakdown,
       locationChangeFee: locationChangeFee ?? this.locationChangeFee,
       locationChangeKm: locationChangeKm ?? this.locationChangeKm,
@@ -158,6 +164,7 @@ class DeliveryOrder extends Equatable {
         transactionId,
         paidAt,
         canChangeDropoff,
+        serverCanCancel,
         pricingBreakdown,
         locationChangeFee,
         locationChangeKm,

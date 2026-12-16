@@ -51,6 +51,7 @@ abstract final class OrderModel {
       transactionId: Json.toStringOrNull(receipt['transaction_id']),
       paidAt: Json.toDate(receipt['paid_at']),
       canChangeDropoff: j['can_change_dropoff'] == true,
+      serverCanCancel: j['can_cancel'] is bool ? j['can_cancel'] as bool : null,
       pricingBreakdown: _pricingBreakdown(j['pricing_breakdown']),
       locationChangeFee: Json.toDoubleOrNull(j['location_change_fee']),
       locationChangeKm: Json.toDoubleOrNull(j['location_change_km']),

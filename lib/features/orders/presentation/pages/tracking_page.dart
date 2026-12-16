@@ -20,6 +20,7 @@ import '../../domain/entities/trip_stop.dart';
 import '../providers/orders_providers.dart';
 import '../widgets/change_dropoff_flow.dart';
 import '../widgets/driver_card_sheet.dart';
+import '../widgets/order_sheets.dart';
 import '../widgets/order_widgets.dart';
 
 part 'tracking_stops.dart';
@@ -29,6 +30,18 @@ class TrackingPage extends ConsumerWidget {
   const TrackingPage({super.key, required this.orderId});
 
   final String orderId;
+
+  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final reason = await showCancelOrderSheet(context);
+    if (reason == null || !context.mounted) return;
+    try {
+      await ref.read(orderActionsProvider).cancel(orderId, reason);
+      if (context.mounted) context.showSnackBar(l10n.orderCancelled);
+    } on Object catch (e) {
+      if (context.mounted) context.showSnackBar(e.toString(), isError: true);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -47,7 +60,11 @@ class TrackingPage extends ConsumerWidget {
           final driver = info?.driver ?? o.driver;
           // Waiting behind the driver's other orders: no live map yet.
           if (info?.queue case final queue?) {
-            return _QueueView(queue: queue, driverName: driver?.name);
+            return _QueueView(
+              queue: queue,
+              driverName: driver?.name,
+              onCancel: o.canCancel ? () => _cancel(context, ref) : null,
+            );
           }
           final stop = o.firstStop;
           final dropoff = o.lastStop;
@@ -148,8 +165,10 @@ class TrackingPage extends ConsumerWidget {
                             style: context.textTheme.titleMedium,
                           ),
                           if (next != null)
-                            Text(next.address,
-                                style: context.textTheme.bodySmall,),
+                            Text(
+                              next.address,
+                              style: context.textTheme.bodySmall,
+                            ),
                           if (next != null && !next.isPickup)
                             Text(
                               l10n.deliveryCodeHint,
@@ -215,7 +234,10 @@ class TrackingPage extends ConsumerWidget {
 
 /// Shown while the order waits in the driver's queue.
 class _QueueView extends StatelessWidget {
-  const _QueueView({required this.queue, this.driverName});
+  const _QueueView({required this.queue, this.driverName, this.onCancel});
+
+  /// Cancelling is allowed only while the order waits in the queue.
+  final VoidCallback? onCancel;
 
   final QueueInfo queue;
   final String? driverName;
@@ -295,6 +317,15 @@ class _QueueView extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
         ),
+        if (onCancel != null) ...[
+          const SizedBox(height: 24),
+          PrimaryButton(
+            label: l10n.cancelOrder,
+            variant: RushButtonVariant.outlined,
+            color: AppColors.error,
+            onPressed: onCancel,
+          ),
+        ],
       ],
     );
   }
