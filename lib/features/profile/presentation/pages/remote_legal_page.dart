@@ -84,22 +84,28 @@ class _RemoteLegalPage extends ConsumerWidget {
                           height: 150,
                           fit: BoxFit.contain,
                         )
-                      : Icon(
-                          icon,
-                          size: 64,
-                          color: AppColors.primary.withValues(alpha: 0.85),
-                        ),
+                      : const SizedBox.shrink(),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  content.title.isEmpty ? fallbackTitle : content.title,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.grey900,
-                    height: 1.2,
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        content.title.isEmpty ? fallbackTitle : content.title,
+                        textAlign: doc == 'privacy'
+                            ? TextAlign.center
+                            : TextAlign.start,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.grey900,
+                          height: 1.2,
+                        ),
+                      ),
+                    ),
+                    if (doc != 'privacy')
+                      Image.asset(AssetPaths.termsClipboard, height: 96),
+                  ],
                 ),
                 if (content.noticeLabel.isNotEmpty) ...[
                   const SizedBox(height: 8),
@@ -125,8 +131,29 @@ class _RemoteLegalPage extends ConsumerWidget {
                 ],
                 const SizedBox(height: 20),
                 for (final section in content.sections) ...[
-                  _LegalSectionCard(title: section.title, body: section.body),
-                  const SizedBox(height: 10),
+                  if (doc == 'privacy') ...[
+                    _LegalSectionCard(title: section.title, body: section.body),
+                    const SizedBox(height: 10),
+                  ] else ...[
+                    Text(
+                      section.title,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                        color: AppColors.grey900,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      section.body,
+                      style: const TextStyle(
+                        color: AppColors.grey600,
+                        height: 1.45,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                  ],
                 ],
                 if (doc == 'privacy') ...[
                   Container(
