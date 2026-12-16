@@ -12,7 +12,10 @@ abstract final class CatalogMapper {
       name: (json['name'] ?? fallback.name).toString(),
       standardPrice:
           Json.toDouble(json['standard_price'], fallback.standardPrice),
-      rushPrice: Json.toDouble(json['rushing_time_price'], fallback.rushPrice),
+      carPricePerKm: Json.toDouble(
+        json['car_price_per_km'],
+        Json.toDouble(json['standard_price'], fallback.carPricePerKm),
+      ),
       currency: (json['currency'] ?? 'AED').toString(),
       minOrderFee: Json.toDouble(json['min_order_fee'], 0),
       appCommission: Json.toDouble(json['app_commission'], 5),

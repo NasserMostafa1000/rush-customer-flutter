@@ -58,7 +58,7 @@ class DeliveryService extends Equatable {
     required this.id,
     required this.name,
     required this.standardPrice,
-    required this.rushPrice,
+    required this.carPricePerKm,
     this.currency = 'AED',
     this.minOrderFee = 0,
     this.appCommission = 5,
@@ -71,8 +71,8 @@ class DeliveryService extends Equatable {
   /// Admin `standard_price` — AED per kilometre.
   final double standardPrice;
 
-  /// Admin `rushing_time_price` — AED per kilometre (rush).
-  final double rushPrice;
+  /// Admin `car_price_per_km` — AED per kilometre when a car is chosen.
+  final double carPricePerKm;
   final String currency;
 
   /// Dashboard fixed fee added to every order on top of the km price.
@@ -86,16 +86,17 @@ class DeliveryService extends Equatable {
 
   ServiceKind get kind => ServiceKind.fromId(id);
 
-  /// Per-kilometre rate for the selected delivery speed.
+  /// Per-kilometre rate for the chosen vehicle (motorcycle = standard).
   /// Rush is a flat [rushFee] on top, not a different km rate.
-  double priceFor(DeliverySpeed speed) => standardPrice;
+  double perKmFor(VehicleType? vehicle) =>
+      vehicle == VehicleType.car ? carPricePerKm : standardPrice;
 
   @override
   List<Object?> get props => [
         id,
         name,
         standardPrice,
-        rushPrice,
+        carPricePerKm,
         currency,
         minOrderFee,
         appCommission,

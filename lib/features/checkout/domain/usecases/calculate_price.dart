@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/utils/geo_utils.dart';
 import '../../../home/domain/entities/delivery_service.dart';
-import '../../../home/domain/pricing_defaults.dart';
 import '../entities/order_draft.dart';
 
 /// Pricing:
@@ -109,7 +108,7 @@ class PriceBreakdown extends Equatable {
       ];
 }
 
-/// Computes the order total: (dashboard AED/km × km) + vehicle + commission.
+/// Order total: min fee + (vehicle AED/km × km) + rush fee + commission.
 class CalculatePrice {
   const CalculatePrice();
 
@@ -137,8 +136,8 @@ class CalculatePrice {
     // Real street distance (Google Routes) replaces the estimate when known.
     if (roadDistanceKm != null && roadDistanceKm > 0) distance = roadDistanceKm;
 
-    // Dashboard service price = rate per kilometre.
-    final perKm = service.priceFor(draft.speed);
+    // Dashboard km price per vehicle (car and motorcycle each have one).
+    final perKm = service.perKmFor(draft.vehicle);
 
     final hasRoute = draft.routeComplete && distance > 0;
     final billableKm = hasRoute
@@ -146,8 +145,8 @@ class CalculatePrice {
         : 0.0;
     final distanceCharge = _round(perKm * billableKm);
 
-    final vehicleFee = vehicleSurcharges[draft.vehicle] ??
-        PricingDefaults.surchargeFor(draft.vehicle);
+    // The flat vehicle surcharge was replaced by per-vehicle km prices.
+    const vehicleFee = 0.0;
 
     final appCommission = service.appCommission;
     // Shown from the start so the customer sees the minimum before the route.

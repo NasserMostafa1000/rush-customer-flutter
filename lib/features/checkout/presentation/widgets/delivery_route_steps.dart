@@ -23,9 +23,16 @@ part 'route_tiles.dart';
 
 /// Step 1 — delivery type + vehicle side-by-side (Standard / Motorcycle first).
 class DeliveryStep extends ConsumerWidget {
-  const DeliveryStep({super.key, required this.serviceId});
+  const DeliveryStep({
+    super.key,
+    required this.serviceId,
+    this.showVehicle = true,
+  });
 
   final int serviceId;
+
+  /// False when an earlier step (store request) already chose the vehicle.
+  final bool showVehicle;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -81,53 +88,55 @@ class DeliveryStep extends ConsumerWidget {
             ],
           ),
         ),
-        const SizedBox(height: 28),
-        Text(
-          l10n.chooseVehicleTitle,
-          style: context.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w800,
+        if (showVehicle) ...[
+          const SizedBox(height: 28),
+          Text(
+            l10n.chooseVehicleTitle,
+            style: context.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          l10n.chooseVehicleSubtitle,
-          style:
-              context.textTheme.bodyMedium?.copyWith(color: AppColors.grey500),
-        ),
-        const SizedBox(height: 14),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _OptionCard(
-                  selected: draft.vehicle == VehicleType.motorcycle,
-                  assetIcon: AssetPaths.iconMotorcycle,
-                  fallbackIcon: Icons.two_wheeler_rounded,
-                  iconSize: 112,
-                  title: l10n.motorcycle,
-                  body: l10n.motorcycleDesc,
-                  onTap: () => notifier.update(
-                    (d) => d.copyWith(vehicle: VehicleType.motorcycle),
+          const SizedBox(height: 4),
+          Text(
+            l10n.chooseVehicleSubtitle,
+            style: context.textTheme.bodyMedium
+                ?.copyWith(color: AppColors.grey500),
+          ),
+          const SizedBox(height: 14),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _OptionCard(
+                    selected: draft.vehicle == VehicleType.motorcycle,
+                    assetIcon: AssetPaths.iconMotorcycle,
+                    fallbackIcon: Icons.two_wheeler_rounded,
+                    iconSize: 112,
+                    title: l10n.motorcycle,
+                    body: l10n.motorcycleDesc,
+                    onTap: () => notifier.update(
+                      (d) => d.copyWith(vehicle: VehicleType.motorcycle),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _OptionCard(
-                  selected: draft.vehicle == VehicleType.car,
-                  assetIcon: AssetPaths.iconCar,
-                  fallbackIcon: Icons.directions_car_rounded,
-                  iconSize: 112,
-                  title: l10n.car,
-                  body: l10n.carDesc,
-                  onTap: () => notifier
-                      .update((d) => d.copyWith(vehicle: VehicleType.car)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _OptionCard(
+                    selected: draft.vehicle == VehicleType.car,
+                    assetIcon: AssetPaths.iconCar,
+                    fallbackIcon: Icons.directions_car_rounded,
+                    iconSize: 112,
+                    title: l10n.car,
+                    body: l10n.carDesc,
+                    onTap: () => notifier
+                        .update((d) => d.copyWith(vehicle: VehicleType.car)),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ],
     );
   }

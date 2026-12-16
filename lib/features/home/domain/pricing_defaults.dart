@@ -23,14 +23,14 @@ abstract final class PricingDefaults {
 
   static const Map<VehicleType, double> vehicleSurcharges = {
     VehicleType.motorcycle: 0,
-    VehicleType.car: 5,
+    VehicleType.car: 0,
   };
 
   static DeliveryService forKind(ServiceKind kind) => DeliveryService(
         id: kind.id,
         name: names[kind]!,
         standardPrice: prices[kind]!.$1,
-        rushPrice: prices[kind]!.$2,
+        carPricePerKm: prices[kind]!.$1,
       );
 
   static List<DeliveryService> allServices() =>
@@ -49,6 +49,5 @@ abstract final class PricingDefaults {
           ),
       ];
 
-  static double surchargeFor(VehicleType type) =>
-      vehicleSurcharges[type] ?? 0;
+  static double surchargeFor(VehicleType type) => vehicleSurcharges[type] ?? 0;
 }
