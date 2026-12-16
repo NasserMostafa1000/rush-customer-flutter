@@ -778,5 +778,18 @@
   "newCardOption": "بطاقة جديدة",
   "noSavedCards": "لا توجد بطاقات محفوظة بعد.",
   "pointsWord": "نقطة",
-  "ptsShort": "{count} نقطة"
+  "ptsShort": "{count} نقطة",
+  "chooseLanguageSubtitle": "اجعل راش مناسبة لك.",
+  "pushNotificationsHint": "تحديثات الاستلام والتوصيل",
+  "englishShort": "English",
+  "arabicShort": "العربية",
+  "cardsHeaderSubtitle": "ادفع أسرع ببطاقة محفوظة.",
+  "addNewCard": "إضافة بطاقة جديدة",
+  "cardholderDefault": "البطاقة الافتراضية",
+  "validThru": "صالحة حتى",
+  "redeemToBalanceTitle": "حوّل نقاطك إلى رصيد",
+  "redeemToBalanceBody": "{points} نقطة = {amount}",
+  "redeemAllPoints": "استبدال إلى الرصيد",
+  "redeemedToBalance": "تمت إضافة {amount} إلى رصيدك",
+  "earnPointsHint": "اكسب النقاط بدعوة أصدقائك الذين يكملون أول طلباتهم."
 }

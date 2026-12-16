@@ -2371,4 +2371,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String ptsShort(String count) {
     return '$count Pts';
   }
+
+  @override
+  String get chooseLanguageSubtitle => 'Make RUSH feel right for you.';
+
+  @override
+  String get pushNotificationsHint => 'Pickup and delivery updates';
+
+  @override
+  String get englishShort => 'English';
+
+  @override
+  String get arabicShort => 'العربية';
+
+  @override
+  String get cardsHeaderSubtitle => 'Pay faster with a saved card.';
+
+  @override
+  String get addNewCard => 'Add a new card';
+
+  @override
+  String get cardholderDefault => 'Default card';
+
+  @override
+  String get validThru => 'VALID THRU';
+
+  @override
+  String get redeemToBalanceTitle => 'Turn points into balance';
+
+  @override
+  String redeemToBalanceBody(String points, String amount) {
+    return '$points points = $amount';
+  }
+
+  @override
+  String get redeemAllPoints => 'Redeem to balance';
+
+  @override
+  String redeemedToBalance(String amount) {
+    return '$amount added to your balance';
+  }
+
+  @override
+  String get earnPointsHint =>
+      'Earn points by inviting friends who complete their first orders.';
 }

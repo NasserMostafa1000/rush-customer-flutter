@@ -40,6 +40,7 @@ abstract final class RoutePaths {
   static const String editProfile = '/profile/edit';
   static const String changePassword = '/profile/change-password';
   static const String settings = '/settings';
+  static const String language = '/settings/language';
   static const String about = '/about';
   static const String terms = '/terms';
   static const String privacy = '/privacy';

@@ -2338,4 +2338,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String ptsShort(String count) {
     return '$count نقطة';
   }
+
+  @override
+  String get chooseLanguageSubtitle => 'اجعل راش مناسبة لك.';
+
+  @override
+  String get pushNotificationsHint => 'تحديثات الاستلام والتوصيل';
+
+  @override
+  String get englishShort => 'English';
+
+  @override
+  String get arabicShort => 'العربية';
+
+  @override
+  String get cardsHeaderSubtitle => 'ادفع أسرع ببطاقة محفوظة.';
+
+  @override
+  String get addNewCard => 'إضافة بطاقة جديدة';
+
+  @override
+  String get cardholderDefault => 'البطاقة الافتراضية';
+
+  @override
+  String get validThru => 'صالحة حتى';
+
+  @override
+  String get redeemToBalanceTitle => 'حوّل نقاطك إلى رصيد';
+
+  @override
+  String redeemToBalanceBody(String points, String amount) {
+    return '$points نقطة = $amount';
+  }
+
+  @override
+  String get redeemAllPoints => 'استبدال إلى الرصيد';
+
+  @override
+  String redeemedToBalance(String amount) {
+    return 'تمت إضافة $amount إلى رصيدك';
+  }
+
+  @override
+  String get earnPointsHint =>
+      'اكسب النقاط بدعوة أصدقائك الذين يكملون أول طلباتهم.';
 }

@@ -4429,6 +4429,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} Pts'**
   String ptsShort(String count);
+
+  /// No description provided for @chooseLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make RUSH feel right for you.'**
+  String get chooseLanguageSubtitle;
+
+  /// No description provided for @pushNotificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup and delivery updates'**
+  String get pushNotificationsHint;
+
+  /// No description provided for @englishShort.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get englishShort;
+
+  /// No description provided for @arabicShort.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get arabicShort;
+
+  /// No description provided for @cardsHeaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay faster with a saved card.'**
+  String get cardsHeaderSubtitle;
+
+  /// No description provided for @addNewCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new card'**
+  String get addNewCard;
+
+  /// No description provided for @cardholderDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default card'**
+  String get cardholderDefault;
+
+  /// No description provided for @validThru.
+  ///
+  /// In en, this message translates to:
+  /// **'VALID THRU'**
+  String get validThru;
+
+  /// No description provided for @redeemToBalanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn points into balance'**
+  String get redeemToBalanceTitle;
+
+  /// No description provided for @redeemToBalanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points = {amount}'**
+  String redeemToBalanceBody(String points, String amount);
+
+  /// No description provided for @redeemAllPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem to balance'**
+  String get redeemAllPoints;
+
+  /// No description provided for @redeemedToBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} added to your balance'**
+  String redeemedToBalance(String amount);
+
+  /// No description provided for @earnPointsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn points by inviting friends who complete their first orders.'**
+  String get earnPointsHint;
 }
 
 class _AppLocalizationsDelegate

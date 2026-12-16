@@ -1028,5 +1028,20 @@
   "noSavedCards": "No saved cards yet.",
   "pointsWord": "points",
   "ptsShort": "{count} Pts",
-  "@ptsShort": {"placeholders": {"count": {"type": "String"}}}
+  "@ptsShort": {"placeholders": {"count": {"type": "String"}}},
+  "chooseLanguageSubtitle": "Make RUSH feel right for you.",
+  "pushNotificationsHint": "Pickup and delivery updates",
+  "englishShort": "English",
+  "arabicShort": "العربية",
+  "cardsHeaderSubtitle": "Pay faster with a saved card.",
+  "addNewCard": "Add a new card",
+  "cardholderDefault": "Default card",
+  "validThru": "VALID THRU",
+  "redeemToBalanceTitle": "Turn points into balance",
+  "redeemToBalanceBody": "{points} points = {amount}",
+  "@redeemToBalanceBody": {"placeholders": {"points": {"type": "String"}, "amount": {"type": "String"}}},
+  "redeemAllPoints": "Redeem to balance",
+  "redeemedToBalance": "{amount} added to your balance",
+  "@redeemedToBalance": {"placeholders": {"amount": {"type": "String"}}},
+  "earnPointsHint": "Earn points by inviting friends who complete their first orders."
 }

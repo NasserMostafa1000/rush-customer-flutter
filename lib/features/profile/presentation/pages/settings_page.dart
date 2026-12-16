@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/locale_provider.dart';
+import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/common_widgets.dart';
-import '../../../../shared/widgets/primary_button.dart';
-import '../../../../shared/widgets/rush_card.dart';
+import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
-import '../providers/language_actions.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/profile_providers.dart';
 
-/// Language, theme, push notifications, delete account and logout.
+/// Settings (EN · Preferences · Settings): everything that is not on the
+/// profile — language, notifications, security, wallet, legal, sign out.
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -21,87 +23,110 @@ class SettingsPage extends ConsumerWidget {
     final l10n = context.l10n;
     final locale = ref.watch(localeProvider);
     final user = ref.watch(currentUserProvider);
+    final top = MediaQuery.paddingOf(context).top;
+    final isArabic = locale.languageCode == AppConstants.arabicLocale;
 
-    Widget section(String title, Widget child) => Padding(
-          padding: const EdgeInsets.only(bottom: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: context.textTheme.titleSmall),
-              const SizedBox(height: 10),
-              child,
-            ],
-          ),
-        );
+    Widget divider() => const Divider(height: 1, color: AppColors.grey200);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7F5),
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.settings),
+      backgroundColor: RushPageChrome.bg,
+      body: ListView(
+        padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
+        children: [
+          RushPageChrome(
+            title: l10n.settings,
+            subtitle: l10n.settingsSubtitle,
+            unread: ref.watch(unreadNotificationsCountProvider),
+          ),
+          const SizedBox(height: 22),
+          _Row(
+            title: l10n.languageLabel,
+            subtitle: isArabic ? l10n.arabicShort : l10n.englishShort,
+            icon: Icons.language_rounded,
+            onTap: () => context.push(RoutePaths.language),
+          ),
+          divider(),
+          if (user != null) ...[
+            _Row(
+              title: l10n.pushNotifications,
+              subtitle: l10n.pushNotificationsHint,
+              trailing: Switch.adaptive(
+                value: user.pushEnabled,
+                activeTrackColor: AppColors.primary,
+                onChanged: (v) =>
+                    ref.read(profileActionsProvider).update(pushEnabled: v),
+              ),
+            ),
+            const SizedBox(height: 14),
             Text(
-              l10n.settingsSubtitle,
+              l10n.privacySecurity.toUpperCase(),
               style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
+                fontSize: 11,
+                letterSpacing: 0.6,
+                fontWeight: FontWeight.w700,
                 color: AppColors.grey500,
               ),
             ),
-          ],
-        ),
-        backgroundColor: const Color(0xFFF7F7F5),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-        children: [
-          section(
-            l10n.chooseYourLanguage,
-            Column(
-              children: [
-                _LanguageCard(
-                  title: l10n.english,
-                  subtitle: l10n.englishDirectionHint,
-                  selected: locale.languageCode == AppConstants.englishLocale,
-                  onTap: () =>
-                      changeAppLanguage(ref, AppConstants.englishLocale),
-                ),
-                const SizedBox(height: 10),
-                _LanguageCard(
-                  title: l10n.arabic,
-                  subtitle: l10n.arabicDirectionHint,
-                  selected: locale.languageCode == AppConstants.arabicLocale,
-                  onTap: () =>
-                      changeAppLanguage(ref, AppConstants.arabicLocale),
-                ),
-              ],
+            _Row(
+              title: user.hasPassword ? l10n.changePassword : l10n.setPassword,
+              icon: Icons.lock_outline_rounded,
+              onTap: () => context.push(RoutePaths.changePassword),
             ),
+            divider(),
+            _Row(
+              title: l10n.myWallet,
+              icon: Icons.account_balance_wallet_outlined,
+              onTap: () => context.push(RoutePaths.payments),
+            ),
+            divider(),
+            _Row(
+              title: l10n.loyaltyPoint,
+              icon: Icons.workspace_premium_outlined,
+              onTap: () => context.push(RoutePaths.loyalty),
+            ),
+            divider(),
+            _Row(
+              title: l10n.savedCards,
+              icon: Icons.credit_card_rounded,
+              onTap: () => context.push(RoutePaths.paymentMethods),
+            ),
+            divider(),
+          ],
+          _Row(
+            title: l10n.privacyPolicy,
+            icon: Icons.verified_user_outlined,
+            onTap: () => context.push(RoutePaths.privacy),
+          ),
+          divider(),
+          _Row(
+            title: l10n.termsAndDisclaimer,
+            icon: Icons.assignment_outlined,
+            onTap: () => context.push(RoutePaths.terms),
+          ),
+          divider(),
+          _Row(
+            title: l10n.helpSupport,
+            subtitle: l10n.helpSupportHint,
+            icon: Icons.headset_mic_outlined,
+            onTap: () => context.push(RoutePaths.support),
+          ),
+          divider(),
+          _Row(
+            title: l10n.menuAbout,
+            icon: Icons.info_outline_rounded,
+            onTap: () => context.push(RoutePaths.about),
           ),
           if (user != null) ...[
-            RushCard(
-              radius: 16,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: SwitchListTile.adaptive(
-                value: user.pushEnabled,
-                onChanged: (v) =>
-                    ref.read(profileActionsProvider).update(pushEnabled: v),
-                title: Text(
-                  l10n.pushNotifications,
-                  style: context.textTheme.titleSmall,
-                ),
-              ),
-            ),
-            const SizedBox(height: 28),
-            PrimaryButton(
-              label: l10n.logout,
+            divider(),
+            _Row(
+              title: l10n.signOut,
               icon: Icons.logout_rounded,
-              variant: RushButtonVariant.outlined,
-              onPressed: () async {
+              destructive: true,
+              onTap: () async {
                 final ok = await confirmDialog(
                   context,
                   title: l10n.logoutConfirm,
-                  confirmLabel: l10n.logout,
+                  confirmLabel: l10n.signOut,
                   cancelLabel: l10n.cancel,
                   destructive: true,
                 );
@@ -110,28 +135,29 @@ class SettingsPage extends ConsumerWidget {
                 }
               },
             ),
-            const SizedBox(height: 10),
-            TextButton(
-              onPressed: () async {
-                final ok = await confirmDialog(
-                  context,
-                  title: l10n.deleteAccount,
-                  message: l10n.deleteAccountBody,
-                  confirmLabel: l10n.delete,
-                  cancelLabel: l10n.cancel,
-                  destructive: true,
-                );
-                if (ok) {
-                  await ref.read(authControllerProvider.notifier).signOut();
-                }
-              },
-              child: Text(
-                l10n.deleteAccount,
-                style: const TextStyle(color: AppColors.error),
+            const SizedBox(height: 18),
+            Center(
+              child: TextButton(
+                onPressed: () async {
+                  final ok = await confirmDialog(
+                    context,
+                    title: l10n.deleteAccount,
+                    message: l10n.deleteAccountBody,
+                    confirmLabel: l10n.delete,
+                    cancelLabel: l10n.cancel,
+                    destructive: true,
+                  );
+                  if (ok) {
+                    await ref.read(authControllerProvider.notifier).signOut();
+                  }
+                },
+                child: Text(
+                  l10n.deleteAccount,
+                  style: const TextStyle(color: AppColors.error, fontSize: 12),
+                ),
               ),
             ),
           ],
-          const SizedBox(height: 12),
           Center(
             child: Text(
               l10n.appVersion(AppConstants.appVersion),
@@ -144,77 +170,66 @@ class SettingsPage extends ConsumerWidget {
   }
 }
 
-class _LanguageCard extends StatelessWidget {
-  const _LanguageCard({
+class _Row extends StatelessWidget {
+  const _Row({
     required this.title,
-    required this.subtitle,
-    required this.selected,
-    required this.onTap,
+    this.subtitle,
+    this.icon,
+    this.trailing,
+    this.onTap,
+    this.destructive = false,
   });
 
   final String title;
-  final String subtitle;
-  final bool selected;
-  final VoidCallback onTap;
+  final String? subtitle;
+  final IconData? icon;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool destructive;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppColors.primarySoft : AppColors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? AppColors.primary : AppColors.grey200,
-              width: selected ? 1.6 : 1,
-            ),
-            color: selected ? AppColors.primarySoft : AppColors.white,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.public_rounded,
-                  color: selected ? AppColors.primaryDeep : AppColors.grey800,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 15,
-                          color: AppColors.grey900,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
+    final color = destructive ? AppColors.error : AppColors.grey900;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                      color: color,
+                    ),
+                  ),
+                  if (subtitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        subtitle!,
                         style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.grey500,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  selected
-                      ? Icons.radio_button_checked_rounded
-                      : Icons.radio_button_off_rounded,
-                  color: selected ? AppColors.primary : AppColors.grey300,
-                ),
-              ],
+                    ),
+                ],
+              ),
             ),
-          ),
+            if (trailing != null) trailing!,
+            if (icon != null)
+              Icon(
+                icon,
+                size: 20,
+                color: destructive ? AppColors.error : AppColors.grey700,
+              ),
+          ],
         ),
       ),
     );

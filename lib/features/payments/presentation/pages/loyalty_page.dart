@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
+import '../../../../core/network/dio_client.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/json_utils.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
@@ -13,6 +16,7 @@ import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../../domain/entities/loyalty_history.dart';
 import '../providers/loyalty_providers.dart';
+import '../providers/wallet_providers.dart';
 
 part 'loyalty_history_section.dart';
 
@@ -50,33 +54,11 @@ class LoyaltyPage extends ConsumerWidget {
               toNext: toPlatinum,
             ),
             const SizedBox(height: 22),
-            _sectionHeader(l10n.redeemYourPoints, l10n.seeAllRewards),
+            _sectionHeader(l10n.redeemYourPoints, null),
             const SizedBox(height: 10),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: _RewardCard(
-                      iconPath: AssetPaths.iconRewardDiscount,
-                      title: l10n.aed10Off,
-                      body: l10n.forOrdersAbove50,
-                      action: l10n.redeemPts('500'),
-                      onTap: () => context.showSnackBar(l10n.comingSoon),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _RewardCard(
-                      iconPath: AssetPaths.iconRewardFreeDelivery,
-                      title: l10n.freeDeliveryReward,
-                      body: l10n.onYourNextOrder,
-                      action: l10n.redeemPts('800'),
-                      onTap: () => context.showSnackBar(l10n.comingSoon),
-                    ),
-                  ),
-                ],
-              ),
+            _RedeemCard(
+              points: points,
+              rate: user?.aedPerPoint ?? 0,
             ),
             const SizedBox(height: 22),
             const _LoyaltyHistorySection(),
@@ -283,25 +265,60 @@ class _TierCard extends StatelessWidget {
   }
 }
 
-class _RewardCard extends StatelessWidget {
-  const _RewardCard({
-    required this.iconPath,
-    required this.title,
-    required this.body,
-    required this.action,
-    required this.onTap,
-  });
+class _RedeemCard extends ConsumerStatefulWidget {
+  const _RedeemCard({required this.points, required this.rate});
 
-  final String iconPath;
-  final String title;
-  final String body;
-  final String action;
-  final VoidCallback onTap;
+  final int points;
+  final double rate;
+
+  @override
+  ConsumerState<_RedeemCard> createState() => _RedeemCardState();
+}
+
+class _RedeemCardState extends ConsumerState<_RedeemCard> {
+  bool _busy = false;
+
+  Future<void> _redeem() async {
+    final l10n = context.l10n;
+    setState(() => _busy = true);
+    try {
+      final res = await ref
+          .read(dioProvider)
+          .post<Map<String, dynamic>>(ApiConstants.loyaltyRedeem);
+      final body = res.data ?? const <String, dynamic>{};
+      final user = ref.read(currentUserProvider);
+      if (user != null) {
+        ref.read(authControllerProvider.notifier).updateUser(
+              user.copyWith(
+                loyaltyPoints: Json.toInt(body['balance']),
+                walletBalance: Json.toDouble(
+                  Json.asMap(body['wallet'])['balance'],
+                ),
+              ),
+            );
+      }
+      ref
+        ..invalidate(loyaltyHistoryProvider)
+        ..invalidate(walletProvider);
+      if (mounted) {
+        context.showSnackBar(
+          l10n.redeemedToBalance(context.money(Json.toDouble(body['amount']))),
+        );
+      }
+    } on Object catch (e) {
+      if (mounted) context.showSnackBar(e.toString(), isError: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final amount = context.money(widget.points * widget.rate);
+    final canRedeem = widget.points > 0 && widget.rate > 0;
     return Container(
-      padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
@@ -314,43 +331,65 @@ class _RewardCard extends StatelessWidget {
         ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset(iconPath, width: 34, height: 34),
-          const SizedBox(height: 6),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 13,
-              color: AppColors.grey900,
-            ),
-          ),
-          Text(
-            body,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 10, color: AppColors.grey500),
-          ),
-          const Spacer(),
-          const SizedBox(height: 10),
-          Material(
-            color: AppColors.primarySoft,
-            borderRadius: BorderRadius.circular(20),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(20),
-              onTap: onTap,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-                child: Text(
-                  action,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 11,
-                    color: AppColors.primaryDeep,
-                  ),
+          Row(
+            children: [
+              Image.asset(AssetPaths.iconRewardDiscount, width: 40, height: 40),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.redeemToBalanceTitle,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        color: AppColors.grey900,
+                      ),
+                    ),
+                    Text(
+                      l10n.redeemToBalanceBody(
+                        Formatters.number(widget.points),
+                        amount,
+                      ),
+                      style: const TextStyle(
+                        color: AppColors.primaryDeep,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
                 ),
               ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.earnPointsHint,
+            style: const TextStyle(fontSize: 11, color: AppColors.grey500),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(22),
+                ),
+              ),
+              onPressed: canRedeem && !_busy ? _redeem : null,
+              child: _busy
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.white,
+                      ),
+                    )
+                  : Text(l10n.redeemAllPoints),
             ),
           ),
         ],

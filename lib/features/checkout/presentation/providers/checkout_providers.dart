@@ -229,7 +229,8 @@ final draftPriceProvider =
   return _calculatePrice(
     service: service,
     draft: draft,
-    availablePoints: user?.loyaltyPoints ?? 0,
+    // Points are turned into balance from the Loyalty page, not at checkout.
+    availablePoints: 0,
     aedPerPoint: aedPerPoint,
     vehicleSurcharges: surcharges,
     roadDistanceKm:

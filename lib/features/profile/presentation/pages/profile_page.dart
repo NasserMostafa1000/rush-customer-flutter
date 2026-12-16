@@ -59,24 +59,6 @@ class ProfilePage extends ConsumerWidget {
                   icon: Icons.tune_rounded,
                   onTap: () => context.push(RoutePaths.settings),
                 ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.menuAbout,
-                  icon: Icons.info_outline_rounded,
-                  onTap: () => context.push(RoutePaths.about),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.privacyPolicy,
-                  icon: Icons.verified_user_outlined,
-                  onTap: () => context.push(RoutePaths.privacy),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.termsAndDisclaimer,
-                  icon: Icons.assignment_outlined,
-                  onTap: () => context.push(RoutePaths.terms),
-                ),
               ],
             ),
           ] else ...[
@@ -107,91 +89,6 @@ class ProfilePage extends ConsumerWidget {
                   subtitle: l10n.settingsHint,
                   icon: Icons.tune_rounded,
                   onTap: () => context.push(RoutePaths.settings),
-                ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            _SectionCard(
-              title: l10n.privacySecurity,
-              children: [
-                _LinkRow(
-                  title: (user.hasPassword
-                      ? l10n.changePassword
-                      : l10n.setPassword),
-                  icon: Icons.lock_outline_rounded,
-                  onTap: () => context.push(RoutePaths.changePassword),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.myWallet,
-                  icon: Icons.account_balance_wallet_outlined,
-                  trailing: Text(
-                    context.money(user.walletBalance),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.primaryDeep,
-                    ),
-                  ),
-                  onTap: () => context.push(RoutePaths.payments),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.loyaltyPoint,
-                  icon: Icons.workspace_premium_outlined,
-                  trailing: Text(
-                    '${user.loyaltyPoints}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.primaryDeep,
-                    ),
-                  ),
-                  onTap: () => context.push(RoutePaths.loyalty),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.savedCards,
-                  icon: Icons.credit_card_rounded,
-                  onTap: () => context.push(RoutePaths.paymentMethods),
-                ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            _SectionCard(
-              children: [
-                _LinkRow(
-                  title: l10n.menuAbout,
-                  icon: Icons.info_outline_rounded,
-                  onTap: () => context.push(RoutePaths.about),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.privacyPolicy,
-                  icon: Icons.verified_user_outlined,
-                  onTap: () => context.push(RoutePaths.privacy),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.termsAndDisclaimer,
-                  icon: Icons.assignment_outlined,
-                  onTap: () => context.push(RoutePaths.terms),
-                ),
-                const Divider(height: 1),
-                _LinkRow(
-                  title: l10n.signOut,
-                  icon: Icons.logout_rounded,
-                  destructive: true,
-                  onTap: () async {
-                    final ok = await confirmDialog(
-                      context,
-                      title: l10n.logoutConfirm,
-                      confirmLabel: l10n.signOut,
-                      cancelLabel: l10n.cancel,
-                      destructive: true,
-                    );
-                    if (ok) {
-                      await ref.read(authControllerProvider.notifier).signOut();
-                    }
-                  },
                 ),
               ],
             ),

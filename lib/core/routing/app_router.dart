@@ -31,6 +31,7 @@ import '../../features/payments/presentation/pages/receipt_page.dart';
 import '../../features/profile/presentation/pages/change_password_page.dart';
 import '../../features/profile/presentation/pages/edit_profile_page.dart';
 import '../../features/profile/presentation/pages/info_pages.dart';
+import '../../features/profile/presentation/pages/language_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/profile/presentation/pages/settings_page.dart';
 import '../../features/support/presentation/pages/create_ticket_page.dart';
@@ -247,6 +248,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.changePassword,
         name: RouteNames.changePassword,
         builder: (context, state) => const ChangePasswordPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.language,
+        name: RouteNames.language,
+        builder: (context, state) => const LanguagePage(),
       ),
       GoRoute(
         path: RoutePaths.settings,

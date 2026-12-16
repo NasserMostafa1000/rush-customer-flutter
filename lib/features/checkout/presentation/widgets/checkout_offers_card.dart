@@ -107,21 +107,6 @@ class CheckoutOffersRewardsCard extends StatelessWidget {
                   subtitle: l10n.haveDiscountCode,
                   onTap: onPromoTap,
                 ),
-                const Divider(height: 1, indent: 16, endIndent: 16),
-                _OfferRow(
-                  iconPath: AssetPaths.iconLoyaltyGift,
-                  fallbackIcon: Icons.card_giftcard_rounded,
-                  title: l10n.redeemLoyaltyPoints,
-                  subtitle: l10n.loyaltyRedeemHint,
-                  trailing: loyaltyActive
-                      ? const Icon(
-                          Icons.check_circle_rounded,
-                          color: AppColors.primary,
-                          size: 22,
-                        )
-                      : null,
-                  onTap: onLoyaltyTap,
-                ),
               ],
             ),
           ),
@@ -161,7 +146,6 @@ class _OfferRow extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
-    this.trailing,
   });
 
   final String iconPath;
@@ -169,7 +153,6 @@ class _OfferRow extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onTap;
-  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -216,11 +199,10 @@ class _OfferRow extends StatelessWidget {
                 ],
               ),
             ),
-            trailing ??
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppColors.grey400,
-                ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              color: AppColors.grey400,
+            ),
           ],
         ),
       ),

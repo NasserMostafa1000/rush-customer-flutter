@@ -58,6 +58,7 @@ class AppUser extends Equatable {
     bool? pushEnabled,
     String? profileImageUrl,
     bool? hasPassword,
+    double? walletBalance,
   }) {
     return AppUser(
       id: id,
@@ -74,7 +75,7 @@ class AppUser extends Equatable {
       pushEnabled: pushEnabled ?? this.pushEnabled,
       profileImageUrl: profileImageUrl ?? this.profileImageUrl,
       hasPassword: hasPassword ?? this.hasPassword,
-      walletBalance: walletBalance,
+      walletBalance: walletBalance ?? this.walletBalance,
     );
   }
 

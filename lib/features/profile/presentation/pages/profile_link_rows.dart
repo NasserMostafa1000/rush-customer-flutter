@@ -6,21 +6,17 @@ class _LinkRow extends StatelessWidget {
     required this.icon,
     required this.onTap,
     this.subtitle,
-    this.trailing,
-    this.destructive = false,
   });
 
   final String title;
   final String? subtitle;
   final IconData icon;
-  final Widget? trailing;
   final VoidCallback onTap;
-  final bool destructive;
 
   @override
   Widget build(BuildContext context) {
-    final color = destructive ? AppColors.error : AppColors.black;
-    final iconColor = destructive ? AppColors.error : AppColors.grey700;
+    const color = AppColors.black;
+    const iconColor = AppColors.grey700;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
@@ -34,7 +30,7 @@ class _LinkRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: color,
@@ -54,10 +50,6 @@ class _LinkRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) ...[
-              trailing!,
-              const SizedBox(width: 10),
-            ],
             Icon(icon, color: iconColor, size: 22),
           ],
         ),
