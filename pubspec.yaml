@@ -71,6 +71,7 @@ flutter:
     - assets/images/
     - assets/images/branding/
     - assets/images/store_multi/
+    - assets/images/splash/
     - assets/icons/services/
     - assets/icons/prefs/
     - assets/icons/ui/

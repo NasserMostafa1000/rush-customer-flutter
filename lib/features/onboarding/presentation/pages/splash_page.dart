@@ -9,7 +9,7 @@ import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../providers/onboarding_providers.dart';
-import '../widgets/rush_splash_mark.dart';
+import '../widgets/rush_animated_splash.dart';
 
 /// Designed splash — cream canvas + composed Rush wordmark (matches brand asset).
 class SplashPage extends ConsumerStatefulWidget {
@@ -19,27 +19,25 @@ class SplashPage extends ConsumerStatefulWidget {
   ConsumerState<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends ConsumerState<SplashPage>
-    with SingleTickerProviderStateMixin {
+class _SplashPageState extends ConsumerState<SplashPage> {
   Timer? _timer;
-  late final AnimationController _fade;
-
-  /// Same canvas as native Android / Figma splash.
-  static const _bg = Color(0xFFF7F7F5);
 
   @override
   void initState() {
     super.initState();
     ref.read(sharedPreferencesProvider).remove(StorageKeys.guestMode);
-    _fade = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 420),
-    )..forward();
-    _timer = Timer(const Duration(milliseconds: 1400), _goNext);
+    // Safety net in case the animation callback never fires.
+    _timer = Timer(
+      RushAnimatedSplash.duration + const Duration(milliseconds: 600),
+      _goNext,
+    );
   }
 
+  bool _left = false;
+
   void _goNext() {
-    if (!mounted) return;
+    if (!mounted || _left) return;
+    _left = true;
     final auth = ref.read(authControllerProvider);
     final onboarded = ref.read(onboardingCompletedProvider);
 
@@ -55,26 +53,14 @@ class _SplashPageState extends ConsumerState<SplashPage>
   @override
   void dispose() {
     _timer?.cancel();
-    _fade.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = MediaQuery.sizeOf(context).width;
-    final markWidth = (w * 0.78).clamp(240.0, 340.0);
-
     return Scaffold(
-      backgroundColor: _bg,
-      body: FadeTransition(
-        opacity: CurvedAnimation(parent: _fade, curve: Curves.easeOut),
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 36),
-            child: RushSplashMark(width: markWidth),
-          ),
-        ),
-      ),
+      backgroundColor: RushAnimatedSplash.background,
+      body: RushAnimatedSplash(onFinished: _goNext),
     );
   }
 }
