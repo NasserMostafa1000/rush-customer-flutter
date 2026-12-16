@@ -28,6 +28,7 @@ import 'checkout_shared_widgets.dart';
 import 'saved_card_picker.dart';
 
 part 'package_confirm_route_step.dart';
+part 'package_review_sheets.dart';
 part 'package_review_step.dart';
 part 'pickup_place_sheet.dart';
 part 'shopping_confirm_route_step.dart';
