@@ -2425,4 +2425,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editProfileSubtitle => 'Keep your contact details up to date.';
+
+  @override
+  String get inviteCodeCopied => 'Invite code copied';
+
+  @override
+  String get inviteCopyMessage => 'Copy invite message';
+
+  @override
+  String inviteShareMessage(String code) {
+    return 'Join me on Rush for fast deliveries in the UAE. Use my invite code $code when you sign up.';
+  }
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get deleteCodeSent => 'Code sent by SMS';
+
+  @override
+  String get accountDeleted => 'Your account was deleted';
+
+  @override
+  String get deleteWarningTitle =>
+      'Deleting your account is permanent. Please read what you will lose.';
+
+  @override
+  String get deleteWhatYouLose => 'What will be deleted';
+
+  @override
+  String get deleteLossProfile =>
+      'Your profile, name, phone number and email will be removed from Rush.';
+
+  @override
+  String deleteLossPoints(String points) {
+    return 'Your $points loyalty points will be lost and cannot be converted later.';
+  }
+
+  @override
+  String deleteLossWallet(String amount) {
+    return 'Your wallet balance of AED $amount will be lost. Withdraw it first if you need it.';
+  }
+
+  @override
+  String deleteLossAddresses(String count) {
+    return 'Your $count saved addresses will be removed.';
+  }
+
+  @override
+  String deleteLossCards(String count) {
+    return 'Your $count saved cards will be removed.';
+  }
+
+  @override
+  String deleteLossOrders(String count) {
+    return 'You will no longer see your $count past orders or download their receipts.';
+  }
+
+  @override
+  String get deleteLossDevices =>
+      'You will be signed out on every device and stop receiving notifications.';
+
+  @override
+  String get deleteLossNoRestore =>
+      'A deleted account cannot be restored. You can sign up again with the same number, but as a new, empty account.';
+
+  @override
+  String get deleteBlockedTitle => 'You cannot delete your account yet';
+
+  @override
+  String get deleteBlockedOrders =>
+      'You have active orders. Finish or cancel them first.';
+
+  @override
+  String get deleteBlockedDebt =>
+      'You owe money in your wallet. Settle it first.';
+
+  @override
+  String get deleteBlockedPayout =>
+      'A payout is still being processed. Wait until it completes.';
+
+  @override
+  String get deleteReasonOptional => 'Why are you leaving? (optional)';
+
+  @override
+  String get deleteUnderstand =>
+      'I understand that my account and everything in it will be deleted.';
+
+  @override
+  String get deleteEnterPassword => 'Enter your password to confirm';
+
+  @override
+  String deleteCodeHint(String phone) {
+    return 'To confirm it is you, we will send a code to $phone.';
+  }
+
+  @override
+  String get deleteCodeLabel => 'Verification code';
+
+  @override
+  String get deleteAccountForever => 'Delete my account';
 }

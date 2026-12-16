@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/api_constants.dart';
@@ -19,6 +20,7 @@ import '../providers/loyalty_providers.dart';
 import '../providers/wallet_providers.dart';
 
 part 'loyalty_history_section.dart';
+part 'loyalty_invite_card.dart';
 
 /// Loyalty Point (Rush 4 · About RUSH 2): points, tier, rewards, history.
 class LoyaltyPage extends ConsumerWidget {
@@ -53,6 +55,10 @@ class LoyaltyPage extends ConsumerWidget {
               target: _platinum,
               toNext: toPlatinum,
             ),
+            if ((user?.inviteCode ?? '').isNotEmpty) ...[
+              const SizedBox(height: 14),
+              _InviteCodeCard(code: user!.inviteCode!),
+            ],
             const SizedBox(height: 22),
             _sectionHeader(l10n.redeemYourPoints, null),
             const SizedBox(height: 10),

@@ -138,19 +138,7 @@ class SettingsPage extends ConsumerWidget {
             const SizedBox(height: 18),
             Center(
               child: TextButton(
-                onPressed: () async {
-                  final ok = await confirmDialog(
-                    context,
-                    title: l10n.deleteAccount,
-                    message: l10n.deleteAccountBody,
-                    confirmLabel: l10n.delete,
-                    cancelLabel: l10n.cancel,
-                    destructive: true,
-                  );
-                  if (ok) {
-                    await ref.read(authControllerProvider.notifier).signOut();
-                  }
-                },
+                onPressed: () => context.push(RoutePaths.deleteAccount),
                 child: Text(
                   l10n.deleteAccount,
                   style: const TextStyle(color: AppColors.error, fontSize: 12),

@@ -4525,6 +4525,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep your contact details up to date.'**
   String get editProfileSubtitle;
+
+  /// No description provided for @inviteCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code copied'**
+  String get inviteCodeCopied;
+
+  /// No description provided for @inviteCopyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite message'**
+  String get inviteCopyMessage;
+
+  /// No description provided for @inviteShareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on Rush for fast deliveries in the UAE. Use my invite code {code} when you sign up.'**
+  String inviteShareMessage(String code);
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @deleteCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent by SMS'**
+  String get deleteCodeSent;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted'**
+  String get accountDeleted;
+
+  /// No description provided for @deleteWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account is permanent. Please read what you will lose.'**
+  String get deleteWarningTitle;
+
+  /// No description provided for @deleteWhatYouLose.
+  ///
+  /// In en, this message translates to:
+  /// **'What will be deleted'**
+  String get deleteWhatYouLose;
+
+  /// No description provided for @deleteLossProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, name, phone number and email will be removed from Rush.'**
+  String get deleteLossProfile;
+
+  /// No description provided for @deleteLossPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {points} loyalty points will be lost and cannot be converted later.'**
+  String deleteLossPoints(String points);
+
+  /// No description provided for @deleteLossWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallet balance of AED {amount} will be lost. Withdraw it first if you need it.'**
+  String deleteLossWallet(String amount);
+
+  /// No description provided for @deleteLossAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count} saved addresses will be removed.'**
+  String deleteLossAddresses(String count);
+
+  /// No description provided for @deleteLossCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count} saved cards will be removed.'**
+  String deleteLossCards(String count);
+
+  /// No description provided for @deleteLossOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer see your {count} past orders or download their receipts.'**
+  String deleteLossOrders(String count);
+
+  /// No description provided for @deleteLossDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out on every device and stop receiving notifications.'**
+  String get deleteLossDevices;
+
+  /// No description provided for @deleteLossNoRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'A deleted account cannot be restored. You can sign up again with the same number, but as a new, empty account.'**
+  String get deleteLossNoRestore;
+
+  /// No description provided for @deleteBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot delete your account yet'**
+  String get deleteBlockedTitle;
+
+  /// No description provided for @deleteBlockedOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'You have active orders. Finish or cancel them first.'**
+  String get deleteBlockedOrders;
+
+  /// No description provided for @deleteBlockedDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe money in your wallet. Settle it first.'**
+  String get deleteBlockedDebt;
+
+  /// No description provided for @deleteBlockedPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'A payout is still being processed. Wait until it completes.'**
+  String get deleteBlockedPayout;
+
+  /// No description provided for @deleteReasonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you leaving? (optional)'**
+  String get deleteReasonOptional;
+
+  /// No description provided for @deleteUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that my account and everything in it will be deleted.'**
+  String get deleteUnderstand;
+
+  /// No description provided for @deleteEnterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm'**
+  String get deleteEnterPassword;
+
+  /// No description provided for @deleteCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To confirm it is you, we will send a code to {phone}.'**
+  String deleteCodeHint(String phone);
+
+  /// No description provided for @deleteCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get deleteCodeLabel;
+
+  /// No description provided for @deleteAccountForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountForever;
 }
 
 class _AppLocalizationsDelegate

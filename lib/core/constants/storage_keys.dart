@@ -5,6 +5,7 @@ abstract final class StorageKeys {
   static const String locale = 'app_locale';
   static const String themeMode = 'theme_mode';
   static const String onboardingCompleted = 'onboarding_completed';
+
   /// Bumped when Splash/Welcome/Onboarding design changes — resets intro once.
   static const String introVersion = 'intro_version';
   static const String userId = 'user_id';
@@ -15,4 +16,3 @@ abstract final class StorageKeys {
   /// Code from an invite link, kept until the new account is created.
   static const String pendingInviteCode = 'pending_invite_code';
 }
-

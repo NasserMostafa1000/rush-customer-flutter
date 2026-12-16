@@ -1,1050 +1,1196 @@
 {
-  "@@locale": "en",
-  "appName": "Rush",
-  "welcomeMessage": "Welcome to Rush",
-  "comingSoon": "Coming soon",
-  "retry": "Retry",
-  "cancel": "Cancel",
-  "confirm": "Confirm",
-  "errorGeneric": "Something went wrong. Please try again.",
-  "noInternet": "No internet connection",
-  "login": "Login",
-  "register": "Register",
-  "logout": "Logout",
-  "home": "Home",
-  "cart": "Cart",
-  "orders": "Orders",
-  "profile": "Profile",
-  "search": "Search",
-  "settings": "Settings",
-  "continueLabel": "Continue",
-  "next": "Next",
-  "back": "Back",
-  "skip": "Skip",
-  "done": "Done",
-  "save": "Save",
-  "saveChanges": "Save changes",
-  "delete": "Delete",
-  "edit": "Edit",
-  "add": "Add",
-  "seeAll": "See all",
-  "optional": "(Optional)",
-  "apply": "Apply",
-  "submit": "Submit",
-  "call": "Call",
-  "copy": "Copy",
-  "currencyAed": "AED",
-  "fieldRequired": "This field is required",
-  "loading": "Loading…",
-  "navHome": "Home",
-  "navOrders": "Orders",
-  "navSupport": "Support",
-  "navProfile": "Profile",
-  "welcomeTo": "Welcome to ",
-  "welcomeBrand": "RUSH",
-  "welcomeBody": "Your smart delivery partner. Send and receive your packages quickly and safely.",
-  "onbEyebrow1": "LESS TO DO. MORE DAY FOR YOU.",
-  "onbPickUp": "Pick up.",
-  "onbYourDoor": "YOUR DOOR",
-  "onbWeTakeIt": "We take it from here.",
-  "onbDropOff": "Drop off.",
-  "onbTheirDoor": "THEIR DOOR",
-  "onb1Body": "Set your pickup and dropoff. Add your parcel. A RUSH rider handles the distance.",
-  "onbEyebrow2": "A LITTLE CLOSER. EVERY MOMENT.",
-  "onb2Title": "Always in sight.",
-  "onbEta": "12 min",
-  "onbLiveRider": "Your rider is on the way.",
-  "onbCloserDoor": "CLOSER TO YOUR DOOR",
-  "onb2Body": "Follow your rider live, see the arrival time, and know when your parcel is delivered.",
-  "onb3Title": "Rush in minutes",
-  "onb3Body": "Follow your rider live on the map and get your order in minutes.",
-  "startSending": "Start sending",
-  "getStarted": "Get started",
-  "chooseLanguage": "Choose your language",
-  "english": "English",
-  "arabic": "العربية",
-  "welcomeBack": "Good to see you again",
-  "signInEyebrow": "YOUR EVERYDAY DELIVERY PARTNER",
-  "signInSubtitle": "Sign in to send, track and manage deliveries.",
-  "signIn": "Sign in",
-  "signUp": "Sign up",
-  "createAccount": "Create an account",
-  "createAccountSubtitle": "Create your RUSH account in a few simple steps.",
-  "signUpTitle": "Let's get you moving",
-  "newToRush": "New to RUSH?",
-  "fullName": "Full name",
-  "storeNameOptional": "Store Name (option)",
-  "licenceNumber": "Licence number",
-  "photoOfLicence": "Photo of licence",
-  "uploadPhoto": "Upload Photo",
-  "mobileNumber": "mobile number",
-  "phoneHint": "+971 ** **** **",
-  "continueWithGoogle": "Follow using Google",
-  "continueWithApple": "Follow using Apple",
-  "continueAsGuest": "Continue as a guest",
-  "orDivider": "or",
-  "noAccountYet": "Don't have an account?",
-  "haveAccount": "Already have an account?",
-  "accountType": "Account type",
-  "accountPersonal": "Customer",
-  "accountStore": "Store",
-  "inviteCode": "Invite code",
-  "iAgreeTo": "I agree to the",
-  "termsAndConditions": "Terms & Conditions",
-  "privacyPolicy": "Privacy Policy",
-  "andWord": "and",
-  "verifyNumber": "Verify your number",
-  "otpEnterCode": "Enter the 6-digit code we sent by SMS.",
-  "otpSentTo": "We sent a 6-digit code to {phone}",
-  "@otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
-  "otpChangeNumber": "Change",
-  "otpValidFor": "The code is valid for 5 minutes.",
-  "otpDidntReceive": "Didn't receive it? Check your signal and number.",
-  "otpNeverShare": "Never share your verification code with anyone, including a rider.",
-  "otpDemoHint": "Demo code: 123456",
-  "resendCode": "Resend code",
-  "resendIn": "Resend code in {seconds}",
-  "@resendIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "verify": "Verify",
-  "invalidOtp": "The code is incorrect",
-  "invalidPhone": "Enter a valid UAE mobile number",
-  "accountNotFound": "No account found for this number. Create an account first.",
-  "accountNotFoundGoogle": "No account found for this Google account. Create an account first.",
-  "accountIsStore": "This number is registered as a store account. Choose Store to sign in.",
-  "accountIsPersonal": "This number is registered as a customer account. Choose Customer to sign in.",
-  "driverAccountUseDriverApp": "This is a driver account. Sign in from the Rush Driver app.",
-  "loginFailed": "Could not sign in. Check the number and try again.",
-  "appleSignInUnavailable": "Apple sign-in is available on iPhone only.",
-  "mustAcceptTerms": "Please accept the terms to continue",
-  "signInRequired": "Sign in to place your order",
-  "homeFastSafe": "Fast, Safe.",
-  "homeAnywhere": "Anywhere",
-  "deliverAPackage": "Deliver a Package",
-  "deliverAPackageBody": "Cash On Delivery and Bulk orders are included. Don't worry.",
-  "deliverNow": "Deliver Now",
-  "trackPackage": "Track Package",
-  "trackPackageBody": "Real-Time Tracking",
-  "deliveryHistory": "Delivery History",
-  "deliveryHistoryBody": "View Your Order",
-  "chooseServiceTitle": "What do you need?",
-  "sendPackageTitle": "Send a Package",
-  "sendPackageBody": "Deliver anything to any location.",
-  "receivePackageTitle": "Receive a Package",
-  "receivePackageBody": "Receive anything to any location.",
-  "personalShoppingTitle": "Personal Shopping",
-  "personalShoppingBody": "We shop for you & deliver to your location",
-  "createDeliveryRequest": "Create Delivery Request",
-  "createDeliveryRequestBody": "Choose the shipment details for your store orders.",
-  "deliveryType": "Delivery Type",
-  "deliveryTypeHint": "When do you need it delivered?",
-  "singleOrderTitle": "Single Order",
-  "singleOrderBody": "Send one order to your customer.",
-  "multipleOrdersTitle": "Multiple Orders",
-  "multipleOrdersBody": "Deliver multiple orders in one trip and save time.",
-  "orderCount": "Order Count",
-  "orderCountHint": "How many Orders do you want to deliver?",
-  "upToOrdersPerRequest": "Up to {count} orders per request.",
-  "@upToOrdersPerRequest": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "multiOrdersCarOnlyNote": "Note: Multiple orders are available for cars only.",
-  "fastDelivery": "Fast Delivery",
-  "safeAndReliable": "Safe & Reliable",
-  "flexibleOption": "Flexible option",
-  "orderNumber": "Order #{n}",
-  "@orderNumber": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "enterDropoffLocation": "Enter Drop-off Location",
-  "ordersPickedFromStore": "{count} Orders Will be picked up from your store.",
-  "@ordersPickedFromStore": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "locationsCount": "{count} Locations",
-  "@locationsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "orderConfirmedTitle": "Order Confirmed",
-  "orderConfirmedBody": "We're finding the nearest rider for you.",
-  "routeStepOf": "{current} of {total} · Route",
-  "@routeStepOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "checkBothLocations": "Check both locations.",
-  "langEnglishShort": "En",
-  "uploadLicense": "Upload store license photo",
-  "licenseAttached": "License attached",
-  "socialDemoNote": "Demo sign-in with a sample account",
-  "greeting": "Hello, {name}",
-  "@greeting": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "greetingGuest": "Hello there",
-  "deliverTo": "Deliver to",
-  "currentLocation": "Current location",
-  "homeHeadline": "What do you need delivered today?",
-  "homeSearchHint": "Track an order by ID",
-  "servicesTitle": "Our services",
-  "svcSendTitle": "Send a package",
-  "svcSendDesc": "We pick up from you and deliver to anyone",
-  "svcReceiveTitle": "Receive a package",
-  "svcReceiveDesc": "We collect it from the sender for you",
-  "svcShoppingTitle": "Personal shopping",
-  "svcShoppingDesc": "Tell us what to buy — we shop and deliver",
-  "svcMultiTitle": "Request Delivery",
-  "svcMultiDesc": "Deliver multiple orders from many stores",
-  "startingFrom": "From {price}",
-  "@startingFrom": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "rushBannerTitle": "Rush in minutes",
-  "rushBannerBody": "Priority pickup and delivery with live tracking",
-  "orderNow": "Order now",
-  "activeOrder": "Active order",
-  "trackOrder": "Track order",
-  "changeDropoff": "Change delivery location",
-  "changeDropoffHint": "Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.",
-  "changeDropoffConfirmTitle": "Confirm new drop-off",
-  "confirmChangeDropoff": "Update drop-off",
-  "locationChangeFeeEstimate": "Estimated location fee: {fee}",
-  "@locationChangeFeeEstimate": {
-    "placeholders": {
-      "fee": { "type": "String" }
-    }
-  },
-  "locationChangeExtraKm": "Extra distance: {km} km",
-  "@locationChangeExtraKm": {
-    "placeholders": {
-      "km": { "type": "String" }
-    }
-  },
-  "newOrderTotal": "New total",
-  "dropoffUpdated": "Drop-off location updated",
-  "dropoffUpdatedWithFee": "Drop-off updated · fee {fee} · new total {total}",
-  "@dropoffUpdatedWithFee": {
-    "placeholders": {
-      "fee": { "type": "String" },
-      "total": { "type": "String" }
-    }
-  },
-  "offersRewards": "Offers & Rewards",
-  "offersBody": "Earn points on every delivery and redeem them at checkout.",
-  "pointsCount": "{count} points",
-  "@pointsCount": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "savedPlaces": "Saved places",
-  "noActiveOrders": "No active orders right now",
-  "newOrder": "New order",
-  "stepDelivery": "Delivery",
-  "stepRoute": "Route",
-  "stepDetails": "Details",
-  "stepReview": "Review",
-  "deliveryTypeSubtitle": "When do you need it delivered?",
-  "rushInMinutes": "Rush In Minutes",
-  "rushInMinutesDesc": "Priority pickup & delivery in the shortest time.",
-  "standard": "Standard",
-  "standardDesc": "Affordable delivery in the regular time.",
-  "vehicle": "Vehicle",
-  "chooseVehicleTitle": "Choose Service",
-  "chooseVehicleSubtitle": "What would you like to do?",
-  "motorcycle": "Motorcycle",
-  "motorcycleDesc": "Best for small packages Faster in busy areas..",
-  "car": "Car",
-  "carDesc": "Ideal for larger packages. Extra space and protection.",
-  "confirmYourRoute": "Confirm your route",
-  "confirmRouteSubtitle": "Check both locations before continuing.",
-  "routeDistance": "Route distance",
-  "estimatedDeliveryWindow": "Estimated delivery: {minutes} min after pickup.",
-  "@estimatedDeliveryWindow": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "packageStepTitle": "What are you sending?",
-  "packageStepSubtitle": "A few details help us handle it with care.",
-  "whatsInsideRequired": "What's inside? · Required",
-  "deliveryPreferenceOptional": "Delivery Preference · Optional",
-  "sealPackageHint": "Please seal your package before pickup.",
-  "agreePackageTerms": "I agree to the Terms of Service and Disclaimer, and confirm that Rush is not responsible for the contents of my package.",
-  "pickupNotesOptional": "notes for pick up (Optional)",
-  "dropoffNotesOptional": "notes of drop-off (Optional)",
-  "pickupLocation": "Pickup Location",
-  "dropoffLocation": "Drop-off Location",
-  "enterPickupLocation": "Enter Pickup Location",
-  "fullNameRequired": "Full name · Required",
-  "mobileNumberRequired": "Mobile number · Required",
-  "checkAddressesHint": "Check the addresses before continuing. You can still edit them in your order summary.",
-  "paymentSuccessfulBody": "Your payment has been completed successfully.",
-  "paidAmount": "Paid Amount",
-  "receivedBy": "Received by {name}",
-  "@receivedBy": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "paymentMethodLabel": "Payment Method",
-  "paymentDateLabel": "Payment Date",
-  "transactionIdLabel": "Transaction ID",
-  "selectLocation": "Select location",
-  "confirmRoute": "Confirm route",
-  "distanceKm": "{km} km",
-  "@distanceKm": {
-    "placeholders": {
-      "km": {
-        "type": "String"
-      }
-    }
-  },
-  "senderDetails": "Sender details",
-  "receiverDetails": "Receiver details",
-  "nameLabel": "Name",
-  "phoneLabel": "Phone number",
-  "packageDetails": "Package details",
-  "packageSize": "Package size",
-  "sizeSmall": "Small",
-  "sizeMedium": "Medium",
-  "sizeLarge": "Large",
-  "whatsInside": "What's inside?",
-  "deliveryNotes": "Delivery notes · Optional",
-  "notesHint": "Call on arrival. Hand over at reception.",
-  "charCounter": "{count}/{max}",
-  "@charCounter": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "deliveryPreference": "Delivery preference",
-  "prefCallArrival": "Call on arrival",
-  "prefDontKnock": "Don't knock on the door",
-  "prefReception": "Leave it at the reception",
-  "prefRingBell": "Ring the bell",
-  "pickupTime": "Pickup time",
-  "asap": "As soon as possible",
-  "readyToSend": "Ready to send?",
-  "reviewDeliveryHint": "Review your delivery. Edit anything below.",
-  "goToPay": "Go to pay",
-  "tipYourDriverOption": "Tip Your driver (option)",
-  "applyPromoCode": "Apply Promo Code",
-  "haveDiscountCode": "Have a discount code?",
-  "redeemLoyaltyPoints": "Redeem Loyalty Points",
-  "loyaltyRedeemHint": "Use your available points for a discount.",
-  "totalDiscount": "Total Discount",
-  "cardPaymentReview": "Card payment",
-  "pickupInMinutes": "Pickup in 10–15 min",
-  "deliveryAfterPickup": "Delivery {minutes} min after pickup",
-  "@deliveryAfterPickup": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      }
-    }
-  },
-  "scheduled": "Schedule",
-  "pickDateTime": "Pick date & time",
-  "shoppingRequest": "Describe your shopping request",
-  "shoppingHint": "Write the items you want us to buy, including quantities, sizes, colors, or any specific details.",
-  "storeName": "Store / Place name",
-  "storeNameHint": "Enter the store or place you want to shop from.",
-  "alreadyPaid": "Already paid",
-  "notPaid": "Not paid",
-  "orderAlreadyPaidQuestion": "Is the order already paid?",
-  "expectedValue": "Expected Order Value",
-  "expectedValueHint": "Enter the estimated total value of your shopping order.",
-  "invoicePhoto": "Attach Order Invoice or Document",
-  "invoiceOptional": "( option )",
-  "uploadFileFormats": "JPG, PNG",
-  "orderValueEstimated": "Order value (estimated)",
-  "personalShoppingServices": "Personal shopping services",
-  "tipCustom": "Custom",
-  "locationsAndContacts": "Locations & contacts",
-  "timeAndPayment": "Time & payment",
-  "addStop": "Add another store",
-  "stopN": "Stop {n}",
-  "@stopN": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "removeStop": "Remove stop",
-  "paymentLabel": "Payment",
-  "payWithCard": "Card",
-  "payWithCash": "Cash on delivery",
-  "collectFromReceiver": "Collect payment from the receiver",
-  "collectFromReceiverHint": "The driver collects the cash from the receiver on delivery",
-  "willYouPay": "Will you pay?",
-  "bankContacting": "Contacting your bank…",
-  "bankVerifying": "Verifying the payment securely…",
-  "bankAlmostDone": "Almost done…",
-  "bankPaymentConfirmed": "Payment confirmed",
-  "bankRedirecting": "Taking you to your order",
-  "bankDontClose": "Please don’t close the app",
-  "bankSecuredByStripe": "Secured by Stripe",
-  "bankStillConfirming": "Your bank is still confirming. We’ll notify you once it’s done.",
-  "paymentNotCompleted": "Payment was not completed. Your order is waiting for payment.",
-  "payCashToDriver": "Pay cash to the driver",
-  "youPayOnlineHint": "You pay the delivery online or in cash to the driver",
-  "chooseWhoPaysHint": "Choose online payment or let the receiver pay",
-  "goodsAmountLabel": "Goods amount to collect (optional)",
-  "goodsAmountHint": "The driver collects it from the receiver and it is added to your balance",
-  "whichReceiverPays": "Which receiver pays?",
-  "whoPays": "Who pays?",
-  "paySender": "Sender",
-  "payReceiver": "Receiver",
-  "promoCode": "Promo code",
-  "enterPromo": "Enter promo code",
-  "promoApplied": "Promo applied",
-  "promoInvalid": "This promo code is not valid",
-  "useLoyalty": "Use {points} points ({amount})",
-  "@useLoyalty": {
-    "placeholders": {
-      "points": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "tipRider": "Tip your rider",
-  "noTip": "No tip",
-  "costSummary": "Order cost summary",
-  "distanceLabel": "Distance",
-  "deliveryFee": "Delivery fee",
-  "serviceFee": "Service fee",
-  "vehicleSurcharge": "Vehicle surcharge",
-  "appCommission": "App commission",
-  "extraDistanceFee": "Extra distance",
-  "pricePerKmRate": "{rate} / km",
-  "@pricePerKmRate": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "distanceCharge": "Distance ({rate} × {km})",
-  "@distanceCharge": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      },
-      "km": {
-        "type": "String"
-      }
-    }
-  },
-  "routePricingHint": "Service price from the dashboard is per km ({rate}). App commission is a flat {commission}.",
-  "@routePricingHint": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      },
-      "commission": {
-        "type": "String"
-      }
-    }
-  },
-  "appCommissionFixed": "App commission ({amount})",
-  "@appCommissionFixed": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "startingFromPerKm": "From {price}/km",
-  "@startingFromPerKm": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "orderValue": "Order value",
-  "shoppingServiceFee": "Personal shopping service",
-  "discountLabel": "Discount",
-  "tipLabel": "Tip",
-  "totalToPay": "Total to pay",
-  "placeOrder": "Place order",
-  "orderConfirmed": "Order confirmed",
-  "orderIdLabel": "Order ID",
-  "trackNow": "Track now",
-  "backToHome": "Back to home",
-  "estimatedTime": "Estimated time",
-  "minutesShort": "{n} min",
-  "@minutesShort": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "routeRequired": "Select pickup and drop-off locations",
-  "myOrders": "My orders",
-  "ordersSubtitle": "Every delivery, all in one place.",
-  "activeTab": "Active",
-  "historyTab": "Past",
-  "searchOrders": "Search",
-  "noOrders": "Your first delivery awaits",
-  "noOrdersBody": "Send a package and follow its journey, from pickup to doorstep.",
-  "sendFirstPackage": "Send your first package",
-  "ordersEmptyTip": "Simple booking. Live updates. Cash at drop-off.",
-  "ordersPastTip": "Completed and cancelled deliveries appear in Past.",
-  "trackDelivery": "Track delivery",
-  "viewOrderDetails": "View order details",
-  "pickupCaps": "PICKUP",
-  "dropoffCaps": "DROP-OFF",
-  "orderDetails": "Order details",
-  "orderTimeline": "Delivery timeline",
-  "statusPendingPayment": "Awaiting payment",
-  "statusConfirmed": "Confirmed",
-  "statusAwaitingDriver": "Waiting for driver",
-  "statusDriverAssigned": "Rider assigned",
-  "statusPickedUp": "On the way to drop-off",
-  "statusDelivered": "Delivered",
-  "statusCancelled": "Cancelled",
-  "statusScheduled": "Scheduled",
-  "yourRider": "Your rider",
-  "callRider": "Call rider",
-  "cancelOrder": "Cancel order",
-  "cancelReasonTitle": "Tell us why you're cancelling",
-  "cancelReasonHint": "Reason for cancellation",
-  "cancelFreeWhileFinding": "Free to cancel while we're finding a rider. No pickup has taken place and no payment was collected.",
-  "cancelFreeBeforeAssigned": "Free before a rider is assigned",
-  "cancelReasonPlansChanged": "Plans changed",
-  "cancelReasonPickupTooLong": "Pickup is taking too long",
-  "cancelReasonIncorrectDetails": "Incorrect delivery details",
-  "cancelReasonBookedByMistake": "Booked by mistake",
-  "cancelReasonOther": "Other reason",
-  "keepOrder": "Keep my delivery",
-  "orderCancelled": "Order cancelled",
-  "rateDelivery": "Rate your delivery",
-  "rateBody": "Your rating helps us keep a great services",
-  "commentHint": "Add a comment (optional)",
-  "thanksForRating": "Thanks for your feedback!",
-  "alreadyRated": "You rated this order",
-  "reorder": "Order again",
-  "fromLabel": "From",
-  "toLabel": "To",
-  "deliveryFeeCashReceiver": "Delivery fee · Cash from receiver at drop-off",
-  "paymentMethod": "Payment method",
-  "trackingTitle": "Live tracking",
-  "riderOnTheWay": "Your rider is on the way",
-  "arrivalEstimate": "Arrival estimate",
-  "timeRemaining": "Time remaining",
-  "searchingRider": "Looking for a rider near you…",
-  "vehicleLabel": "Vehicle",
-  "yourDriver": "Your driver",
-  "noRatingsYet": "No ratings yet",
-  "ratingsCountLabel": "{count} ratings",
-  "@ratingsCountLabel": {"placeholders": {"count": {"type": "int"}}},
-  "plateLabel": "Plate",
-  "callingNotAvailable": "Calling is not available in the demo",
-  "viewReceipt": "View receipt",
-  "needHelp": "Need help with this order?",
-  "packageOf": "Package",
-  "stopsCount": "{n} stops",
-  "@stopsCount": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "savedAddresses": "Saved addresses",
-  "addAddress": "Add address",
-  "editAddress": "Edit address",
-  "labelHome": "Home",
-  "labelWork": "Work",
-  "labelOther": "Other",
-  "addressLine": "Address",
-  "addressNotes": "Notes (building, floor, landmark)",
-  "deleteAddressTitle": "Delete this address?",
-  "noAddresses": "No saved addresses",
-  "noAddressesBody": "Save your home, work and favourite places for faster ordering.",
-  "addressSaved": "Address saved",
-  "addressDeleted": "Address deleted",
-  "searchPlaces": "Search for a place",
-  "useCurrentLocation": "Use current location",
-  "nearbyPlaces": "Nearby places",
-  "confirmLocation": "Confirm location",
-  "enterAddressManually": "Type the full address",
-  "buildingName": "Building name",
-  "apartmentNumber": "Apartment number",
-  "addressRequired": "Please enter an address",
-  "locationPickerHint": "Move the map, use GPS, search, or type the address",
-  "useTypedAddress": "Use typed address",
-  "moveMapToAdjust": "Move the map to adjust the pin",
-  "pinnedLocation": "Pinned location",
-  "locationPermissionDenied": "Location permission is needed to use your current position",
-  "searchOrPickOnMap": "Search or pick on the map",
-  "noResults": "No results found",
-  "paymentsWallet": "Payments & rewards",
-  "rushPoints": "Rush points",
-  "pointsWorth": "Worth {amount}",
-  "@pointsWorth": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "savedCards": "Payment methods",
-  "addCard": "Add card",
-  "cardNumber": "Card number",
-  "cardExpiry": "MM/YY",
-  "cardCvv": "CVV",
-  "cardHolder": "Card holder name",
-  "defaultMethod": "Default",
-  "makeDefault": "Make default",
-  "transactions": "Recent payments",
-  "noTransactions": "No payments yet",
-  "paymentSuccessful": "Payment successful",
-  "transactionNumber": "Transaction number",
-  "downloadReceipt": "Download receipt",
-  "receiptDownloaded": "Receipt saved (demo)",
-  "receiptTitle": "Receipt",
-  "paidAt": "Paid at",
-  "inviteFriends": "Invite friends",
-  "inviteBody": "Share your link and earn points when your friends sign up and complete orders.",
-  "yourCode": "Your code",
-  "codeCopied": "Code copied",
-  "cardAdded": "Card added",
-  "cashLabel": "Cash",
-  "invalidCard": "Check your card details",
-  "editProfile": "Edit profile",
-  "myProfile": "My profile",
-  "profileSubtitle": "The details that keep you moving.",
-  "settingsSubtitle": "Your RUSH, your way.",
-  "hereToHelp": "Here to help",
-  "helpSupport": "Help & support",
-  "helpSupportHint": "Delivery questions? Talk to us.",
-  "settingsHint": "Language, notifications and security",
-  "addNewAddress": "Add a new address",
-  "privacySecurity": "Privacy & security",
-  "changePassword": "Change password",
-  "setPassword": "Set password",
-  "setPasswordSubtitle": "Create a password for your account.",
-  "changePasswordSubtitle": "Update your password to keep your account secure.",
-  "currentPassword": "Current password",
-  "newPassword": "New password",
-  "confirmNewPassword": "Confirm password",
-  "passwordMinLength": "Use at least 8 characters",
-  "passwordMismatch": "Passwords do not match",
-  "passwordUpdated": "Password updated",
-  "passwordSet": "Password set",
-  "savePassword": "Save password",
-  "myWallet": "My Wallet",
-  "loyaltyPoint": "Loyalty Point",
-  "deliveringAcross": "Delivering across Dubai, UAE.",
-  "changeMobileRequiresSms": "Changing your mobile number requires SMS verification. Existing orders keep their original contact details.",
-  "mobileNumberRegion": "Mobile number · UAE",
-  "chooseYourLanguage": "Choose your language",
-  "englishDirectionHint": "English · Left to right",
-  "arabicDirectionHint": "Arabic · Right to left",
-  "saveLanguage": "Save language",
-  "signOut": "Sign out",
-  "changePhoto": "Change photo",
-  "emailLabel": "Email address",
-  "profileUpdated": "Profile updated",
-  "ordersCount": "{count} orders",
-  "@ordersCount": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "menuNotifications": "Notifications",
-  "menuAbout": "About Rush",
-  "menuTerms": "Terms & privacy",
-  "languageLabel": "Language",
-  "themeLabel": "Appearance",
-  "themeLight": "Light",
-  "themeDark": "Dark",
-  "themeSystem": "System",
-  "pushNotifications": "Push notifications",
-  "deleteAccount": "Delete account",
-  "deleteAccountBody": "This will permanently remove your account and saved data.",
-  "logoutConfirm": "Are you sure you want to log out?",
-  "appVersion": "Version {version}",
-  "@appVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "aboutBody": "A fast, reliable and convenient delivery service across the UAE.",
-  "aboutTagline": "A fast, reliable and convenient delivery service across the UAE.",
-  "aboutPillarFast": "Fast Delivery",
-  "aboutPillarSafe": "Safe & Secure",
-  "aboutPillarSupport": "Dedicated Support",
-  "aboutMissionTitle": "Our Mission",
-  "aboutMissionBody": "To make delivery simple, fast, and reliable for everyone in the UAE.",
-  "aboutVisionTitle": "Our Vision",
-  "aboutVisionBody": "To be the most trusted and preferred delivery service in the region.",
-  "aboutWhyTitle": "Why Choose RUSH?",
-  "aboutWhy1": "On-time and reliable delivery",
-  "aboutWhy2": "Real-time order tracking",
-  "aboutWhy3": "A smooth and secure experience",
-  "aboutContactTitle": "Get in touch",
-  "callUs": "Call Us",
-  "supportPhoneMasked": "+971 ** **** ****",
-  "whatsappSupport": "WhatsApp",
-  "rushDeliveryServices": "RUSH Delivery Services",
-  "myWalletTitle": "My Wallet",
-  "availableBalance": "Available Balance",
-  "historyOrders": "History Orders",
-  "loyaltyPointTitle": "Loyalty Point",
-  "yourPoints": "Your Point",
-  "goldMember": "Gold Member",
-  "keepGoingPoints": "Keep going! {count} points to reach Platinum.",
-  "@keepGoingPoints": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "redeemYourPoints": "Redeem Your Points",
-  "seeAllRewards": "See All Rewards",
-  "pointsHistory": "Points History",
-  "rewardRedemption": "Reward Redemption",
-  "aed10Off": "AED 10 Off",
-  "freeDeliveryReward": "Free Delivery",
-  "forOrdersAbove50": "For orders above AED 50",
-  "onYourNextOrder": "On your next order",
-  "redeemPts": "Redeem {count} Pts",
-  "@redeemPts": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "notificationsToday": "TODAY",
-  "notificationsYesterday": "YESTERDAY",
-  "unreadCountLabel": "{count} unread",
-  "@unreadCountLabel": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "supportEmail": "support@rush.ae",
-  "termsBody": "1. Rush connects you with independent riders to deliver items you request.\n2. Prohibited items cannot be delivered.\n3. Prices shown before you confirm are final unless the route changes.\n4. Orders can be cancelled before a rider accepts.",
-  "privacyBody": "We only use your location to match riders and show tracking. We never sell your personal data.",
-  "guestProfileTitle": "Sign in to unlock your profile",
-  "guestProfileBody": "Manage orders, addresses and rewards in one place.",
-  "notificationsTitle": "Notifications",
-  "markAllRead": "Mark all as read",
-  "noNotifications": "You're all caught up",
-  "noNotificationsBody": "Updates about your orders will appear here.",
-  "supportTitle": "Support",
-  "supportHeadline": "How can we help?",
-  "chatWithUs": "Chat with us",
-  "chatWithUsDesc": "We usually reply within a few minutes",
-  "emailUs": "Email us",
-  "createTicket": "Create ticket",
-  "myTickets": "My tickets",
-  "ticketOpen": "Open",
-  "ticketInProgress": "In progress",
-  "ticketResolved": "Resolved",
-  "ticketClosed": "Closed",
-  "issueType": "Issue type",
-  "issueDelay": "Delivery delay",
-  "issueDamaged": "Damaged or missing item",
-  "issuePayment": "Payment issue",
-  "issueAccount": "Account issue",
-  "issueOther": "Other",
-  "relatedTo": "Related to",
-  "relatedAccount": "My account",
-  "relatedOrder": "An order",
-  "orderNumberLabel": "Order number",
-  "orderNumberHint": "e.g. RSH-123456",
-  "subjectLabel": "Subject",
-  "issueDescription": "Issue description",
-  "describeIssue": "Write the details here…",
-  "attachments": "Attachments",
-  "attachmentHint": "PNG, JPG or PDF up to 10MB",
-  "fileAttached": "File attached",
-  "ticketCreated": "Ticket created",
-  "ticketNumber": "Ticket #{id}",
-  "@ticketNumber": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
-  "faqTitle": "Frequently asked questions",
-  "faq1q": "How do I track my order?",
-  "faq1a": "Open Orders, choose your active order and tap Track order to see your rider live.",
-  "faq2q": "Can I cancel an order?",
-  "faq2a": "Yes, until a rider accepts it. Card payments are refunded to the original method.",
-  "faq3q": "How is the price calculated?",
-  "faq3a": "The price depends on the service, delivery speed and distance. You see the total before confirming.",
-  "faq4q": "What can I not send?",
-  "faq4a": "Illegal, dangerous or perishable-without-packaging items cannot be delivered.",
-  "noTickets": "No tickets yet",
-  "noTicketsBody": "Create a ticket and our team will get back to you.",
-  "submittedOn": "Submitted {date}",
-  "@submittedOn": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "allTab": "All",
-  "aboutSubtitle": "Who we are and how to stay connected",
-  "followUs": "Follow Us",
-  "followUsHint": "Stay connected with RUSH for the latest updates & offers",
-  "createTicketHero": "Tell us about your issue",
-  "createTicketHeroBody": "Create a support ticket and our team will get back to you soon.",
-  "selectIssueType": "Select issue type",
-  "relatedToOptional": "Related To (Optional)",
-  "orderNumberOptional": "Order Number (Optional)",
-  "describeTheIssue": "Describe the issue",
-  "privacySubtitle": "Learn how RUSH collects, uses and protects your information.",
-  "privacyCollectTitle": "Information We Collect",
-  "privacyCollectBody": "The personal and usage information we may collect when you use RUSH.",
-  "privacyCollectDetail": "We may collect your name, phone number, email, delivery addresses, device information, and location data needed to match riders and complete deliveries.",
-  "privacyUseTitle": "How We Use Your Information",
-  "privacyUseBody": "To provide, improve and personalize our services.",
-  "privacyUseDetail": "We use your information to create and manage your account, process orders, communicate updates, improve the app, and keep the platform secure.",
-  "privacySecurityTitle": "Data Security",
-  "privacySecurityBody": "How we keep your information safe and protected.",
-  "privacySecurityDetail": "We apply industry-standard safeguards, access controls, and encryption in transit where appropriate to protect your data.",
-  "privacyShareTitle": "Information Sharing",
-  "privacyShareBody": "When and with whom we may share your information.",
-  "privacyShareDetail": "We share limited data with riders and partners only as needed to fulfill your delivery, and with service providers under confidentiality. We do not sell your personal data.",
-  "privacyCookiesTitle": "Cookies",
-  "privacyCookiesBody": "How we use cookies to enhance your experience.",
-  "privacyCookiesDetail": "We may use cookies and similar technologies for session management, preferences, analytics, and to improve performance.",
-  "privacyAgreeBanner": "By using RUSH, you agree to the terms of this Privacy Policy.",
-  "privacyLastUpdated": "Last updated: 3 November 2026.",
-  "termsAndDisclaimer": "Terms of Service & Disclaimer",
-  "termsImportantNotice": "Important notice",
-  "termsIntro": "By using RUSH delivery services, you acknowledge and agree to the following terms and conditions.",
-  "termsPoint1Title": "Responsibility for Shipments",
-  "termsPoint1Body": "RUSH acts as an intermediary between customers and delivery drivers. We are not responsible for the contents of packages sent through our platform.",
-  "termsPoint2Title": "Prohibited Items",
-  "termsPoint2Body": "Users are prohibited from sending illegal, dangerous, hazardous, prohibited, or restricted items through the service.",
-  "termsPoint3Title": "Package Contents",
-  "termsPoint3Body": "The sender is solely responsible for ensuring that the package contents are lawful, properly packed, and accurately declared.",
-  "termsPoint4Title": "Loss or Damage",
-  "termsPoint4Body": "RUSH shall not be held liable for loss, damage, theft, leakage, or any consequences arising from the contents of a shipment, improper packaging, or inaccurate information provided by the sender.",
-  "termsPoint5Title": "Legal Compliance",
-  "termsPoint5Body": "The sender assumes full responsibility for any legal consequences, claims, penalties, or disputes related to the package contents.",
-  "termsPoint6Title": "Acceptance of Terms",
-  "termsPoint6Body": "By proceeding with your shipment, you confirm that you have read, understood, and agreed to this disclaimer.",
-  "termsTagline": "Delivering with care, moving with trust.",
-  "supportTicketsTitle": "Support Tickets",
-  "supportTicketsSubtitle": "Create a ticket for any issue and track its status until it's resolved.",
-  "createNewTicket": "Create New Ticket",
-  "createTicketSubtitle": "Tell us what happened and we will follow up.",
-  "commonTopics": "Common Topics",
-  "topicOrders": "Orders & Delivery",
-  "topicPayments": "Payments & Refunds",
-  "topicAccount": "Account & Profile",
-  "topicApp": "App & Technical",
-  "howItWorks": "How it works?",
-  "howItWorksBody": "Create a ticket, get a reference number, and follow its status here until it's resolved.",
-  "optionalLabel": "(Optional)",
-  "orderNumberHintShort": "e.g. RS-78452",
-  "describeIssueFigma": "Write the details of your issue...",
-  "submitTicket": "Submit Ticket",
-  "notificationsSubtitle": "Order updates and account alerts",
-  "inviteGoal": "Invite {count} friends who each complete {orders} orders",
-  "@inviteGoal": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      },
-      "orders": {
-        "type": "String"
-      }
-    }
-  },
-  "pointsFromInvites": "Friend invites reward",
-  "pointsRefunded": "Points returned",
-  "pointsAdjusted": "Balance adjustment",
-  "pointsOpeningBalance": "Opening balance",
-  "noPointsYet": "No points activity yet",
-  "inviteCodeOptional": "Invite code (optional)",
-  "friendsJoined": "{count} joined",
-  "@friendsJoined": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "inviteLinkCopied": "Invite link copied",
-  "takePhoto": "Take a photo",
-  "chooseFromGallery": "Choose from gallery",
-  "licencePhotoRequired": "Please add a photo of your licence",
-  "photoPickFailed": "Could not open the photo. Check app permissions.",
-  "stopPickup": "pickup",
-  "stopDropoff": "drop-off",
-  "stopPickupN": "pickup {n} of {total}",
-  "@stopPickupN": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "stopDropoffN": "drop-off {n} of {total}",
-  "@stopDropoffN": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "headingTo": "On the way to {place}",
-  "@headingTo": {
-    "placeholders": {
-      "place": {
-        "type": "String"
-      }
-    }
-  },
-  "newDriver": "New driver",
-  "deliveryCodeHint": "The receiver gets an SMS code to give the driver at delivery.",
-  "queueTitle": "You are in the driver's queue",
-  "queuePosition": "#{position}",
-  "@queuePosition": {"placeholders": {"position": {"type": "int"}}},
-  "queueAhead": "{count, plural, =1{The driver has 1 order to finish before yours.} other{The driver has {count} orders to finish before yours.}}",
-  "@queueAhead": {"placeholders": {"count": {"type": "int"}}},
-  "queueStartsIn": "He will head to your pickup in about {minutes} min",
-  "@queueStartsIn": {"placeholders": {"minutes": {"type": "int"}}},
-  "queueLiveSoon": "Live tracking opens automatically when your turn comes.",
-  "collectGoodsTitle": "Collect the goods value from the receiver",
-  "collectGoodsSubtitle": "The driver takes the price of the goods in cash, whoever pays the delivery.",
-  "whichReceiverPaysGoods": "Which receiver pays for the goods?",
-  "minOrderFeeLabel": "Minimum order fee",
-  "rushFeeLabel": "Rush In Minutes fee",
-  "minOrderFeeHint": "Minimum order fee {amount} is added to the per-km price.",
-  "@minOrderFeeHint": {"placeholders": {"amount": {"type": "String"}}},
-  "officeNumber": "Office number",
-  "placeTypeTitle": "Is this place home or work?",
-  "placeDetailsHint": "Help the driver find you: building and unit number.",
-  "senderLabel": "Sender",
-  "receiverLabel": "Receiver",
-  "estimatedDeliveryAfterPickup": "Estimated delivery: {minutes} min after pickup.",
-  "@estimatedDeliveryAfterPickup": {"placeholders": {"minutes": {"type": "String"}}},
-  "standardTimeNote": "Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.",
-  "stepPackage": "Package",
-  "payReceiverCashLine": "Cash on delivery · Receiver pays at drop-off",
-  "paySenderCashLine": "Cash · You pay the driver at pickup",
-  "totalDeliveryFee": "Total delivery fee",
-  "whoPaysDelivery": "Who pays the delivery?",
-  "pickOnMap": "Choose a new place on the map",
-  "assistantTitle": "Rush Assistant",
-  "assistantWelcome": "Hi! Ask me about your orders, tracking, prices or addresses, in Arabic or English.",
-  "assistantHint": "Ask anything…",
-  "assistantError": "The assistant is not reachable right now. Try again.",
-  "assistantConfirm": "Do you want me to do this?",
-  "saveCardTitle": "Save a card for faster checkout",
-  "saveCardBody": "Your card details are entered in Stripe's secure form. Rush never sees or stores your full card number or CVV, only the brand, last 4 digits and expiry.",
-  "saveCardConsent": "I agree that Rush may save this card and charge it for my future Rush orders when I confirm them.",
-  "addCardSecurely": "Add card securely",
-  "cardSecureNote": "Secured by Stripe · 3-D Secure supported",
-  "cardExpiredLabel": "Expired",
-  "deleteCardTitle": "Delete this card?",
-  "deleteCardBody": "{card} will be removed from your account.",
-  "@deleteCardBody": {"placeholders": {"card": {"type": "String"}}},
-  "payWithLabel": "Pay with",
-  "newCardOption": "New card",
-  "noSavedCards": "No saved cards yet.",
-  "pointsWord": "points",
-  "ptsShort": "{count} Pts",
-  "@ptsShort": {"placeholders": {"count": {"type": "String"}}},
-  "chooseLanguageSubtitle": "Make RUSH feel right for you.",
-  "pushNotificationsHint": "Pickup and delivery updates",
-  "englishShort": "English",
-  "arabicShort": "العربية",
-  "cardsHeaderSubtitle": "Pay faster with a saved card.",
-  "addNewCard": "Add a new card",
-  "cardholderDefault": "Default card",
-  "validThru": "VALID THRU",
-  "redeemToBalanceTitle": "Turn points into balance",
-  "redeemToBalanceBody": "{points} points = {amount}",
-  "@redeemToBalanceBody": {"placeholders": {"points": {"type": "String"}, "amount": {"type": "String"}}},
-  "redeemAllPoints": "Redeem to balance",
-  "redeemedToBalance": "{amount} added to your balance",
-  "@redeemedToBalance": {"placeholders": {"amount": {"type": "String"}}},
-  "earnPointsHint": "Earn points by inviting friends who complete their first orders.",
-  "privacyAgreeNotice": "By using RUSH, you agree to the terms of this Privacy Policy.",
-  "editProfileSubtitle": "Keep your contact details up to date."
+    "@@locale": "en",
+    "appName": "Rush",
+    "welcomeMessage": "Welcome to Rush",
+    "comingSoon": "Coming soon",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "noInternet": "No internet connection",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "home": "Home",
+    "cart": "Cart",
+    "orders": "Orders",
+    "profile": "Profile",
+    "search": "Search",
+    "settings": "Settings",
+    "continueLabel": "Continue",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "done": "Done",
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "seeAll": "See all",
+    "optional": "(Optional)",
+    "apply": "Apply",
+    "submit": "Submit",
+    "call": "Call",
+    "copy": "Copy",
+    "currencyAed": "AED",
+    "fieldRequired": "This field is required",
+    "loading": "Loading…",
+    "navHome": "Home",
+    "navOrders": "Orders",
+    "navSupport": "Support",
+    "navProfile": "Profile",
+    "welcomeTo": "Welcome to ",
+    "welcomeBrand": "RUSH",
+    "welcomeBody": "Your smart delivery partner. Send and receive your packages quickly and safely.",
+    "onbEyebrow1": "LESS TO DO. MORE DAY FOR YOU.",
+    "onbPickUp": "Pick up.",
+    "onbYourDoor": "YOUR DOOR",
+    "onbWeTakeIt": "We take it from here.",
+    "onbDropOff": "Drop off.",
+    "onbTheirDoor": "THEIR DOOR",
+    "onb1Body": "Set your pickup and dropoff. Add your parcel. A RUSH rider handles the distance.",
+    "onbEyebrow2": "A LITTLE CLOSER. EVERY MOMENT.",
+    "onb2Title": "Always in sight.",
+    "onbEta": "12 min",
+    "onbLiveRider": "Your rider is on the way.",
+    "onbCloserDoor": "CLOSER TO YOUR DOOR",
+    "onb2Body": "Follow your rider live, see the arrival time, and know when your parcel is delivered.",
+    "onb3Title": "Rush in minutes",
+    "onb3Body": "Follow your rider live on the map and get your order in minutes.",
+    "startSending": "Start sending",
+    "getStarted": "Get started",
+    "chooseLanguage": "Choose your language",
+    "english": "English",
+    "arabic": "العربية",
+    "welcomeBack": "Good to see you again",
+    "signInEyebrow": "YOUR EVERYDAY DELIVERY PARTNER",
+    "signInSubtitle": "Sign in to send, track and manage deliveries.",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "createAccount": "Create an account",
+    "createAccountSubtitle": "Create your RUSH account in a few simple steps.",
+    "signUpTitle": "Let's get you moving",
+    "newToRush": "New to RUSH?",
+    "fullName": "Full name",
+    "storeNameOptional": "Store Name (option)",
+    "licenceNumber": "Licence number",
+    "photoOfLicence": "Photo of licence",
+    "uploadPhoto": "Upload Photo",
+    "mobileNumber": "mobile number",
+    "phoneHint": "+971 ** **** **",
+    "continueWithGoogle": "Follow using Google",
+    "continueWithApple": "Follow using Apple",
+    "continueAsGuest": "Continue as a guest",
+    "orDivider": "or",
+    "noAccountYet": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "accountType": "Account type",
+    "accountPersonal": "Customer",
+    "accountStore": "Store",
+    "inviteCode": "Invite code",
+    "iAgreeTo": "I agree to the",
+    "termsAndConditions": "Terms & Conditions",
+    "privacyPolicy": "Privacy Policy",
+    "andWord": "and",
+    "verifyNumber": "Verify your number",
+    "otpEnterCode": "Enter the 6-digit code we sent by SMS.",
+    "otpSentTo": "We sent a 6-digit code to {phone}",
+    "@otpSentTo": {
+        "placeholders": {
+            "phone": {
+                "type": "String"
+            }
+        }
+    },
+    "otpChangeNumber": "Change",
+    "otpValidFor": "The code is valid for 5 minutes.",
+    "otpDidntReceive": "Didn't receive it? Check your signal and number.",
+    "otpNeverShare": "Never share your verification code with anyone, including a rider.",
+    "otpDemoHint": "Demo code: 123456",
+    "resendCode": "Resend code",
+    "resendIn": "Resend code in {seconds}",
+    "@resendIn": {
+        "placeholders": {
+            "seconds": {
+                "type": "String"
+            }
+        }
+    },
+    "verify": "Verify",
+    "invalidOtp": "The code is incorrect",
+    "invalidPhone": "Enter a valid UAE mobile number",
+    "accountNotFound": "No account found for this number. Create an account first.",
+    "accountNotFoundGoogle": "No account found for this Google account. Create an account first.",
+    "accountIsStore": "This number is registered as a store account. Choose Store to sign in.",
+    "accountIsPersonal": "This number is registered as a customer account. Choose Customer to sign in.",
+    "driverAccountUseDriverApp": "This is a driver account. Sign in from the Rush Driver app.",
+    "loginFailed": "Could not sign in. Check the number and try again.",
+    "appleSignInUnavailable": "Apple sign-in is available on iPhone only.",
+    "mustAcceptTerms": "Please accept the terms to continue",
+    "signInRequired": "Sign in to place your order",
+    "homeFastSafe": "Fast, Safe.",
+    "homeAnywhere": "Anywhere",
+    "deliverAPackage": "Deliver a Package",
+    "deliverAPackageBody": "Cash On Delivery and Bulk orders are included. Don't worry.",
+    "deliverNow": "Deliver Now",
+    "trackPackage": "Track Package",
+    "trackPackageBody": "Real-Time Tracking",
+    "deliveryHistory": "Delivery History",
+    "deliveryHistoryBody": "View Your Order",
+    "chooseServiceTitle": "What do you need?",
+    "sendPackageTitle": "Send a Package",
+    "sendPackageBody": "Deliver anything to any location.",
+    "receivePackageTitle": "Receive a Package",
+    "receivePackageBody": "Receive anything to any location.",
+    "personalShoppingTitle": "Personal Shopping",
+    "personalShoppingBody": "We shop for you & deliver to your location",
+    "createDeliveryRequest": "Create Delivery Request",
+    "createDeliveryRequestBody": "Choose the shipment details for your store orders.",
+    "deliveryType": "Delivery Type",
+    "deliveryTypeHint": "When do you need it delivered?",
+    "singleOrderTitle": "Single Order",
+    "singleOrderBody": "Send one order to your customer.",
+    "multipleOrdersTitle": "Multiple Orders",
+    "multipleOrdersBody": "Deliver multiple orders in one trip and save time.",
+    "orderCount": "Order Count",
+    "orderCountHint": "How many Orders do you want to deliver?",
+    "upToOrdersPerRequest": "Up to {count} orders per request.",
+    "@upToOrdersPerRequest": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "multiOrdersCarOnlyNote": "Note: Multiple orders are available for cars only.",
+    "fastDelivery": "Fast Delivery",
+    "safeAndReliable": "Safe & Reliable",
+    "flexibleOption": "Flexible option",
+    "orderNumber": "Order #{n}",
+    "@orderNumber": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "enterDropoffLocation": "Enter Drop-off Location",
+    "ordersPickedFromStore": "{count} Orders Will be picked up from your store.",
+    "@ordersPickedFromStore": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "locationsCount": "{count} Locations",
+    "@locationsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "orderConfirmedTitle": "Order Confirmed",
+    "orderConfirmedBody": "We're finding the nearest rider for you.",
+    "routeStepOf": "{current} of {total} · Route",
+    "@routeStepOf": {
+        "placeholders": {
+            "current": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "checkBothLocations": "Check both locations.",
+    "langEnglishShort": "En",
+    "uploadLicense": "Upload store license photo",
+    "licenseAttached": "License attached",
+    "socialDemoNote": "Demo sign-in with a sample account",
+    "greeting": "Hello, {name}",
+    "@greeting": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "greetingGuest": "Hello there",
+    "deliverTo": "Deliver to",
+    "currentLocation": "Current location",
+    "homeHeadline": "What do you need delivered today?",
+    "homeSearchHint": "Track an order by ID",
+    "servicesTitle": "Our services",
+    "svcSendTitle": "Send a package",
+    "svcSendDesc": "We pick up from you and deliver to anyone",
+    "svcReceiveTitle": "Receive a package",
+    "svcReceiveDesc": "We collect it from the sender for you",
+    "svcShoppingTitle": "Personal shopping",
+    "svcShoppingDesc": "Tell us what to buy — we shop and deliver",
+    "svcMultiTitle": "Request Delivery",
+    "svcMultiDesc": "Deliver multiple orders from many stores",
+    "startingFrom": "From {price}",
+    "@startingFrom": {
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "rushBannerTitle": "Rush in minutes",
+    "rushBannerBody": "Priority pickup and delivery with live tracking",
+    "orderNow": "Order now",
+    "activeOrder": "Active order",
+    "trackOrder": "Track order",
+    "changeDropoff": "Change delivery location",
+    "changeDropoffHint": "Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.",
+    "changeDropoffConfirmTitle": "Confirm new drop-off",
+    "confirmChangeDropoff": "Update drop-off",
+    "locationChangeFeeEstimate": "Estimated location fee: {fee}",
+    "@locationChangeFeeEstimate": {
+        "placeholders": {
+            "fee": {
+                "type": "String"
+            }
+        }
+    },
+    "locationChangeExtraKm": "Extra distance: {km} km",
+    "@locationChangeExtraKm": {
+        "placeholders": {
+            "km": {
+                "type": "String"
+            }
+        }
+    },
+    "newOrderTotal": "New total",
+    "dropoffUpdated": "Drop-off location updated",
+    "dropoffUpdatedWithFee": "Drop-off updated · fee {fee} · new total {total}",
+    "@dropoffUpdatedWithFee": {
+        "placeholders": {
+            "fee": {
+                "type": "String"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "offersRewards": "Offers & Rewards",
+    "offersBody": "Earn points on every delivery and redeem them at checkout.",
+    "pointsCount": "{count} points",
+    "@pointsCount": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "savedPlaces": "Saved places",
+    "noActiveOrders": "No active orders right now",
+    "newOrder": "New order",
+    "stepDelivery": "Delivery",
+    "stepRoute": "Route",
+    "stepDetails": "Details",
+    "stepReview": "Review",
+    "deliveryTypeSubtitle": "When do you need it delivered?",
+    "rushInMinutes": "Rush In Minutes",
+    "rushInMinutesDesc": "Priority pickup & delivery in the shortest time.",
+    "standard": "Standard",
+    "standardDesc": "Affordable delivery in the regular time.",
+    "vehicle": "Vehicle",
+    "chooseVehicleTitle": "Choose Service",
+    "chooseVehicleSubtitle": "What would you like to do?",
+    "motorcycle": "Motorcycle",
+    "motorcycleDesc": "Best for small packages Faster in busy areas..",
+    "car": "Car",
+    "carDesc": "Ideal for larger packages. Extra space and protection.",
+    "confirmYourRoute": "Confirm your route",
+    "confirmRouteSubtitle": "Check both locations before continuing.",
+    "routeDistance": "Route distance",
+    "estimatedDeliveryWindow": "Estimated delivery: {minutes} min after pickup.",
+    "@estimatedDeliveryWindow": {
+        "placeholders": {
+            "minutes": {
+                "type": "String"
+            }
+        }
+    },
+    "packageStepTitle": "What are you sending?",
+    "packageStepSubtitle": "A few details help us handle it with care.",
+    "whatsInsideRequired": "What's inside? · Required",
+    "deliveryPreferenceOptional": "Delivery Preference · Optional",
+    "sealPackageHint": "Please seal your package before pickup.",
+    "agreePackageTerms": "I agree to the Terms of Service and Disclaimer, and confirm that Rush is not responsible for the contents of my package.",
+    "pickupNotesOptional": "notes for pick up (Optional)",
+    "dropoffNotesOptional": "notes of drop-off (Optional)",
+    "pickupLocation": "Pickup Location",
+    "dropoffLocation": "Drop-off Location",
+    "enterPickupLocation": "Enter Pickup Location",
+    "fullNameRequired": "Full name · Required",
+    "mobileNumberRequired": "Mobile number · Required",
+    "checkAddressesHint": "Check the addresses before continuing. You can still edit them in your order summary.",
+    "paymentSuccessfulBody": "Your payment has been completed successfully.",
+    "paidAmount": "Paid Amount",
+    "receivedBy": "Received by {name}",
+    "@receivedBy": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "paymentMethodLabel": "Payment Method",
+    "paymentDateLabel": "Payment Date",
+    "transactionIdLabel": "Transaction ID",
+    "selectLocation": "Select location",
+    "confirmRoute": "Confirm route",
+    "distanceKm": "{km} km",
+    "@distanceKm": {
+        "placeholders": {
+            "km": {
+                "type": "String"
+            }
+        }
+    },
+    "senderDetails": "Sender details",
+    "receiverDetails": "Receiver details",
+    "nameLabel": "Name",
+    "phoneLabel": "Phone number",
+    "packageDetails": "Package details",
+    "packageSize": "Package size",
+    "sizeSmall": "Small",
+    "sizeMedium": "Medium",
+    "sizeLarge": "Large",
+    "whatsInside": "What's inside?",
+    "deliveryNotes": "Delivery notes · Optional",
+    "notesHint": "Call on arrival. Hand over at reception.",
+    "charCounter": "{count}/{max}",
+    "@charCounter": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            },
+            "max": {
+                "type": "String"
+            }
+        }
+    },
+    "deliveryPreference": "Delivery preference",
+    "prefCallArrival": "Call on arrival",
+    "prefDontKnock": "Don't knock on the door",
+    "prefReception": "Leave it at the reception",
+    "prefRingBell": "Ring the bell",
+    "pickupTime": "Pickup time",
+    "asap": "As soon as possible",
+    "readyToSend": "Ready to send?",
+    "reviewDeliveryHint": "Review your delivery. Edit anything below.",
+    "goToPay": "Go to pay",
+    "tipYourDriverOption": "Tip Your driver (option)",
+    "applyPromoCode": "Apply Promo Code",
+    "haveDiscountCode": "Have a discount code?",
+    "redeemLoyaltyPoints": "Redeem Loyalty Points",
+    "loyaltyRedeemHint": "Use your available points for a discount.",
+    "totalDiscount": "Total Discount",
+    "cardPaymentReview": "Card payment",
+    "pickupInMinutes": "Pickup in 10–15 min",
+    "deliveryAfterPickup": "Delivery {minutes} min after pickup",
+    "@deliveryAfterPickup": {
+        "placeholders": {
+            "minutes": {
+                "type": "String"
+            }
+        }
+    },
+    "scheduled": "Schedule",
+    "pickDateTime": "Pick date & time",
+    "shoppingRequest": "Describe your shopping request",
+    "shoppingHint": "Write the items you want us to buy, including quantities, sizes, colors, or any specific details.",
+    "storeName": "Store / Place name",
+    "storeNameHint": "Enter the store or place you want to shop from.",
+    "alreadyPaid": "Already paid",
+    "notPaid": "Not paid",
+    "orderAlreadyPaidQuestion": "Is the order already paid?",
+    "expectedValue": "Expected Order Value",
+    "expectedValueHint": "Enter the estimated total value of your shopping order.",
+    "invoicePhoto": "Attach Order Invoice or Document",
+    "invoiceOptional": "( option )",
+    "uploadFileFormats": "JPG, PNG",
+    "orderValueEstimated": "Order value (estimated)",
+    "personalShoppingServices": "Personal shopping services",
+    "tipCustom": "Custom",
+    "locationsAndContacts": "Locations & contacts",
+    "timeAndPayment": "Time & payment",
+    "addStop": "Add another store",
+    "stopN": "Stop {n}",
+    "@stopN": {
+        "placeholders": {
+            "n": {
+                "type": "String"
+            }
+        }
+    },
+    "removeStop": "Remove stop",
+    "paymentLabel": "Payment",
+    "payWithCard": "Card",
+    "payWithCash": "Cash on delivery",
+    "collectFromReceiver": "Collect payment from the receiver",
+    "collectFromReceiverHint": "The driver collects the cash from the receiver on delivery",
+    "willYouPay": "Will you pay?",
+    "bankContacting": "Contacting your bank…",
+    "bankVerifying": "Verifying the payment securely…",
+    "bankAlmostDone": "Almost done…",
+    "bankPaymentConfirmed": "Payment confirmed",
+    "bankRedirecting": "Taking you to your order",
+    "bankDontClose": "Please don’t close the app",
+    "bankSecuredByStripe": "Secured by Stripe",
+    "bankStillConfirming": "Your bank is still confirming. We’ll notify you once it’s done.",
+    "paymentNotCompleted": "Payment was not completed. Your order is waiting for payment.",
+    "payCashToDriver": "Pay cash to the driver",
+    "youPayOnlineHint": "You pay the delivery online or in cash to the driver",
+    "chooseWhoPaysHint": "Choose online payment or let the receiver pay",
+    "goodsAmountLabel": "Goods amount to collect (optional)",
+    "goodsAmountHint": "The driver collects it from the receiver and it is added to your balance",
+    "whichReceiverPays": "Which receiver pays?",
+    "whoPays": "Who pays?",
+    "paySender": "Sender",
+    "payReceiver": "Receiver",
+    "promoCode": "Promo code",
+    "enterPromo": "Enter promo code",
+    "promoApplied": "Promo applied",
+    "promoInvalid": "This promo code is not valid",
+    "useLoyalty": "Use {points} points ({amount})",
+    "@useLoyalty": {
+        "placeholders": {
+            "points": {
+                "type": "String"
+            },
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "tipRider": "Tip your rider",
+    "noTip": "No tip",
+    "costSummary": "Order cost summary",
+    "distanceLabel": "Distance",
+    "deliveryFee": "Delivery fee",
+    "serviceFee": "Service fee",
+    "vehicleSurcharge": "Vehicle surcharge",
+    "appCommission": "App commission",
+    "extraDistanceFee": "Extra distance",
+    "pricePerKmRate": "{rate} / km",
+    "@pricePerKmRate": {
+        "placeholders": {
+            "rate": {
+                "type": "String"
+            }
+        }
+    },
+    "distanceCharge": "Distance ({rate} × {km})",
+    "@distanceCharge": {
+        "placeholders": {
+            "rate": {
+                "type": "String"
+            },
+            "km": {
+                "type": "String"
+            }
+        }
+    },
+    "routePricingHint": "Service price from the dashboard is per km ({rate}). App commission is a flat {commission}.",
+    "@routePricingHint": {
+        "placeholders": {
+            "rate": {
+                "type": "String"
+            },
+            "commission": {
+                "type": "String"
+            }
+        }
+    },
+    "appCommissionFixed": "App commission ({amount})",
+    "@appCommissionFixed": {
+        "placeholders": {
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "startingFromPerKm": "From {price}/km",
+    "@startingFromPerKm": {
+        "placeholders": {
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "orderValue": "Order value",
+    "shoppingServiceFee": "Personal shopping service",
+    "discountLabel": "Discount",
+    "tipLabel": "Tip",
+    "totalToPay": "Total to pay",
+    "placeOrder": "Place order",
+    "orderConfirmed": "Order confirmed",
+    "orderIdLabel": "Order ID",
+    "trackNow": "Track now",
+    "backToHome": "Back to home",
+    "estimatedTime": "Estimated time",
+    "minutesShort": "{n} min",
+    "@minutesShort": {
+        "placeholders": {
+            "n": {
+                "type": "String"
+            }
+        }
+    },
+    "routeRequired": "Select pickup and drop-off locations",
+    "myOrders": "My orders",
+    "ordersSubtitle": "Every delivery, all in one place.",
+    "activeTab": "Active",
+    "historyTab": "Past",
+    "searchOrders": "Search",
+    "noOrders": "Your first delivery awaits",
+    "noOrdersBody": "Send a package and follow its journey, from pickup to doorstep.",
+    "sendFirstPackage": "Send your first package",
+    "ordersEmptyTip": "Simple booking. Live updates. Cash at drop-off.",
+    "ordersPastTip": "Completed and cancelled deliveries appear in Past.",
+    "trackDelivery": "Track delivery",
+    "viewOrderDetails": "View order details",
+    "pickupCaps": "PICKUP",
+    "dropoffCaps": "DROP-OFF",
+    "orderDetails": "Order details",
+    "orderTimeline": "Delivery timeline",
+    "statusPendingPayment": "Awaiting payment",
+    "statusConfirmed": "Confirmed",
+    "statusAwaitingDriver": "Waiting for driver",
+    "statusDriverAssigned": "Rider assigned",
+    "statusPickedUp": "On the way to drop-off",
+    "statusDelivered": "Delivered",
+    "statusCancelled": "Cancelled",
+    "statusScheduled": "Scheduled",
+    "yourRider": "Your rider",
+    "callRider": "Call rider",
+    "cancelOrder": "Cancel order",
+    "cancelReasonTitle": "Tell us why you're cancelling",
+    "cancelReasonHint": "Reason for cancellation",
+    "cancelFreeWhileFinding": "Free to cancel while we're finding a rider. No pickup has taken place and no payment was collected.",
+    "cancelFreeBeforeAssigned": "Free before a rider is assigned",
+    "cancelReasonPlansChanged": "Plans changed",
+    "cancelReasonPickupTooLong": "Pickup is taking too long",
+    "cancelReasonIncorrectDetails": "Incorrect delivery details",
+    "cancelReasonBookedByMistake": "Booked by mistake",
+    "cancelReasonOther": "Other reason",
+    "keepOrder": "Keep my delivery",
+    "orderCancelled": "Order cancelled",
+    "rateDelivery": "Rate your delivery",
+    "rateBody": "Your rating helps us keep a great services",
+    "commentHint": "Add a comment (optional)",
+    "thanksForRating": "Thanks for your feedback!",
+    "alreadyRated": "You rated this order",
+    "reorder": "Order again",
+    "fromLabel": "From",
+    "toLabel": "To",
+    "deliveryFeeCashReceiver": "Delivery fee · Cash from receiver at drop-off",
+    "paymentMethod": "Payment method",
+    "trackingTitle": "Live tracking",
+    "riderOnTheWay": "Your rider is on the way",
+    "arrivalEstimate": "Arrival estimate",
+    "timeRemaining": "Time remaining",
+    "searchingRider": "Looking for a rider near you…",
+    "vehicleLabel": "Vehicle",
+    "yourDriver": "Your driver",
+    "noRatingsYet": "No ratings yet",
+    "ratingsCountLabel": "{count} ratings",
+    "@ratingsCountLabel": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "plateLabel": "Plate",
+    "callingNotAvailable": "Calling is not available in the demo",
+    "viewReceipt": "View receipt",
+    "needHelp": "Need help with this order?",
+    "packageOf": "Package",
+    "stopsCount": "{n} stops",
+    "@stopsCount": {
+        "placeholders": {
+            "n": {
+                "type": "String"
+            }
+        }
+    },
+    "savedAddresses": "Saved addresses",
+    "addAddress": "Add address",
+    "editAddress": "Edit address",
+    "labelHome": "Home",
+    "labelWork": "Work",
+    "labelOther": "Other",
+    "addressLine": "Address",
+    "addressNotes": "Notes (building, floor, landmark)",
+    "deleteAddressTitle": "Delete this address?",
+    "noAddresses": "No saved addresses",
+    "noAddressesBody": "Save your home, work and favourite places for faster ordering.",
+    "addressSaved": "Address saved",
+    "addressDeleted": "Address deleted",
+    "searchPlaces": "Search for a place",
+    "useCurrentLocation": "Use current location",
+    "nearbyPlaces": "Nearby places",
+    "confirmLocation": "Confirm location",
+    "enterAddressManually": "Type the full address",
+    "buildingName": "Building name",
+    "apartmentNumber": "Apartment number",
+    "addressRequired": "Please enter an address",
+    "locationPickerHint": "Move the map, use GPS, search, or type the address",
+    "useTypedAddress": "Use typed address",
+    "moveMapToAdjust": "Move the map to adjust the pin",
+    "pinnedLocation": "Pinned location",
+    "locationPermissionDenied": "Location permission is needed to use your current position",
+    "searchOrPickOnMap": "Search or pick on the map",
+    "noResults": "No results found",
+    "paymentsWallet": "Payments & rewards",
+    "rushPoints": "Rush points",
+    "pointsWorth": "Worth {amount}",
+    "@pointsWorth": {
+        "placeholders": {
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "savedCards": "Payment methods",
+    "addCard": "Add card",
+    "cardNumber": "Card number",
+    "cardExpiry": "MM/YY",
+    "cardCvv": "CVV",
+    "cardHolder": "Card holder name",
+    "defaultMethod": "Default",
+    "makeDefault": "Make default",
+    "transactions": "Recent payments",
+    "noTransactions": "No payments yet",
+    "paymentSuccessful": "Payment successful",
+    "transactionNumber": "Transaction number",
+    "downloadReceipt": "Download receipt",
+    "receiptDownloaded": "Receipt saved (demo)",
+    "receiptTitle": "Receipt",
+    "paidAt": "Paid at",
+    "inviteFriends": "Invite friends",
+    "inviteBody": "Share your link and earn points when your friends sign up and complete orders.",
+    "yourCode": "Your code",
+    "codeCopied": "Code copied",
+    "cardAdded": "Card added",
+    "cashLabel": "Cash",
+    "invalidCard": "Check your card details",
+    "editProfile": "Edit profile",
+    "myProfile": "My profile",
+    "profileSubtitle": "The details that keep you moving.",
+    "settingsSubtitle": "Your RUSH, your way.",
+    "hereToHelp": "Here to help",
+    "helpSupport": "Help & support",
+    "helpSupportHint": "Delivery questions? Talk to us.",
+    "settingsHint": "Language, notifications and security",
+    "addNewAddress": "Add a new address",
+    "privacySecurity": "Privacy & security",
+    "changePassword": "Change password",
+    "setPassword": "Set password",
+    "setPasswordSubtitle": "Create a password for your account.",
+    "changePasswordSubtitle": "Update your password to keep your account secure.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmNewPassword": "Confirm password",
+    "passwordMinLength": "Use at least 8 characters",
+    "passwordMismatch": "Passwords do not match",
+    "passwordUpdated": "Password updated",
+    "passwordSet": "Password set",
+    "savePassword": "Save password",
+    "myWallet": "My Wallet",
+    "loyaltyPoint": "Loyalty Point",
+    "deliveringAcross": "Delivering across Dubai, UAE.",
+    "changeMobileRequiresSms": "Changing your mobile number requires SMS verification. Existing orders keep their original contact details.",
+    "mobileNumberRegion": "Mobile number · UAE",
+    "chooseYourLanguage": "Choose your language",
+    "englishDirectionHint": "English · Left to right",
+    "arabicDirectionHint": "Arabic · Right to left",
+    "saveLanguage": "Save language",
+    "signOut": "Sign out",
+    "changePhoto": "Change photo",
+    "emailLabel": "Email address",
+    "profileUpdated": "Profile updated",
+    "ordersCount": "{count} orders",
+    "@ordersCount": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "menuNotifications": "Notifications",
+    "menuAbout": "About Rush",
+    "menuTerms": "Terms & privacy",
+    "languageLabel": "Language",
+    "themeLabel": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "pushNotifications": "Push notifications",
+    "deleteAccount": "Delete account",
+    "deleteAccountBody": "This will permanently remove your account and saved data.",
+    "logoutConfirm": "Are you sure you want to log out?",
+    "appVersion": "Version {version}",
+    "@appVersion": {
+        "placeholders": {
+            "version": {
+                "type": "String"
+            }
+        }
+    },
+    "aboutBody": "A fast, reliable and convenient delivery service across the UAE.",
+    "aboutTagline": "A fast, reliable and convenient delivery service across the UAE.",
+    "aboutPillarFast": "Fast Delivery",
+    "aboutPillarSafe": "Safe & Secure",
+    "aboutPillarSupport": "Dedicated Support",
+    "aboutMissionTitle": "Our Mission",
+    "aboutMissionBody": "To make delivery simple, fast, and reliable for everyone in the UAE.",
+    "aboutVisionTitle": "Our Vision",
+    "aboutVisionBody": "To be the most trusted and preferred delivery service in the region.",
+    "aboutWhyTitle": "Why Choose RUSH?",
+    "aboutWhy1": "On-time and reliable delivery",
+    "aboutWhy2": "Real-time order tracking",
+    "aboutWhy3": "A smooth and secure experience",
+    "aboutContactTitle": "Get in touch",
+    "callUs": "Call Us",
+    "supportPhoneMasked": "+971 ** **** ****",
+    "whatsappSupport": "WhatsApp",
+    "rushDeliveryServices": "RUSH Delivery Services",
+    "myWalletTitle": "My Wallet",
+    "availableBalance": "Available Balance",
+    "historyOrders": "History Orders",
+    "loyaltyPointTitle": "Loyalty Point",
+    "yourPoints": "Your Point",
+    "goldMember": "Gold Member",
+    "keepGoingPoints": "Keep going! {count} points to reach Platinum.",
+    "@keepGoingPoints": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "redeemYourPoints": "Redeem Your Points",
+    "seeAllRewards": "See All Rewards",
+    "pointsHistory": "Points History",
+    "rewardRedemption": "Reward Redemption",
+    "aed10Off": "AED 10 Off",
+    "freeDeliveryReward": "Free Delivery",
+    "forOrdersAbove50": "For orders above AED 50",
+    "onYourNextOrder": "On your next order",
+    "redeemPts": "Redeem {count} Pts",
+    "@redeemPts": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationsToday": "TODAY",
+    "notificationsYesterday": "YESTERDAY",
+    "unreadCountLabel": "{count} unread",
+    "@unreadCountLabel": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "supportEmail": "support@rush.ae",
+    "termsBody": "1. Rush connects you with independent riders to deliver items you request.\n2. Prohibited items cannot be delivered.\n3. Prices shown before you confirm are final unless the route changes.\n4. Orders can be cancelled before a rider accepts.",
+    "privacyBody": "We only use your location to match riders and show tracking. We never sell your personal data.",
+    "guestProfileTitle": "Sign in to unlock your profile",
+    "guestProfileBody": "Manage orders, addresses and rewards in one place.",
+    "notificationsTitle": "Notifications",
+    "markAllRead": "Mark all as read",
+    "noNotifications": "You're all caught up",
+    "noNotificationsBody": "Updates about your orders will appear here.",
+    "supportTitle": "Support",
+    "supportHeadline": "How can we help?",
+    "chatWithUs": "Chat with us",
+    "chatWithUsDesc": "We usually reply within a few minutes",
+    "emailUs": "Email us",
+    "createTicket": "Create ticket",
+    "myTickets": "My tickets",
+    "ticketOpen": "Open",
+    "ticketInProgress": "In progress",
+    "ticketResolved": "Resolved",
+    "ticketClosed": "Closed",
+    "issueType": "Issue type",
+    "issueDelay": "Delivery delay",
+    "issueDamaged": "Damaged or missing item",
+    "issuePayment": "Payment issue",
+    "issueAccount": "Account issue",
+    "issueOther": "Other",
+    "relatedTo": "Related to",
+    "relatedAccount": "My account",
+    "relatedOrder": "An order",
+    "orderNumberLabel": "Order number",
+    "orderNumberHint": "e.g. RSH-123456",
+    "subjectLabel": "Subject",
+    "issueDescription": "Issue description",
+    "describeIssue": "Write the details here…",
+    "attachments": "Attachments",
+    "attachmentHint": "PNG, JPG or PDF up to 10MB",
+    "fileAttached": "File attached",
+    "ticketCreated": "Ticket created",
+    "ticketNumber": "Ticket #{id}",
+    "@ticketNumber": {
+        "placeholders": {
+            "id": {
+                "type": "String"
+            }
+        }
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq1q": "How do I track my order?",
+    "faq1a": "Open Orders, choose your active order and tap Track order to see your rider live.",
+    "faq2q": "Can I cancel an order?",
+    "faq2a": "Yes, until a rider accepts it. Card payments are refunded to the original method.",
+    "faq3q": "How is the price calculated?",
+    "faq3a": "The price depends on the service, delivery speed and distance. You see the total before confirming.",
+    "faq4q": "What can I not send?",
+    "faq4a": "Illegal, dangerous or perishable-without-packaging items cannot be delivered.",
+    "noTickets": "No tickets yet",
+    "noTicketsBody": "Create a ticket and our team will get back to you.",
+    "submittedOn": "Submitted {date}",
+    "@submittedOn": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "allTab": "All",
+    "aboutSubtitle": "Who we are and how to stay connected",
+    "followUs": "Follow Us",
+    "followUsHint": "Stay connected with RUSH for the latest updates & offers",
+    "createTicketHero": "Tell us about your issue",
+    "createTicketHeroBody": "Create a support ticket and our team will get back to you soon.",
+    "selectIssueType": "Select issue type",
+    "relatedToOptional": "Related To (Optional)",
+    "orderNumberOptional": "Order Number (Optional)",
+    "describeTheIssue": "Describe the issue",
+    "privacySubtitle": "Learn how RUSH collects, uses and protects your information.",
+    "privacyCollectTitle": "Information We Collect",
+    "privacyCollectBody": "The personal and usage information we may collect when you use RUSH.",
+    "privacyCollectDetail": "We may collect your name, phone number, email, delivery addresses, device information, and location data needed to match riders and complete deliveries.",
+    "privacyUseTitle": "How We Use Your Information",
+    "privacyUseBody": "To provide, improve and personalize our services.",
+    "privacyUseDetail": "We use your information to create and manage your account, process orders, communicate updates, improve the app, and keep the platform secure.",
+    "privacySecurityTitle": "Data Security",
+    "privacySecurityBody": "How we keep your information safe and protected.",
+    "privacySecurityDetail": "We apply industry-standard safeguards, access controls, and encryption in transit where appropriate to protect your data.",
+    "privacyShareTitle": "Information Sharing",
+    "privacyShareBody": "When and with whom we may share your information.",
+    "privacyShareDetail": "We share limited data with riders and partners only as needed to fulfill your delivery, and with service providers under confidentiality. We do not sell your personal data.",
+    "privacyCookiesTitle": "Cookies",
+    "privacyCookiesBody": "How we use cookies to enhance your experience.",
+    "privacyCookiesDetail": "We may use cookies and similar technologies for session management, preferences, analytics, and to improve performance.",
+    "privacyAgreeBanner": "By using RUSH, you agree to the terms of this Privacy Policy.",
+    "privacyLastUpdated": "Last updated: 3 November 2026.",
+    "termsAndDisclaimer": "Terms of Service & Disclaimer",
+    "termsImportantNotice": "Important notice",
+    "termsIntro": "By using RUSH delivery services, you acknowledge and agree to the following terms and conditions.",
+    "termsPoint1Title": "Responsibility for Shipments",
+    "termsPoint1Body": "RUSH acts as an intermediary between customers and delivery drivers. We are not responsible for the contents of packages sent through our platform.",
+    "termsPoint2Title": "Prohibited Items",
+    "termsPoint2Body": "Users are prohibited from sending illegal, dangerous, hazardous, prohibited, or restricted items through the service.",
+    "termsPoint3Title": "Package Contents",
+    "termsPoint3Body": "The sender is solely responsible for ensuring that the package contents are lawful, properly packed, and accurately declared.",
+    "termsPoint4Title": "Loss or Damage",
+    "termsPoint4Body": "RUSH shall not be held liable for loss, damage, theft, leakage, or any consequences arising from the contents of a shipment, improper packaging, or inaccurate information provided by the sender.",
+    "termsPoint5Title": "Legal Compliance",
+    "termsPoint5Body": "The sender assumes full responsibility for any legal consequences, claims, penalties, or disputes related to the package contents.",
+    "termsPoint6Title": "Acceptance of Terms",
+    "termsPoint6Body": "By proceeding with your shipment, you confirm that you have read, understood, and agreed to this disclaimer.",
+    "termsTagline": "Delivering with care, moving with trust.",
+    "supportTicketsTitle": "Support Tickets",
+    "supportTicketsSubtitle": "Create a ticket for any issue and track its status until it's resolved.",
+    "createNewTicket": "Create New Ticket",
+    "createTicketSubtitle": "Tell us what happened and we will follow up.",
+    "commonTopics": "Common Topics",
+    "topicOrders": "Orders & Delivery",
+    "topicPayments": "Payments & Refunds",
+    "topicAccount": "Account & Profile",
+    "topicApp": "App & Technical",
+    "howItWorks": "How it works?",
+    "howItWorksBody": "Create a ticket, get a reference number, and follow its status here until it's resolved.",
+    "optionalLabel": "(Optional)",
+    "orderNumberHintShort": "e.g. RS-78452",
+    "describeIssueFigma": "Write the details of your issue...",
+    "submitTicket": "Submit Ticket",
+    "notificationsSubtitle": "Order updates and account alerts",
+    "inviteGoal": "Invite {count} friends who each complete {orders} orders",
+    "@inviteGoal": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            },
+            "orders": {
+                "type": "String"
+            }
+        }
+    },
+    "pointsFromInvites": "Friend invites reward",
+    "pointsRefunded": "Points returned",
+    "pointsAdjusted": "Balance adjustment",
+    "pointsOpeningBalance": "Opening balance",
+    "noPointsYet": "No points activity yet",
+    "inviteCodeOptional": "Invite code (optional)",
+    "friendsJoined": "{count} joined",
+    "@friendsJoined": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "inviteLinkCopied": "Invite link copied",
+    "takePhoto": "Take a photo",
+    "chooseFromGallery": "Choose from gallery",
+    "licencePhotoRequired": "Please add a photo of your licence",
+    "photoPickFailed": "Could not open the photo. Check app permissions.",
+    "stopPickup": "pickup",
+    "stopDropoff": "drop-off",
+    "stopPickupN": "pickup {n} of {total}",
+    "@stopPickupN": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "stopDropoffN": "drop-off {n} of {total}",
+    "@stopDropoffN": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "headingTo": "On the way to {place}",
+    "@headingTo": {
+        "placeholders": {
+            "place": {
+                "type": "String"
+            }
+        }
+    },
+    "newDriver": "New driver",
+    "deliveryCodeHint": "The receiver gets an SMS code to give the driver at delivery.",
+    "queueTitle": "You are in the driver's queue",
+    "queuePosition": "#{position}",
+    "@queuePosition": {
+        "placeholders": {
+            "position": {
+                "type": "int"
+            }
+        }
+    },
+    "queueAhead": "{count, plural, =1{The driver has 1 order to finish before yours.} other{The driver has {count} orders to finish before yours.}}",
+    "@queueAhead": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "queueStartsIn": "He will head to your pickup in about {minutes} min",
+    "@queueStartsIn": {
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "queueLiveSoon": "Live tracking opens automatically when your turn comes.",
+    "collectGoodsTitle": "Collect the goods value from the receiver",
+    "collectGoodsSubtitle": "The driver takes the price of the goods in cash, whoever pays the delivery.",
+    "whichReceiverPaysGoods": "Which receiver pays for the goods?",
+    "minOrderFeeLabel": "Minimum order fee",
+    "rushFeeLabel": "Rush In Minutes fee",
+    "minOrderFeeHint": "Minimum order fee {amount} is added to the per-km price.",
+    "@minOrderFeeHint": {
+        "placeholders": {
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "officeNumber": "Office number",
+    "placeTypeTitle": "Is this place home or work?",
+    "placeDetailsHint": "Help the driver find you: building and unit number.",
+    "senderLabel": "Sender",
+    "receiverLabel": "Receiver",
+    "estimatedDeliveryAfterPickup": "Estimated delivery: {minutes} min after pickup.",
+    "@estimatedDeliveryAfterPickup": {
+        "placeholders": {
+            "minutes": {
+                "type": "String"
+            }
+        }
+    },
+    "standardTimeNote": "Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.",
+    "stepPackage": "Package",
+    "payReceiverCashLine": "Cash on delivery · Receiver pays at drop-off",
+    "paySenderCashLine": "Cash · You pay the driver at pickup",
+    "totalDeliveryFee": "Total delivery fee",
+    "whoPaysDelivery": "Who pays the delivery?",
+    "pickOnMap": "Choose a new place on the map",
+    "assistantTitle": "Rush Assistant",
+    "assistantWelcome": "Hi! Ask me about your orders, tracking, prices or addresses, in Arabic or English.",
+    "assistantHint": "Ask anything…",
+    "assistantError": "The assistant is not reachable right now. Try again.",
+    "assistantConfirm": "Do you want me to do this?",
+    "saveCardTitle": "Save a card for faster checkout",
+    "saveCardBody": "Your card details are entered in Stripe's secure form. Rush never sees or stores your full card number or CVV, only the brand, last 4 digits and expiry.",
+    "saveCardConsent": "I agree that Rush may save this card and charge it for my future Rush orders when I confirm them.",
+    "addCardSecurely": "Add card securely",
+    "cardSecureNote": "Secured by Stripe · 3-D Secure supported",
+    "cardExpiredLabel": "Expired",
+    "deleteCardTitle": "Delete this card?",
+    "deleteCardBody": "{card} will be removed from your account.",
+    "@deleteCardBody": {
+        "placeholders": {
+            "card": {
+                "type": "String"
+            }
+        }
+    },
+    "payWithLabel": "Pay with",
+    "newCardOption": "New card",
+    "noSavedCards": "No saved cards yet.",
+    "pointsWord": "points",
+    "ptsShort": "{count} Pts",
+    "@ptsShort": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "chooseLanguageSubtitle": "Make RUSH feel right for you.",
+    "pushNotificationsHint": "Pickup and delivery updates",
+    "englishShort": "English",
+    "arabicShort": "العربية",
+    "cardsHeaderSubtitle": "Pay faster with a saved card.",
+    "addNewCard": "Add a new card",
+    "cardholderDefault": "Default card",
+    "validThru": "VALID THRU",
+    "redeemToBalanceTitle": "Turn points into balance",
+    "redeemToBalanceBody": "{points} points = {amount}",
+    "@redeemToBalanceBody": {
+        "placeholders": {
+            "points": {
+                "type": "String"
+            },
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "redeemAllPoints": "Redeem to balance",
+    "redeemedToBalance": "{amount} added to your balance",
+    "@redeemedToBalance": {
+        "placeholders": {
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "earnPointsHint": "Earn points by inviting friends who complete their first orders.",
+    "privacyAgreeNotice": "By using RUSH, you agree to the terms of this Privacy Policy.",
+    "editProfileSubtitle": "Keep your contact details up to date.",
+    "inviteCodeCopied": "Invite code copied",
+    "inviteCopyMessage": "Copy invite message",
+    "inviteShareMessage": "Join me on Rush for fast deliveries in the UAE. Use my invite code {code} when you sign up.",
+    "@inviteShareMessage": {
+        "placeholders": {
+            "code": {
+                "type": "String"
+            }
+        }
+    },
+    "sendCode": "Send code",
+    "deleteCodeSent": "Code sent by SMS",
+    "accountDeleted": "Your account was deleted",
+    "deleteWarningTitle": "Deleting your account is permanent. Please read what you will lose.",
+    "deleteWhatYouLose": "What will be deleted",
+    "deleteLossProfile": "Your profile, name, phone number and email will be removed from Rush.",
+    "deleteLossPoints": "Your {points} loyalty points will be lost and cannot be converted later.",
+    "@deleteLossPoints": {
+        "placeholders": {
+            "points": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteLossWallet": "Your wallet balance of AED {amount} will be lost. Withdraw it first if you need it.",
+    "@deleteLossWallet": {
+        "placeholders": {
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteLossAddresses": "Your {count} saved addresses will be removed.",
+    "@deleteLossAddresses": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteLossCards": "Your {count} saved cards will be removed.",
+    "@deleteLossCards": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteLossOrders": "You will no longer see your {count} past orders or download their receipts.",
+    "@deleteLossOrders": {
+        "placeholders": {
+            "count": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteLossDevices": "You will be signed out on every device and stop receiving notifications.",
+    "deleteLossNoRestore": "A deleted account cannot be restored. You can sign up again with the same number, but as a new, empty account.",
+    "deleteBlockedTitle": "You cannot delete your account yet",
+    "deleteBlockedOrders": "You have active orders. Finish or cancel them first.",
+    "deleteBlockedDebt": "You owe money in your wallet. Settle it first.",
+    "deleteBlockedPayout": "A payout is still being processed. Wait until it completes.",
+    "deleteReasonOptional": "Why are you leaving? (optional)",
+    "deleteUnderstand": "I understand that my account and everything in it will be deleted.",
+    "deleteEnterPassword": "Enter your password to confirm",
+    "deleteCodeHint": "To confirm it is you, we will send a code to {phone}.",
+    "@deleteCodeHint": {
+        "placeholders": {
+            "phone": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteCodeLabel": "Verification code",
+    "deleteAccountForever": "Delete my account"
 }

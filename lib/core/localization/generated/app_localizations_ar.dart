@@ -2392,4 +2392,100 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editProfileSubtitle => 'حافظ على تحديث بيانات التواصل الخاصة بك.';
+
+  @override
+  String get inviteCodeCopied => 'تم نسخ كود الدعوة';
+
+  @override
+  String get inviteCopyMessage => 'نسخ رسالة الدعوة';
+
+  @override
+  String inviteShareMessage(String code) {
+    return 'انضم إليّ على تطبيق راش لتوصيل أسرع في الإمارات. استخدم كود الدعوة $code عند التسجيل.';
+  }
+
+  @override
+  String get sendCode => 'إرسال الرمز';
+
+  @override
+  String get deleteCodeSent => 'تم إرسال الرمز برسالة SMS';
+
+  @override
+  String get accountDeleted => 'تم حذف حسابك';
+
+  @override
+  String get deleteWarningTitle => 'حذف الحساب نهائي. من فضلك اقرأ ما ستفقده.';
+
+  @override
+  String get deleteWhatYouLose => 'ما الذي سيتم حذفه';
+
+  @override
+  String get deleteLossProfile =>
+      'سيتم حذف ملفك الشخصي واسمك ورقم هاتفك وبريدك الإلكتروني من راش.';
+
+  @override
+  String deleteLossPoints(String points) {
+    return 'ستفقد $points نقطة ولاء ولن تستطيع تحويلها لاحقاً.';
+  }
+
+  @override
+  String deleteLossWallet(String amount) {
+    return 'ستفقد رصيد محفظتك وقدره $amount درهم. اسحبه أولاً إن كنت تحتاجه.';
+  }
+
+  @override
+  String deleteLossAddresses(String count) {
+    return 'سيتم حذف $count من عناوينك المحفوظة.';
+  }
+
+  @override
+  String deleteLossCards(String count) {
+    return 'سيتم حذف $count من بطاقاتك المحفوظة.';
+  }
+
+  @override
+  String deleteLossOrders(String count) {
+    return 'لن تستطيع رؤية طلباتك السابقة ($count) أو تحميل إيصالاتها.';
+  }
+
+  @override
+  String get deleteLossDevices =>
+      'سيتم تسجيل خروجك من كل الأجهزة ولن تصلك الإشعارات.';
+
+  @override
+  String get deleteLossNoRestore =>
+      'لا يمكن استرجاع الحساب بعد حذفه. يمكنك التسجيل مجدداً بنفس الرقم لكن كحساب جديد فارغ.';
+
+  @override
+  String get deleteBlockedTitle => 'لا يمكنك حذف حسابك الآن';
+
+  @override
+  String get deleteBlockedOrders => 'لديك طلبات جارية. أكملها أو ألغِها أولاً.';
+
+  @override
+  String get deleteBlockedDebt => 'عليك مبلغ مستحق في محفظتك. سدّده أولاً.';
+
+  @override
+  String get deleteBlockedPayout =>
+      'لديك طلب سحب قيد المعالجة. انتظر حتى يكتمل.';
+
+  @override
+  String get deleteReasonOptional => 'لماذا تغادر؟ (اختياري)';
+
+  @override
+  String get deleteUnderstand => 'أفهم أن حسابي وكل ما فيه سيتم حذفه.';
+
+  @override
+  String get deleteEnterPassword => 'أدخل كلمة المرور للتأكيد';
+
+  @override
+  String deleteCodeHint(String phone) {
+    return 'للتأكد أنك صاحب الحساب، سنرسل رمزاً إلى $phone.';
+  }
+
+  @override
+  String get deleteCodeLabel => 'رمز التحقق';
+
+  @override
+  String get deleteAccountForever => 'احذف حسابي';
 }

@@ -190,6 +190,7 @@ final accessTokenFromPush = Provider<String?>((ref) {
   return ref.watch(accessTokenProvider);
 });
 
-final pushNotificationServiceProvider = Provider<PushNotificationService>((ref) {
+final pushNotificationServiceProvider =
+    Provider<PushNotificationService>((ref) {
   return PushNotificationService(ref);
 });
