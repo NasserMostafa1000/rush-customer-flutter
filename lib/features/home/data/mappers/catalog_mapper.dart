@@ -12,19 +12,18 @@ abstract final class CatalogMapper {
       name: (json['name'] ?? fallback.name).toString(),
       standardPrice:
           Json.toDouble(json['standard_price'], fallback.standardPrice),
-      rushPrice:
-          Json.toDouble(json['rushing_time_price'], fallback.rushPrice),
+      rushPrice: Json.toDouble(json['rushing_time_price'], fallback.rushPrice),
       currency: (json['currency'] ?? 'AED').toString(),
       minOrderFee: Json.toDouble(json['min_order_fee'], 0),
       appCommission: Json.toDouble(json['app_commission'], 5),
+      rushFee: Json.toDouble(json['rush_fee'], 0),
     );
   }
 
   static TransportationOption transportation(Map<String, dynamic> json) {
     final code = (json['code'] ?? '').toString();
     final type = VehicleType.tryParse(code);
-    final fallback =
-        type == null ? 0.0 : PricingDefaults.surchargeFor(type);
+    final fallback = type == null ? 0.0 : PricingDefaults.surchargeFor(type);
     return TransportationOption(
       id: Json.toInt(json['id']),
       code: code,

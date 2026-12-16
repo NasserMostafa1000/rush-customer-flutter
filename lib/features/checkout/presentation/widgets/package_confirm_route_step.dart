@@ -182,6 +182,11 @@ class PackageConfirmRouteStep extends ConsumerWidget {
                           label: l10n.minOrderFeeLabel,
                           value: context.money(price.minOrderFee),
                         ),
+                      if (price.rushFee > 0)
+                        _CostLine(
+                          label: l10n.rushFeeLabel,
+                          value: context.money(price.rushFee),
+                        ),
                       _CostLine(
                         label: l10n.distanceCharge(
                           context.money(price.perKmRate),

@@ -2231,6 +2231,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get minOrderFeeLabel => 'أقل سعر للطلب';
 
   @override
+  String get rushFeeLabel => 'رسوم Rush In Minutes';
+
+  @override
   String minOrderFeeHint(String amount) {
     return 'أقل سعر للطلب $amount بيتضاف على سعر الكيلومترات.';
   }

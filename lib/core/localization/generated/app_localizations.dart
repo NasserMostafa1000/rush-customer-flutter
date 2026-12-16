@@ -4238,6 +4238,12 @@ abstract class AppLocalizations {
   /// **'Minimum order fee'**
   String get minOrderFeeLabel;
 
+  /// No description provided for @rushFeeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rush In Minutes fee'**
+  String get rushFeeLabel;
+
   /// No description provided for @minOrderFeeHint.
   ///
   /// In en, this message translates to:

@@ -94,6 +94,7 @@ class BuildOrderRequest {
       payer: draft.payer,
       subtotal: price.subtotal,
       baseFee: price.minOrderFee,
+      rushFee: price.rushFee,
       discount: price.discount,
       tip: price.tip,
       total: price.total,

@@ -2262,6 +2262,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get minOrderFeeLabel => 'Minimum order fee';
 
   @override
+  String get rushFeeLabel => 'Rush In Minutes fee';
+
+  @override
   String minOrderFeeHint(String amount) {
     return 'Minimum order fee $amount is added to the per-km price.';
   }

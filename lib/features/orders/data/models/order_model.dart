@@ -205,6 +205,7 @@ abstract final class OrderModel {
       'service': r.serviceId,
       'subtotal': r.subtotal,
       'base_fee': r.baseFee,
+      'rush_fee': r.rushFee,
       'total': r.total,
       'tip_amount': r.tip,
       'payment_method': r.paymentMethod.name,
