@@ -22,6 +22,8 @@ abstract final class AssetPaths {
   static const String homeReceiveBox = '$_branding/home_receive_box.png';
   static const String homeShoppingBag = '$_branding/home_shopping_bag.png';
   static const String aboutRush = '$_branding/about_rush.png';
+  static const String privacyShield = '$_branding/privacy_shield.png';
+  static const String skylineGreen = '$_branding/skyline_green.png';
 
   /// Store multiple-order flow hero.
   static const String _storeMulti = '$images/store_multi';

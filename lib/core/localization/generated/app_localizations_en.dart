@@ -2415,4 +2415,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get earnPointsHint =>
       'Earn points by inviting friends who complete their first orders.';
+
+  @override
+  String get privacyAgreeNotice =>
+      'By using RUSH, you agree to the terms of this Privacy Policy.';
 }

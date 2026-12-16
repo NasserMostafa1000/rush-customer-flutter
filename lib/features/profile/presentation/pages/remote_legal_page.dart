@@ -77,16 +77,23 @@ class _RemoteLegalPage extends ConsumerWidget {
                   unread: unread,
                 ),
                 const SizedBox(height: 8),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Icon(
-                    icon,
-                    size: 64,
-                    color: AppColors.primary.withValues(alpha: 0.85),
-                  ),
+                Center(
+                  child: doc == 'privacy'
+                      ? Image.asset(
+                          AssetPaths.privacyShield,
+                          height: 150,
+                          fit: BoxFit.contain,
+                        )
+                      : Icon(
+                          icon,
+                          size: 64,
+                          color: AppColors.primary.withValues(alpha: 0.85),
+                        ),
                 ),
+                const SizedBox(height: 8),
                 Text(
                   content.title.isEmpty ? fallbackTitle : content.title,
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
@@ -118,21 +125,34 @@ class _RemoteLegalPage extends ConsumerWidget {
                 ],
                 const SizedBox(height: 20),
                 for (final section in content.sections) ...[
-                  Text(
-                    section.title,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                      color: AppColors.grey900,
+                  _LegalSectionCard(title: section.title, body: section.body),
+                  const SizedBox(height: 10),
+                ],
+                if (doc == 'privacy') ...[
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.primarySoft,
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    section.body,
-                    style: const TextStyle(
-                      color: AppColors.grey600,
-                      height: 1.45,
-                      fontSize: 13,
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.verified_user_rounded,
+                          color: AppColors.primary,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            l10n.privacyAgreeNotice,
+                            style: const TextStyle(
+                              color: AppColors.primaryDark,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -161,6 +181,91 @@ class _RemoteLegalPage extends ConsumerWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _LegalSectionCard extends StatefulWidget {
+  const _LegalSectionCard({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  State<_LegalSectionCard> createState() => _LegalSectionCardState();
+}
+
+class _LegalSectionCardState extends State<_LegalSectionCard> {
+  var _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => setState(() => _open = !_open),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.grey200),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  color: AppColors.primarySoft,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.shield_outlined,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.title,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        color: AppColors.grey900,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      widget.body,
+                      maxLines: _open ? null : 2,
+                      overflow:
+                          _open ? TextOverflow.visible : TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppColors.grey600,
+                        height: 1.4,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                _open
+                    ? Icons.keyboard_arrow_up_rounded
+                    : Icons.chevron_right_rounded,
+                color: AppColors.grey400,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

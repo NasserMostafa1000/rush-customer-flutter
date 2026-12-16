@@ -25,7 +25,8 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     if (route == null || route.isEmpty) return null;
     final order = RegExp(r'^/?orders?/([^/]+)$').firstMatch(route);
     if (order != null) return RoutePaths.orderDetailPath(order.group(1)!);
-    final ticket = RegExp(r'^/?(?:support/)?tickets?/([^/]+)$').firstMatch(route);
+    final ticket =
+        RegExp(r'^/?(?:support/)?tickets?/([^/]+)$').firstMatch(route);
     if (ticket != null) return RoutePaths.ticketDetailPath(ticket.group(1)!);
     return null;
   }
@@ -135,6 +136,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: _NotificationTile(
                             notification: n,
+                            today: identical(section.$2, today),
                             onTap: () {
                               final target = _target(n.route);
                               if (target != null) context.push(target);
@@ -160,9 +162,11 @@ class _NotificationTile extends StatelessWidget {
   const _NotificationTile({
     required this.notification,
     required this.onTap,
+    this.today = false,
   });
 
   final AppNotification notification;
+  final bool today;
   final VoidCallback onTap;
 
   @override
@@ -170,7 +174,7 @@ class _NotificationTile extends StatelessWidget {
     final n = notification;
     final unread = !n.isRead;
     return Material(
-      color: unread ? AppColors.white : const Color(0xFFF3F3F1),
+      color: today ? AppColors.primarySoft : AppColors.white,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -181,8 +185,8 @@ class _NotificationTile extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: unread
-                  ? AppColors.primary.withValues(alpha: 0.25)
+              color: today
+                  ? AppColors.primary.withValues(alpha: 0.30)
                   : AppColors.grey200,
             ),
           ),
@@ -193,8 +197,8 @@ class _NotificationTile extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.primarySoft,
-                  borderRadius: BorderRadius.circular(12),
+                  color: today ? AppColors.white : AppColors.primarySoft,
+                  shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   Icons.notifications_rounded,
@@ -235,6 +239,16 @@ class _NotificationTile extends StatelessWidget {
                   ],
                 ),
               ),
+              if (unread)
+                Container(
+                  width: 8,
+                  height: 8,
+                  margin: const EdgeInsetsDirectional.only(start: 8, top: 6),
+                  decoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
+                ),
             ],
           ),
         ),

@@ -2382,4 +2382,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get earnPointsHint =>
       'اكسب النقاط بدعوة أصدقائك الذين يكملون أول طلباتهم.';
+
+  @override
+  String get privacyAgreeNotice =>
+      'باستخدامك لتطبيق راش، فإنك توافق على شروط سياسة الخصوصية هذه.';
 }

@@ -4507,6 +4507,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Earn points by inviting friends who complete their first orders.'**
   String get earnPointsHint;
+
+  /// No description provided for @privacyAgreeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'By using RUSH, you agree to the terms of this Privacy Policy.'**
+  String get privacyAgreeNotice;
 }
 
 class _AppLocalizationsDelegate

@@ -255,6 +255,12 @@ class AboutPage extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 22),
+          Image.asset(
+            AssetPaths.skylineGreen,
+            width: double.infinity,
+            fit: BoxFit.fitWidth,
+          ),
+          const SizedBox(height: 12),
           Text(
             l10n.termsTagline,
             textAlign: TextAlign.center,

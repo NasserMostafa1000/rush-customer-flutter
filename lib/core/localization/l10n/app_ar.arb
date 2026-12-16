@@ -791,5 +791,6 @@
   "redeemToBalanceBody": "{points} نقطة = {amount}",
   "redeemAllPoints": "استبدال إلى الرصيد",
   "redeemedToBalance": "تمت إضافة {amount} إلى رصيدك",
-  "earnPointsHint": "اكسب النقاط بدعوة أصدقائك الذين يكملون أول طلباتهم."
+  "earnPointsHint": "اكسب النقاط بدعوة أصدقائك الذين يكملون أول طلباتهم.",
+  "privacyAgreeNotice": "باستخدامك لتطبيق راش، فإنك توافق على شروط سياسة الخصوصية هذه."
 }
