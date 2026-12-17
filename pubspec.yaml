@@ -54,6 +54,7 @@ dependencies:
   url_launcher: ^6.3.3
   sign_in_with_apple: ^8.2.0
   flutter_stripe: ^16.0.0
+  package_info_plus: ^9.0.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

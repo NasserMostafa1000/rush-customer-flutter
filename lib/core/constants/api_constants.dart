@@ -4,6 +4,7 @@
 abstract final class ApiConstants {
   // ── Headers ──────────────────────────────────────────────────────────────
   static const String headerContentType = 'Content-Type';
+  static const String appVersion = '/app-version/customer';
   static const String headerAccept = 'Accept';
   static const String headerAuthorization = 'Authorization';
   static const String headerAcceptLanguage = 'Accept-Language';

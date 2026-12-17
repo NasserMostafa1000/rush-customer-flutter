@@ -12,6 +12,7 @@ import 'core/routing/app_router.dart';
 import 'core/routing/route_paths.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/theme/app_theme.dart';
+import 'features/app_update/presentation/widgets/app_update_gate.dart';
 import 'features/authentication/presentation/providers/auth_providers.dart';
 
 /// Root application widget.
@@ -100,7 +101,7 @@ class _RushAppState extends ConsumerState<RushApp> {
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-            child: child ?? const SizedBox.shrink(),
+            child: AppUpdateGate(child: child ?? const SizedBox.shrink()),
           ),
         );
       },

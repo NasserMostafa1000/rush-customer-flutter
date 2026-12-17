@@ -31,6 +31,16 @@ const Map<String, String> _ar = {
   'Cache error': 'خطأ في التخزين المؤقت',
   'Missing Firebase ID token': 'تعذر التحقق من الرقم، حاول مرة أخرى',
   'Something went wrong. Please try again.': 'حدث خطأ. حاول مرة أخرى.',
+  'Update required': 'التحديث مطلوب',
+  'This version is no longer supported. Please update the app to continue.':
+      'هذا الإصدار لم يعد مدعومًا. يرجى تحديث التطبيق للمتابعة.',
+  'Your version': 'إصدارك',
+  'Update now': 'حدّث الآن',
+  'A new version is available': 'يتوفر إصدار جديد',
+  'Update for the latest features and fixes.':
+      'حدّث التطبيق للحصول على أحدث المزايا والإصلاحات.',
+  'Later': 'لاحقًا',
+  'Update': 'تحديث',
   'Lost access to your account?': 'فقدت الوصول إلى حسابك؟',
   'Recover your account': 'استرجاع الحساب',
   'We emailed you a 6-digit code': 'أرسلنا لك كودًا من 6 أرقام على البريد',
