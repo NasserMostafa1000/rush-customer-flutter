@@ -6,6 +6,7 @@ import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -306,6 +307,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                    Center(
+                      child: TextButton(
+                        onPressed: () =>
+                            context.push(RoutePaths.recoverAccount),
+                        child: Text(
+                          tr('Lost access to your account?'),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.grey700,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
                       ),
                     ),
                   ],

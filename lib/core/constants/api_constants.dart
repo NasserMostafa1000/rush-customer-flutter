@@ -29,6 +29,9 @@ abstract final class ApiConstants {
   static const String me = '/auth/me';
   static const String accountDeletionSummary = '/auth/account/deletion-summary';
   static const String accountDelete = '/auth/account/delete';
+  static const String recoveryOptions = '/auth/recovery/options';
+  static const String recoveryEmailCode = '/auth/recovery/email-code';
+  static const String recovery = '/auth/recovery';
   static const String language = '/auth/language';
   static const String profile = '/auth/profile';
   static const String password = '/auth/password';

@@ -28,6 +28,7 @@ abstract final class RouteNames {
   static const String editProfile = 'editProfile';
   static const String changePassword = 'changePassword';
   static const String deleteAccount = 'deleteAccount';
+  static const String recoverAccount = 'recoverAccount';
   static const String settings = 'settings';
   static const String language = 'language';
   static const String about = 'about';

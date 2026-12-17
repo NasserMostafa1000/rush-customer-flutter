@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/localization/tr.dart';
+import '../../features/account/presentation/recover_account_page.dart';
 import '../../features/addresses/domain/entities/saved_address.dart';
 import '../../features/addresses/presentation/pages/add_edit_address_page.dart';
 import '../../features/addresses/presentation/pages/addresses_page.dart';
@@ -254,6 +255,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.deleteAccount,
         name: RouteNames.deleteAccount,
         builder: (context, state) => const DeleteAccountPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.recoverAccount,
+        name: RouteNames.recoverAccount,
+        builder: (context, state) => const RecoverAccountPage(),
       ),
       GoRoute(
         path: RoutePaths.language,
