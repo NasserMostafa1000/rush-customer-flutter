@@ -93,15 +93,17 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(28, 4, 28, 8),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var i = 0; i < _count; i++)
-                    Expanded(
+                    Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        end: i == _count - 1 ? 0 : 4,
+                      ),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
-                        height: 4,
-                        margin: EdgeInsetsDirectional.only(
-                          end: i == _count - 1 ? 0 : 10,
-                        ),
+                        width: 20,
+                        height: 2,
                         decoration: BoxDecoration(
                           color: i == _index
                               ? AppColors.primary
