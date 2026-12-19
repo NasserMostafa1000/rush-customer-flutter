@@ -15,6 +15,7 @@ import 'package:rush/features/authentication/presentation/pages/login_page.dart'
 import 'package:rush/features/authentication/presentation/pages/register_page.dart';
 import 'package:rush/features/checkout/presentation/widgets/shopping_flow_steps.dart';
 import 'package:rush/features/checkout/presentation/widgets/store_multi_order_steps.dart';
+import 'package:rush/features/checkout/presentation/widgets/store_delivery_request_step.dart';
 import 'package:rush/features/profile/presentation/pages/profile_page.dart';
 import 'package:rush/features/profile/presentation/pages/settings_page.dart';
 import 'package:rush/features/profile/presentation/pages/language_page.dart';
@@ -103,6 +104,7 @@ void main() {
   testWidgets('sign_up', (t) => _shot(t, 'sign_up', const RegisterPage()));
   testWidgets('package_notes', (t) => _shot(t, 'package_notes', Scaffold(body: ShoppingPackageNotesStep(serviceId: 1, onBack: () {}, formKey: GlobalKey<FormState>()))));
   testWidgets('review', (t) => _shot(t, 'review', Scaffold(body: PackageReviewStep(serviceId: 1, onBack: () {}, onEditLocations: () {}, onEditPackage: () {}, onEditDelivery: () {}))));
+  testWidgets('store_request', (t) => _shot(t, 'store_request', Scaffold(backgroundColor: const Color(0xFFF8FBF6), body: StoreDeliveryRequestStep(serviceId: 1, onBack: () {}))));
   testWidgets('store_leg', (t) => _shot(t, 'store_leg', Scaffold(body: StoreMultiOrderLegStep(serviceId: 1, orderIndex: 0, onBack: () {}, formKey: GlobalKey<FormState>()))));
   testWidgets('store_confirm', (t) => _shot(t, 'store_confirm', Scaffold(body: StoreMultiConfirmRouteStep(serviceId: 1, onBack: () {}, onEditOrder: (_) {}))));
   testWidgets('store_review', (t) => _shot(t, 'store_review', Scaffold(body: StoreMultiReviewStep(serviceId: 1, onBack: () {}))));

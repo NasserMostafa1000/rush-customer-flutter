@@ -55,8 +55,13 @@ class FigmaChoiceCard extends StatelessWidget {
     required this.body,
     required this.onTap,
     this.height = 116,
+    this.selectedFill = const Color(0xFFF5FAEE),
+    this.selectedBorder = const Color(0xFF65A30D),
   });
 
+  /// Store screens keep a white card with a #6B9608 border when selected.
+  final Color selectedFill;
+  final Color selectedBorder;
   final bool selected;
   final Widget art;
   final String title;
@@ -67,11 +72,11 @@ class FigmaChoiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? const Color(0xFFF5FAEE) : AppColors.white,
+      color: selected ? selectedFill : AppColors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
         side: BorderSide(
-          color: selected ? const Color(0xFF65A30D) : const Color(0xFFE5E7E2),
+          color: selected ? selectedBorder : const Color(0xFFE5E7E2),
           width: 1.5,
         ),
       ),
@@ -309,7 +314,8 @@ class FigmaStepScaffold extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: EdgeInsets.fromLTRB(20, top + 8 < 50 ? 50 : top + 8, 20, 24),
+            padding:
+                EdgeInsets.fromLTRB(20, top + 8 < 50 ? 50 : top + 8, 20, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -536,7 +542,8 @@ class FigmaHeaderPage extends StatelessWidget {
         children: [
           Container(
             color: const Color(0xFFF8FBF6),
-            padding: EdgeInsets.fromLTRB(20, top + 8 < 40 ? 40 : top + 8, 20, 40),
+            padding:
+                EdgeInsets.fromLTRB(20, top + 8 < 40 ? 40 : top + 8, 20, 40),
             child: header,
           ),
           Padding(
