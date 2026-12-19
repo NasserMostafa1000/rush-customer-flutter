@@ -57,7 +57,7 @@ extension _RoutePriceSummary on RouteStep {
                     children: [
                       Text(
                         l10n.minutesShort(
-                          '${price.estimatedDeliveryMinutes}',
+                          price.etaText,
                         ),
                         style: context.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w800,

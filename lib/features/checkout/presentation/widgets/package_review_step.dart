@@ -186,7 +186,7 @@ class _PackageReviewStepState extends ConsumerState<PackageReviewStep> {
         const SizedBox(height: 6),
         Text(
           isRush
-              ? '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.deliveryAfterPickup('${price.estimatedDeliveryMinutes}')}'
+              ? '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.deliveryAfterPickup(price.afterPickupText)}'
               : '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.standardTimeNote}',
           style: line12,
         ),

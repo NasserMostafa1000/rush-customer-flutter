@@ -44,8 +44,7 @@ class _ShoppingPackageNotesStepState
       height: 1.4,
     );
 
-    return ColoredBox(
-      color: const Color(0xFFF8FBF6),
+    return FigmaFlowBackground(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

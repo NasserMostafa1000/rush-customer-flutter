@@ -171,7 +171,7 @@ class StoreMultiConfirmRouteStep extends ConsumerWidget {
                     distanceLabel: l10n.distanceKm(Formatters.km(legKm)),
                     feeLabel: context.money(legFee),
                     eta: l10n.estimatedDeliveryWindow(
-                      '${price.estimatedDeliveryMinutes}',
+                      price.afterPickupText,
                     ),
                     onEdit: () => onEditOrder(i),
                   ),

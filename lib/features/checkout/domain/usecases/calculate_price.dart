@@ -76,6 +76,16 @@ class PriceBreakdown extends Equatable {
   final int loyaltyPointsUsed;
   final double tip;
   final int estimatedPickupMinutes;
+
+  /// Total minutes until delivery, or "—" while the route distance is unknown
+  /// (otherwise the fixed pickup time alone would show, e.g. 25 min).
+  String get etaText =>
+      distanceKm > 0 ? '$estimatedDeliveryMinutes' : '—';
+
+  /// Driving minutes after pickup (excludes the pickup wait), or "—".
+  String get afterPickupText => distanceKm > 0
+      ? '${(estimatedDeliveryMinutes - estimatedPickupMinutes).clamp(1, 999)}'
+      : '—';
   final int estimatedDeliveryMinutes;
 
   double get deliveryFee =>

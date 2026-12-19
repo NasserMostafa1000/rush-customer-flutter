@@ -167,7 +167,7 @@ class _ShoppingReviewStepState extends _ShoppingReviewLogic {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.deliveryAfterPickup('${price.estimatedDeliveryMinutes}')}',
+                      '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.deliveryAfterPickup(price.afterPickupText)}',
                       style: context.textTheme.bodySmall?.copyWith(
                         color: AppColors.grey500,
                       ),

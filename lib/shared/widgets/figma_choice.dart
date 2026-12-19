@@ -308,8 +308,7 @@ class FigmaStepScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.paddingOf(context).top;
-    return ColoredBox(
-      color: const Color(0xFFF8FBF6),
+    return FigmaFlowBackground(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -555,6 +554,44 @@ class FigmaHeaderPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Figma flow canvas: the soft green gradient image behind the step header
+/// (crop 138.47% × 113.62%, offset −27.18% / −6.75% of the 390 × 844 frame).
+class FigmaFlowBackground extends StatelessWidget {
+  const FigmaFlowBackground({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final h = box.maxHeight.isFinite
+            ? box.maxHeight
+            : MediaQuery.sizeOf(context).height;
+        return ColoredBox(
+          color: const Color(0xFFF8FBF6),
+          child: Stack(
+            children: [
+              Positioned(
+                left: -0.2718 * w,
+                top: -0.0675 * h,
+                width: 1.3847 * w,
+                height: 1.1362 * h,
+                child: Image.asset(
+                  'assets/figma/flow_bg.png',
+                  fit: BoxFit.fill,
+                ),
+              ),
+              Positioned.fill(child: child),
+            ],
+          ),
+        );
+      },
     );
   }
 }

@@ -244,7 +244,7 @@ extension _ShoppingReviewSections on _ReviewStepState {
             ),
             const SizedBox(height: 4),
             Text(
-              '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.minutesShort('${price.estimatedDeliveryMinutes}')}',
+              '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.minutesShort(price.etaText)}',
               style: context.textTheme.bodySmall?.copyWith(
                 color: AppColors.grey500,
               ),

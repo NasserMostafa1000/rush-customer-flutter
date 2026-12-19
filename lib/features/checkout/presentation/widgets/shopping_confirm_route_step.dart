@@ -152,7 +152,7 @@ class ShoppingConfirmRouteStep extends ConsumerWidget {
                           children: [
                             Text(
                               l10n.minutesShort(
-                                '${price.estimatedDeliveryMinutes}',
+                                price.afterPickupText,
                               ),
                               style: context.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w800,

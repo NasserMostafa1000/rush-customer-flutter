@@ -191,7 +191,7 @@ class PackageConfirmRouteStep extends ConsumerWidget {
                       Text(
                         isRush
                             ? l10n.estimatedDeliveryAfterPickup(
-                                '${price.estimatedDeliveryMinutes}',
+                                price.afterPickupText,
                               )
                             : l10n.standardTimeNote,
                         style: const TextStyle(

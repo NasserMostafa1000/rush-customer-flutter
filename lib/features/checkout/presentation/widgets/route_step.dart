@@ -115,7 +115,7 @@ class RouteStep extends ConsumerWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                l10n.minutesShort('${price.estimatedDeliveryMinutes}'),
+                l10n.minutesShort(price.etaText),
                 style: context.textTheme.labelLarge?.copyWith(fontSize: 13),
               ),
             ],
