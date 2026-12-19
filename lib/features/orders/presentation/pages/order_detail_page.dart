@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -9,7 +10,7 @@ import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
-import '../../../../shared/widgets/rush_card.dart';
+import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../domain/entities/delivery_order.dart';
 import '../providers/orders_providers.dart';
 import '../widgets/change_dropoff_flow.dart';
@@ -23,7 +24,7 @@ class OrderDetailPage extends ConsumerWidget {
 
   Future<void> _cancel(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final reason = await showCancelOrderSheet(context);
+    final reason = await showCancelOrderSheet(context, orderId: orderId);
     if (reason == null || !context.mounted) return;
     try {
       await ref.read(orderActionsProvider).cancel(orderId, reason);
@@ -56,212 +57,330 @@ class OrderDetailPage extends ConsumerWidget {
       ref.watch(trackingProvider(orderId));
     }
 
+    const grey = Color(0xFF737373);
+    const deep = Color(0xFF245501);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.orderDetails)),
+      backgroundColor: AppColors.white,
       body: AsyncValueView<DeliveryOrder>(
         value: order,
         onRetry: () => ref.invalidate(orderProvider(orderId)),
-        data: (o) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        o.kind.title(l10n),
-                        style: context.textTheme.titleLarge,
-                      ),
-                      Text(
-                        '${l10n.orderIdLabel} ${o.id}',
-                        style: context.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                StatusChip(
-                  label: orderProgressLabel(l10n, o.status, o.nextStop),
-                  color: o.status.color,
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            if (o.status.isActive && o.driver != null) ...[
-              PrimaryButton(
-                label: l10n.trackOrder,
-                icon: Icons.navigation_rounded,
-                onPressed: () => context.push(RoutePaths.trackingPath(o.id)),
-              ),
-              const SizedBox(height: 16),
-              DriverCard(
-                driver: o.driver!,
-                onCall: o.driver!.phone.isEmpty
-                    ? null
-                    : () =>
-                        launchUrl(Uri(scheme: 'tel', path: o.driver!.phone)),
-              ),
-              const SizedBox(height: 16),
-            ],
-            if (o.canChangeDropoff) ...[
-              ChangeDropoffButton(order: o),
-              const SizedBox(height: 16),
-            ],
-            RushCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        data: (o) {
+          final locale = context.languageCode;
+          final meta = [
+            Formatters.dateTime(o.createdAt, locale),
+            o.kind.title(l10n),
+          ].join(' · ');
+          final canTrack = o.status.isActive;
+          return Stack(
+            children: [
+              ListView(
+                padding: EdgeInsets.zero,
                 children: [
-                  Text(
-                    l10n.orderTimeline,
-                    style: context.textTheme.titleMedium,
+                  ColoredBox(
+                    color: const Color(0xFFF8FBF6),
+                    child: SafeArea(
+                      bottom: false,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 40, 20, 40),
+                        child: RushPageChrome(
+                          overline: '#${o.id}',
+                          title: l10n.orderDetails,
+                          subtitle: meta,
+                        ),
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 14),
-                  OrderTimeline(order: o),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _InfoLine(
+                          text: orderProgressLabel(l10n, o.status, o.nextStop),
+                        ),
+                        const SizedBox(height: 12),
+                        if (o.driver != null && o.status.isActive) ...[
+                          FigmaRiderContact(
+                            driver: o.driver!,
+                            onCall: o.driver!.phone.isEmpty
+                                ? null
+                                : () => launchUrl(
+                                      Uri(scheme: 'tel', path: o.driver!.phone),
+                                    ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        for (var i = 0; i < o.stops.length; i++) ...[
+                          if (o.isMultiStop) ...[
+                            Text(
+                              l10n.stopN('${i + 1}'),
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF171717),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                          ],
+                          OrderLegLine(
+                            label: l10n.pickupCaps,
+                            address: o.stops[i].pickupAddress,
+                            dot: const Color(0xFF65A30D),
+                          ),
+                          const SizedBox(height: 14),
+                          OrderLegLine(
+                            label: l10n.dropoffCaps,
+                            address: o.stops[i].dropoffAddress,
+                            dot: deep,
+                          ),
+                          const SizedBox(height: 12),
+                          const Divider(
+                            height: 1,
+                            thickness: 1,
+                            color: Color(0xFFE5E7E2),
+                          ),
+                          const SizedBox(height: 12),
+                          if ([
+                            o.stops[i].packageSize,
+                            o.stops[i].insideThePackage,
+                            o.stops[i].storeName,
+                          ].any((e) => e?.isNotEmpty ?? false)) ...[
+                            Text(
+                              [
+                                o.stops[i].packageSize,
+                                o.stops[i].insideThePackage,
+                                o.stops[i].storeName,
+                              ]
+                                  .whereType<String>()
+                                  .where((e) => e.isNotEmpty)
+                                  .join(' · '),
+                              style: const TextStyle(
+                                fontSize: 14,
+                                height: 1.4,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF171717),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          if (o.stops[i].shoppingRequest?.isNotEmpty ?? false) ...[
+                            Text(
+                              o.stops[i].shoppingRequest!,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                height: 1.4,
+                                color: grey,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          Text(
+                            '${l10n.receiverDetails}: ${o.stops[i].receiverName} · ${o.stops[i].receiverPhone}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              height: 1.4,
+                              color: grey,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        if (o.distanceKm != null) ...[
+                          Text(
+                            l10n.distanceKm(Formatters.km(o.distanceKm!)),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              height: 1.4,
+                              color: grey,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF5FAEE),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.totalToPay,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        height: 1.4,
+                                        fontWeight: FontWeight.w500,
+                                        color: Color(0xFF171717),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      o.paymentMethod == PaymentMethod.card
+                                          ? l10n.payWithCard
+                                          : l10n.payWithCash,
+                                      style: const TextStyle(
+                                        fontSize: 10,
+                                        height: 1.4,
+                                        color: grey,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Text(
+                                context.money(o.total),
+                                style: const TextStyle(
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w600,
+                                  color: deep,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (o.canChangeDropoff) ...[
+                          const SizedBox(height: 12),
+                          ChangeDropoffButton(order: o),
+                        ],
+                        if (o.canCancel)
+                          InkWell(
+                            onTap: () => _cancel(context, ref),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: 13),
+                              decoration: const BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(color: Color(0xFFE5E7E2)),
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          l10n.cancelOrder,
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            height: 1.4,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(0xFF171717),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          l10n.cancelFreeBeforeRider,
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            height: 1.4,
+                                            color: grey,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  SvgPicture.asset(
+                                    'assets/figma/circle_x.svg',
+                                    width: 20,
+                                    height: 20,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        const SizedBox(height: 20),
+                        if (o.status == OrderStatus.delivered) ...[
+                          PrimaryButton(
+                            label: l10n.viewReceipt,
+                            variant: RushButtonVariant.soft,
+                            onPressed: () =>
+                                context.push(RoutePaths.receiptPath(o.id)),
+                          ),
+                          const SizedBox(height: 10),
+                        ],
+                        if (o.canRate) ...[
+                          PrimaryButton(
+                            label: l10n.rateDelivery,
+                            onPressed: () => _rate(context, ref),
+                          ),
+                          const SizedBox(height: 10),
+                        ] else if (o.rating != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Center(
+                              child: Text(
+                                '${l10n.alreadyRated} · ${'★' * o.rating!}',
+                                style: const TextStyle(color: deep),
+                              ),
+                            ),
+                          ),
+                        if (!o.status.isActive)
+                          PrimaryButton(
+                            label: l10n.reorder,
+                            variant: RushButtonVariant.outlined,
+                            onPressed: () => context
+                                .push(RoutePaths.createOrderPath(o.serviceId)),
+                          ),
+                        SizedBox(height: canTrack ? 110 : 32),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: 16),
-            RushCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (var i = 0; i < o.stops.length; i++) ...[
-                    if (o.isMultiStop) ...[
-                      Text(
-                        l10n.stopN('${i + 1}'),
-                        style: context.textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: 8),
-                    ],
-                    RouteSummary(
-                      from: o.stops[i].pickupAddress,
-                      to: o.stops[i].dropoffAddress,
-                      maxLines: 2,
-                    ),
-                    const SizedBox(height: 12),
-                    if (o.stops[i].storeName?.isNotEmpty ?? false)
-                      SummaryRow(
-                        label: l10n.storeName,
-                        value: o.stops[i].storeName!,
-                      ),
-                    if (o.stops[i].shoppingRequest?.isNotEmpty ?? false)
-                      SummaryRow(
-                        label: l10n.shoppingRequest,
-                        value: o.stops[i].shoppingRequest!,
-                      ),
-                    if (o.stops[i].insideThePackage?.isNotEmpty ?? false)
-                      SummaryRow(
-                        label: l10n.whatsInside,
-                        value: o.stops[i].insideThePackage!,
-                      ),
-                    SummaryRow(
-                      label: l10n.receiverDetails,
-                      value:
-                          '${o.stops[i].receiverName} · ${o.stops[i].receiverPhone}',
-                    ),
-                    if (i != o.stops.length - 1) const Divider(height: 24),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            RushCard(
-              color: AppColors.primarySoft,
-              borderColor: AppColors.primaryTint,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.costSummary, style: context.textTheme.titleMedium),
-                  const SizedBox(height: 8),
-                  if (o.distanceKm != null)
-                    SummaryRow(
-                      label: l10n.distanceLabel,
-                      value: l10n.distanceKm(Formatters.km(o.distanceKm!)),
-                    ),
-                  SummaryRow(
-                    label: l10n.stepDelivery,
-                    value: context.money(o.subtotal),
-                  ),
-                  if (o.discount > 0)
-                    SummaryRow(
-                      label: l10n.discountLabel,
-                      value: '- ${context.money(o.discount)}',
-                      valueColor: AppColors.success,
-                    ),
-                  if (o.tip > 0)
-                    SummaryRow(
-                      label: l10n.tipLabel,
-                      value: context.money(o.tip),
-                    ),
-                  SummaryRow(
-                    label: l10n.paymentMethod,
-                    value: o.paymentMethod == PaymentMethod.card
-                        ? l10n.payWithCard
-                        : l10n.payWithCash,
-                  ),
-                  const Divider(height: 20),
-                  SummaryRow(
-                    label: l10n.totalToPay,
-                    value: context.money(o.total),
-                    bold: true,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-            if (o.status == OrderStatus.delivered) ...[
-              PrimaryButton(
-                label: l10n.viewReceipt,
-                icon: Icons.receipt_long_rounded,
-                variant: RushButtonVariant.soft,
-                onPressed: () => context.push(RoutePaths.receiptPath(o.id)),
-              ),
-              const SizedBox(height: 10),
-            ],
-            if (o.canRate) ...[
-              PrimaryButton(
-                label: l10n.rateDelivery,
-                icon: Icons.star_rounded,
-                onPressed: () => _rate(context, ref),
-              ),
-              const SizedBox(height: 10),
-            ] else if (o.rating != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Center(
-                  child: Text(
-                    '${l10n.alreadyRated} · ${'★' * o.rating!}',
-                    style: context.textTheme.labelLarge?.copyWith(
-                      color: AppColors.secondaryDark,
-                    ),
+              if (canTrack)
+                PositionedDirectional(
+                  start: 20,
+                  end: 20,
+                  bottom: MediaQuery.paddingOf(context).bottom + 24,
+                  child: PrimaryButton(
+                    label: l10n.trackDelivery,
+                    onPressed: () =>
+                        context.push(RoutePaths.trackingPath(o.id)),
                   ),
                 ),
-              ),
-            if (o.canCancel) ...[
-              PrimaryButton(
-                label: l10n.cancelOrder,
-                variant: RushButtonVariant.outlined,
-                color: AppColors.error,
-                onPressed: () => _cancel(context, ref),
-              ),
-              const SizedBox(height: 10),
             ],
-            if (!o.status.isActive)
-              PrimaryButton(
-                label: l10n.reorder,
-                icon: Icons.replay_rounded,
-                variant: RushButtonVariant.outlined,
-                onPressed: () =>
-                    context.push(RoutePaths.createOrderPath(o.serviceId)),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _InfoLine extends StatelessWidget {
+  const _InfoLine({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF5FAEE),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SvgPicture.asset('assets/figma/info_green.svg', width: 18, height: 18),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(
+                fontSize: 12,
+                height: 1.4,
+                color: Color(0xFF245501),
               ),
-            TextButton.icon(
-              onPressed: () => context.push(RoutePaths.createTicket),
-              icon: const Icon(Icons.support_agent_rounded),
-              label: Text(l10n.needHelp),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

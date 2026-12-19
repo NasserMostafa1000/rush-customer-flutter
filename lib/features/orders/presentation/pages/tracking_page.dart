@@ -11,6 +11,7 @@ import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/services/road_route.dart';
 import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/figma_icons.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../../shared/widgets/rush_map.dart';
@@ -33,7 +34,7 @@ class TrackingPage extends ConsumerWidget {
 
   Future<void> _cancel(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final reason = await showCancelOrderSheet(context);
+    final reason = await showCancelOrderSheet(context, orderId: orderId);
     if (reason == null || !context.mounted) return;
     try {
       await ref.read(orderActionsProvider).cancel(orderId, reason);
@@ -50,7 +51,7 @@ class TrackingPage extends ConsumerWidget {
     final tracking = ref.watch(trackingProvider(orderId));
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.trackingTitle)),
+      backgroundColor: Colors.white,
       body: AsyncValueView<DeliveryOrder>(
         value: order,
         onRetry: () => ref.invalidate(orderProvider(orderId)),
@@ -61,19 +62,21 @@ class TrackingPage extends ConsumerWidget {
           // Standard orders share the driver with other orders, so the
           // customer sees the order status only — no live map or queue.
           if (o.firstStop.speed == DeliverySpeed.standard) {
-            return _StatusOnlyView(
+            return _BackFrame(child: _StatusOnlyView(
               order: o,
               status: status,
               driver: driver,
               onCancel: o.canCancel ? () => _cancel(context, ref) : null,
-            );
+            ));
           }
           // Waiting behind the driver's other orders: no live map yet.
           if (info?.queue case final queue?) {
-            return _QueueView(
-              queue: queue,
-              driverName: driver?.name,
-              onCancel: o.canCancel ? () => _cancel(context, ref) : null,
+            return _BackFrame(
+              child: _QueueView(
+                queue: queue,
+                driverName: driver?.name,
+                onCancel: o.canCancel ? () => _cancel(context, ref) : null,
+              ),
             );
           }
           final stop = o.firstStop;
@@ -131,112 +134,193 @@ class TrackingPage extends ConsumerWidget {
               if (!s.done) LatLng(s.lat, s.lng),
           ];
 
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+          final pickedUp = status == OrderStatus.pickedUp ||
+              status == OrderStatus.delivered;
+          final sub = status == OrderStatus.delivered
+              ? status.label(l10n)
+              : pickedUp
+                  ? (info?.etaMinutes != null
+                      ? '${l10n.arrivalEstimate}: ${l10n.minutesShort('${info!.etaMinutes}')}'
+                      : orderProgressLabel(l10n, status, next ?? o.nextStop))
+                  : '${l10n.pickupInMinutes} · ${l10n.parcelReadyHint}';
+
+          return Stack(
             children: [
-              RushMap(
-                height: 300,
-                center: riderPt ?? pickupPt,
-                zoom: 14,
-                markers: markers,
-                route: route.length >= 2
-                    ? roadLine(ref, route)
-                    : (status.isActive
-                        ? roadLine(ref, [pickupPt, dropPt])
-                        : const []),
-                badge:
-                    status.isActive ? l10n.trackingTitle : status.label(l10n),
-              ),
-              const SizedBox(height: 16),
-              RushCard(
-                child: Row(
-                  children: [
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primarySoft,
-                        shape: BoxShape.circle,
+              ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  Stack(
+                    children: [
+                      RushMap(
+                        height: 222,
+                        center: riderPt ?? pickupPt,
+                        zoom: 14,
+                        markers: markers,
+                        route: route.length >= 2
+                            ? roadLine(ref, route)
+                            : (status.isActive
+                                ? roadLine(ref, [pickupPt, dropPt])
+                                : const []),
                       ),
-                      child: Icon(
-                        status == OrderStatus.delivered
-                            ? Icons.check_rounded
-                            : Icons.two_wheeler_rounded,
-                        color: AppColors.primary,
+                      PositionedDirectional(
+                        top: MediaQuery.paddingOf(context).top + 26,
+                        start: 20,
+                        child: FigmaRoundIcon(
+                          asset: 'assets/figma/arrow_left.svg',
+                          size: 42,
+                          flipInRtl: true,
+                          onTap: () => context.canPop()
+                              ? context.pop()
+                              : context.go(RoutePaths.orders),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            _headline(l10n, status, next),
-                            style: context.textTheme.titleMedium,
-                          ),
-                          if (next != null)
-                            Text(
-                              next.address,
-                              style: context.textTheme.bodySmall,
-                            ),
-                          if (next != null && !next.isPickup)
-                            Text(
-                              l10n.deliveryCodeHint,
-                              style: context.textTheme.bodySmall
-                                  ?.copyWith(color: AppColors.primaryDeep),
-                            ),
-                          if (info?.etaMinutes != null &&
-                              next != null &&
-                              !next.isPickup)
-                            Text(
-                              '${l10n.arrivalEstimate}: ${l10n.minutesShort('${info!.etaMinutes}')}',
-                              style: context.textTheme.bodySmall,
-                            ),
-                        ],
-                      ),
-                    ),
-                    StatusChip(
-                      label:
-                          orderProgressLabel(l10n, status, next ?? o.nextStop),
-                      color: status.color,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              if (driver != null)
-                DriverCard(
-                  driver: driver,
-                  onCall: driver.phone.isEmpty
-                      ? null
-                      : () => launchUrl(Uri(scheme: 'tel', path: driver.phone)),
-                )
-              else
-                const SizedBox.shrink(),
-              const SizedBox(height: 16),
-              if (stops.isEmpty)
-                RushCard(
-                  child: RouteSummary(
-                    from: stop.pickupAddress,
-                    to: dropoff.dropoffAddress,
-                    maxLines: 2,
+                    ],
                   ),
-                )
-              else
-                _StopsCard(stops: stops, next: next),
-              if (o.canChangeDropoff) ...[
-                const SizedBox(height: 16),
-                ChangeDropoffButton(order: o),
-              ],
-              const SizedBox(height: 20),
-              PrimaryButton(
-                label: l10n.orderDetails,
-                variant: RushButtonVariant.outlined,
-                onPressed: () => context.push(RoutePaths.orderDetailPath(o.id)),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _headline(l10n, status, next),
+                          style: const TextStyle(
+                            fontSize: 24,
+                            height: 1.4,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF171717),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          sub,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            height: 1.4,
+                            color: Color(0xFF737373),
+                          ),
+                        ),
+                        if (next != null && !next.isPickup) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.deliveryCodeHint,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              height: 1.4,
+                              color: Color(0xFF245501),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 22),
+                        if (driver != null) ...[
+                          FigmaRiderContact(
+                            driver: driver,
+                            onCall: driver.phone.isEmpty
+                                ? null
+                                : () => launchUrl(
+                                      Uri(scheme: 'tel', path: driver.phone),
+                                    ),
+                          ),
+                          const SizedBox(height: 10),
+                        ],
+                        FigmaMilestones(order: o, status: status),
+                        const Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: Color(0xFFE5E7E2),
+                        ),
+                        const SizedBox(height: 10),
+                        if (stops.isEmpty) ...[
+                          OrderLegLine(
+                            label: l10n.pickupCaps,
+                            address: stop.pickupAddress,
+                            dot: const Color(0xFF65A30D),
+                          ),
+                          const SizedBox(height: 14),
+                          OrderLegLine(
+                            label: l10n.dropoffCaps,
+                            address: dropoff.dropoffAddress,
+                            dot: const Color(0xFF245501),
+                          ),
+                        ] else
+                          _StopsCard(stops: stops, next: next),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '#${o.id}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Color(0xFF737373),
+                                ),
+                              ),
+                            ),
+                            Text(
+                              context.money(o.total),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF245501),
+                              ),
+                            ),
+                          ],
+                        ),
+                        if (o.canChangeDropoff) ...[
+                          const SizedBox(height: 16),
+                          ChangeDropoffButton(order: o),
+                        ],
+                        const SizedBox(height: 120),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              PositionedDirectional(
+                start: 20,
+                end: 20,
+                bottom: MediaQuery.paddingOf(context).bottom + 24,
+                child: PrimaryButton(
+                  label: l10n.viewOrderDetails,
+                  onPressed: () =>
+                      context.push(RoutePaths.orderDetailPath(o.id)),
+                ),
               ),
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Back button above the views that have no map header.
+class _BackFrame extends StatelessWidget {
+  const _BackFrame({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FigmaRoundIcon(
+                asset: 'assets/figma/arrow_left.svg',
+                size: 42,
+                flipInRtl: true,
+                onTap: () => context.canPop()
+                    ? context.pop()
+                    : context.go(RoutePaths.orders),
+              ),
+            ),
+          ),
+          Expanded(child: child),
+        ],
       ),
     );
   }
@@ -261,60 +345,76 @@ class _StatusOnlyView extends StatelessWidget {
     final l10n = context.l10n;
     final d = driver;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
       children: [
-        RushCard(
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  status.label(l10n),
-                  style: context.textTheme.titleMedium,
-                ),
-              ),
-              StatusChip(
-                label: orderProgressLabel(l10n, status, order.nextStop),
-                color: status.color,
-              ),
-            ],
+        Text(
+          status.label(l10n),
+          style: const TextStyle(
+            fontSize: 24,
+            height: 1.4,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF171717),
           ),
         ),
-        const SizedBox(height: 16),
-        RushCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.orderTimeline, style: context.textTheme.titleMedium),
-              const SizedBox(height: 14),
-              OrderTimeline(order: order),
-            ],
+        const SizedBox(height: 6),
+        Text(
+          orderProgressLabel(l10n, status, order.nextStop),
+          style: const TextStyle(
+            fontSize: 13,
+            height: 1.4,
+            color: Color(0xFF737373),
           ),
         ),
+        const SizedBox(height: 22),
         if (d != null) ...[
-          const SizedBox(height: 16),
-          DriverCard(
+          FigmaRiderContact(
             driver: d,
             onCall: d.phone.isEmpty
                 ? null
                 : () => launchUrl(Uri(scheme: 'tel', path: d.phone)),
           ),
+          const SizedBox(height: 10),
         ],
-        const SizedBox(height: 16),
-        RushCard(
-          child: RouteSummary(
-            from: order.firstStop.pickupAddress,
-            to: order.lastStop.dropoffAddress,
-            maxLines: 2,
-          ),
+        FigmaMilestones(order: order, status: status),
+        const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7E2)),
+        const SizedBox(height: 10),
+        OrderLegLine(
+          label: l10n.pickupCaps,
+          address: order.firstStop.pickupAddress,
+          dot: const Color(0xFF65A30D),
+        ),
+        const SizedBox(height: 14),
+        OrderLegLine(
+          label: l10n.dropoffCaps,
+          address: order.lastStop.dropoffAddress,
+          dot: const Color(0xFF245501),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                '#${order.id}',
+                style: const TextStyle(fontSize: 12, color: Color(0xFF737373)),
+              ),
+            ),
+            Text(
+              context.money(order.total),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF245501),
+              ),
+            ),
+          ],
         ),
         if (order.canChangeDropoff) ...[
           const SizedBox(height: 16),
           ChangeDropoffButton(order: order),
         ],
-        const SizedBox(height: 20),
+        const SizedBox(height: 28),
         PrimaryButton(
-          label: l10n.orderDetails,
-          variant: RushButtonVariant.outlined,
+          label: l10n.viewOrderDetails,
           onPressed: () => context.push(RoutePaths.orderDetailPath(order.id)),
         ),
         if (onCancel != null) ...[

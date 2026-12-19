@@ -49,11 +49,7 @@ extension _DetailsStepSections on DetailsStep {
     return [
       Row(
         children: [
-          const Icon(
-            Icons.storefront_rounded,
-            color: AppColors.primary,
-            size: 20,
-          ),
+          SvgPicture.asset('assets/figma/store.svg', width: 20, height: 20),
           const SizedBox(width: 6),
           Expanded(
             child: Text.rich(

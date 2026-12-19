@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -166,35 +167,37 @@ class OrderCard extends StatelessWidget {
       if (stop.storeName?.isNotEmpty ?? false) stop.storeName!,
     ];
 
+    const fill = Color(0xFFF5FAEE);
+    const deep = Color(0xFF245501);
     return Material(
-      color: active ? AppColors.primarySoft : AppColors.white,
-      borderRadius: BorderRadius.circular(18),
+      color: active ? fill : AppColors.white,
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         child: Ink(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: active ? AppColors.primary : AppColors.grey200,
-              width: active ? 1.4 : 1,
+              color: active ? const Color(0xFF65A30D) : const Color(0xFFE5E7E2),
             ),
-            color: active ? AppColors.primarySoft : AppColors.white,
+            color: active ? fill : AppColors.white,
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Text(
                         '#${order.id}',
                         style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 15,
-                          color: AppColors.grey900,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: Colors.black,
                         ),
                       ),
                     ),
@@ -208,32 +211,28 @@ class OrderCard extends StatelessWidget {
                               order.nextStop,
                             ),
                       style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
-                        color:
-                            active ? AppColors.primaryDeep : order.status.color,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 11,
+                        color: active ? deep : order.status.color,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                _LegLine(
+                const SizedBox(height: 12),
+                OrderLegLine(
                   label: l10n.pickupCaps,
                   address: stop.pickupAddress,
-                  dot: AppColors.primary,
+                  dot: const Color(0xFF65A30D),
                 ),
-                const SizedBox(height: 12),
-                _LegLine(
+                const SizedBox(height: 14),
+                OrderLegLine(
                   label: l10n.dropoffCaps,
                   address: order.lastStop.dropoffAddress,
-                  dot: AppColors.primaryDeep,
+                  dot: deep,
                 ),
                 const SizedBox(height: 12),
-                Divider(
-                  height: 1,
-                  color: AppColors.grey200.withValues(alpha: 0.9),
-                ),
-                const SizedBox(height: 10),
+                const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7E2)),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
@@ -244,32 +243,33 @@ class OrderCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 13,
-                          color: AppColors.grey600,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 12,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
                     Text(
                       context.money(order.total),
                       style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 16,
-                        color: AppColors.primaryDeep,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                        color: deep,
                       ),
                     ),
                   ],
                 ),
                 if (onTrack != null) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   GestureDetector(
                     onTap: onTrack,
                     child: Text(
                       '${l10n.trackDelivery} →',
                       style: const TextStyle(
-                        color: AppColors.primaryDeep,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
+                        color: deep,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 12,
+                        height: 1.4,
                       ),
                     ),
                   ),

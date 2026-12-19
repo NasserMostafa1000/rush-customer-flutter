@@ -840,5 +840,10 @@
     "pickedFromYourStore": "سيتم استلامها من متجرك",
     "storeOrderConfirmedBody": "تم إرسال طلب التوصيل بنجاح. اطمئن ودع راش تتولى عمليات التوصيل.",
     "mapPickup": "الاستلام",
-    "mapDropoff": "التسليم"
+    "mapDropoff": "التسليم",
+    "milestonePending": "قيد الانتظار",
+    "parcelReadyHint": "يرجى تجهيز الطرد",
+    "cancelFreeBeforeRider": "مجاناً قبل تعيين المندوب",
+    "cancelDeliveryTitle": "هل تريد إلغاء هذا التوصيل؟",
+    "cancelDeliverySubtitle": "أخبرنا بالسبب، فملاحظاتك تساعدنا على التحسين."
 }

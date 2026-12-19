@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import '../../../../shared/widgets/rush_page_chrome.dart';
 
 /// Bottom sheet that collects a cancellation reason. Returns the reason.
-Future<String?> showCancelOrderSheet(BuildContext context) {
-  return showRushSheet<String>(
-    context,
-    builder: (_) => const _CancelSheet(),
+Future<String?> showCancelOrderSheet(BuildContext context, {String? orderId}) {
+  return Navigator.of(context).push<String>(
+    MaterialPageRoute(builder: (_) => _CancelSheet(orderId: orderId)),
   );
 }
 
 class _CancelSheet extends StatefulWidget {
-  const _CancelSheet();
+  const _CancelSheet({this.orderId});
+
+  final String? orderId;
 
   @override
   State<_CancelSheet> createState() => _CancelSheetState();
@@ -43,107 +46,154 @@ class _CancelSheetState extends State<_CancelSheet> {
     ];
     final isOther = _selected == l10n.cancelReasonOther;
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        12,
-        20,
-        24 + MediaQuery.paddingOf(context).bottom,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    final canCancel =
+        _selected != null && (!isOther || _otherCtrl.text.trim().isNotEmpty);
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.grey200,
-                borderRadius: BorderRadius.circular(99),
+          ColoredBox(
+            color: RushPageChrome.bg,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 40, 20, 40),
+                child: RushPageChrome(
+                  title: l10n.cancelDeliveryTitle,
+                  subtitle: l10n.cancelDeliverySubtitle,
+                  onBack: () => Navigator.of(context).pop(),
+                ),
               ),
             ),
           ),
-          const SizedBox(height: 16),
-          Text(l10n.cancelReasonTitle, style: context.textTheme.titleLarge),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 32, 20, 24),
               children: [
-                const Icon(
-                  Icons.info_outline_rounded,
-                  color: AppColors.primary,
-                  size: 18,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l10n.cancelFreeWhileFinding,
+                if (widget.orderId != null) ...[
+                  Text(
+                    '#${widget.orderId}',
                     style: const TextStyle(
-                      color: AppColors.primaryDeep,
-                      fontSize: 13,
-                      height: 1.35,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                      height: 1.4,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF171717),
+                    ),
+                  ),
+                  const SizedBox(height: 7),
+                ],
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF5FAEE),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SvgPicture.asset(
+                        'assets/figma/info_green.svg',
+                        width: 18,
+                        height: 18,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          l10n.cancelFreeWhileFinding,
+                          style: const TextStyle(
+                            color: Color(0xFF245501),
+                            fontSize: 12,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 7),
+                for (final reason in reasons) ...[
+                  _ReasonTile(
+                    label: reason,
+                    selected: _selected == reason,
+                    onTap: () => setState(() => _selected = reason),
+                  ),
+                  const SizedBox(height: 7),
+                ],
+                if (isOther) ...[
+                  AppTextField(
+                    controller: _otherCtrl,
+                    hint: l10n.cancelReasonHint,
+                    maxLines: 2,
+                    required: true,
+                    onChanged: (_) => setState(() {}),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              20,
+              8,
+              20,
+              24 + MediaQuery.paddingOf(context).bottom,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 56,
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF171717),
+                      side: const BorderSide(color: Color(0xFF6B9608)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(64),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.keepOrder,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 56,
+                  child: FilledButton(
+                    onPressed: !canCancel
+                        ? null
+                        : () {
+                            final value =
+                                isOther ? _otherCtrl.text.trim() : _selected!;
+                            Navigator.of(context).pop(value);
+                          },
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0x3DFF9E97),
+                      foregroundColor: Colors.black,
+                      disabledBackgroundColor: const Color(0x1FFF9E97),
+                      disabledForegroundColor: const Color(0xFF737373),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(64),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.cancelOrder,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
               ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          for (final reason in reasons) ...[
-            _ReasonTile(
-              label: reason,
-              selected: _selected == reason,
-              onTap: () => setState(() => _selected = reason),
-            ),
-            const SizedBox(height: 8),
-          ],
-          if (isOther) ...[
-            AppTextField(
-              controller: _otherCtrl,
-              hint: l10n.cancelReasonHint,
-              maxLines: 2,
-              required: true,
-            ),
-            const SizedBox(height: 12),
-          ],
-          PrimaryButton(
-            label: l10n.keepOrder,
-            variant: RushButtonVariant.outlined,
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: 52,
-            child: FilledButton(
-              onPressed: _selected == null
-                  ? null
-                  : () {
-                      final value =
-                          isOther ? _otherCtrl.text.trim() : _selected!;
-                      if (isOther && value.isEmpty) return;
-                      Navigator.of(context).pop(value);
-                    },
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFF8E8E8),
-                foregroundColor: AppColors.grey900,
-                disabledBackgroundColor: AppColors.grey100,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(28),
-                ),
-              ),
-              child: Text(
-                l10n.cancelOrder,
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
             ),
           ),
         ],
@@ -165,45 +215,41 @@ class _ReasonTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? AppColors.primarySoft : AppColors.white,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: selected ? AppColors.primary : AppColors.grey200,
-              width: selected ? 1.6 : 1,
-            ),
-            color: selected ? AppColors.primarySoft : AppColors.white,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 58),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFFF5FAEE) : Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: selected ? const Color(0xFF65A30D) : const Color(0xFFE5E7E2),
+            width: selected ? 1.5 : 1,
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    label,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15,
-                      color: AppColors.grey900,
-                    ),
-                  ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  height: 1.4,
+                  color: Color(0xFF171717),
                 ),
-                Icon(
-                  selected
-                      ? Icons.radio_button_checked_rounded
-                      : Icons.radio_button_off_rounded,
-                  color: selected ? AppColors.primary : AppColors.grey300,
-                  size: 22,
-                ),
-              ],
+              ),
             ),
-          ),
+            const SizedBox(width: 12),
+            SvgPicture.asset(
+              selected
+                  ? 'assets/figma/choice_on.svg'
+                  : 'assets/figma/choice_off.svg',
+              width: 20,
+              height: 20,
+            ),
+          ],
         ),
       ),
     );

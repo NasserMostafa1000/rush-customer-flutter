@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rush/features/orders/presentation/widgets/order_widgets.dart';
 import 'package:rush/core/localization/generated/app_localizations.dart';
 import 'package:rush/core/theme/app_theme.dart';
 import 'package:rush/features/orders/data/models/order_model.dart';
@@ -70,7 +71,7 @@ void main() {
 
     expect(find.byType(RushMap), findsNothing);
     expect(find.text(l10n.queueTitle), findsNothing);
-    expect(find.text(l10n.orderTimeline), findsOneWidget);
+    expect(find.byType(FigmaMilestones), findsOneWidget);
     expect(find.text('Pickup street'), findsOneWidget);
   });
 
@@ -80,14 +81,14 @@ void main() {
     final l10n = await AppLocalizations.delegate.load(const Locale('en'));
 
     expect(find.text(l10n.queueTitle), findsOneWidget);
-    expect(find.text(l10n.orderTimeline), findsNothing);
+    expect(find.byType(FigmaMilestones), findsNothing);
   });
 
   testWidgets('status-only view works in Arabic', (tester) async {
     await _pump(tester, 'standard', const Locale('ar'));
     final l10n = await AppLocalizations.delegate.load(const Locale('ar'));
 
-    expect(find.text(l10n.orderTimeline), findsOneWidget);
+    expect(find.byType(FigmaMilestones), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

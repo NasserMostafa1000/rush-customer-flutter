@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/extensions/context_extensions.dart';
-import '../../core/theme/app_colors.dart';
 import '../services/road_route.dart';
 import 'rush_map.dart';
 

@@ -4753,6 +4753,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dropdown'**
   String get mapDropoff;
+
+  /// No description provided for @milestonePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get milestonePending;
+
+  /// No description provided for @parcelReadyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Please have your parcel ready'**
+  String get parcelReadyHint;
+
+  /// No description provided for @cancelFreeBeforeRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Free before a rider is assigned'**
+  String get cancelFreeBeforeRider;
+
+  /// No description provided for @cancelDeliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this delivery?'**
+  String get cancelDeliveryTitle;
+
+  /// No description provided for @cancelDeliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us why. Your feedback helps us improve.'**
+  String get cancelDeliverySubtitle;
 }
 
 class _AppLocalizationsDelegate

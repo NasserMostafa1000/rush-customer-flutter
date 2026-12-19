@@ -1,7 +1,8 @@
 part of 'order_widgets.dart';
 
-class _LegLine extends StatelessWidget {
-  const _LegLine({
+class OrderLegLine extends StatelessWidget {
+  const OrderLegLine({
+    super.key,
     required this.label,
     required this.address,
     required this.dot,
@@ -17,8 +18,12 @@ class _LegLine extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 5),
-          child: Icon(Icons.circle, size: 9, color: dot),
+          padding: const EdgeInsets.only(top: 2),
+          child: Container(
+            width: 12,
+            height: 12,
+            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+          ),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -29,21 +34,21 @@ class _LegLine extends StatelessWidget {
                 label,
                 style: const TextStyle(
                   fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4,
-                  color: AppColors.grey500,
+                  height: 1.4,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xFF737373),
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 3),
               Text(
                 address,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.grey900,
-                  height: 1.25,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black,
+                  height: 19 / 14,
                 ),
               ),
             ],
@@ -272,6 +277,182 @@ class DriverCard extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Figma 17:699 — rider initials, name, rating · vehicle · plate, call.
+class FigmaRiderContact extends StatelessWidget {
+  const FigmaRiderContact({super.key, required this.driver, this.onCall});
+
+  final DriverInfo driver;
+  final VoidCallback? onCall;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final parts = driver.name.trim().split(RegExp(r'\s+'));
+    final initials = parts
+        .where((p) => p.isNotEmpty)
+        .take(2)
+        .map((p) => p.characters.first.toUpperCase())
+        .join();
+    final meta = [
+      if (driver.rating != null) '★ ${driver.rating!.toStringAsFixed(1)}',
+      driver.vehicle == VehicleType.car ? l10n.car : l10n.motorcycle,
+      if (driver.plateNumber?.isNotEmpty ?? false) driver.plateNumber!,
+    ].join(' · ');
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF5FAEE),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+            child: Text(
+              initials,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Colors.black,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  driver.name,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF171717),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  meta,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    height: 1.4,
+                    color: Color(0xFF737373),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (onCall != null)
+            GestureDetector(
+              onTap: onCall,
+              child: Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: SvgPicture.asset(
+                  'assets/figma/phone_call.svg',
+                  width: 22,
+                  height: 22,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Figma 17:708 — four milestones with 10px dots.
+class FigmaMilestones extends StatelessWidget {
+  const FigmaMilestones({super.key, required this.order, this.status});
+
+  final DeliveryOrder order;
+  final OrderStatus? status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final st = status ?? order.status;
+    final steps = [
+      (OrderStatus.awaitingDriver, l10n.orderConfirmed),
+      (OrderStatus.driverAssigned, l10n.statusDriverAssigned),
+      (OrderStatus.pickedUp, l10n.statusPickedUp),
+      (OrderStatus.delivered, l10n.statusDelivered),
+    ];
+    final cancelled = st == OrderStatus.cancelled;
+    final current = cancelled ? -1 : st.timelineStep;
+    DateTime? timeFor(OrderStatus s) {
+      for (final e in order.timeline) {
+        if (e.status == s) return e.occurredAt;
+      }
+      return null;
+    }
+
+    Widget row(String text, {required bool done, bool bold = false, Color? dot}) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Row(
+          children: [
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: dot ??
+                    (done ? const Color(0xFF65A30D) : const Color(0xFFE5E7E2)),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.4,
+                  fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
+                  color: done ? const Color(0xFF245501) : const Color(0xFF737373),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final locale = context.languageCode;
+    return Column(
+      children: [
+        for (var i = 0; i < steps.length; i++)
+          () {
+            final done = i <= current;
+            final t = timeFor(steps[i].$1);
+            final tail = done
+                ? (t == null ? '' : ' · ${Formatters.time(t, locale)}')
+                : ' · ${l10n.milestonePending}';
+            return row(
+              '${done ? '✓ ' : ''}${steps[i].$2}$tail',
+              done: done,
+              bold: i == current,
+            );
+          }(),
+        if (cancelled)
+          row(l10n.statusCancelled, done: true, bold: true, dot: AppColors.error),
+      ],
     );
   }
 }

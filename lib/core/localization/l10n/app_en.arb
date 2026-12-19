@@ -1211,5 +1211,10 @@
     "pickedFromYourStore": "Will be picked up from your store",
     "storeOrderConfirmedBody": "Your delivery request has been successfully submitted. Sit back and let RUSH handle the deliveries.",
     "mapPickup": "Pickup",
-    "mapDropoff": "Dropdown"
+    "mapDropoff": "Dropdown",
+    "milestonePending": "Pending",
+    "parcelReadyHint": "Please have your parcel ready",
+    "cancelFreeBeforeRider": "Free before a rider is assigned",
+    "cancelDeliveryTitle": "Cancel this delivery?",
+    "cancelDeliverySubtitle": "Tell us why. Your feedback helps us improve."
 }

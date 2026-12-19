@@ -17,7 +17,11 @@ class RushPageChrome extends StatelessWidget {
     this.showNotifications = true,
     this.unread,
     this.trailing,
+    this.overline,
   });
+
+  /// Small green line above the title (e.g. the order number).
+  final String? overline;
 
   final String title;
   final String? subtitle;
@@ -61,6 +65,18 @@ class RushPageChrome extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
+        if (overline != null) ...[
+          Text(
+            overline!,
+            style: const TextStyle(
+              fontSize: 11,
+              height: 1.4,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF245501),
+            ),
+          ),
+          const SizedBox(height: 6),
+        ],
         Text(
           title,
           style: const TextStyle(

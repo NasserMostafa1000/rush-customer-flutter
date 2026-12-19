@@ -2564,4 +2564,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapDropoff => 'Dropdown';
+
+  @override
+  String get milestonePending => 'Pending';
+
+  @override
+  String get parcelReadyHint => 'Please have your parcel ready';
+
+  @override
+  String get cancelFreeBeforeRider => 'Free before a rider is assigned';
+
+  @override
+  String get cancelDeliveryTitle => 'Cancel this delivery?';
+
+  @override
+  String get cancelDeliverySubtitle =>
+      'Tell us why. Your feedback helps us improve.';
 }

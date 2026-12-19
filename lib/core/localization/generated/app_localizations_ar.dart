@@ -2530,4 +2530,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapDropoff => 'التسليم';
+
+  @override
+  String get milestonePending => 'قيد الانتظار';
+
+  @override
+  String get parcelReadyHint => 'يرجى تجهيز الطرد';
+
+  @override
+  String get cancelFreeBeforeRider => 'مجاناً قبل تعيين المندوب';
+
+  @override
+  String get cancelDeliveryTitle => 'هل تريد إلغاء هذا التوصيل؟';
+
+  @override
+  String get cancelDeliverySubtitle =>
+      'أخبرنا بالسبب، فملاحظاتك تساعدنا على التحسين.';
 }

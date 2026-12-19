@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/widgets/rush_page_chrome.dart';
+import '../../../../shared/widgets/figma_icons.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/support_providers.dart';
@@ -24,282 +25,314 @@ class SupportPage extends ConsumerWidget {
     final unread = ref.watch(unreadNotificationsCountProvider);
     final top = MediaQuery.paddingOf(context).top;
 
-    final topics = <(IconData, String)>[
-      (Icons.inventory_2_outlined, l10n.topicOrders),
-      (Icons.payments_outlined, l10n.topicPayments),
-      (Icons.person_outline_rounded, l10n.topicAccount),
-      (Icons.help_outline_rounded, l10n.topicApp),
+    final topics = <(String, String)>[
+      ('assets/figma/sup_box.svg', l10n.topicOrders),
+      ('assets/figma/sup_card.svg', l10n.topicPayments),
+      ('assets/figma/sup_user.svg', l10n.topicAccount),
+      ('assets/figma/sup_help.svg', l10n.topicApp),
     ];
+    const ink = Color(0xFF101A15);
+    const muted = Color(0xFF60677D);
 
     return Scaffold(
-      backgroundColor: RushPageChrome.bg,
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
+      backgroundColor: const Color(0xFFFBFDFA),
+      body: Stack(
         children: [
-          RushPageChrome(
-            title: l10n.helpSupport,
-            unread: unread,
-            showSupport: false,
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SvgPicture.asset(
+              'assets/figma/sup_wave.svg',
+              height: 100,
+              fit: BoxFit.fill,
+            ),
           ),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          ListView(
+            padding: EdgeInsets.fromLTRB(17, top + 8, 15, 120),
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.supportTicketsTitle,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.grey900,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.supportTicketsSubtitle,
-                      style: const TextStyle(
-                        color: AppColors.grey500,
-                        height: 1.35,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
+              SupportTitleBar(
+                title: l10n.helpSupport,
+                onBack: () => context.canPop()
+                    ? context.pop()
+                    : context.go(RoutePaths.profile),
+                actions: FigmaHeaderActions(unread: unread),
               ),
-              Image.asset(AssetPaths.supportHeadset, width: 92, height: 92),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Material(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(16),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => authed
-                  ? context.push(RoutePaths.createTicket)
-                  : context.push(RoutePaths.login),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 3),
                 child: Row(
                   children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: AppColors.white.withValues(alpha: 0.18),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child:
-                          const Icon(Icons.add_rounded, color: AppColors.white),
-                    ),
-                    const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
-                        l10n.createNewTicket,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 16,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.supportTicketsTitle,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              height: 1.35,
+                              fontWeight: FontWeight.w700,
+                              color: ink,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            l10n.supportTicketsSubtitle,
+                            style: const TextStyle(
+                              color: muted,
+                              height: 1.35,
+                              fontSize: 11.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      width: 106,
+                      height: 106,
+                      child: ClipRect(
+                        child: OverflowBox(
+                          maxWidth: 175,
+                          maxHeight: 141,
+                          alignment: const Alignment(-0.02, 0.06),
+                          child: Image.asset(
+                            AssetPaths.supportHeadset,
+                            width: 175,
+                            height: 141,
+                            fit: BoxFit.fill,
+                          ),
                         ),
                       ),
-                    ),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      color: AppColors.white,
                     ),
                   ],
                 ),
               ),
-            ),
-          ),
-          if (authed) ...[
-            const SizedBox(height: 26),
-            Row(
-              children: [
-                Text(
-                  l10n.myTickets,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.grey900,
-                  ),
-                ),
-                const Spacer(),
-                TextButton(
-                  onPressed: () => context.push(RoutePaths.tickets),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        l10n.seeAll,
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const Icon(
-                        Icons.chevron_right_rounded,
-                        color: AppColors.primary,
-                        size: 18,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            if (tickets.isEmpty)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.grey200),
-                ),
-                child: Text(
-                  l10n.noTickets,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.grey500),
-                ),
-              )
-            else
-              for (final t in tickets.take(3))
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: TicketCard(
-                    ticket: t,
-                    onTap: () =>
-                        context.push(RoutePaths.ticketDetailPath(t.id)),
-                  ),
-                ),
-          ],
-          const SizedBox(height: 22),
-          Text(
-            l10n.commonTopics,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-              color: AppColors.grey900,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              for (var i = 0; i < topics.length; i++) ...[
-                if (i > 0) const SizedBox(width: 8),
-                Expanded(
-                  child: Container(
-                    height: 82,
-                    padding: const EdgeInsets.fromLTRB(6, 12, 6, 8),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.grey200),
-                    ),
-                    child: Column(
-                      children: [
-                        Icon(topics[i].$1, color: AppColors.primary, size: 22),
-                        const SizedBox(height: 8),
-                        Text(
-                          topics[i].$2,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.grey800,
-                            height: 1.25,
+              const SizedBox(height: 14),
+              Material(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(12),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => authed
+                      ? context.push(RoutePaths.createTicket)
+                      : context.push(RoutePaths.login),
+                  child: SizedBox(
+                    height: 48,
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 13, 0),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 27,
+                            height: 27,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: SvgPicture.asset(
+                              'assets/figma/sup_add.svg',
+                              width: 15,
+                              height: 15,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              l10n.createNewTicket,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                          Transform.flip(
+                            flipX: Directionality.of(context) ==
+                                TextDirection.rtl,
+                            child: SvgPicture.asset(
+                              'assets/figma/sup_chev_white.svg',
+                              width: 17,
+                              height: 17,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 18),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(
-                  Icons.info_outline_rounded,
-                  color: AppColors.primary,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.howItWorks,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.grey900,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.howItWorksBody,
-                        style: const TextStyle(
-                          color: AppColors.grey700,
-                          fontSize: 12,
-                          height: 1.35,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          // Soft green hills at the bottom, as in the design.
-          ClipPath(
-            clipper: _HillsClipper(),
-            child: Container(
-              height: 70,
-              decoration: BoxDecoration(
-                color: AppColors.primarySoft.withValues(alpha: 0.8),
               ),
-            ),
+              if (authed) ...[
+                const SizedBox(height: 21),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.myTickets,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          height: 1.35,
+                          fontWeight: FontWeight.w700,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => context.push(RoutePaths.tickets),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            l10n.seeAll,
+                            style: const TextStyle(
+                              color: Color(0xFF24730C),
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                              height: 1.35,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Transform.flip(
+                            flipX: Directionality.of(context) ==
+                                TextDirection.rtl,
+                            child: SvgPicture.asset(
+                              'assets/figma/sup_view_all.svg',
+                              width: 13,
+                              height: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                if (tickets.isEmpty)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: const Color(0xFFE4EBE6),
+                        width: 0.7,
+                      ),
+                    ),
+                    child: Text(
+                      l10n.noTickets,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: muted, fontSize: 12),
+                    ),
+                  )
+                else
+                  for (final t in tickets.take(3))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: TicketCard(
+                        ticket: t,
+                        onTap: () =>
+                            context.push(RoutePaths.ticketDetailPath(t.id)),
+                      ),
+                    ),
+              ],
+              const SizedBox(height: 18),
+              Text(
+                l10n.commonTopics,
+                style: const TextStyle(
+                  fontSize: 17,
+                  height: 1.35,
+                  fontWeight: FontWeight.w700,
+                  color: ink,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  for (var i = 0; i < topics.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 7),
+                    Expanded(
+                      child: Container(
+                        height: 87,
+                        padding: const EdgeInsets.fromLTRB(3, 14, 3, 6),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF2F8ED),
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Column(
+                          children: [
+                            SvgPicture.asset(topics[i].$1, width: 23, height: 23),
+                            const SizedBox(height: 7),
+                            Text(
+                              topics[i].$2,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 10.7,
+                                fontWeight: FontWeight.w500,
+                                color: ink,
+                                height: 1.35,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 18),
+              Container(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 11, 14, 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEFF7E9),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: SvgPicture.asset(
+                        'assets/figma/sup_info.svg',
+                        width: 22,
+                        height: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.howItWorks,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              height: 1.35,
+                              color: ink,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            l10n.howItWorksBody,
+                            style: const TextStyle(
+                              color: muted,
+                              fontSize: 10.6,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
-}
-
-class _HillsClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) => Path()
-    ..moveTo(0, size.height * 0.45)
-    ..quadraticBezierTo(
-      size.width * 0.25,
-      size.height * 0.05,
-      size.width * 0.5,
-      size.height * 0.4,
-    )
-    ..quadraticBezierTo(
-      size.width * 0.75,
-      size.height * 0.75,
-      size.width,
-      size.height * 0.3,
-    )
-    ..lineTo(size.width, size.height)
-    ..lineTo(0, size.height)
-    ..close();
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
