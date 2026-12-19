@@ -9,19 +9,75 @@ class _StepChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.08),
-            blurRadius: 8,
-          ),
-        ],
+        color: const Color(0xEDFFFFFF),
+        borderRadius: BorderRadius.circular(30),
       ),
       child: Text(
         text,
-        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+        style: const TextStyle(
+          fontWeight: FontWeight.w500,
+          fontSize: 12,
+          color: AppColors.black,
+        ),
       ),
+    );
+  }
+}
+
+/// Figma 40px translucent back button used over route maps.
+class _MapBack extends StatelessWidget {
+  const _MapBack({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Directionality.of(context) == TextDirection.rtl
+          ? Transform.flip(
+              flipX: true,
+              child: SvgPicture.asset(
+                'assets/figma/back_40.svg',
+                width: 40,
+                height: 40,
+              ),
+            )
+          : SvgPicture.asset('assets/figma/back_40.svg', width: 40, height: 40),
+    );
+  }
+}
+
+/// Figma order heading: 32px package icon + "Order #n" 24 w500.
+class _OrderHeading extends StatelessWidget {
+  const _OrderHeading({required this.index});
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        SizedBox(
+          width: 32,
+          height: 32,
+          child: Center(
+            child: SvgPicture.asset(
+              'assets/figma/order_package.svg',
+              width: 28,
+              height: 27.28,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          context.l10n.orderNumber(index + 1),
+          style: const TextStyle(
+            fontSize: 24,
+            height: 1.2,
+            fontWeight: FontWeight.w500,
+            color: AppColors.black,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -50,62 +106,64 @@ class StoreMultiConfirmRouteStep extends ConsumerWidget {
     final legKm = price.distanceKm / draft.stops.length;
     final legFee = price.deliveryFee / draft.stops.length;
 
-    return Column(
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        Expanded(
-          flex: 3,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              MapCanvas(
-                pickup: _point(draft.firstPickup),
-                dropoff: _point(draft.lastDropoff),
-                height: double.infinity,
-                radius: 0,
-                simplified: true,
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                  child: Row(
-                    children: [
-                      CheckoutRoundIconButton(
-                        icon: Icons.arrow_back_ios_new_rounded,
-                        onTap: onBack,
-                      ),
-                      const SizedBox(width: 10),
-                      _StepChip(
-                        text: l10n.routeStepOf(draft.stops.length, totalSteps),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 288,
+          child: MapCanvas(
+            pickup: _point(draft.firstPickup),
+            dropoff: _point(draft.lastDropoff),
+            height: 288,
+            radius: 0,
+            simplified: true,
           ),
         ),
-        Expanded(
-          flex: 7,
+        Positioned.fill(
+          top: 264,
           child: Material(
-            color: const Color(0xFFF7F7F5),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            color: AppColors.white,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
+              side: BorderSide(color: Color(0xFFE5E7E2)),
+            ),
+            clipBehavior: Clip.antiAlias,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              padding: const EdgeInsets.fromLTRB(20, 13, 20, 24),
               children: [
+                Center(
+                  child: Container(
+                    width: 60,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFA4A4A4),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 Text(
                   l10n.confirmYourRoute,
-                  style: context.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    height: 27 / 22,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.black,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Text(
                   '${kind.title(l10n)} · ${l10n.checkBothLocations}',
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: AppColors.grey500,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    height: 20 / 13,
+                    color: Color(0xFF737373),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 for (var i = 0; i < draft.stops.length; i++) ...[
                   _OrderRouteCard(
                     index: i,
@@ -117,30 +175,39 @@ class StoreMultiConfirmRouteStep extends ConsumerWidget {
                     ),
                     onEdit: () => onEditOrder(i),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 24),
                 ],
+                CheckoutTipCard(
+                  selectedTip: draft.tip,
+                  onSelect: (tip) =>
+                      notifier.update((d) => d.copyWith(tip: tip)),
+                  onCustom: () => _customTip(context, ref),
+                ),
+                const SizedBox(height: 16),
                 // How much the driver collects from each customer (optional).
                 Container(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.grey200),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFE5E7E2)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         l10n.collectGoodsTitle,
-                        style: context.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.black,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         l10n.goodsAmountHint,
-                        style: context.textTheme.bodySmall?.copyWith(
-                          color: AppColors.grey500,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF737373),
                         ),
                       ),
                       for (final (i, s) in draft.stops.indexed) ...[
@@ -202,58 +269,75 @@ class StoreMultiConfirmRouteStep extends ConsumerWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
                   decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.grey200),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFE5E7E2)),
                   ),
                   child: const SavedCardPicker(),
-                ),
-                const SizedBox(height: 12),
-                CheckoutTipCard(
-                  selectedTip: draft.tip,
-                  onSelect: (tip) =>
-                      notifier.update((d) => d.copyWith(tip: tip)),
-                  onCustom: () async {
-                    final controller = TextEditingController(
-                      text: draft.tip > 0 ? draft.tip.toStringAsFixed(0) : '',
-                    );
-                    final value = await showDialog<double>(
-                      context: context,
-                      builder: (ctx) => AlertDialog(
-                        title: Text(l10n.tipCustom),
-                        content: TextField(
-                          controller: controller,
-                          keyboardType: TextInputType.number,
-                          cursorColor: AppColors.primary,
-                          style: AppTextStyles.input,
-                          decoration: InputDecoration(prefixText: tr('AED ')),
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: Text(l10n.cancel),
-                          ),
-                          TextButton(
-                            onPressed: () => Navigator.pop(
-                              ctx,
-                              double.tryParse(controller.text.trim()) ?? 0,
-                            ),
-                            child: Text(l10n.apply),
-                          ),
-                        ],
-                      ),
-                    );
-                    if (value != null) {
-                      notifier.update((d) => d.copyWith(tip: value));
-                    }
-                  },
                 ),
               ],
             ),
           ),
         ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+              child: Row(
+                children: [
+                  _MapBack(onTap: onBack),
+                  const SizedBox(width: 16),
+                  _StepChip(
+                    text: l10n.routeStepOf(draft.stops.length, totalSteps),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ],
     );
+  }
+
+  Future<void> _customTip(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final draft = ref.read(orderDraftProvider(serviceId));
+    final notifier = ref.read(orderDraftProvider(serviceId).notifier);
+    final controller = TextEditingController(
+      text: draft.tip > 0 ? draft.tip.toStringAsFixed(0) : '',
+    );
+    final value = await showDialog<double>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.tipCustom),
+        content: TextField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          cursorColor: AppColors.primary,
+          style: AppTextStyles.input,
+          decoration: InputDecoration(prefixText: tr('AED ')),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(
+              ctx,
+              double.tryParse(controller.text.trim()) ?? 0,
+            ),
+            child: Text(l10n.apply),
+          ),
+        ],
+      ),
+    );
+    if (value != null) {
+      notifier.update((d) => d.copyWith(tip: value));
+    }
   }
 }
 
@@ -277,76 +361,111 @@ class _OrderRouteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.grey200),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    const border = Color(0xFFE5E7E2);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _OrderHeading(index: index),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: border),
+          ),
+          child: Column(
             children: [
-              const Icon(Icons.inventory_2_outlined, color: AppColors.primary),
-              const SizedBox(width: 8),
-              Text(
-                l10n.orderNumber(index + 1),
-                style: const TextStyle(fontWeight: FontWeight.w800),
+              _AddrRow(
+                marker: 'assets/figma/marker_pickup.svg',
+                label: l10n.pickupCaps,
+                value: stop.pickup?.fullAddress ?? '—',
+                onEdit: onEdit,
+              ),
+              const SizedBox(height: 12),
+              const Divider(height: 1, thickness: 1, color: border),
+              const SizedBox(height: 12),
+              _AddrRow(
+                marker: 'assets/figma/marker_dropoff.svg',
+                label: l10n.dropoffCaps,
+                value: stop.dropoff?.fullAddress ?? '—',
+                onEdit: onEdit,
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          _AddrRow(
-            label: l10n.pickupLocation,
-            value: stop.pickup?.fullAddress ?? '—',
-            onEdit: onEdit,
+        ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF5FAEE),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: border),
           ),
-          const SizedBox(height: 8),
-          _AddrRow(
-            label: l10n.dropoffLocation,
-            value: stop.dropoff?.fullAddress ?? '—',
-            onEdit: onEdit,
-          ),
-          const SizedBox(height: 10),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      distanceLabel,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    const Spacer(),
-                    Text(
-                      feeLabel,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primaryDeep,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        distanceLabel,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.black,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.routeDistance,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF898989),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        feeLabel,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF245501),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.deliveryFee,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF898989),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                eta,
+                style: const TextStyle(
+                  fontSize: 12,
+                  height: 16 / 12,
+                  color: Color(0xFF737373),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  eta,
-                  style:
-                      const TextStyle(fontSize: 12, color: AppColors.grey600),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

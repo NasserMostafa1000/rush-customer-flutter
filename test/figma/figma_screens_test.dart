@@ -14,6 +14,7 @@ import 'package:rush/core/theme/app_theme.dart';
 import 'package:rush/features/authentication/presentation/pages/login_page.dart';
 import 'package:rush/features/authentication/presentation/pages/register_page.dart';
 import 'package:rush/features/checkout/presentation/widgets/shopping_flow_steps.dart';
+import 'package:rush/features/checkout/presentation/widgets/store_multi_order_steps.dart';
 import 'package:rush/features/profile/presentation/pages/profile_page.dart';
 import 'package:rush/features/profile/presentation/pages/settings_page.dart';
 import 'package:rush/features/profile/presentation/pages/language_page.dart';
@@ -28,6 +29,7 @@ import 'package:rush/features/support/presentation/pages/create_ticket_page.dart
 import 'package:rush/features/home/presentation/pages/home_page.dart';
 import 'package:rush/features/home/presentation/pages/service_picker_page.dart';
 import 'package:rush/features/notifications/presentation/providers/notifications_providers.dart';
+import 'package:rush/shared/widgets/rush_map.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _loadFonts() async {
@@ -56,6 +58,7 @@ Future<void> _loadFonts() async {
 Future<void> _shot(WidgetTester tester, String name, Widget page) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
+  RushMap.placeholderForTests = true;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -100,6 +103,8 @@ void main() {
   testWidgets('sign_up', (t) => _shot(t, 'sign_up', const RegisterPage()));
   testWidgets('package_notes', (t) => _shot(t, 'package_notes', Scaffold(body: ShoppingPackageNotesStep(serviceId: 1, onBack: () {}, formKey: GlobalKey<FormState>()))));
   testWidgets('review', (t) => _shot(t, 'review', Scaffold(body: PackageReviewStep(serviceId: 1, onBack: () {}, onEditLocations: () {}, onEditPackage: () {}, onEditDelivery: () {}))));
+  testWidgets('store_leg', (t) => _shot(t, 'store_leg', Scaffold(body: StoreMultiOrderLegStep(serviceId: 1, orderIndex: 0, onBack: () {}, formKey: GlobalKey<FormState>()))));
+  testWidgets('store_confirm', (t) => _shot(t, 'store_confirm', Scaffold(body: StoreMultiConfirmRouteStep(serviceId: 1, onBack: () {}, onEditOrder: (_) {}))));
   testWidgets('ticket', (t) => _shot(t, 'ticket', const CreateTicketPage()));
   testWidgets('profile', (t) => _shot(t, 'profile', const ProfilePage()));
   testWidgets('settings', (t) => _shot(t, 'settings', const SettingsPage()));

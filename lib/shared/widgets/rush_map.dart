@@ -14,6 +14,11 @@ export 'map_marker_icons.dart' show MapMarkerKind;
 
 /// Google Maps (requires the Maps API key in the Android/iOS native config).
 class RushMap extends StatefulWidget {
+  /// Golden tests cannot host the native map view; they set this to draw a
+  /// plain placeholder instead.
+  @visibleForTesting
+  static bool placeholderForTests = false;
+
   const RushMap({
     super.key,
     required this.center,
@@ -200,6 +205,12 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    if (RushMap.placeholderForTests) {
+      return SizedBox(
+        height: widget.height,
+        child: const ColoredBox(color: Color(0xFFE8EFE0)),
+      );
+    }
     final interactive = widget.interactive;
     final map = ClipRRect(
       borderRadius: BorderRadius.circular(18),

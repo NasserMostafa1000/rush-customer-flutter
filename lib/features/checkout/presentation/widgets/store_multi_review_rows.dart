@@ -5,22 +5,21 @@ class _AddrRow extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onEdit,
+    this.marker = 'assets/figma/marker_pickup.svg',
   });
 
   final String label;
   final String value;
   final VoidCallback onEdit;
+  final String marker;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.only(top: 4),
-          child: Icon(Icons.circle, size: 10, color: AppColors.primary),
-        ),
-        const SizedBox(width: 8),
+        SvgPicture.asset(marker, width: 24, height: 24),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,17 +28,36 @@ class _AddrRow extends StatelessWidget {
                 label.toUpperCase(),
                 style: const TextStyle(
                   fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.grey500,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF737373),
                 ),
               ),
-              Text(value),
+              const SizedBox(height: 3),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontSize: 14,
+                  height: 19 / 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.black,
+                ),
+              ),
             ],
           ),
         ),
-        TextButton(
-          onPressed: onEdit,
-          child: Text(context.l10n.edit),
+        const SizedBox(width: 12),
+        GestureDetector(
+          onTap: onEdit,
+          child: Text(
+            context.l10n.edit,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF245501),
+              decoration: TextDecoration.underline,
+              decorationColor: Color(0xFF245501),
+            ),
+          ),
         ),
       ],
     );

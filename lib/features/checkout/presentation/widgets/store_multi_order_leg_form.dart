@@ -67,33 +67,47 @@ class _StoreMultiOrderLegStepState
           children: [
             Row(
               children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  color: AppColors.primary,
-                  size: 18,
+                SvgPicture.asset(
+                  'assets/figma/location_pin.svg',
+                  width: 14.83,
+                  height: 18.17,
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 10),
                 Text(
                   label,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    height: 1,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.black,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
             InkWell(
               onTap: onTap,
-              borderRadius: BorderRadius.circular(12),
-              child: InputDecorator(
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+              borderRadius: BorderRadius.circular(10),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 56),
+                width: double.infinity,
+                alignment: AlignmentDirectional.centerStart,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(10),
+                  border:
+                      Border.all(color: const Color(0xFFE5E7E2), width: 1.5),
                 ),
                 child: Text(
                   place?.fullAddress ?? hint,
                   style: TextStyle(
-                    color:
-                        place == null ? AppColors.grey400 : AppColors.grey900,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: place == null
+                        ? const Color(0xFF898989)
+                        : AppColors.black,
                   ),
                 ),
               ),
@@ -121,18 +135,21 @@ class _StoreMultiOrderLegStepState
                   ),
                 ),
               ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                  child: Row(
-                    children: [
-                      CheckoutRoundIconButton(
-                        icon: Icons.arrow_back_ios_new_rounded,
-                        onTap: widget.onBack,
-                      ),
-                      const SizedBox(width: 10),
-                      _StepChip(text: l10n.routeStepOf(stepNo, totalSteps)),
-                    ],
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+                    child: Row(
+                      children: [
+                        _MapBack(onTap: widget.onBack),
+                        const SizedBox(width: 16),
+                        _StepChip(text: l10n.routeStepOf(stepNo, totalSteps)),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -143,50 +160,42 @@ class _StoreMultiOrderLegStepState
           flex: 6,
           child: Material(
             color: AppColors.white,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
+              side: BorderSide(color: Color(0xFFE5E7E2)),
+            ),
+            clipBehavior: Clip.antiAlias,
             child: Form(
               key: widget.formKey,
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+                padding: const EdgeInsets.fromLTRB(19, 15, 19, 20),
                 children: [
                   Center(
                     child: Container(
-                      width: 40,
-                      height: 4,
+                      width: 60,
+                      height: 3,
                       decoration: BoxDecoration(
-                        color: AppColors.grey200,
-                        borderRadius: BorderRadius.circular(4),
+                        color: const Color(0xFFA4A4A4),
+                        borderRadius: BorderRadius.circular(3),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.inventory_2_outlined,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        l10n.orderNumber(widget.orderIndex + 1),
-                        style: context.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 22),
+                  _OrderHeading(index: widget.orderIndex),
+                  const SizedBox(height: 24),
                   placeField(
                     l10n.dropoffLocation,
                     l10n.enterDropoffLocation,
                     customerPlace,
                     _pickCustomerLocation,
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 24),
                   Text(
                     l10n.whatsInsideRequired,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      height: 1,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.black,
                     ),
                   ),
@@ -203,33 +212,43 @@ class _StoreMultiOrderLegStepState
                         ? l10n.fieldRequired
                         : null,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
                   Row(
                     children: [
-                      const Icon(
-                        Icons.handshake_outlined,
-                        color: AppColors.primary,
-                        size: 20,
+                      SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            'assets/figma/receiver_fulfil.svg',
+                            width: 18,
+                            height: 14,
+                          ),
+                        ),
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Text(
-                        l10n.receiverDetails,
+                        l10n.receiverLabel,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontSize: 20,
+                          height: 1,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.black,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   Text(
                     l10n.fullNameRequired,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                      height: 16 / 12,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.black,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   AppTextField(
                     controller: _name,
                     onChanged: (v) => notifier.setStop(
@@ -244,11 +263,13 @@ class _StoreMultiOrderLegStepState
                   Text(
                     l10n.mobileNumberRequired,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                      height: 16 / 12,
+                      fontWeight: FontWeight.w500,
                       color: AppColors.black,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   AppTextField(
                     controller: _phone,
                     keyboardType: TextInputType.phone,
