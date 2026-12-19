@@ -58,6 +58,16 @@ class TrackingPage extends ConsumerWidget {
           final info = tracking.valueOrNull;
           final status = info?.status ?? o.status;
           final driver = info?.driver ?? o.driver;
+          // Standard orders share the driver with other orders, so the
+          // customer sees the order status only — no live map or queue.
+          if (o.firstStop.speed == DeliverySpeed.standard) {
+            return _StatusOnlyView(
+              order: o,
+              status: status,
+              driver: driver,
+              onCancel: o.canCancel ? () => _cancel(context, ref) : null,
+            );
+          }
           // Waiting behind the driver's other orders: no live map yet.
           if (info?.queue case final queue?) {
             return _QueueView(
@@ -228,6 +238,95 @@ class TrackingPage extends ConsumerWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// Rush Standard: order status and timeline only (no live tracking).
+class _StatusOnlyView extends StatelessWidget {
+  const _StatusOnlyView({
+    required this.order,
+    required this.status,
+    this.driver,
+    this.onCancel,
+  });
+
+  final DeliveryOrder order;
+  final OrderStatus status;
+  final DriverInfo? driver;
+  final VoidCallback? onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final d = driver;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+      children: [
+        RushCard(
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  status.label(l10n),
+                  style: context.textTheme.titleMedium,
+                ),
+              ),
+              StatusChip(
+                label: orderProgressLabel(l10n, status, order.nextStop),
+                color: status.color,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        RushCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.orderTimeline, style: context.textTheme.titleMedium),
+              const SizedBox(height: 14),
+              OrderTimeline(order: order),
+            ],
+          ),
+        ),
+        if (d != null) ...[
+          const SizedBox(height: 16),
+          DriverCard(
+            driver: d,
+            onCall: d.phone.isEmpty
+                ? null
+                : () => launchUrl(Uri(scheme: 'tel', path: d.phone)),
+          ),
+        ],
+        const SizedBox(height: 16),
+        RushCard(
+          child: RouteSummary(
+            from: order.firstStop.pickupAddress,
+            to: order.lastStop.dropoffAddress,
+            maxLines: 2,
+          ),
+        ),
+        if (order.canChangeDropoff) ...[
+          const SizedBox(height: 16),
+          ChangeDropoffButton(order: order),
+        ],
+        const SizedBox(height: 20),
+        PrimaryButton(
+          label: l10n.orderDetails,
+          variant: RushButtonVariant.outlined,
+          onPressed: () => context.push(RoutePaths.orderDetailPath(order.id)),
+        ),
+        if (onCancel != null) ...[
+          const SizedBox(height: 12),
+          PrimaryButton(
+            label: l10n.cancelOrder,
+            variant: RushButtonVariant.outlined,
+            color: AppColors.error,
+            onPressed: onCancel,
+          ),
+        ],
+      ],
     );
   }
 }

@@ -148,7 +148,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onbYourDoor => 'عند بابك';
 
   @override
-  String get onbWeTakeIt => 'إحنا نكمل الباقي.';
+  String get onbWeTakeIt => 'ونحن نتولّى الباقي.';
 
   @override
   String get onbDropOff => 'توصيل.';
@@ -177,7 +177,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onb2Body =>
-      'تابع المندوب مباشرة، شوف وقت الوصول، واعرف متى وصل طردك.';
+      'تابع المندوب مباشرة، واطّلع على وقت الوصول، واعرف متى وصل طردك.';
 
   @override
   String get onb3Title => 'توصيل سريع في دقائق';
@@ -223,7 +223,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createAccountSubtitle => 'أنشئ حساب راش بخطوات بسيطة.';
 
   @override
-  String get signUpTitle => 'خلّينا نبدأ الحركة';
+  String get signUpTitle => 'لنبدأ الآن';
 
   @override
   String get newToRush => 'جديد على راش؟';
@@ -379,7 +379,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deliverAPackageBody =>
-      'الدفع عند الاستلام والطلبات بالجملة متاحة. لا تقلق.';
+      'الدفع عند الاستلام والطلبات بالجملة متاحة.';
 
   @override
   String get deliverNow => 'وصّل الآن';
@@ -951,56 +951,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get collectFromReceiverHint =>
-      'السائق هيحصّل الفلوس كاش من المستلم وقت التسليم';
+      'سيحصّل السائق المبلغ نقداً من المستلم عند التسليم';
 
   @override
-  String get willYouPay => 'هتدفع انت؟';
+  String get willYouPay => 'هل ستدفع أنت؟';
 
   @override
-  String get bankContacting => 'بنتواصل مع البنك بتاعك…';
+  String get bankContacting => 'جارٍ التواصل مع البنك…';
 
   @override
-  String get bankVerifying => 'بنتأكد من الدفع بأمان…';
+  String get bankVerifying => 'جارٍ التحقق من الدفع بأمان…';
 
   @override
-  String get bankAlmostDone => 'خلاص تقريبًا…';
+  String get bankAlmostDone => 'أوشكنا على الانتهاء…';
 
   @override
   String get bankPaymentConfirmed => 'تم تأكيد الدفع';
 
   @override
-  String get bankRedirecting => 'بنوديك على طلبك';
+  String get bankRedirecting => 'جارٍ تحويلك إلى طلبك';
 
   @override
-  String get bankDontClose => 'متقفلش التطبيق لو سمحت';
+  String get bankDontClose => 'يرجى عدم إغلاق التطبيق';
 
   @override
   String get bankSecuredByStripe => 'مؤمّن بواسطة Stripe';
 
   @override
   String get bankStillConfirming =>
-      'البنك لسه بيأكد الدفع، هنبلغك أول ما يخلص.';
+      'لا يزال البنك يؤكد عملية الدفع، وسنبلغك فور اكتمالها.';
 
   @override
-  String get paymentNotCompleted => 'الدفع ماكملش، الطلب مستني الدفع.';
+  String get paymentNotCompleted =>
+      'لم تكتمل عملية الدفع، والطلب بانتظار الدفع.';
 
   @override
-  String get payCashToDriver => 'كاش للسائق';
+  String get payCashToDriver => 'نقداً للسائق';
 
   @override
-  String get youPayOnlineHint => 'هتدفع التوصيل أونلاين أو كاش للسائق';
+  String get youPayOnlineHint =>
+      'ستدفع رسوم التوصيل إلكترونياً أو نقداً للسائق';
 
   @override
-  String get chooseWhoPaysHint => 'اختار الدفع أونلاين أو إن المستلم يدفع';
+  String get chooseWhoPaysHint => 'اختر الدفع الإلكتروني أو أن يدفع المستلم';
 
   @override
   String get goodsAmountLabel => 'مبلغ البضاعة المطلوب تحصيله (اختياري)';
 
   @override
-  String get goodsAmountHint => 'السائق هيحصّله من المستلم ويتضاف لرصيدك';
+  String get goodsAmountHint => 'سيحصّله السائق من المستلم ويُضاف إلى رصيدك';
 
   @override
-  String get whichReceiverPays => 'مين من المستلمين هيدفع؟';
+  String get whichReceiverPays => 'أيّ المستلمين سيدفع؟';
 
   @override
   String get whoPays => 'من يدفع؟';
@@ -1029,7 +1031,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get tipRider => 'اترك بقشيشاً للمندوب';
+  String get tipRider => 'قدّم إكرامية للمندوب';
 
   @override
   String get noTip => 'بدون';
@@ -1090,7 +1092,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get discountLabel => 'الخصم';
 
   @override
-  String get tipLabel => 'البقشيش';
+  String get tipLabel => 'الإكرامية';
 
   @override
   String get totalToPay => 'الإجمالي المستحق';
@@ -2188,10 +2190,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deliveryCodeHint =>
-      'سيصل للمستلم كود برسالة SMS ليعطيه للسائق عند التسليم.';
+      'سيتلقى المستلم رمزاً عبر رسالة SMS ليقدّمه للسائق عند التسليم.';
 
   @override
-  String get queueTitle => 'طلبك في طابور السائق';
+  String get queueTitle => 'طلبك في قائمة انتظار السائق';
 
   @override
   String queuePosition(int position) {
@@ -2203,49 +2205,50 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'قدّام طلبك $count طلبات السائق هيخلّصها الأول.',
-      one: 'قدّام طلبك طلب واحد السائق هيخلّصه الأول.',
+      other: 'يوجد $count طلبات قبل طلبك وسيُنجزها السائق أولاً.',
+      one: 'يوجد طلب واحد قبل طلبك وسيُنجزه السائق أولاً.',
     );
     return '$_temp0';
   }
 
   @override
   String queueStartsIn(int minutes) {
-    return 'هيتحرك لمكان الاستلام بعد حوالي $minutes دقيقة';
+    return 'سيتوجّه إلى موقع الاستلام بعد $minutes دقيقة تقريباً';
   }
 
   @override
-  String get queueLiveSoon => 'التتبع المباشر هيفتح لوحده أول ما ييجي دورك.';
+  String get queueLiveSoon => 'سيُفعَّل التتبع المباشر تلقائياً عند حلول دورك.';
 
   @override
   String get collectGoodsTitle => 'تحصيل ثمن البضاعة من المستلم';
 
   @override
   String get collectGoodsSubtitle =>
-      'السائق هياخد ثمن البضاعة كاش من المستلم، مهما كان مين اللي بيدفع التوصيل.';
+      'سيحصّل السائق ثمن البضاعة نقداً من المستلم، أياً كان من يدفع رسوم التوصيل.';
 
   @override
-  String get whichReceiverPaysGoods => 'مين من المستلمين هيدفع ثمن البضاعة؟';
+  String get whichReceiverPaysGoods => 'أيّ المستلمين سيدفع ثمن البضاعة؟';
 
   @override
-  String get minOrderFeeLabel => 'أقل سعر للطلب';
+  String get minOrderFeeLabel => 'الحد الأدنى لسعر الطلب';
 
   @override
   String get rushFeeLabel => 'رسوم Rush In Minutes';
 
   @override
   String minOrderFeeHint(String amount) {
-    return 'أقل سعر للطلب $amount بيتضاف على سعر الكيلومترات.';
+    return 'يُضاف الحد الأدنى لسعر الطلب $amount إلى سعر الكيلومترات.';
   }
 
   @override
   String get officeNumber => 'رقم المكتب';
 
   @override
-  String get placeTypeTitle => 'المكان ده منزل ولا عمل؟';
+  String get placeTypeTitle => 'هل هذا المكان منزل أم مقر عمل؟';
 
   @override
-  String get placeDetailsHint => 'ساعد السائق يوصلك: اسم المبنى ورقم الوحدة.';
+  String get placeDetailsHint =>
+      'ساعد السائق على الوصول إليك: اسم المبنى ورقم الوحدة.';
 
   @override
   String get senderLabel => 'المرسل';
@@ -2260,42 +2263,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get standardTimeNote =>
-      'وقت التوصيل هيظهر بعد إنشاء الطلب وربط سائق بيه، حسب الطلبات اللي عند السائق.';
+      'سيظهر وقت التوصيل بعد إنشاء الطلب وتعيين سائق له، وفقاً للطلبات المسندة إليه.';
 
   @override
   String get stepPackage => 'الشحنة';
 
   @override
   String get payReceiverCashLine =>
-      'كاش عند التسليم · المستلم يدفع عند الاستلام';
+      'نقداً عند التسليم · يدفع المستلم عند الاستلام';
 
   @override
-  String get paySenderCashLine => 'كاش · انت بتدفع للسائق عند الاستلام منك';
+  String get paySenderCashLine => 'نقداً · تدفع للسائق عند الاستلام منك';
 
   @override
   String get totalDeliveryFee => 'إجمالي رسوم التوصيل';
 
   @override
-  String get whoPaysDelivery => 'مين هيدفع التوصيل؟';
+  String get whoPaysDelivery => 'من سيدفع رسوم التوصيل؟';
 
   @override
-  String get pickOnMap => 'اختار مكان جديد على الخريطة';
+  String get pickOnMap => 'اختر موقعاً جديداً على الخريطة';
 
   @override
   String get assistantTitle => 'مساعد راش';
 
   @override
   String get assistantWelcome =>
-      'أهلاً! اسألني عن طلباتك أو تتبعها أو الأسعار أو عناوينك، بالعربي أو بالإنجليزي.';
+      'مرحباً! اسألني عن طلباتك أو تتبّعها أو الأسعار أو عناوينك، بالعربية أو الإنجليزية.';
 
   @override
-  String get assistantHint => 'اسأل أي حاجة…';
+  String get assistantHint => 'اسأل عن أي شيء…';
 
   @override
-  String get assistantError => 'المساعد مش متاح دلوقتي. جرّب تاني.';
+  String get assistantError => 'المساعد غير متاح حالياً. حاول مرة أخرى.';
 
   @override
-  String get assistantConfirm => 'عايزني أنفّذ ده؟';
+  String get assistantConfirm => 'هل تريد مني تنفيذ ذلك؟';
 
   @override
   String get saveCardTitle => 'احفظ بطاقة لدفع أسرع';

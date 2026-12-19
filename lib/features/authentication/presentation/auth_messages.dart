@@ -19,7 +19,8 @@ String authFailureText(AppLocalizations l10n, Failure failure) {
   }
   if (code == 'phone_required' ||
       message.contains('continue with google') ||
-      message.contains('كمّل بجوجل')) {
+      message.contains('كمّل بجوجل') ||
+      message.contains('تابع باستخدام جوجل')) {
     return l10n.accountNotFoundGoogle;
   }
   if (failure.message.trim().isEmpty ||
