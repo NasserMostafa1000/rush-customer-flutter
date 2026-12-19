@@ -6,7 +6,7 @@ import 'app_colors.dart';
 ///
 /// Letter-spacing is intentionally zero: it breaks Arabic letter joining.
 abstract final class AppTextStyles {
-  static const String? _fontFamily = null; // Set when custom fonts are added.
+  static const String _fontFamily = 'Inter'; // Figma: Inter (Arabic falls back to Tajawal).
 
   static const TextStyle displayLarge = TextStyle(
     fontFamily: _fontFamily,
@@ -122,10 +122,10 @@ abstract final class AppTextStyles {
   /// Typed text inside every input. Dark enough to read on white fields.
   static const TextStyle input = TextStyle(
     fontFamily: _fontFamily,
-    color: AppColors.grey900,
-    fontSize: 16,
-    fontWeight: FontWeight.w600,
-    height: 1.3,
+    color: Color(0xFF171717),
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 1.4,
   );
 
   static const TextTheme textTheme = TextTheme(

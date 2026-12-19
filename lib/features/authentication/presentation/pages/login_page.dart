@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
@@ -11,7 +11,6 @@ import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
-import '../../../onboarding/presentation/providers/onboarding_providers.dart';
 import '../../data/apple_sign_in.dart';
 import '../../data/google_sign_in.dart';
 import '../../domain/entities/app_user.dart';
@@ -172,11 +171,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         : 'Google sign-in could not start. The sign-in setup is incomplete.';
   }
 
-  void _continueAsGuest() {
-    ref.read(onboardingCompletedProvider.notifier).complete();
-    context.go(RoutePaths.home);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -193,7 +187,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24, 22, 24, 24 + bottom),
+              padding: EdgeInsets.fromLTRB(20, 24, 20, 24 + bottom),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -203,7 +197,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       type: _type,
                       onChanged: (v) => setState(() => _type = v),
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 24),
                     if (isStore) ...[
                       AppTextField(
                         controller: _storeName,
@@ -220,33 +214,25 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ? null
                           : l10n.invalidPhone,
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 16),
                     const OrDivider(),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
                     SocialButton(
                       label: l10n.continueWithGoogle,
-                      leading: Image.asset(
-                        AssetPaths.iconGoogle,
+                      leading: SvgPicture.asset(
+                        'assets/figma/google.svg',
                         width: 24,
                         height: 24,
-                        filterQuality: FilterQuality.high,
-                        errorBuilder: (_, __, ___) => const Icon(
-                          Icons.g_mobiledata_rounded,
-                          size: 24,
-                        ),
                       ),
                       onPressed: _googleLoading ? null : _continueWithGoogle,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                     SocialButton(
                       label: l10n.continueWithApple,
-                      leading: Image.asset(
-                        AssetPaths.iconApple,
+                      leading: SvgPicture.asset(
+                        'assets/figma/apple.svg',
                         width: 24,
                         height: 24,
-                        filterQuality: FilterQuality.high,
-                        errorBuilder: (_, __, ___) =>
-                            const Icon(Icons.apple, size: 24),
                       ),
                       onPressed: _googleLoading
                           ? null
@@ -262,21 +248,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 16),
-                    Center(
-                      child: TextButton(
-                        onPressed: _continueAsGuest,
-                        child: Text(
-                          l10n.continueAsGuest,
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 56),
                     AuthPillButton(
                       label: l10n.signIn,
                       loading: _checkingPhone,
@@ -290,7 +262,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           Text(
                             '${l10n.newToRush} ',
                             style: const TextStyle(
-                              color: AppColors.grey700,
+                              color: Color(0xFF171717),
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -302,7 +274,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               style: const TextStyle(
                                 color: AppColors.primary,
                                 fontSize: 14,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),

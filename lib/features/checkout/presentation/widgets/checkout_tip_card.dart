@@ -1,6 +1,6 @@
 part of 'checkout_shared_widgets.dart';
 
-/// Tip driver card with icon + pills.
+/// Figma "Tip Your driver" (373:4020): 105 tall, radius 12, E5E7E2 border.
 class CheckoutTipCard extends StatelessWidget {
   const CheckoutTipCard({
     super.key,
@@ -18,49 +18,39 @@ class CheckoutTipCard extends StatelessWidget {
     final l10n = context.l10n;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      padding: const EdgeInsets.fromLTRB(19, 15, 21, 14),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.grey200),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE5E7E2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Image.asset(
-                AssetPaths.iconTipDriver,
-                width: 26,
-                height: 26,
-                errorBuilder: (_, __, ___) => const Icon(
-                  Icons.volunteer_activism_outlined,
-                  color: AppColors.primary,
-                  size: 26,
-                ),
+              SvgPicture.asset(
+                'assets/figma/hand_coins.svg',
+                width: 24,
+                height: 24,
               ),
               const SizedBox(width: 8),
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: l10n.tipYourDriverOption
-                            .replaceAll(RegExp(r'\s*\(.*\)\s*$'), ''),
-                        style: context.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.grey900,
-                        ),
-                      ),
-                      TextSpan(
-                        text: ' ${l10n.invoiceOptional}',
-                        style: context.textTheme.bodySmall?.copyWith(
-                          color: AppColors.grey500,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
+              Text(
+                l10n.tipYourDriverOption
+                    .replaceAll(RegExp(r'\s*\(.*\)\s*$'), ''),
+                style: const TextStyle(
+                  color: AppColors.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(width: 4),
+              Text(
+                l10n.invoiceOptional,
+                style: const TextStyle(
+                  color: Color(0xFF919191),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],

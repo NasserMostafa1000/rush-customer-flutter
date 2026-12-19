@@ -27,3 +27,4 @@ Future<void> openOrderReceipt(
     if (context.mounted) context.showSnackBar(context.l10n.errorGeneric);
   }
 }
+

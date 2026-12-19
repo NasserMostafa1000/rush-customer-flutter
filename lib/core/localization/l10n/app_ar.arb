@@ -828,5 +828,7 @@
     "deleteEnterPassword": "أدخل كلمة المرور للتأكيد",
     "deleteCodeHint": "للتأكد أنك صاحب الحساب، سنرسل رمزاً إلى {phone}.",
     "deleteCodeLabel": "رمز التحقق",
-    "deleteAccountForever": "احذف حسابي"
+    "deleteAccountForever": "احذف حسابي",
+    "verifyNumberCta": "تحقق من الرقم",
+    "createAccountCta": "إنشاء الحساب"
 }

@@ -45,6 +45,7 @@ class _RoundIconBtn extends StatelessWidget {
   }
 }
 
+/// Figma review section: heading with "Edit", content, then a divider.
 class _ReviewCard extends StatelessWidget {
   const _ReviewCard({
     required this.title,
@@ -58,46 +59,24 @@ class _ReviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.grey200),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: context.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-              TextButton(
-                onPressed: onEdit,
-                child: Text(
-                  context.l10n.edit,
-                  style: const TextStyle(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          child,
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FigmaEditHeading(
+          title: title,
+          editLabel: context.l10n.edit,
+          onEdit: onEdit,
+        ),
+        const SizedBox(height: 10),
+        child,
+        const SizedBox(height: 14),
+        const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7E2)),
+      ],
     );
   }
 }
 
+/// Figma location row (0:204): 24px marker, 11 label, 14 address, 12 contact.
 class _LocRow extends StatelessWidget {
   const _LocRow({
     required this.label,
@@ -113,48 +92,45 @@ class _LocRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final asset = dotAsset ?? 'assets/figma/marker_pickup.svg';
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 2),
-          child: Image.asset(
-            dotAsset ?? AssetPaths.iconPickupDot,
-            width: 20,
-            height: 20,
-            errorBuilder: (_, __, ___) => const Icon(
-              Icons.circle,
-              size: 10,
-              color: AppColors.primary,
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
+        if (asset.endsWith('.svg'))
+          SvgPicture.asset(asset, width: 24, height: 24)
+        else
+          Image.asset(asset, width: 24, height: 24),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 label,
-                style: context.textTheme.labelSmall?.copyWith(
-                  color: AppColors.grey500,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.4,
+                style: const TextStyle(
+                  color: Color(0xFF737373),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 3),
               Text(
                 address,
-                style: context.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+                style: const TextStyle(
+                  color: AppColors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  height: 19 / 14,
                 ),
               ),
               if (contact != null && contact!.isNotEmpty) ...[
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Text(
                   contact!,
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: AppColors.grey500,
+                  style: const TextStyle(
+                    color: Color(0xFF737373),
+                    fontSize: 12,
+                    height: 17 / 12,
                   ),
                 ),
               ],

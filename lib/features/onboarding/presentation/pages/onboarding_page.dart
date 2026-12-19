@@ -128,6 +128,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                       borderRadius: BorderRadius.circular(28),
                     ),
                     textStyle: const TextStyle(
+            fontFamily: 'Inter',
+            fontFamilyFallback: ['Tajawal'],
                       fontWeight: FontWeight.w800,
                       fontSize: 17,
                     ),

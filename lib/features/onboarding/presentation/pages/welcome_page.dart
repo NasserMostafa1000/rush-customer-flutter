@@ -103,6 +103,8 @@ class WelcomePage extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(28),
                     ),
                     textStyle: const TextStyle(
+            fontFamily: 'Inter',
+            fontFamilyFallback: ['Tajawal'],
                       fontWeight: FontWeight.w800,
                       fontSize: 17,
                     ),
@@ -126,6 +128,8 @@ class WelcomePage extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(28),
                     ),
                     textStyle: const TextStyle(
+            fontFamily: 'Inter',
+            fontFamilyFallback: ['Tajawal'],
                       fontWeight: FontWeight.w700,
                       fontSize: 17,
                     ),

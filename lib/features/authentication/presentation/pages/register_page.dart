@@ -130,7 +130,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24, 22, 24, 24 + bottom),
+              padding: EdgeInsets.fromLTRB(20, 24, 20, 24 + bottom),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -140,7 +140,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       type: _type,
                       onChanged: (v) => setState(() => _type = v),
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 24),
                     if (isStore) ...[
                       AppTextField(
                         controller: _storeName,
@@ -197,11 +197,11 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                       const SizedBox(height: 12),
                     ],
                     AuthPillButton(
-                      label: l10n.createAccount,
+                      label: l10n.createAccountCta,
                       loading: _checkingPhone,
                       onPressed: _submit,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 4),
                     Center(
                       child: TextButton(
                         onPressed: _continueAsGuest,
@@ -209,7 +209,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           l10n.continueAsGuest,
                           style: const TextStyle(
                             color: AppColors.primary,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w500,
                             fontSize: 14,
                           ),
                         ),
@@ -223,7 +223,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           Text(
                             '${l10n.haveAccount} ',
                             style: const TextStyle(
-                              color: AppColors.grey700,
+                              color: Color(0xFF171717),
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -241,7 +241,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                               style: const TextStyle(
                                 color: AppColors.primary,
                                 fontSize: 14,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),

@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/env_config.dart';
@@ -77,7 +78,7 @@ class _OtpPageState extends _OtpLogic {
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24, 22, 24, 24 + bottom),
+              padding: EdgeInsets.fromLTRB(20, 40, 20, 24 + bottom),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -87,9 +88,10 @@ class _OtpPageState extends _OtpLogic {
                         child: Text(
                           widget.args.phone,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                            color: AppColors.grey900,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                            height: 1.4,
+                            color: Color(0xFF171717),
                           ),
                           textDirection: TextDirection.ltr,
                           textAlign: TextAlign.start,
@@ -98,7 +100,7 @@ class _OtpPageState extends _OtpLogic {
                       TextButton(
                         onPressed: () => context.pop(),
                         style: TextButton.styleFrom(
-                          foregroundColor: AppColors.primary,
+                          foregroundColor: const Color(0xFF245501),
                           padding: EdgeInsets.zero,
                           minimumSize: Size.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -106,27 +108,28 @@ class _OtpPageState extends _OtpLogic {
                         child: Text(
                           l10n.otpChangeNumber,
                           style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 12,
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 14),
                   Stack(
                     children: [
                       Directionality(
                         textDirection: TextDirection.ltr,
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            for (var i = 0; i < 6; i++)
+                            for (var i = 0; i < 6; i++) ...[
+                              if (i > 0) const SizedBox(width: 8),
                               _Box(
                                 char: i < code.length ? code[i] : '',
                                 active: i == code.length && _focus.hasFocus,
                                 error: _error != null,
                               ),
+                            ],
                           ],
                         ),
                       ),
@@ -160,78 +163,89 @@ class _OtpPageState extends _OtpLogic {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Text(
                     l10n.otpValidFor,
                     style: const TextStyle(
-                      color: AppColors.grey500,
-                      fontSize: 13,
+                      color: Color(0xFF737373),
+                      fontSize: 12,
+                      height: 1.4,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 14),
                   InkWell(
                     onTap: !waiting && !_sending ? _sendCode : null,
-                    borderRadius: BorderRadius.circular(8),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Text(
-                        waiting ? l10n.resendIn(_timerLabel) : l10n.resendCode,
-                        style: TextStyle(
-                          color:
-                              waiting ? AppColors.grey700 : AppColors.primary,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(color: Color(0xFFE5E7E2)),
                         ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  waiting
+                                      ? l10n.resendIn(_timerLabel)
+                                      : l10n.resendCode,
+                                  style: TextStyle(
+                                    color: waiting
+                                        ? const Color(0xFF171717)
+                                        : AppColors.primary,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 14,
+                                    height: 1.4,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  l10n.otpDidntReceive,
+                                  style: const TextStyle(
+                                    color: Color(0xFF737373),
+                                    fontSize: 12,
+                                    height: 1.4,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          SvgPicture.asset(
+                            'assets/figma/rotate_ccw.svg',
+                            width: 20,
+                            height: 20,
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  InkWell(
-                    onTap: !waiting && !_sending ? _sendCode : null,
-                    borderRadius: BorderRadius.circular(8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l10n.otpDidntReceive,
-                            style: const TextStyle(
-                              color: AppColors.grey500,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          Icons.refresh_rounded,
-                          color:
-                              !waiting ? AppColors.primary : AppColors.grey300,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 14),
                   Container(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: AppColors.primarySoft,
-                      borderRadius: BorderRadius.circular(14),
+                      color: const Color(0xFFF5FAEE),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
-                          Icons.info_outline_rounded,
-                          color: AppColors.primary,
-                          size: 20,
+                        SvgPicture.asset(
+                          'assets/figma/info.svg',
+                          width: 18,
+                          height: 18,
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             l10n.otpNeverShare,
                             style: const TextStyle(
-                              color: AppColors.primaryDeep,
-                              fontSize: 13,
+                              color: Color(0xFF245501),
+                              fontSize: 12,
                               height: 1.4,
-                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
@@ -251,7 +265,7 @@ class _OtpPageState extends _OtpLogic {
                   ],
                   const SizedBox(height: 28),
                   AuthPillButton(
-                    label: l10n.verify,
+                    label: l10n.verifyNumberCta,
                     loading: _loading || _sending,
                     onPressed: code.length == 6 && _verificationId != null
                         ? _verify

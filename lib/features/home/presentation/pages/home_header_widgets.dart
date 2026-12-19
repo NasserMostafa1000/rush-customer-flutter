@@ -1,5 +1,6 @@
 part of 'home_page.dart';
 
+/// Figma 579:996: 86 × 40 white pill · flag 20 · "En" 16 medium · chevron.
 class _LangPill extends StatelessWidget {
   const _LangPill({
     required this.label,
@@ -15,32 +16,44 @@ class _LangPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.white,
-      borderRadius: BorderRadius.circular(20),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(39),
+        side: const BorderSide(color: Color(0xFFE5E7E2)),
+      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(3),
-                child: CustomPaint(
-                  size: const Size(22, 15),
-                  painter: isArabic ? _UaeFlagPainter() : _UkFlagPainter(),
+        borderRadius: BorderRadius.circular(39),
+        child: SizedBox(
+          height: 40,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 7),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: isArabic
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(3),
+                          child: const CustomPaint(painter: _UaeFlagPainter()),
+                        )
+                      : SvgPicture.asset(FigmaIcons.flagEn),
                 ),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: AppColors.black,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
+                    height: 1.4,
+                  ),
                 ),
-              ),
-              const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
-            ],
+                const SizedBox(width: 8),
+                SvgPicture.asset(FigmaIcons.chevronDown, width: 12, height: 6),
+              ],
+            ),
           ),
         ),
       ),
@@ -48,26 +61,30 @@ class _LangPill extends StatelessWidget {
   }
 }
 
+/// Arabic has no flag in the Figma file; the UAE flag sits in the same slot.
 class _UaeFlagPainter extends CustomPainter {
+  const _UaeFlagPainter();
+
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
-    final h = size.height;
+    final h = size.height * 0.7;
+    final dy = (size.height - h) / 2;
     final band = h / 3;
     canvas.drawRect(
-      Rect.fromLTWH(w * 0.28, 0, w * 0.72, band),
+      Rect.fromLTWH(w * 0.28, dy, w * 0.72, band),
       Paint()..color = const Color(0xFF00732F),
     );
     canvas.drawRect(
-      Rect.fromLTWH(w * 0.28, band, w * 0.72, band),
+      Rect.fromLTWH(w * 0.28, dy + band, w * 0.72, band),
       Paint()..color = AppColors.white,
     );
     canvas.drawRect(
-      Rect.fromLTWH(w * 0.28, band * 2, w * 0.72, band),
+      Rect.fromLTWH(w * 0.28, dy + band * 2, w * 0.72, band),
       Paint()..color = AppColors.black,
     );
     canvas.drawRect(
-      Rect.fromLTWH(0, 0, w * 0.28, h),
+      Rect.fromLTWH(0, dy, w * 0.28, h),
       Paint()..color = const Color(0xFFC8102E),
     );
   }
@@ -76,105 +93,117 @@ class _UaeFlagPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-class _UkFlagPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = const Color(0xFF012169),
-    );
-    final white = Paint()
-      ..color = AppColors.white
-      ..strokeWidth = h * 0.28
-      ..style = PaintingStyle.stroke;
-    canvas.drawLine(Offset.zero, Offset(w, h), white);
-    canvas.drawLine(Offset(w, 0), Offset(0, h), white);
-    final red = Paint()
-      ..color = const Color(0xFFC8102E)
-      ..strokeWidth = h * 0.12
-      ..style = PaintingStyle.stroke;
-    canvas.drawLine(Offset.zero, Offset(w, h), red);
-    canvas.drawLine(Offset(w, 0), Offset(0, h), red);
-    canvas.drawRect(
-      Rect.fromCenter(center: Offset(w / 2, h / 2), width: w * 0.22, height: h),
-      Paint()..color = AppColors.white,
-    );
-    canvas.drawRect(
-      Rect.fromCenter(center: Offset(w / 2, h / 2), width: w, height: h * 0.28),
-      Paint()..color = AppColors.white,
-    );
-    canvas.drawRect(
-      Rect.fromCenter(center: Offset(w / 2, h / 2), width: w * 0.12, height: h),
-      Paint()..color = const Color(0xFFC8102E),
-    );
-    canvas.drawRect(
-      Rect.fromCenter(center: Offset(w / 2, h / 2), width: w, height: h * 0.14),
-      Paint()..color = const Color(0xFFC8102E),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _CircleAction extends StatelessWidget {
-  const _CircleAction({
-    required this.icon,
+/// Figma 287:1831: 140 tall, radius 20, title 18 semibold, body 10,
+/// 192 × 30 "Deliver Now" pill, 113 × 89 box image.
+class _DeliverCard extends StatelessWidget {
+  const _DeliverCard({
+    required this.scale,
+    required this.title,
+    required this.body,
+    required this.cta,
     required this.onTap,
-    this.badgeCount = 0,
   });
 
-  final IconData icon;
+  final double scale;
+  final String title;
+  final String body;
+  final String cta;
   final VoidCallback onTap;
-  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
-    final label = badgeCount > 99 ? '99+' : '$badgeCount';
+    final s = scale;
     return Material(
       color: AppColors.white,
-      shape: const CircleBorder(),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: Color(0xFFE5E7E2)),
+      ),
+      shadowColor: const Color(0x40000000),
+      elevation: 0.5,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        customBorder: const CircleBorder(),
         onTap: onTap,
         child: SizedBox(
-          width: 44,
-          height: 44,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: [
-              Icon(icon, size: 20, color: AppColors.grey800),
-              if (badgeCount > 0)
-                Positioned(
-                  top: -2,
-                  right: -2,
-                  child: Container(
-                    constraints: const BoxConstraints(
-                      minWidth: 16,
-                      minHeight: 16,
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: AppColors.error,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.white, width: 1.5),
-                    ),
-                    child: Text(
-                      label,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w800,
-                        height: 1,
+          height: 140 * s,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15 * s),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 192 * s,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppColors.black,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18 * s,
+                          height: 16 / 18,
+                          letterSpacing: 0.1,
+                        ),
+                      ),
+                      SizedBox(height: 6 * s),
+                      Text(
+                        body,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: const Color(0xFF898989),
+                          fontWeight: FontWeight.w600,
+                          fontSize: 10 * s,
+                          height: 1.6,
+                          letterSpacing: 0.1,
+                        ),
+                      ),
+                      SizedBox(height: 16 * s),
+                      Container(
+                        width: 192 * s,
+                        height: 30 * s,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(65),
+                        ),
+                        child: Text(
+                          cta,
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12 * s,
+                            letterSpacing: 0.1,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                SizedBox(
+                  width: 113 * s,
+                  height: 89 * s,
+                  child: ClipRect(
+                    child: OverflowBox(
+                      maxWidth: 113 * s * 1.4455,
+                      maxHeight: 89 * s * 1.2584,
+                      alignment: const Alignment(-0.0, -0.05),
+                      child: Image.asset(
+                        'assets/figma/home_box.png',
+                        width: 113 * s * 1.4455,
+                        height: 89 * s * 1.2584,
+                        fit: BoxFit.fill,
+                        filterQuality: FilterQuality.high,
                       ),
                     ),
                   ),
                 ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -182,51 +211,95 @@ class _CircleAction extends StatelessWidget {
   }
 }
 
-class _RoutePainter extends CustomPainter {
+/// Figma 287:1844: 80 tall, radius 10, 40px icon, title 16 medium,
+/// body 12, 32px #F5FFE3 arrow circle.
+class _LinkTile extends StatelessWidget {
+  const _LinkTile({
+    required this.scale,
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.onTap,
+  });
+
+  final double scale;
+  final String icon;
+  final String title;
+  final String body;
+  final VoidCallback onTap;
+
   @override
-  void paint(Canvas canvas, Size size) {
-    final pathPaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: 0.55)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    final dashPaint = Paint()
-      ..color = AppColors.primary.withValues(alpha: 0.35)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-
-    final path = Path()
-      ..moveTo(20, size.height * 0.7)
-      ..quadraticBezierTo(
-        size.width * 0.35,
-        size.height * 0.1,
-        size.width * 0.55,
-        size.height * 0.55,
-      )
-      ..quadraticBezierTo(
-        size.width * 0.75,
-        size.height * 0.95,
-        size.width - 24,
-        size.height * 0.35,
-      );
-    canvas.drawPath(path, pathPaint);
-
-    // Start / end pins
-    final pin = Paint()..color = AppColors.primary;
-    canvas.drawCircle(Offset(24, size.height * 0.7), 7, pin);
-    canvas.drawCircle(Offset(size.width - 24, size.height * 0.35), 7, pin);
-
-    // Dashed lead-in
-    for (var i = 0; i < 5; i++) {
-      final x = 8.0 + i * 8;
-      canvas.drawLine(
-        Offset(x, size.height * 0.78),
-        Offset(x + 4, size.height * 0.76),
-        dashPaint,
-      );
-    }
+  Widget build(BuildContext context) {
+    final s = scale;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Material(
+      color: AppColors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: const BorderSide(color: Color(0xFFE5E7E2)),
+      ),
+      shadowColor: const Color(0x40000000),
+      elevation: 1,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: SizedBox(
+          height: 80 * s,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16 * s),
+            child: Row(
+              children: [
+                SvgPicture.asset(icon, width: 40 * s, height: 40 * s),
+                SizedBox(width: 16 * s),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          color: AppColors.black,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 16 * s,
+                          height: 23 / 16,
+                          letterSpacing: 0.1,
+                        ),
+                      ),
+                      Text(
+                        body,
+                        style: TextStyle(
+                          color: const Color(0xFF898989),
+                          fontSize: 12 * s,
+                          height: 23 / 12,
+                          letterSpacing: 0.1,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 32 * s,
+                  height: 32 * s,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF5FFE3),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Transform.flip(
+                    flipX: rtl,
+                    child: SvgPicture.asset(
+                      FigmaIcons.arrowRight,
+                      width: 24 * s,
+                      height: 24 * s,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

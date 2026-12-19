@@ -128,6 +128,8 @@ class _PaidChoice extends StatelessWidget {
   }
 }
 
+/// Figma 293:2307: one 52px field · "+971" #737373 · divider · number ·
+/// green check when the number is valid.
 class _UaePhoneRow extends StatelessWidget {
   const _UaePhoneRow({required this.controller, required this.onChanged});
 
@@ -139,42 +141,47 @@ class _UaePhoneRow extends StatelessWidget {
     final valid = Formatters.isValidUaeMobile(controller.text);
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: Row(
-        children: [
-          Container(
-            height: 52,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.grey100,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.grey200),
-            ),
-            child: const Text(
-              '+971',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: AppTextField(
-              controller: controller,
-              required: true,
-              hint: '5X XXX XXXX',
-              keyboardType: TextInputType.phone,
-              inputFormatters: const [UaeMobileInputFormatter()],
-              onChanged: onChanged,
-              validator: (v) => Formatters.isValidUaeMobile(v ?? '')
-                  ? null
-                  : context.l10n.invalidPhone,
-              suffix: Icon(
-                Icons.check_circle_rounded,
-                color: valid ? AppColors.primary : AppColors.grey300,
-                size: 22,
+      child: AppTextField(
+        controller: controller,
+        required: true,
+        hint: '5X XXX XXXX',
+        keyboardType: TextInputType.phone,
+        inputFormatters: const [UaeMobileInputFormatter()],
+        onChanged: onChanged,
+        validator: (v) => Formatters.isValidUaeMobile(v ?? '')
+            ? null
+            : context.l10n.invalidPhone,
+        prefix: const Padding(
+          padding: EdgeInsetsDirectional.only(end: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '+971',
+                style: TextStyle(color: Color(0xFF737373), fontSize: 14),
               ),
-            ),
+              SizedBox(width: 12),
+              SizedBox(
+                height: 20,
+                child: VerticalDivider(
+                  width: 1,
+                  thickness: 1,
+                  color: Color(0xFFE5E7E2),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
+        suffix: valid
+            ? Padding(
+                padding: const EdgeInsets.all(16),
+                child: SvgPicture.asset(
+                  'assets/figma/check.svg',
+                  width: 16,
+                  height: 16,
+                ),
+              )
+            : null,
       ),
     );
   }

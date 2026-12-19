@@ -28,20 +28,6 @@ class _ShoppingPackageNotesStepState
     };
   }
 
-  String _prefAsset(DeliveryPreference p) => switch (p) {
-        DeliveryPreference.callOnArrival => AssetPaths.iconPrefCallArrival,
-        DeliveryPreference.dontKnock => AssetPaths.iconPrefDontKnock,
-        DeliveryPreference.leaveAtReception => AssetPaths.iconPrefReception,
-        DeliveryPreference.ringBell => AssetPaths.iconPrefRingBell,
-      };
-
-  IconData _prefIcon(DeliveryPreference p) => switch (p) {
-        DeliveryPreference.callOnArrival => Icons.phone_in_talk_outlined,
-        DeliveryPreference.dontKnock => Icons.notifications_off_outlined,
-        DeliveryPreference.leaveAtReception => Icons.notifications_outlined,
-        DeliveryPreference.ringBell => Icons.notifications_active_outlined,
-      };
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -49,249 +35,247 @@ class _ShoppingPackageNotesStepState
     final notifier = ref.read(orderDraftProvider(widget.serviceId).notifier);
     final top = MediaQuery.paddingOf(context).top;
 
-    return Column(
-      children: [
-        Container(
-          width: double.infinity,
-          color: AppColors.primarySoft,
-          padding: EdgeInsets.fromLTRB(16, top + 8, 16, 20),
-          child: Column(
+    const ink = Color(0xFF171717);
+    const muted = Color(0xFF737373);
+    const sectionTitle = TextStyle(
+      color: ink,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.4,
+    );
+
+    return ColoredBox(
+      color: const Color(0xFFF8FBF6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, top + 8, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    FigmaRoundIcon(
+                      asset: FigmaIcons.arrowLeft,
+                      flipInRtl: true,
+                      onTap: widget.onBack,
+                    ),
+                    const Spacer(),
+                    const FigmaHeaderActions(),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  '4 of 7 · ${widget.formKey != null ? l10n.stepPackage : l10n.stepDetails}',
+                  style: const TextStyle(
+                    color: Color(0xFF245501),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.packageStepTitle,
+                  style: const TextStyle(
+                    color: ink,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w600,
+                    height: 29 / 24,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.packageStepSubtitle,
+                  style: const TextStyle(color: muted, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
+              ),
+              child: Form(
+                key: widget.formKey,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 60,
+                        height: 3,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFA4A4A4),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    if (widget.formKey != null) ...[
+                      Text(l10n.whatsInsideRequired, style: sectionTitle),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        height: 76,
+                        child: AppTextField(
+                          hint: l10n.whatsInside,
+                          required: true,
+                          maxLines: 2,
+                          initialValue: draft.stops.first.details,
+                          onChanged: (v) => notifier.setStop(
+                            0,
+                            draft.stops.first.copyWith(details: v),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 48),
+                    ],
+                    Text(l10n.deliveryPreferenceOptional, style: sectionTitle),
+                    const SizedBox(height: 16),
+                    FigmaPreferenceRow<DeliveryPreference>(
+                      values: DeliveryPreference.values,
+                      selected: draft.preference,
+                      label: _prefLabel,
+                      icon: (p) => figmaPreferenceIcons[p.index],
+                      onSelect: (p) =>
+                          notifier.update((d) => d.copyWith(preference: p)),
+                    ),
+                    const SizedBox(height: 48),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(l10n.deliveryNotes, style: sectionTitle),
+                        ),
+                        Text(
+                          '${_notes.text.characters.length} / 200',
+                          style: const TextStyle(color: muted, fontSize: 11),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    AppTextField(
+                      controller: _notes,
+                      hint: l10n.notesHint,
+                      maxLines: 3,
+                      maxLength: 200,
+                      counterText: '',
+                      onChanged: (v) {
+                        setState(() {});
+                        notifier.update((d) => d.copyWith(notes: v));
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.sealPackageHint,
+                      style: const TextStyle(color: muted, fontSize: 12),
+                    ),
+                    const SizedBox(height: 24),
+                    _TermsBox(
+                      checked: draft.termsAccepted,
+                      text: l10n.agreePackageTerms,
+                      onChanged: (v) => notifier
+                          .update((d) => d.copyWith(termsAccepted: v)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// Figma terms box: #F8FBF6, radius 12, 20px checkbox, 14 w500 text with the
+/// "Terms of Service" and "Disclaimer" phrases in bold green.
+class _TermsBox extends StatelessWidget {
+  const _TermsBox({
+    required this.checked,
+    required this.text,
+    required this.onChanged,
+  });
+
+  final bool checked;
+  final String text;
+  final ValueChanged<bool> onChanged;
+
+  static const _links = [
+    'Terms of Service',
+    'Disclaimer',
+    'شروط الخدمة',
+    'إخلاء المسؤولية',
+  ];
+
+  List<TextSpan> _spans() {
+    final re = RegExp(_links.map(RegExp.escape).join('|'));
+    final out = <TextSpan>[];
+    var i = 0;
+    for (final m in re.allMatches(text)) {
+      if (m.start > i) out.add(TextSpan(text: text.substring(i, m.start)));
+      out.add(
+        TextSpan(
+          text: m.group(0),
+          style: const TextStyle(
+            color: AppColors.primary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      );
+      i = m.end;
+    }
+    if (i < text.length) out.add(TextSpan(text: text.substring(i)));
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: const Color(0xFFF8FBF6),
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => onChanged(!checked),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  _RoundBack(onTap: widget.onBack),
-                  const Spacer(),
-                  const AiAssistantButton(),
-                  _RoundIconBtn(
-                    icon: Icons.headset_mic_outlined,
-                    onTap: () => context.push(RoutePaths.support),
+              if (checked)
+                SvgPicture.asset(
+                  'assets/figma/checkbox_on.svg',
+                  width: 20,
+                  height: 20,
+                )
+              else
+                Container(
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: AppColors.primary, width: 1.5),
                   ),
-                  const SizedBox(width: 8),
-                  _RoundIconBtn(
-                    icon: Icons.notifications_none_rounded,
-                    badge: true,
-                    onTap: () => context.push(RoutePaths.notifications),
+                ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(children: _spans()),
+                  style: const TextStyle(
+                    color: Color(0xFF171717),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    height: 1.4,
                   ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text(
-                widget.formKey != null
-                    ? '4 of 7 · ${l10n.stepPackage}'
-                    : '4 of 7 · ${l10n.stepDetails}',
-                style: const TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.packageStepTitle,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 28,
-                  color: AppColors.grey900,
-                  height: 1.15,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.packageStepSubtitle,
-                style: const TextStyle(
-                  color: AppColors.grey600,
-                  fontSize: 15,
-                  height: 1.35,
                 ),
               ),
             ],
           ),
         ),
-        Expanded(
-          child: Form(
-            key: widget.formKey,
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-              children: [
-                if (widget.formKey != null) ...[
-                  Center(
-                    child: Container(
-                      width: 44,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppColors.grey300,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    l10n.whatsInsideRequired,
-                    style: context.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  AppTextField(
-                    hint: l10n.whatsInside,
-                    required: true,
-                    initialValue: draft.stops.first.details,
-                    onChanged: (v) => notifier.setStop(
-                      0,
-                      draft.stops.first.copyWith(details: v),
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                ],
-                Text(
-                  l10n.deliveryPreferenceOptional,
-                  style: context.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                SizedBox(
-                  height: 112,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: DeliveryPreference.values.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 8),
-                    itemBuilder: (context, i) {
-                      final p = DeliveryPreference.values[i];
-                      final selected = draft.preference == p;
-                      return SizedBox(
-                        width: 100,
-                        child: Material(
-                          color: selected ? AppColors.primary : AppColors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
-                            onTap: () => notifier
-                                .update((d) => d.copyWith(preference: p)),
-                            child: Ink(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: AppColors.primary,
-                                  width: selected ? 0 : 1.2,
-                                ),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
-                                child: Column(
-                                  children: [
-                                    ColorFiltered(
-                                      colorFilter: ColorFilter.mode(
-                                        selected
-                                            ? AppColors.white
-                                            : AppColors.primary,
-                                        BlendMode.srcIn,
-                                      ),
-                                      child: Image.asset(
-                                        _prefAsset(p),
-                                        width: 28,
-                                        height: 28,
-                                        errorBuilder: (_, __, ___) => Icon(
-                                          _prefIcon(p),
-                                          size: 26,
-                                          color: selected
-                                              ? AppColors.white
-                                              : AppColors.primary,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Expanded(
-                                      child: Text(
-                                        _prefLabel(p),
-                                        textAlign: TextAlign.center,
-                                        maxLines: 3,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: context.textTheme.labelSmall
-                                            ?.copyWith(
-                                          color: selected
-                                              ? AppColors.white
-                                              : AppColors.grey800,
-                                          fontWeight: FontWeight.w600,
-                                          height: 1.15,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.deliveryNotes,
-                        style: context.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.black,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '${_notes.text.characters.length} / 200',
-                      style: context.textTheme.bodySmall?.copyWith(
-                        color: AppColors.grey500,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                AppTextField(
-                  controller: _notes,
-                  hint: l10n.notesHint,
-                  maxLines: 3,
-                  maxLength: 200,
-                  counterText: '',
-                  onChanged: (v) {
-                    setState(() {});
-                    notifier.update((d) => d.copyWith(notes: v));
-                  },
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.sealPackageHint,
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: AppColors.grey500,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Material(
-                  color: AppColors.primarySoft,
-                  borderRadius: BorderRadius.circular(14),
-                  child: CheckboxListTile(
-                    value: draft.termsAccepted,
-                    onChanged: (v) => notifier
-                        .update((d) => d.copyWith(termsAccepted: v ?? false)),
-                    controlAffinity: ListTileControlAffinity.leading,
-                    activeColor: AppColors.primary,
-                    contentPadding: const EdgeInsetsDirectional.only(end: 12),
-                    title: Text(
-                      l10n.agreePackageTerms,
-                      style: context.textTheme.bodySmall?.copyWith(
-                        color: AppColors.grey800,
-                        height: 1.35,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

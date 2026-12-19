@@ -1,5 +1,7 @@
 part of 'profile_page.dart';
 
+/// Figma list item (456:713): 14 w500 title, 12 #737373 subtitle, 20px icon,
+/// 13 vertical padding and an #E5E7E2 bottom border.
 class _LinkRow extends StatelessWidget {
   const _LinkRow({
     required this.title,
@@ -10,18 +12,18 @@ class _LinkRow extends StatelessWidget {
 
   final String title;
   final String? subtitle;
-  final IconData icon;
+  final String icon;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    const color = AppColors.black;
-    const iconColor = AppColors.grey700;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0xFFE5E7E2))),
+        ),
         child: Row(
           children: [
             Expanded(
@@ -31,26 +33,28 @@ class _LinkRow extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                      color: color,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14,
+                      color: Color(0xFF171717),
+                      height: 1.4,
                     ),
                   ),
                   if (subtitle != null) ...[
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       subtitle!,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: AppColors.grey500,
-                        height: 1.3,
+                        color: Color(0xFF737373),
+                        height: 1.4,
                       ),
                     ),
                   ],
                 ],
               ),
             ),
-            Icon(icon, color: iconColor, size: 22),
+            const SizedBox(width: 12),
+            SvgPicture.asset(icon, width: 20, height: 20),
           ],
         ),
       ),
@@ -58,6 +62,7 @@ class _LinkRow extends StatelessWidget {
   }
 }
 
+/// Figma information banner (456:725).
 class _InfoBanner extends StatelessWidget {
   const _InfoBanner({required this.text});
 
@@ -67,27 +72,23 @@ class _InfoBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.primarySoft,
-        borderRadius: BorderRadius.circular(16),
+        color: const Color(0xFFF5FAEE),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.info_outline_rounded,
-            color: AppColors.primary,
-            size: 20,
-          ),
+          SvgPicture.asset('assets/figma/info_green.svg', width: 18, height: 18),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
               style: const TextStyle(
-                color: AppColors.primaryDeep,
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                height: 1.35,
+                color: Color(0xFF245501),
+                fontSize: 12,
+                height: 1.4,
               ),
             ),
           ),

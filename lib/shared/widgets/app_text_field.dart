@@ -108,20 +108,17 @@ class AppTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.only(bottom: 8),
+          padding: const EdgeInsetsDirectional.only(bottom: 5),
           child: Text.rich(
             TextSpan(
               text: label,
-              style: context.textTheme.labelLarge?.copyWith(
-                fontSize: 13,
-                color: AppColors.black,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                height: 1.4,
+                color: Color(0xFF171717),
               ),
               children: [
-                if (required)
-                  const TextSpan(
-                    text: ' *',
-                    style: TextStyle(color: AppColors.error),
-                  ),
               ],
             ),
           ),

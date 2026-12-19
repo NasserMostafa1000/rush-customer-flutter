@@ -7,36 +7,32 @@ class _Box extends StatelessWidget {
   final bool active;
   final bool error;
 
+  /// Figma 13:154: 58px tall, radius 10, 1.5px border, 25 medium digit.
   @override
   Widget build(BuildContext context) {
     final color = error
         ? AppColors.error
         : active
-            ? AppColors.primary
-            : char.isNotEmpty
-                ? AppColors.primary
-                : AppColors.grey200;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
-      width: 48,
-      height: 56,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: color,
-          width: active || char.isNotEmpty ? 2 : 1.2,
+            ? const Color(0xFF65A30D)
+            : const Color(0xFFE5E7E2);
+    return Expanded(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        height: 58,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: color, width: 1.5),
         ),
-      ),
-      child: Text(
-        char.isEmpty && active ? '—' : char,
-        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: char.isEmpty && active
-                  ? AppColors.primary
-                  : AppColors.grey900,
-              fontWeight: FontWeight.w700,
-            ),
+        child: Text(
+          char.isEmpty ? '–' : char,
+          style: const TextStyle(
+            fontSize: 25,
+            fontWeight: FontWeight.w500,
+            color: AppColors.black,
+          ),
+        ),
       ),
     );
   }

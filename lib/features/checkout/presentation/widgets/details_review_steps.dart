@@ -11,6 +11,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/widgets/app_asset_icon.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/figma_choice.dart';
 import '../../../../shared/widgets/photo_upload_box.dart';
 import '../../../../shared/widgets/rush_card.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
@@ -113,69 +114,13 @@ class DetailsStep extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 10),
-            SizedBox(
-              height: 108,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: DeliveryPreference.values.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (context, i) {
-                  final p = DeliveryPreference.values[i];
-                  final selected = draft.preference == p;
-                  return SizedBox(
-                    width: 96,
-                    child: Material(
-                      color: selected ? AppColors.primary : AppColors.white,
-                      borderRadius: BorderRadius.circular(14),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(14),
-                        onTap: () =>
-                            notifier.update((d) => d.copyWith(preference: p)),
-                        child: Ink(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: AppColors.primary,
-                              width: selected ? 0 : 1.2,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  _prefIcon(p),
-                                  size: 26,
-                                  color: selected
-                                      ? AppColors.white
-                                      : AppColors.primary,
-                                ),
-                                const SizedBox(height: 8),
-                                Expanded(
-                                  child: Text(
-                                    _prefLabel(l10n, p),
-                                    textAlign: TextAlign.center,
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
-                                    style:
-                                        context.textTheme.labelSmall?.copyWith(
-                                      color: selected
-                                          ? AppColors.white
-                                          : AppColors.grey800,
-                                      fontWeight: FontWeight.w600,
-                                      height: 1.15,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
+            FigmaPreferenceRow<DeliveryPreference>(
+              values: DeliveryPreference.values,
+              selected: draft.preference,
+              label: (p) => _prefLabel(l10n, p),
+              icon: (p) => figmaPreferenceIcons[p.index],
+              onSelect: (p) =>
+                  notifier.update((d) => d.copyWith(preference: p)),
             ),
           ],
           const SizedBox(height: 16),
@@ -225,10 +170,4 @@ class DetailsStep extends ConsumerWidget {
         DeliveryPreference.ringBell => l10n.prefRingBell,
       };
 
-  static IconData _prefIcon(DeliveryPreference p) => switch (p) {
-        DeliveryPreference.callOnArrival => Icons.phone_in_talk_outlined,
-        DeliveryPreference.dontKnock => Icons.notifications_off_outlined,
-        DeliveryPreference.leaveAtReception => Icons.notifications_outlined,
-        DeliveryPreference.ringBell => Icons.notifications_active_outlined,
-      };
 }

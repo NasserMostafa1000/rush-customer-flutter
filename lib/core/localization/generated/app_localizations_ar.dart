@@ -2491,4 +2491,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteAccountForever => 'احذف حسابي';
+
+  @override
+  String get verifyNumberCta => 'تحقق من الرقم';
+
+  @override
+  String get createAccountCta => 'إنشاء الحساب';
 }

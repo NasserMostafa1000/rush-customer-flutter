@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/asset_paths.dart';
@@ -13,6 +14,8 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/models/place.dart';
 import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../../shared/widgets/app_text_field.dart';
+import '../../../../shared/widgets/figma_choice.dart';
+import '../../../../shared/widgets/figma_icons.dart';
 import '../../../../shared/widgets/map_canvas.dart';
 import '../../../../shared/widgets/photo_upload_box.dart';
 import '../../../addresses/domain/entities/saved_address.dart';

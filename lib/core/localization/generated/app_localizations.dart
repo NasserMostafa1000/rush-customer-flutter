@@ -881,7 +881,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalShoppingBody.
   ///
   /// In en, this message translates to:
-  /// **'We shop for you & deliver to your location'**
+  /// **'Shop for items you need and we’ll deliver them to you'**
   String get personalShoppingBody;
 
   /// No description provided for @createDeliveryRequest.
@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterDropoffLocation.
   ///
   /// In en, this message translates to:
-  /// **'Enter Drop-off Location'**
+  /// **'Enter Dropdown Location'**
   String get enterDropoffLocation;
 
   /// No description provided for @ordersPickedFromStore.
@@ -1181,19 +1181,19 @@ abstract class AppLocalizations {
   /// No description provided for @changeDropoffHint.
   ///
   /// In en, this message translates to:
-  /// **'Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.'**
+  /// **'Your rider has arrived at delivery. You can update the dropdown address once. Extra distance may add a fee.'**
   String get changeDropoffHint;
 
   /// No description provided for @changeDropoffConfirmTitle.
   ///
   /// In en, this message translates to:
-  /// **'Confirm new drop-off'**
+  /// **'Confirm new dropdown'**
   String get changeDropoffConfirmTitle;
 
   /// No description provided for @confirmChangeDropoff.
   ///
   /// In en, this message translates to:
-  /// **'Update drop-off'**
+  /// **'Update dropdown'**
   String get confirmChangeDropoff;
 
   /// No description provided for @locationChangeFeeEstimate.
@@ -1217,13 +1217,13 @@ abstract class AppLocalizations {
   /// No description provided for @dropoffUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Drop-off location updated'**
+  /// **'Dropdown location updated'**
   String get dropoffUpdated;
 
   /// No description provided for @dropoffUpdatedWithFee.
   ///
   /// In en, this message translates to:
-  /// **'Drop-off updated · fee {fee} · new total {total}'**
+  /// **'Dropdown updated · fee {fee} · new total {total}'**
   String dropoffUpdatedWithFee(String fee, String total);
 
   /// No description provided for @offersRewards.
@@ -1427,7 +1427,7 @@ abstract class AppLocalizations {
   /// No description provided for @dropoffNotesOptional.
   ///
   /// In en, this message translates to:
-  /// **'notes of drop-off (Optional)'**
+  /// **'notes of dropdown (Optional)'**
   String get dropoffNotesOptional;
 
   /// No description provided for @pickupLocation.
@@ -1439,7 +1439,7 @@ abstract class AppLocalizations {
   /// No description provided for @dropoffLocation.
   ///
   /// In en, this message translates to:
-  /// **'Drop-off Location'**
+  /// **'Dropdown Location'**
   String get dropoffLocation;
 
   /// No description provided for @enterPickupLocation.
@@ -2177,7 +2177,7 @@ abstract class AppLocalizations {
   /// No description provided for @routeRequired.
   ///
   /// In en, this message translates to:
-  /// **'Select pickup and drop-off locations'**
+  /// **'Select pickup and dropdown locations'**
   String get routeRequired;
 
   /// No description provided for @myOrders.
@@ -2231,7 +2231,7 @@ abstract class AppLocalizations {
   /// No description provided for @ordersEmptyTip.
   ///
   /// In en, this message translates to:
-  /// **'Simple booking. Live updates. Cash at drop-off.'**
+  /// **'Simple booking. Live updates. Cash at dropdown.'**
   String get ordersEmptyTip;
 
   /// No description provided for @ordersPastTip.
@@ -2261,7 +2261,7 @@ abstract class AppLocalizations {
   /// No description provided for @dropoffCaps.
   ///
   /// In en, this message translates to:
-  /// **'DROP-OFF'**
+  /// **'DROPDOWN'**
   String get dropoffCaps;
 
   /// No description provided for @orderDetails.
@@ -2303,7 +2303,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusPickedUp.
   ///
   /// In en, this message translates to:
-  /// **'On the way to drop-off'**
+  /// **'On the way to dropdown'**
   String get statusPickedUp;
 
   /// No description provided for @statusDelivered.
@@ -2459,7 +2459,7 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryFeeCashReceiver.
   ///
   /// In en, this message translates to:
-  /// **'Delivery fee · Cash from receiver at drop-off'**
+  /// **'Delivery fee · Cash from receiver at dropdown'**
   String get deliveryFeeCashReceiver;
 
   /// No description provided for @paymentMethod.
@@ -4151,7 +4151,7 @@ abstract class AppLocalizations {
   /// No description provided for @stopDropoff.
   ///
   /// In en, this message translates to:
-  /// **'drop-off'**
+  /// **'dropdown'**
   String get stopDropoff;
 
   /// No description provided for @stopPickupN.
@@ -4163,7 +4163,7 @@ abstract class AppLocalizations {
   /// No description provided for @stopDropoffN.
   ///
   /// In en, this message translates to:
-  /// **'drop-off {n} of {total}'**
+  /// **'dropdown {n} of {total}'**
   String stopDropoffN(int n, int total);
 
   /// No description provided for @headingTo.
@@ -4301,7 +4301,7 @@ abstract class AppLocalizations {
   /// No description provided for @payReceiverCashLine.
   ///
   /// In en, this message translates to:
-  /// **'Cash on delivery · Receiver pays at drop-off'**
+  /// **'Cash on delivery · Receiver pays at dropdown'**
   String get payReceiverCashLine;
 
   /// No description provided for @paySenderCashLine.
@@ -4681,6 +4681,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete my account'**
   String get deleteAccountForever;
+
+  /// No description provided for @verifyNumberCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify number'**
+  String get verifyNumberCta;
+
+  /// No description provided for @createAccountCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountCta;
 }
 
 class _AppLocalizationsDelegate

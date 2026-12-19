@@ -144,7 +144,7 @@
     "receivePackageTitle": "Receive a Package",
     "receivePackageBody": "Receive anything to any location.",
     "personalShoppingTitle": "Personal Shopping",
-    "personalShoppingBody": "We shop for you & deliver to your location",
+    "personalShoppingBody": "Shop for items you need and we’ll deliver them to you",
     "createDeliveryRequest": "Create Delivery Request",
     "createDeliveryRequestBody": "Choose the shipment details for your store orders.",
     "deliveryType": "Delivery Type",
@@ -175,7 +175,7 @@
             }
         }
     },
-    "enterDropoffLocation": "Enter Drop-off Location",
+    "enterDropoffLocation": "Enter Dropdown Location",
     "ordersPickedFromStore": "{count} Orders Will be picked up from your store.",
     "@ordersPickedFromStore": {
         "placeholders": {
@@ -246,9 +246,9 @@
     "activeOrder": "Active order",
     "trackOrder": "Track order",
     "changeDropoff": "Change delivery location",
-    "changeDropoffHint": "Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.",
-    "changeDropoffConfirmTitle": "Confirm new drop-off",
-    "confirmChangeDropoff": "Update drop-off",
+    "changeDropoffHint": "Your rider has arrived at delivery. You can update the dropdown address once. Extra distance may add a fee.",
+    "changeDropoffConfirmTitle": "Confirm new dropdown",
+    "confirmChangeDropoff": "Update dropdown",
     "locationChangeFeeEstimate": "Estimated location fee: {fee}",
     "@locationChangeFeeEstimate": {
         "placeholders": {
@@ -266,8 +266,8 @@
         }
     },
     "newOrderTotal": "New total",
-    "dropoffUpdated": "Drop-off location updated",
-    "dropoffUpdatedWithFee": "Drop-off updated · fee {fee} · new total {total}",
+    "dropoffUpdated": "Dropdown location updated",
+    "dropoffUpdatedWithFee": "Dropdown updated · fee {fee} · new total {total}",
     "@dropoffUpdatedWithFee": {
         "placeholders": {
             "fee": {
@@ -325,9 +325,9 @@
     "sealPackageHint": "Please seal your package before pickup.",
     "agreePackageTerms": "I agree to the Terms of Service and Disclaimer, and confirm that Rush is not responsible for the contents of my package.",
     "pickupNotesOptional": "notes for pick up (Optional)",
-    "dropoffNotesOptional": "notes of drop-off (Optional)",
+    "dropoffNotesOptional": "notes of dropdown (Optional)",
     "pickupLocation": "Pickup Location",
-    "dropoffLocation": "Drop-off Location",
+    "dropoffLocation": "Dropdown Location",
     "enterPickupLocation": "Enter Pickup Location",
     "fullNameRequired": "Full name · Required",
     "mobileNumberRequired": "Mobile number · Required",
@@ -546,7 +546,7 @@
             }
         }
     },
-    "routeRequired": "Select pickup and drop-off locations",
+    "routeRequired": "Select pickup and dropdown locations",
     "myOrders": "My orders",
     "ordersSubtitle": "Every delivery, all in one place.",
     "activeTab": "Active",
@@ -555,19 +555,19 @@
     "noOrders": "Your first delivery awaits",
     "noOrdersBody": "Send a package and follow its journey, from pickup to doorstep.",
     "sendFirstPackage": "Send your first package",
-    "ordersEmptyTip": "Simple booking. Live updates. Cash at drop-off.",
+    "ordersEmptyTip": "Simple booking. Live updates. Cash at dropdown.",
     "ordersPastTip": "Completed and cancelled deliveries appear in Past.",
     "trackDelivery": "Track delivery",
     "viewOrderDetails": "View order details",
     "pickupCaps": "PICKUP",
-    "dropoffCaps": "DROP-OFF",
+    "dropoffCaps": "DROPDOWN",
     "orderDetails": "Order details",
     "orderTimeline": "Delivery timeline",
     "statusPendingPayment": "Awaiting payment",
     "statusConfirmed": "Confirmed",
     "statusAwaitingDriver": "Waiting for driver",
     "statusDriverAssigned": "Rider assigned",
-    "statusPickedUp": "On the way to drop-off",
+    "statusPickedUp": "On the way to dropdown",
     "statusDelivered": "Delivered",
     "statusCancelled": "Cancelled",
     "statusScheduled": "Scheduled",
@@ -593,7 +593,7 @@
     "reorder": "Order again",
     "fromLabel": "From",
     "toLabel": "To",
-    "deliveryFeeCashReceiver": "Delivery fee · Cash from receiver at drop-off",
+    "deliveryFeeCashReceiver": "Delivery fee · Cash from receiver at dropdown",
     "paymentMethod": "Payment method",
     "trackingTitle": "Live tracking",
     "riderOnTheWay": "Your rider is on the way",
@@ -962,7 +962,7 @@
     "licencePhotoRequired": "Please add a photo of your licence",
     "photoPickFailed": "Could not open the photo. Check app permissions.",
     "stopPickup": "pickup",
-    "stopDropoff": "drop-off",
+    "stopDropoff": "dropdown",
     "stopPickupN": "pickup {n} of {total}",
     "@stopPickupN": {
         "placeholders": {
@@ -974,7 +974,7 @@
             }
         }
     },
-    "stopDropoffN": "drop-off {n} of {total}",
+    "stopDropoffN": "dropdown {n} of {total}",
     "@stopDropoffN": {
         "placeholders": {
             "n": {
@@ -1049,7 +1049,7 @@
     },
     "standardTimeNote": "Delivery time will show once your order is created and a driver is assigned, based on the orders the driver already has.",
     "stepPackage": "Package",
-    "payReceiverCashLine": "Cash on delivery · Receiver pays at drop-off",
+    "payReceiverCashLine": "Cash on delivery · Receiver pays at dropdown",
     "paySenderCashLine": "Cash · You pay the driver at pickup",
     "totalDeliveryFee": "Total delivery fee",
     "whoPaysDelivery": "Who pays the delivery?",
@@ -1192,5 +1192,7 @@
         }
     },
     "deleteCodeLabel": "Verification code",
-    "deleteAccountForever": "Delete my account"
+    "deleteAccountForever": "Delete my account",
+    "verifyNumberCta": "Verify number",
+    "createAccountCta": "Create account"
 }

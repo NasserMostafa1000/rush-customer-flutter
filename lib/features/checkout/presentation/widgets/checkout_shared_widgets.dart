@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/widgets/primary_button.dart';
+import '../../../../shared/widgets/figma_icons.dart';
 
 part 'checkout_offers_card.dart';
 part 'checkout_tip_card.dart';
@@ -26,10 +26,10 @@ class CheckoutContinueButton extends StatelessWidget {
     final enabled = onPressed != null && !loading;
     return Material(
       color: enabled ? AppColors.primary : AppColors.grey300,
-      borderRadius: BorderRadius.circular(28),
+      borderRadius: BorderRadius.circular(65),
       child: InkWell(
         onTap: enabled ? onPressed : null,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(65),
         child: SizedBox(
           height: 56,
           width: double.infinity,
@@ -44,38 +44,16 @@ class CheckoutContinueButton extends StatelessWidget {
                     ),
                   ),
                 )
-              : Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 8, end: 20),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: const BoxDecoration(
-                          color: AppColors.black,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Directionality.of(context) == TextDirection.rtl
-                              ? Icons.arrow_back_rounded
-                              : Icons.arrow_forward_rounded,
-                          color: AppColors.white,
-                          size: 20,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 17,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 40),
-                    ],
+              : Center(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 20,
+                      letterSpacing: 0.1,
+                    ),
                   ),
                 ),
         ),
@@ -106,17 +84,11 @@ class CheckoutBottomBar extends StatelessWidget {
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-        child: useFigmaStyle
-            ? CheckoutContinueButton(
-                label: label,
-                loading: loading,
-                onPressed: onNext,
-              )
-            : PrimaryButton(
-                label: label,
-                loading: loading,
-                onPressed: onNext,
-              ),
+        child: CheckoutContinueButton(
+          label: label,
+          loading: loading,
+          onPressed: onNext,
+        ),
       ),
     );
   }
@@ -135,34 +107,39 @@ class CheckoutRoundIconButton extends StatelessWidget {
   final VoidCallback onTap;
   final bool badge;
 
+  /// Figma 40px circle, #E5E7E2 border; Material icons map to the Figma
+  /// SVGs (back arrow, headset, bell).
   @override
   Widget build(BuildContext context) {
+    final String? svg = switch (icon) {
+      Icons.arrow_back_ios_new_rounded ||
+      Icons.arrow_back_rounded ||
+      Icons.arrow_back =>
+        FigmaIcons.arrowLeft,
+      Icons.headset_mic_outlined || Icons.support_agent_rounded =>
+        FigmaIcons.support,
+      Icons.notifications_none_rounded ||
+      Icons.notifications_outlined =>
+        badge ? FigmaIcons.bellBadged : FigmaIcons.bell,
+      _ => null,
+    };
+    if (svg != null) {
+      return FigmaRoundIcon(
+        asset: svg,
+        flipInRtl: svg == FigmaIcons.arrowLeft,
+        onTap: onTap,
+      );
+    }
     return Material(
       color: AppColors.white,
-      shape: const CircleBorder(),
-      elevation: 1,
-      shadowColor: AppColors.black.withValues(alpha: 0.08),
+      shape: const CircleBorder(side: BorderSide(color: Color(0xFFE5E7E2))),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
         child: SizedBox(
-          width: 42,
-          height: 42,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Icon(icon, size: 20, color: AppColors.grey800),
-              if (badge)
-                const Positioned(
-                  top: 10,
-                  right: 10,
-                  child: CircleAvatar(
-                    radius: 4,
-                    backgroundColor: AppColors.primary,
-                  ),
-                ),
-            ],
-          ),
+          width: 40,
+          height: 40,
+          child: Icon(icon, size: 20, color: AppColors.black),
         ),
       ),
     );

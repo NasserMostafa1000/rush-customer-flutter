@@ -35,7 +35,7 @@ abstract final class AppTheme {
         isDark ? AppColors.darkOnSurface : AppColors.lightOnSurface;
     final onBackground =
         isDark ? AppColors.darkOnBackground : AppColors.lightOnBackground;
-    final border = isDark ? AppColors.grey700 : AppColors.grey200;
+    final border = isDark ? AppColors.grey700 : const Color(0xFFE5E7E2);
     final fill = isDark ? AppColors.grey800 : AppColors.grey100;
 
     final colorScheme = ColorScheme(
@@ -71,13 +71,15 @@ abstract final class AppTheme {
 
     OutlineInputBorder inputBorder(Color color, [double width = 1]) {
       return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: color, width: width),
       );
     }
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Inter',
+      fontFamilyFallback: const ['Tajawal'],
       brightness: brightness,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: background,
@@ -135,7 +137,7 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: isDark ? AppColors.grey800 : AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
         hintStyle: baseText.bodyMedium?.copyWith(
           color: isDark ? AppColors.grey400 : AppColors.grey500,
           fontWeight: FontWeight.w500,

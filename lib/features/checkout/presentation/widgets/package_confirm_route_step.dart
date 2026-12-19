@@ -25,11 +25,7 @@ class PackageConfirmRouteStep extends ConsumerWidget {
     final dropoff = draft.stops.last.dropoff;
     final top = MediaQuery.paddingOf(context).top;
     final isRush = draft.speed == DeliverySpeed.rush;
-    final small = context.textTheme.bodySmall?.copyWith(
-      color: AppColors.grey600,
-      fontSize: 11,
-      height: 1.3,
-    );
+    const hint = TextStyle(color: Color(0xFF898989), fontSize: 12);
 
     return Column(
       children: [
@@ -75,42 +71,48 @@ class PackageConfirmRouteStep extends ConsumerWidget {
           flex: 70,
           child: Material(
             color: AppColors.white,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
             clipBehavior: Clip.antiAlias,
+            // Figma 0:408 Content sheet.
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+              padding: const EdgeInsets.fromLTRB(20, 13, 20, 12),
               children: [
                 Center(
                   child: Container(
-                    width: 44,
-                    height: 4,
+                    width: 60,
+                    height: 3,
                     decoration: BoxDecoration(
-                      color: AppColors.grey300,
-                      borderRadius: BorderRadius.circular(2),
+                      color: const Color(0xFFA4A4A4),
+                      borderRadius: BorderRadius.circular(3),
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 17),
                 Text(
                   l10n.confirmYourRoute,
-                  style: context.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: const TextStyle(
+                    color: AppColors.black,
                     fontSize: 22,
+                    fontWeight: FontWeight.w600,
+                    height: 27 / 22,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Text(
                   '${l10n.sendPackageTitle} · ${l10n.confirmRouteSubtitle}',
-                  style: context.textTheme.bodySmall?.copyWith(
-                    color: AppColors.grey500,
+                  style: const TextStyle(
+                    color: Color(0xFF737373),
+                    fontSize: 13,
+                    height: 20 / 13,
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 20),
                 Container(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.grey200),
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFE5E7E2)),
                   ),
                   child: Column(
                     children: [
@@ -118,125 +120,114 @@ class PackageConfirmRouteStep extends ConsumerWidget {
                         label: l10n.pickupLocation.toUpperCase(),
                         value: pickup?.fullAddress ?? '—',
                         onEdit: onEditPickup,
-                        dotAsset: AssetPaths.iconPickupDot,
+                        dotAsset: 'assets/figma/marker_pickup.svg',
                       ),
-                      const Divider(height: 22),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 12),
+                        child: Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: Color(0xFFE5E7E2),
+                        ),
+                      ),
                       _AddressEditRow(
                         label: l10n.dropoffLocation.toUpperCase(),
                         value: dropoff?.fullAddress ?? '—',
                         onEdit: onEditDropoff,
-                        dotAsset: AssetPaths.iconDropoffDot,
+                        dotAsset: 'assets/figma/marker_dropoff.svg',
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 20),
                 Container(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.2),
-                    ),
+                    color: const Color(0xFFF5FAEE),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFE5E7E2)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n.distanceKm(
-                                    Formatters.km(price.distanceKm),
-                                  ),
-                                  style: context.textTheme.titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.w800),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.distanceKm(
+                                  Formatters.km(price.distanceKm),
                                 ),
-                                Text(l10n.routeDistance, style: small),
-                              ],
-                            ),
+                                style: const TextStyle(
+                                  color: AppColors.black,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(l10n.routeDistance, style: hint),
+                            ],
                           ),
+                          const Spacer(),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Text(
                                 context.money(price.deliveryFee),
-                                style: context.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.primaryDark,
+                                style: const TextStyle(
+                                  color: Color(0xFF245501),
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
-                              Text(l10n.deliveryFee, style: small),
+                              const SizedBox(height: 4),
+                              Text(l10n.deliveryFee, style: hint),
                             ],
                           ),
                         ],
                       ),
-                      const Divider(height: 20),
-                      if (price.minOrderFee > 0)
-                        _CostLine(
-                          label: l10n.minOrderFeeLabel,
-                          value: context.money(price.minOrderFee),
-                        ),
-                      if (price.rushFee > 0)
-                        _CostLine(
-                          label: l10n.rushFeeLabel,
-                          value: context.money(price.rushFee),
-                        ),
-                      _CostLine(
-                        label: l10n.distanceCharge(
-                          context.money(price.perKmRate),
-                          Formatters.km(price.distanceKm),
-                        ),
-                        value: context.money(price.distanceFee),
-                      ),
-                      if (price.vehicleFee > 0)
-                        _CostLine(
-                          label: l10n.vehicleSurcharge,
-                          value: context.money(price.vehicleFee),
-                        ),
-                      _CostLine(
-                        label: l10n.appCommissionFixed(
-                          context.money(price.appCommission),
-                        ),
-                        value: context.money(price.appCommission),
-                      ),
-                      const SizedBox(height: 4),
-                      // Small, fully wrapped (never truncated) time note.
+                      const SizedBox(height: 12),
                       Text(
                         isRush
                             ? l10n.estimatedDeliveryAfterPickup(
                                 '${price.estimatedDeliveryMinutes}',
                               )
                             : l10n.standardTimeNote,
-                        style: small,
-                        softWrap: true,
+                        style: const TextStyle(
+                          color: Color(0xFF737373),
+                          fontSize: 12,
+                          height: 16 / 12,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 20),
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.primarySoft.withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(12),
+                    color: const Color(0xFFF5FAEE),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
-                        Icons.info_outline_rounded,
-                        size: 16,
-                        color: AppColors.primary,
+                      SvgPicture.asset(
+                        'assets/figma/info_grey.svg',
+                        width: 16,
+                        height: 16,
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 10),
                       Expanded(
-                        child: Text(l10n.checkAddressesHint, style: small),
+                        child: Text(
+                          l10n.checkAddressesHint,
+                          style: const TextStyle(
+                            color: Color(0xFF737373),
+                            fontSize: 12,
+                            height: 16 / 12,
+                          ),
+                        ),
                       ),
                     ],
                   ),

@@ -26,10 +26,12 @@ class AuthPillButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.grey300,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(64),
           ),
           textStyle: const TextStyle(
-            fontWeight: FontWeight.w800,
+            fontFamily: 'Inter',
+            fontFamilyFallback: ['Tajawal'],
+            fontWeight: FontWeight.w500,
             fontSize: 17,
           ),
         ),
@@ -79,14 +81,14 @@ class SocialButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 54,
+      height: 52,
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.grey800,
-          side: const BorderSide(color: AppColors.grey200),
+          foregroundColor: const Color(0xFF003B3A),
+          side: const BorderSide(color: Color(0xFFE5E7E2)),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
           ),
           backgroundColor: AppColors.white,
         ),
@@ -94,14 +96,14 @@ class SocialButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             leading,
-            const SizedBox(width: 10),
+            const SizedBox(width: 12),
             Flexible(
               child: Text(
                 label,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16,
                 ),
               ),
             ),
@@ -120,15 +122,19 @@ class OrDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider()),
+        const Expanded(
+          child: Divider(height: 1, thickness: 1, color: Color(0xFFE5E7E2)),
+        ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Text(
             context.l10n.orDivider,
-            style: context.textTheme.bodySmall,
+            style: const TextStyle(color: Color(0xFF647773), fontSize: 14),
           ),
         ),
-        const Expanded(child: Divider()),
+        const Expanded(
+          child: Divider(height: 1, thickness: 1, color: Color(0xFFE5E7E2)),
+        ),
       ],
     );
   }
@@ -145,6 +151,7 @@ class LicensePhotoUpload extends StatelessWidget {
   final File? photo;
   final VoidCallback onTap;
 
+  /// Figma 242:122: 16 medium label, 100px #F0F6E7 box, #93B93B border.
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -154,27 +161,25 @@ class LicensePhotoUpload extends StatelessWidget {
         Text(
           l10n.photoOfLicence,
           style: const TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 14,
-            color: AppColors.grey900,
+            fontWeight: FontWeight.w500,
+            fontSize: 16,
+            height: 1.4,
+            color: Color(0xFF171717),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 5),
         Material(
-          color: AppColors.primarySoft,
-          borderRadius: BorderRadius.circular(16),
+          color: const Color(0xFFF0F6E7),
+          borderRadius: BorderRadius.circular(12),
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(12),
             child: Container(
               width: double.infinity,
-              height: 120,
+              height: 100,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: AppColors.primary.withValues(alpha: 0.45),
-                  width: 1.4,
-                ),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFF93B93B)),
               ),
               clipBehavior: Clip.antiAlias,
               child: photo != null
@@ -186,18 +191,18 @@ class LicensePhotoUpload extends StatelessWidget {
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
-                          Icons.photo_camera_outlined,
-                          color: AppColors.primary,
-                          size: 28,
+                        SvgPicture.asset(
+                          'assets/figma/camera.svg',
+                          width: 24,
+                          height: 24,
                         ),
                         const SizedBox(height: 8),
                         Text(
                           l10n.uploadPhoto,
                           style: const TextStyle(
-                            color: AppColors.primaryDeep,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14,
+                            color: AppColors.black,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
                           ),
                         ),
                       ],

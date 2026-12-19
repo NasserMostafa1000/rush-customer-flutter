@@ -6,9 +6,11 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/figma_icons.dart';
 import '../../../../shared/widgets/skyline_backdrop.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../home/presentation/providers/home_providers.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../../../orders/domain/entities/delivery_order.dart';
 import '../../../orders/presentation/widgets/order_widgets.dart';
 import '../../data/card_payment.dart';
@@ -171,6 +173,9 @@ class _CreateOrderPageState extends _CreateOrderValidation {
         !gateLook &&
         (pkgStep >= 1 && pkgStep <= 5);
 
+    // Figma Frame 95: the first package step has only back / support / bell.
+    final figmaFirstStep = !_isShopping && !_isMulti && !gateLook && pkgStep == 0;
+
     final showPackageProgress =
         !_isShopping && !_isMulti && !gateLook && !_needsStoreGate
             ? true
@@ -199,7 +204,11 @@ class _CreateOrderPageState extends _CreateOrderValidation {
         backgroundColor: detailsLook || reviewLook || gateLook
             ? const Color(0xFFF7F7F5)
             : null,
-        appBar: immersiveShopping || immersiveMulti || gateLook || pickupLook
+        appBar: immersiveShopping ||
+                immersiveMulti ||
+                gateLook ||
+                pickupLook ||
+                figmaFirstStep
             ? null
             : AppBar(
                 leading: BackButton(onPressed: _back),
@@ -214,7 +223,27 @@ class _CreateOrderPageState extends _CreateOrderValidation {
               pkgStep == 0,
           child: Column(
             children: [
-              if (showPackageProgress && !pickupLook)
+              if (figmaFirstStep)
+                SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                    child: Row(
+                      children: [
+                        FigmaRoundIcon(
+                          asset: FigmaIcons.arrowLeft,
+                          flipInRtl: true,
+                          onTap: _back,
+                        ),
+                        const Spacer(),
+                        FigmaHeaderActions(
+                          unread: ref.watch(unreadNotificationsCountProvider),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (showPackageProgress && !pickupLook && !figmaFirstStep)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
                   child: StepProgress(

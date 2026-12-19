@@ -108,35 +108,30 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
             child: Material(
               color: AppColors.white,
               borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(28)),
+                  const BorderRadius.vertical(top: Radius.circular(10)),
               clipBehavior: Clip.antiAlias,
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                 children: [
                   Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppColors.grey300,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                    ),
+                    child: SvgPicture.asset('assets/figma/sheet_handle.svg', width: 60, height: 3),
                   ),
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      const Icon(
-                        Icons.location_on_rounded,
-                        color: AppColors.primary,
-                        size: 20,
+                      SvgPicture.asset(
+                        'assets/figma/location.svg',
+                        width: 20,
+                        height: 20,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Text(
                         l10n.dropoffLocation,
-                        style: context.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
+                        style: const TextStyle(
                           color: AppColors.black,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 0.1,
                         ),
                       ),
                     ],
@@ -162,16 +157,18 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                       Expanded(
                         child: Text(
                           l10n.dropoffNotesOptional,
-                          style: context.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
+                          style: const TextStyle(
                             color: AppColors.black,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
                       Text(
                         '${_notes.text.characters.length} / 200',
-                        style: context.textTheme.bodySmall?.copyWith(
-                          color: AppColors.grey500,
+                        style: const TextStyle(
+                          color: Color(0xFF737373),
+                          fontSize: 11,
                         ),
                       ),
                     ],
@@ -194,20 +191,24 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                   const SizedBox(height: 18),
                   Text(
                     l10n.receiverLabel,
-                    style: context.textTheme.titleMedium?.copyWith(
+                    style: const TextStyle(
+                      color: AppColors.black,
                       fontSize: 16,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
+                      height: 1.25,
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     l10n.fullNameRequired,
-                    style: context.textTheme.labelLarge?.copyWith(
-                      fontSize: 12,
+                    style: const TextStyle(
                       color: AppColors.black,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      height: 16 / 12,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   AppTextField(
                     controller: _name,
                     required: true,
@@ -218,12 +219,14 @@ class _ShoppingDropoffStepState extends ConsumerState<ShoppingDropoffStep> {
                   const SizedBox(height: 12),
                   Text(
                     l10n.mobileNumberRequired,
-                    style: context.textTheme.labelLarge?.copyWith(
-                      fontSize: 12,
+                    style: const TextStyle(
                       color: AppColors.black,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      height: 16 / 12,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   _UaePhoneRow(
                     controller: _phone,
                     onChanged: (v) =>

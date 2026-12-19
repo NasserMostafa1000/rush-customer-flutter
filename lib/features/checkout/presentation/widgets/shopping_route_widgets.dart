@@ -7,28 +7,15 @@ class _RoundBack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.white,
-      shape: const CircleBorder(),
-      elevation: 1,
-      shadowColor: AppColors.black.withValues(alpha: 0.08),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: const SizedBox(
-          width: 42,
-          height: 42,
-          child: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18,
-            color: AppColors.grey800,
-          ),
-        ),
-      ),
+    return FigmaRoundIcon(
+      asset: FigmaIcons.arrowLeft,
+      flipInRtl: true,
+      onTap: onTap ?? () => Navigator.of(context).maybePop(),
     );
   }
 }
 
+/// Figma step badge (293:2276): #FFFFFFED pill, 12 medium black.
 class _StepPill extends StatelessWidget {
   const _StepPill({required this.text});
 
@@ -39,16 +26,15 @@ class _StepPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: AppColors.grey200),
+        color: const Color(0xEDFFFFFF),
+        borderRadius: BorderRadius.circular(30),
       ),
       child: Text(
         text,
         style: const TextStyle(
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w500,
           fontSize: 12,
-          color: AppColors.grey800,
+          color: AppColors.black,
         ),
       ),
     );
@@ -90,6 +76,8 @@ class _MapPinLabel extends StatelessWidget {
   }
 }
 
+/// Figma 0:414: 24px route marker · 11 medium #737373 caps label ·
+/// 14 medium address · 12 medium underlined #245501 "Edit".
 class _AddressEditRow extends StatelessWidget {
   const _AddressEditRow({
     required this.label,
@@ -105,24 +93,15 @@ class _AddressEditRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final marker = dotAsset;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (dotAsset != null) ...[
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Image.asset(
-              dotAsset!,
-              width: 22,
-              height: 22,
-              errorBuilder: (_, __, ___) => const Icon(
-                Icons.circle,
-                size: 12,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
+        if (marker != null) ...[
+          marker.endsWith('.svg')
+              ? SvgPicture.asset(marker, width: 24, height: 24)
+              : Image.asset(marker, width: 24, height: 24),
+          const SizedBox(width: 12),
         ],
         Expanded(
           child: Column(
@@ -130,30 +109,36 @@ class _AddressEditRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: context.textTheme.labelSmall?.copyWith(
-                  color: AppColors.grey500,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.4,
+                style: const TextStyle(
+                  color: Color(0xFF737373),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               Text(
                 value,
-                style: context.textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
+                style: const TextStyle(
+                  color: AppColors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  height: 19 / 14,
                 ),
               ),
             ],
           ),
         ),
-        TextButton(
-          onPressed: onEdit,
+        const SizedBox(width: 12),
+        GestureDetector(
+          onTap: onEdit,
           child: Text(
             context.l10n.edit,
             style: const TextStyle(
-              color: AppColors.primary,
-              fontWeight: FontWeight.w700,
+              color: Color(0xFF245501),
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
               decoration: TextDecoration.underline,
+              decorationColor: Color(0xFF245501),
             ),
           ),
         ),

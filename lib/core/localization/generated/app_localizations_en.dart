@@ -419,7 +419,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalShoppingBody =>
-      'We shop for you & deliver to your location';
+      'Shop for items you need and we’ll deliver them to you';
 
   @override
   String get createDeliveryRequest => 'Create Delivery Request';
@@ -477,7 +477,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get enterDropoffLocation => 'Enter Drop-off Location';
+  String get enterDropoffLocation => 'Enter Dropdown Location';
 
   @override
   String ordersPickedFromStore(int count) {
@@ -588,13 +588,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeDropoffHint =>
-      'Your rider has arrived at delivery. You can update the drop-off address once. Extra distance may add a fee.';
+      'Your rider has arrived at delivery. You can update the dropdown address once. Extra distance may add a fee.';
 
   @override
-  String get changeDropoffConfirmTitle => 'Confirm new drop-off';
+  String get changeDropoffConfirmTitle => 'Confirm new dropdown';
 
   @override
-  String get confirmChangeDropoff => 'Update drop-off';
+  String get confirmChangeDropoff => 'Update dropdown';
 
   @override
   String locationChangeFeeEstimate(String fee) {
@@ -610,11 +610,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newOrderTotal => 'New total';
 
   @override
-  String get dropoffUpdated => 'Drop-off location updated';
+  String get dropoffUpdated => 'Dropdown location updated';
 
   @override
   String dropoffUpdatedWithFee(String fee, String total) {
-    return 'Drop-off updated · fee $fee · new total $total';
+    return 'Dropdown updated · fee $fee · new total $total';
   }
 
   @override
@@ -726,13 +726,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickupNotesOptional => 'notes for pick up (Optional)';
 
   @override
-  String get dropoffNotesOptional => 'notes of drop-off (Optional)';
+  String get dropoffNotesOptional => 'notes of dropdown (Optional)';
 
   @override
   String get pickupLocation => 'Pickup Location';
 
   @override
-  String get dropoffLocation => 'Drop-off Location';
+  String get dropoffLocation => 'Dropdown Location';
 
   @override
   String get enterPickupLocation => 'Enter Pickup Location';
@@ -1135,7 +1135,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get routeRequired => 'Select pickup and drop-off locations';
+  String get routeRequired => 'Select pickup and dropdown locations';
 
   @override
   String get myOrders => 'My orders';
@@ -1164,7 +1164,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersEmptyTip =>
-      'Simple booking. Live updates. Cash at drop-off.';
+      'Simple booking. Live updates. Cash at dropdown.';
 
   @override
   String get ordersPastTip =>
@@ -1180,7 +1180,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickupCaps => 'PICKUP';
 
   @override
-  String get dropoffCaps => 'DROP-OFF';
+  String get dropoffCaps => 'DROPDOWN';
 
   @override
   String get orderDetails => 'Order details';
@@ -1201,7 +1201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusDriverAssigned => 'Rider assigned';
 
   @override
-  String get statusPickedUp => 'On the way to drop-off';
+  String get statusPickedUp => 'On the way to dropdown';
 
   @override
   String get statusDelivered => 'Delivered';
@@ -1281,7 +1281,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryFeeCashReceiver =>
-      'Delivery fee · Cash from receiver at drop-off';
+      'Delivery fee · Cash from receiver at dropdown';
 
   @override
   String get paymentMethod => 'Payment method';
@@ -2196,7 +2196,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stopPickup => 'pickup';
 
   @override
-  String get stopDropoff => 'drop-off';
+  String get stopDropoff => 'dropdown';
 
   @override
   String stopPickupN(int n, int total) {
@@ -2205,7 +2205,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stopDropoffN(int n, int total) {
-    return 'drop-off $n of $total';
+    return 'dropdown $n of $total';
   }
 
   @override
@@ -2299,7 +2299,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payReceiverCashLine =>
-      'Cash on delivery · Receiver pays at drop-off';
+      'Cash on delivery · Receiver pays at dropdown';
 
   @override
   String get paySenderCashLine => 'Cash · You pay the driver at pickup';
@@ -2525,4 +2525,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountForever => 'Delete my account';
+
+  @override
+  String get verifyNumberCta => 'Verify number';
+
+  @override
+  String get createAccountCta => 'Create account';
 }

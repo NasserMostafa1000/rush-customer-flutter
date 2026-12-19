@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/figma_icons.dart';
 import '../../../orders/presentation/providers/orders_providers.dart';
 
 /// Figma bottom bar: floating pill · Home · Orders · Profile (icons only;
@@ -24,54 +26,52 @@ class MainShellPage extends ConsumerWidget {
     return Scaffold(
       body: navigationShell,
       extendBody: true,
+      // Figma 287:1812: 285 × 56 white pill, #E5E7E2 border, radius 62,
+      // three 71 × 46 slots 15 apart; the active one is #F5FFE3.
       bottomNavigationBar: Padding(
-        // Figma: the pill is 76% of the width, centred.
-        padding: EdgeInsets.fromLTRB(
-          MediaQuery.sizeOf(context).width * 0.12,
-          0,
-          MediaQuery.sizeOf(context).width * 0.12,
-          10 + bottom,
-        ),
-        child: Material(
-          color: AppColors.white,
-          elevation: 10,
-          shadowColor: AppColors.black.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(40),
-          child: SizedBox(
-            height: 60,
-            child: Row(
-              children: [
-                Expanded(
-                  child: _NavItem(
-                    icon: Icons.home_outlined,
-                    selectedIcon: Icons.home_rounded,
+        padding: EdgeInsets.only(bottom: 37 + bottom * 0.4),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 285,
+              height: 56,
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(62),
+                border: Border.all(color: const Color(0xFFE5E7E2)),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x40000000), blurRadius: 2.1),
+                ],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _NavItem(
+                    icon: FigmaIcons.navHome,
                     label: l10n.navHome,
                     selected: index == 0,
                     onTap: () => _go(0),
                   ),
-                ),
-                Expanded(
-                  child: _NavItem(
-                    icon: Icons.description_outlined,
-                    selectedIcon: Icons.description_rounded,
+                  const SizedBox(width: 15),
+                  _NavItem(
+                    icon: FigmaIcons.navOrders,
                     label: l10n.navOrders,
                     selected: index == 1,
                     badge: activeCount,
                     onTap: () => _go(1),
                   ),
-                ),
-                Expanded(
-                  child: _NavItem(
-                    icon: Icons.person_outline_rounded,
-                    selectedIcon: Icons.person_rounded,
+                  const SizedBox(width: 15),
+                  _NavItem(
+                    icon: FigmaIcons.navProfile,
                     label: l10n.navProfile,
                     selected: index == 2,
                     onTap: () => _go(2),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -88,15 +88,13 @@ class MainShellPage extends ConsumerWidget {
 class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.icon,
-    required this.selectedIcon,
     required this.label,
     required this.selected,
     required this.onTap,
     this.badge = 0,
   });
 
-  final IconData icon;
-  final IconData selectedIcon;
+  final String icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -104,32 +102,27 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const color = AppColors.grey900;
-    final child = AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      width: 52,
-      height: 44,
-      decoration: BoxDecoration(
-        color: selected ? AppColors.primarySoft : Colors.transparent,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Semantics(
-        label: label,
-        selected: selected,
-        child: Icon(selected ? selectedIcon : icon, size: 24, color: color),
-      ),
-    );
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(22),
-      child: Center(
-        child: badge > 0
-            ? Badge(
-                label: Text('$badge'),
-                child: child,
-              )
-            : child,
+    final glyph = SvgPicture.asset(icon, width: 24, height: 24);
+    return Semantics(
+      label: label,
+      selected: selected,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(34),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          width: 71,
+          height: 46,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected ? const Color(0xFFF5FFE3) : Colors.transparent,
+            borderRadius: BorderRadius.circular(34),
+          ),
+          child: badge > 0
+              ? Badge(label: Text('$badge'), child: glyph)
+              : glyph,
+        ),
       ),
     );
   }
