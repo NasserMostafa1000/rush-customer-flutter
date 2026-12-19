@@ -194,7 +194,8 @@ class _ShoppingPickupStepState extends ConsumerState<ShoppingPickupStep> {
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                 children: [
                   Center(
-                    child: SvgPicture.asset('assets/figma/sheet_handle.svg', width: 60, height: 3),
+                    child: SvgPicture.asset('assets/figma/sheet_handle.svg',
+                        width: 60, height: 3),
                   ),
                   const SizedBox(height: 16),
                   Row(

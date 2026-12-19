@@ -9,6 +9,7 @@ import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/widgets/app_asset_icon.dart';
+import '../../../../shared/widgets/figma_terms_box.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/figma_choice.dart';
@@ -141,20 +142,11 @@ class DetailsStep extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 14),
-            Material(
-              color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(14),
-              child: CheckboxListTile(
-                value: draft.termsAccepted,
-                onChanged: (v) => notifier
-                    .update((d) => d.copyWith(termsAccepted: v ?? false)),
-                controlAffinity: ListTileControlAffinity.leading,
-                contentPadding: const EdgeInsetsDirectional.only(end: 12),
-                title: Text(
-                  l10n.agreePackageTerms,
-                  style: context.textTheme.bodySmall,
-                ),
-              ),
+            FigmaTermsBox(
+              checked: draft.termsAccepted,
+              text: l10n.agreePackageTerms,
+              onChanged: (v) =>
+                  notifier.update((d) => d.copyWith(termsAccepted: v)),
             ),
           ],
         ],
@@ -169,5 +161,4 @@ class DetailsStep extends ConsumerWidget {
         DeliveryPreference.leaveAtReception => l10n.prefReception,
         DeliveryPreference.ringBell => l10n.prefRingBell,
       };
-
 }

@@ -2512,4 +2512,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get attachmentsLabel => 'المرفقات';
+
+  @override
+  String storeOrdersTitle(int count) {
+    return '$count طلبات';
+  }
+
+  @override
+  String get pickedFromYourStore => 'سيتم استلامها من متجرك';
+
+  @override
+  String get storeOrderConfirmedBody =>
+      'تم إرسال طلب التوصيل بنجاح. اطمئن ودع راش تتولى عمليات التوصيل.';
 }

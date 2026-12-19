@@ -105,6 +105,7 @@ void main() {
   testWidgets('review', (t) => _shot(t, 'review', Scaffold(body: PackageReviewStep(serviceId: 1, onBack: () {}, onEditLocations: () {}, onEditPackage: () {}, onEditDelivery: () {}))));
   testWidgets('store_leg', (t) => _shot(t, 'store_leg', Scaffold(body: StoreMultiOrderLegStep(serviceId: 1, orderIndex: 0, onBack: () {}, formKey: GlobalKey<FormState>()))));
   testWidgets('store_confirm', (t) => _shot(t, 'store_confirm', Scaffold(body: StoreMultiConfirmRouteStep(serviceId: 1, onBack: () {}, onEditOrder: (_) {}))));
+  testWidgets('store_review', (t) => _shot(t, 'store_review', Scaffold(body: StoreMultiReviewStep(serviceId: 1, onBack: () {}))));
   testWidgets('ticket', (t) => _shot(t, 'ticket', const CreateTicketPage()));
   testWidgets('profile', (t) => _shot(t, 'profile', const ProfilePage()));
   testWidgets('settings', (t) => _shot(t, 'settings', const SettingsPage()));

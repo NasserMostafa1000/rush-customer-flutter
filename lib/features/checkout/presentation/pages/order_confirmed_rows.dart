@@ -49,7 +49,8 @@ class _BottomPill extends StatelessWidget {
           child: SizedBox(
             width: 71,
             height: 46,
-            child: Center(child: SvgPicture.asset(asset, width: 24, height: 24)),
+            child:
+                Center(child: SvgPicture.asset(asset, width: 24, height: 24)),
           ),
         );
     return Padding(

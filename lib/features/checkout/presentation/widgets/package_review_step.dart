@@ -137,226 +137,225 @@ class _PackageReviewStepState extends ConsumerState<PackageReviewStep> {
       title: l10n.readyToSend,
       subtitle: l10n.reviewDeliveryHint,
       children: [
-              FigmaEditHeading(
-                title: l10n.locationsAndContacts,
-                editLabel: l10n.edit,
-                onEdit: widget.onEditLocations,
-              ),
-              const SizedBox(height: 10),
-              _LocRow(
-                label: l10n.pickupLocation.toUpperCase(),
-                address: draft.firstPickup?.fullAddress ?? '—',
-                contact: contact(draft.senderName, draft.senderPhone),
-                dotAsset: 'assets/figma/marker_pickup.svg',
-              ),
-              const SizedBox(height: 10),
-              _LocRow(
-                label: l10n.dropoffLocation.toUpperCase(),
-                address: draft.lastDropoff?.fullAddress ?? '—',
-                contact: contact(draft.receiverName, draft.receiverPhone),
-                dotAsset: 'assets/figma/marker_dropoff.svg',
-              ),
-              const SizedBox(height: 14),
-              divider,
-              const SizedBox(height: 14),
-              FigmaEditHeading(
-                title: l10n.stepPackage,
-                editLabel: l10n.edit,
-                onEdit: widget.onEditPackage,
-              ),
-              const SizedBox(height: 6),
-              Text(details.isEmpty ? size : '$size · $details', style: line14),
-              if (draft.notes.trim().isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(draft.notes.trim(), style: line12),
-              ],
-              const SizedBox(height: 14),
-              divider,
-              const SizedBox(height: 14),
-              FigmaEditHeading(
-                title: l10n.timeAndPayment,
-                editLabel: l10n.edit,
-                onEdit: widget.onEditDelivery,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                '${isRush ? l10n.rushInMinutes : l10n.standard} · ${l10n.pickupInMinutes}',
-                style: line14,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                isRush
-                    ? '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.deliveryAfterPickup('${price.estimatedDeliveryMinutes}')}'
-                    : '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.standardTimeNote}',
-                style: line12,
-              ),
-              const SizedBox(height: 6),
-              Text(payLine, style: line12),
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF5FAEE),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
+        FigmaEditHeading(
+          title: l10n.locationsAndContacts,
+          editLabel: l10n.edit,
+          onEdit: widget.onEditLocations,
+        ),
+        const SizedBox(height: 10),
+        _LocRow(
+          label: l10n.pickupLocation.toUpperCase(),
+          address: draft.firstPickup?.fullAddress ?? '—',
+          contact: contact(draft.senderName, draft.senderPhone),
+          dotAsset: 'assets/figma/marker_pickup.svg',
+        ),
+        const SizedBox(height: 10),
+        _LocRow(
+          label: l10n.dropoffLocation.toUpperCase(),
+          address: draft.lastDropoff?.fullAddress ?? '—',
+          contact: contact(draft.receiverName, draft.receiverPhone),
+          dotAsset: 'assets/figma/marker_dropoff.svg',
+        ),
+        const SizedBox(height: 14),
+        divider,
+        const SizedBox(height: 14),
+        FigmaEditHeading(
+          title: l10n.stepPackage,
+          editLabel: l10n.edit,
+          onEdit: widget.onEditPackage,
+        ),
+        const SizedBox(height: 6),
+        Text(details.isEmpty ? size : '$size · $details', style: line14),
+        if (draft.notes.trim().isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(draft.notes.trim(), style: line12),
+        ],
+        const SizedBox(height: 14),
+        divider,
+        const SizedBox(height: 14),
+        FigmaEditHeading(
+          title: l10n.timeAndPayment,
+          editLabel: l10n.edit,
+          onEdit: widget.onEditDelivery,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '${isRush ? l10n.rushInMinutes : l10n.standard} · ${l10n.pickupInMinutes}',
+          style: line14,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          isRush
+              ? '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.deliveryAfterPickup('${price.estimatedDeliveryMinutes}')}'
+              : '${l10n.distanceKm(Formatters.km(price.distanceKm))} · ${l10n.standardTimeNote}',
+          style: line12,
+        ),
+        const SizedBox(height: 6),
+        Text(payLine, style: line12),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF5FAEE),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.totalDeliveryFee,
-                            style: const TextStyle(
-                              color: AppColors.black,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            payLine,
-                            style: const TextStyle(color: muted, fontSize: 11),
-                          ),
-                        ],
-                      ),
-                    ),
                     Text(
-                      context.money(price.total),
+                      l10n.totalDeliveryFee,
                       style: const TextStyle(
-                        color: Color(0xFF245501),
-                        fontSize: 22,
-                        fontWeight: FontWeight.w600,
+                        color: AppColors.black,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
                       ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      payLine,
+                      style: const TextStyle(color: muted, fontSize: 11),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
-              // Who pays the delivery.
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: cardDecoration,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.whoPaysDelivery, style: sectionTitle),
-                    const SizedBox(height: 10),
-                    payOption(
-                      selected: draft.youPay &&
-                          draft.paymentMethod == PaymentMethod.card,
-                      icon: Icons.credit_card_rounded,
-                      title: l10n.payWithCard,
-                      subtitle: l10n.youPayOnlineHint,
-                      onTap: () => notifier.update(
-                        (d) => d.copyWith(
-                          youPay: true,
-                          paymentMethod: PaymentMethod.card,
-                          payer: Payer.sender,
-                        ),
-                      ),
-                    ),
-                    if (draft.youPay &&
-                        draft.paymentMethod == PaymentMethod.card)
-                      const SavedCardPicker(),
-                    payOption(
-                      selected: senderCash,
-                      icon: Icons.payments_outlined,
-                      title: l10n.payCashToDriver,
-                      onTap: () => notifier.update(
-                        (d) => d.copyWith(
-                          youPay: true,
-                          paymentMethod: PaymentMethod.cash,
-                          payer: Payer.sender,
-                        ),
-                      ),
-                    ),
-                    payOption(
-                      selected: receiverCash,
-                      icon: Icons.person_pin_circle_outlined,
-                      title: l10n.collectFromReceiver,
-                      subtitle: l10n.collectFromReceiverHint,
-                      onTap: () => notifier.update(
-                        (d) => d.copyWith(
-                          youPay: false,
-                          paymentMethod: PaymentMethod.cash,
-                          payer: Payer.receiver,
-                        ),
-                      ),
-                    ),
-                  ],
+              Text(
+                context.money(price.total),
+                style: const TextStyle(
+                  color: Color(0xFF245501),
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 12),
-              // Goods value the driver collects for the sender.
-              Container(
-                padding: const EdgeInsets.fromLTRB(14, 6, 8, 12),
-                decoration: cardDecoration,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      activeTrackColor: AppColors.primary,
-                      value: draft.collectGoods,
-                      onChanged: (on) => notifier.update(
-                        (d) => on
-                            ? d.copyWith(collectGoods: true)
-                            : d.copyWith(
-                                collectGoods: false,
-                                clearCollectAmount: true,
-                              ),
-                      ),
-                      title: Text(l10n.collectGoodsTitle, style: sectionTitle),
-                      subtitle: Text(l10n.collectGoodsSubtitle, style: grey),
-                    ),
-                    if (draft.collectGoods) ...[
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 6),
-                        child: AppTextField(
-                          hint: l10n.goodsAmountLabel,
-                          initialValue: draft.collectAmount == null
-                              ? ''
-                              : draft.collectAmount!.toStringAsFixed(2),
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          suffix: Padding(
-                            padding: const EdgeInsets.all(14),
-                            child: Text(l10n.currencyAed),
-                          ),
-                          onChanged: (v) {
-                            final amount = double.tryParse(v.trim());
-                            notifier.update(
-                              (d) => amount == null || amount <= 0
-                                  ? d.copyWith(clearCollectAmount: true)
-                                  : d.copyWith(collectAmount: amount),
-                            );
-                          },
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        // Who pays the delivery.
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: cardDecoration,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.whoPaysDelivery, style: sectionTitle),
+              const SizedBox(height: 10),
+              payOption(
+                selected:
+                    draft.youPay && draft.paymentMethod == PaymentMethod.card,
+                icon: Icons.credit_card_rounded,
+                title: l10n.payWithCard,
+                subtitle: l10n.youPayOnlineHint,
+                onTap: () => notifier.update(
+                  (d) => d.copyWith(
+                    youPay: true,
+                    paymentMethod: PaymentMethod.card,
+                    payer: Payer.sender,
+                  ),
+                ),
+              ),
+              if (draft.youPay && draft.paymentMethod == PaymentMethod.card)
+                const SavedCardPicker(),
+              payOption(
+                selected: senderCash,
+                icon: Icons.payments_outlined,
+                title: l10n.payCashToDriver,
+                onTap: () => notifier.update(
+                  (d) => d.copyWith(
+                    youPay: true,
+                    paymentMethod: PaymentMethod.cash,
+                    payer: Payer.sender,
+                  ),
+                ),
+              ),
+              payOption(
+                selected: receiverCash,
+                icon: Icons.person_pin_circle_outlined,
+                title: l10n.collectFromReceiver,
+                subtitle: l10n.collectFromReceiverHint,
+                onTap: () => notifier.update(
+                  (d) => d.copyWith(
+                    youPay: false,
+                    paymentMethod: PaymentMethod.cash,
+                    payer: Payer.receiver,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        // Goods value the driver collects for the sender.
+        Container(
+          padding: const EdgeInsets.fromLTRB(14, 6, 8, 12),
+          decoration: cardDecoration,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                activeTrackColor: AppColors.primary,
+                value: draft.collectGoods,
+                onChanged: (on) => notifier.update(
+                  (d) => on
+                      ? d.copyWith(collectGoods: true)
+                      : d.copyWith(
+                          collectGoods: false,
+                          clearCollectAmount: true,
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(l10n.goodsAmountHint, style: grey),
-                    ],
-                  ],
                 ),
+                title: Text(l10n.collectGoodsTitle, style: sectionTitle),
+                subtitle: Text(l10n.collectGoodsSubtitle, style: grey),
               ),
-              const SizedBox(height: 12),
-              CheckoutOffersRewardsCard(
-                discountLabel: l10n.totalDiscount,
-                discountValue: context.money(price.discount),
-                onPromoTap: _promoSheet,
-                loyaltyActive: draft.useLoyalty,
-                onLoyaltyTap: () => notifier.update(
-                  (d) => d.copyWith(useLoyalty: !d.useLoyalty),
+              if (draft.collectGoods) ...[
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 6),
+                  child: AppTextField(
+                    hint: l10n.goodsAmountLabel,
+                    initialValue: draft.collectAmount == null
+                        ? ''
+                        : draft.collectAmount!.toStringAsFixed(2),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    suffix: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Text(l10n.currencyAed),
+                    ),
+                    onChanged: (v) {
+                      final amount = double.tryParse(v.trim());
+                      notifier.update(
+                        (d) => amount == null || amount <= 0
+                            ? d.copyWith(clearCollectAmount: true)
+                            : d.copyWith(collectAmount: amount),
+                      );
+                    },
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              CheckoutTipCard(
-                selectedTip: draft.tip,
-                onSelect: (tip) => notifier.update((d) => d.copyWith(tip: tip)),
-                onCustom: _customTip,
-              ),
+                const SizedBox(height: 6),
+                Text(l10n.goodsAmountHint, style: grey),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        CheckoutOffersRewardsCard(
+          discountLabel: l10n.totalDiscount,
+          discountValue: context.money(price.discount),
+          onPromoTap: _promoSheet,
+          loyaltyActive: draft.useLoyalty,
+          onLoyaltyTap: () => notifier.update(
+            (d) => d.copyWith(useLoyalty: !d.useLoyalty),
+          ),
+        ),
+        const SizedBox(height: 12),
+        CheckoutTipCard(
+          selectedTip: draft.tip,
+          onSelect: (tip) => notifier.update((d) => d.copyWith(tip: tip)),
+          onCustom: _customTip,
+        ),
       ],
     );
   }

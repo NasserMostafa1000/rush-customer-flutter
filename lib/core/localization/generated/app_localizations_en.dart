@@ -2546,4 +2546,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attachmentsLabel => 'Attachments';
+
+  @override
+  String storeOrdersTitle(int count) {
+    return '$count Orders';
+  }
+
+  @override
+  String get pickedFromYourStore => 'Will be picked up from your store';
+
+  @override
+  String get storeOrderConfirmedBody =>
+      'Your delivery request has been successfully submitted. Sit back and let RUSH handle the deliveries.';
 }

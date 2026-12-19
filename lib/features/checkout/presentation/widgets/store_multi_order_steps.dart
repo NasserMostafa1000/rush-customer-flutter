@@ -12,6 +12,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/models/place.dart';
 import '../../../../shared/widgets/app_text_field.dart';
+import '../../../../shared/widgets/figma_terms_box.dart';
 import '../../../../shared/widgets/map_canvas.dart';
 import '../../../addresses/presentation/pages/location_picker_page.dart';
 import '../../../home/domain/entities/delivery_service.dart';

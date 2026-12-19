@@ -172,11 +172,11 @@ class _ShoppingPackageNotesStepState
                       style: const TextStyle(color: muted, fontSize: 12),
                     ),
                     const SizedBox(height: 24),
-                    _TermsBox(
+                    FigmaTermsBox(
                       checked: draft.termsAccepted,
                       text: l10n.agreePackageTerms,
-                      onChanged: (v) => notifier
-                          .update((d) => d.copyWith(termsAccepted: v)),
+                      onChanged: (v) =>
+                          notifier.update((d) => d.copyWith(termsAccepted: v)),
                     ),
                   ],
                 ),
@@ -184,97 +184,6 @@ class _ShoppingPackageNotesStepState
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-
-/// Figma terms box: #F8FBF6, radius 12, 20px checkbox, 14 w500 text with the
-/// "Terms of Service" and "Disclaimer" phrases in bold green.
-class _TermsBox extends StatelessWidget {
-  const _TermsBox({
-    required this.checked,
-    required this.text,
-    required this.onChanged,
-  });
-
-  final bool checked;
-  final String text;
-  final ValueChanged<bool> onChanged;
-
-  static const _links = [
-    'Terms of Service',
-    'Disclaimer',
-    'شروط الخدمة',
-    'إخلاء المسؤولية',
-  ];
-
-  List<TextSpan> _spans() {
-    final re = RegExp(_links.map(RegExp.escape).join('|'));
-    final out = <TextSpan>[];
-    var i = 0;
-    for (final m in re.allMatches(text)) {
-      if (m.start > i) out.add(TextSpan(text: text.substring(i, m.start)));
-      out.add(
-        TextSpan(
-          text: m.group(0),
-          style: const TextStyle(
-            color: AppColors.primary,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      );
-      i = m.end;
-    }
-    if (i < text.length) out.add(TextSpan(text: text.substring(i)));
-    return out;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: const Color(0xFFF8FBF6),
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => onChanged(!checked),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (checked)
-                SvgPicture.asset(
-                  'assets/figma/checkbox_on.svg',
-                  width: 20,
-                  height: 20,
-                )
-              else
-                Container(
-                  width: 20,
-                  height: 20,
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: AppColors.primary, width: 1.5),
-                  ),
-                ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text.rich(
-                  TextSpan(children: _spans()),
-                  style: const TextStyle(
-                    color: Color(0xFF171717),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    height: 1.4,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

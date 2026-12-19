@@ -18,7 +18,12 @@ class _SavedPlacesList extends ConsumerWidget {
     }
 
     final rows = [
-      (AddressLabel.home, 'assets/figma/place_home.svg', l10n.labelHome, 'home'),
+      (
+        AddressLabel.home,
+        'assets/figma/place_home.svg',
+        l10n.labelHome,
+        'home'
+      ),
       (AddressLabel.work, 'assets/figma/briefcase.svg', l10n.labelWork, 'work'),
     ];
 

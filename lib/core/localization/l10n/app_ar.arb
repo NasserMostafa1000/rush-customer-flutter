@@ -835,5 +835,8 @@
     "uploadFileTypesHint": "PNG أو JPG أو PDF (بحد أقصى 10 ميجابايت)",
     "relatedToLabel": "متعلق بـ",
     "orderNumberShort": "رقم الطلب",
-    "attachmentsLabel": "المرفقات"
+    "attachmentsLabel": "المرفقات",
+    "storeOrdersTitle": "{count} طلبات",
+    "pickedFromYourStore": "سيتم استلامها من متجرك",
+    "storeOrderConfirmedBody": "تم إرسال طلب التوصيل بنجاح. اطمئن ودع راش تتولى عمليات التوصيل."
 }

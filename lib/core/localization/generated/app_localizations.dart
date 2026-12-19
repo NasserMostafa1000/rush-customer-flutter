@@ -4723,6 +4723,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attachments'**
   String get attachmentsLabel;
+
+  /// No description provided for @storeOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Orders'**
+  String storeOrdersTitle(int count);
+
+  /// No description provided for @pickedFromYourStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be picked up from your store'**
+  String get pickedFromYourStore;
+
+  /// No description provided for @storeOrderConfirmedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your delivery request has been successfully submitted. Sit back and let RUSH handle the deliveries.'**
+  String get storeOrderConfirmedBody;
 }
 
 class _AppLocalizationsDelegate

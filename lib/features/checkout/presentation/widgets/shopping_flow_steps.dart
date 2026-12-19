@@ -16,6 +16,7 @@ import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/figma_choice.dart';
 import '../../../../shared/widgets/figma_icons.dart';
+import '../../../../shared/widgets/figma_terms_box.dart';
 import '../../../../shared/widgets/map_canvas.dart';
 import '../../../../shared/widgets/photo_upload_box.dart';
 import '../../../addresses/domain/entities/saved_address.dart';

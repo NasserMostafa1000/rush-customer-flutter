@@ -174,7 +174,8 @@ class _CreateOrderPageState extends _CreateOrderValidation {
         (pkgStep >= 1 && pkgStep <= 5);
 
     // Figma Frame 95: the first package step has only back / support / bell.
-    final figmaFirstStep = !_isShopping && !_isMulti && !gateLook && pkgStep == 0;
+    final figmaFirstStep =
+        !_isShopping && !_isMulti && !gateLook && pkgStep == 0;
 
     final showPackageProgress =
         !_isShopping && !_isMulti && !gateLook && !_needsStoreGate
@@ -202,7 +203,7 @@ class _CreateOrderPageState extends _CreateOrderValidation {
       },
       child: Scaffold(
         backgroundColor: detailsLook || reviewLook || gateLook
-            ? const Color(0xFFF7F7F5)
+            ? (_isMulti ? Colors.white : const Color(0xFFF7F7F5))
             : null,
         appBar: immersiveShopping ||
                 immersiveMulti ||

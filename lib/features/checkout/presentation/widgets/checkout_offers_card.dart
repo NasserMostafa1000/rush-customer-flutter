@@ -82,7 +82,8 @@ class CheckoutOffersRewardsCard extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 9),
             child: Row(
               children: [
-                SvgPicture.asset('assets/figma/gift.svg', width: 20, height: 20),
+                SvgPicture.asset('assets/figma/gift.svg',
+                    width: 20, height: 20),
                 const SizedBox(width: 5),
                 Text(
                   l10n.offersRewards,

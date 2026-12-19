@@ -116,7 +116,8 @@ class CheckoutRoundIconButton extends StatelessWidget {
       Icons.arrow_back_rounded ||
       Icons.arrow_back =>
         FigmaIcons.arrowLeft,
-      Icons.headset_mic_outlined || Icons.support_agent_rounded =>
+      Icons.headset_mic_outlined ||
+      Icons.support_agent_rounded =>
         FigmaIcons.support,
       Icons.notifications_none_rounded ||
       Icons.notifications_outlined =>
