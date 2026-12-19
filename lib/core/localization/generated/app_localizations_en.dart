@@ -2531,4 +2531,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createAccountCta => 'Create account';
+
+  @override
+  String get uploadPhotosOrFiles => 'Upload photos or files';
+
+  @override
+  String get uploadFileTypesHint => 'PNG, JPG or PDF (Max 10 MB)';
+
+  @override
+  String get relatedToLabel => 'Related To';
+
+  @override
+  String get orderNumberShort => 'Order Number';
+
+  @override
+  String get attachmentsLabel => 'Attachments';
 }

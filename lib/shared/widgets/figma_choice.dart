@@ -437,3 +437,117 @@ class FigmaEditHeading extends StatelessWidget {
     );
   }
 }
+
+/// Figma account/preferences list item (161:2485): 14 w500 title, optional
+/// 12 #737373 subtitle, 20px SVG icon, 13 vertical padding, bottom border.
+class FigmaListRow extends StatelessWidget {
+  const FigmaListRow({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.icon,
+    this.trailing,
+    this.onTap,
+    this.destructive = false,
+    this.border = true,
+  });
+
+  final String title;
+  final String? subtitle;
+  final String? icon;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool destructive;
+  final bool border;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        decoration: BoxDecoration(
+          border: border
+              ? const Border(bottom: BorderSide(color: Color(0xFFE5E7E2)))
+              : null,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      color: destructive
+                          ? const Color(0xFFFF383C)
+                          : const Color(0xFF171717),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      height: 1.4,
+                    ),
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle!,
+                      style: const TextStyle(
+                        color: Color(0xFF737373),
+                        fontSize: 12,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            if (trailing != null) trailing!,
+            if (icon != null) SvgPicture.asset(icon!, width: 20, height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Figma account screen: #F8FBF6 header (padding 20/40) with the shared
+/// chrome, then white content.
+class FigmaHeaderPage extends StatelessWidget {
+  const FigmaHeaderPage({
+    super.key,
+    required this.header,
+    required this.children,
+    this.padding = const EdgeInsets.fromLTRB(20, 40, 20, 40),
+  });
+
+  final Widget header;
+  final List<Widget> children;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return ColoredBox(
+      color: AppColors.white,
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          Container(
+            color: const Color(0xFFF8FBF6),
+            padding: EdgeInsets.fromLTRB(20, top + 8 < 40 ? 40 : top + 8, 20, 40),
+            child: header,
+          ),
+          Padding(
+            padding: padding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

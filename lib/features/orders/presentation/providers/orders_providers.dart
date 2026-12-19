@@ -114,7 +114,8 @@ class OrderActions {
   Future<DeliveryOrder> cancel(String id, String reason) async {
     final order = (await _repo.cancel(id, reason)).getOrThrow();
     _patchOrderProviders(order);
-    _ref.invalidate(ordersListProvider((scope: OrderScope.history, search: '')));
+    _ref.invalidate(
+        ordersListProvider((scope: OrderScope.history, search: '')));
     return order;
   }
 

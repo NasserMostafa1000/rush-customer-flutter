@@ -24,6 +24,7 @@ import 'package:rush/features/support/presentation/pages/support_page.dart';
 import 'package:rush/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:rush/features/onboarding/presentation/pages/welcome_page.dart';
 import 'package:rush/features/orders/presentation/pages/orders_page.dart';
+import 'package:rush/features/support/presentation/pages/create_ticket_page.dart';
 import 'package:rush/features/home/presentation/pages/home_page.dart';
 import 'package:rush/features/home/presentation/pages/service_picker_page.dart';
 import 'package:rush/features/notifications/presentation/providers/notifications_providers.dart';
@@ -99,6 +100,7 @@ void main() {
   testWidgets('sign_up', (t) => _shot(t, 'sign_up', const RegisterPage()));
   testWidgets('package_notes', (t) => _shot(t, 'package_notes', Scaffold(body: ShoppingPackageNotesStep(serviceId: 1, onBack: () {}, formKey: GlobalKey<FormState>()))));
   testWidgets('review', (t) => _shot(t, 'review', Scaffold(body: PackageReviewStep(serviceId: 1, onBack: () {}, onEditLocations: () {}, onEditPackage: () {}, onEditDelivery: () {}))));
+  testWidgets('ticket', (t) => _shot(t, 'ticket', const CreateTicketPage()));
   testWidgets('profile', (t) => _shot(t, 'profile', const ProfilePage()));
   testWidgets('settings', (t) => _shot(t, 'settings', const SettingsPage()));
   testWidgets('language', (t) => _shot(t, 'language', const LanguagePage()));

@@ -34,47 +34,50 @@ class RushPageChrome extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            FigmaRoundIcon(
-              asset: FigmaIcons.arrowLeft,
-              flipInRtl: true,
-              onTap: onBack ??
-                  () {
-                    if (context.canPop()) {
-                      context.pop();
-                    } else {
-                      context.go(RoutePaths.home);
-                    }
-                  },
-            ),
-            const Spacer(),
-            if (trailing != null) trailing!,
-            FigmaHeaderActions(
-              unread: unread,
-              showSupport: showSupport,
-              showNotifications: showNotifications,
-            ),
-          ],
+        SizedBox(
+          height: 48,
+          child: Row(
+            children: [
+              FigmaRoundIcon(
+                asset: FigmaIcons.arrowLeft,
+                flipInRtl: true,
+                onTap: onBack ??
+                    () {
+                      if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go(RoutePaths.home);
+                      }
+                    },
+              ),
+              const Spacer(),
+              if (trailing != null) trailing!,
+              FigmaHeaderActions(
+                unread: unread,
+                showSupport: showSupport,
+                showNotifications: showNotifications,
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
         Text(
           title,
           style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w600,
             color: AppColors.black,
-            height: 29 / 24,
+            height: 1.4,
           ),
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           Text(
             subtitle!,
             style: const TextStyle(
               fontSize: 13,
               color: Color(0xFF737373),
-              height: 20 / 13,
+              height: 1.4,
             ),
           ),
         ],

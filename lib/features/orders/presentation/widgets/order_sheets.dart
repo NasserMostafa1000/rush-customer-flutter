@@ -126,9 +126,8 @@ class _CancelSheetState extends State<_CancelSheet> {
               onPressed: _selected == null
                   ? null
                   : () {
-                      final value = isOther
-                          ? _otherCtrl.text.trim()
-                          : _selected!;
+                      final value =
+                          isOther ? _otherCtrl.text.trim() : _selected!;
                       if (isOther && value.isEmpty) return;
                       Navigator.of(context).pop(value);
                     },
@@ -279,12 +278,14 @@ class _RateSheetState extends State<_RateSheet> {
           const SizedBox(height: 20),
           PrimaryButton(
             label: l10n.submit,
-            onPressed: () => Navigator.of(context).pop((
-              rating: _rating,
-              comment: _controller.text.trim().isEmpty
-                  ? null
-                  : _controller.text.trim(),
-            ),),
+            onPressed: () => Navigator.of(context).pop(
+              (
+                rating: _rating,
+                comment: _controller.text.trim().isEmpty
+                    ? null
+                    : _controller.text.trim(),
+              ),
+            ),
           ),
         ],
       ),

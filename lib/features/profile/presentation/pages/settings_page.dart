@@ -8,9 +8,9 @@ import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/common_widgets.dart';
+import '../../../../shared/widgets/figma_choice.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
-import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/profile_providers.dart';
 
 /// Settings (EN · Preferences · Settings): everything that is not on the
@@ -23,104 +23,93 @@ class SettingsPage extends ConsumerWidget {
     final l10n = context.l10n;
     final locale = ref.watch(localeProvider);
     final user = ref.watch(currentUserProvider);
-    final top = MediaQuery.paddingOf(context).top;
     final isArabic = locale.languageCode == AppConstants.arabicLocale;
 
-    Widget divider() => const Divider(height: 1, color: AppColors.grey200);
-
     return Scaffold(
-      backgroundColor: RushPageChrome.bg,
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(20, top + 8, 20, 40),
+      backgroundColor: AppColors.white,
+      body: FigmaHeaderPage(
+        padding: const EdgeInsets.fromLTRB(20, 40, 20, 120),
+        header: RushPageChrome(
+          title: l10n.settings,
+          subtitle: l10n.settingsSubtitle,
+        ),
         children: [
-          RushPageChrome(
-            title: l10n.settings,
-            subtitle: l10n.settingsSubtitle,
-            unread: ref.watch(unreadNotificationsCountProvider),
-          ),
-          const SizedBox(height: 22),
-          _Row(
+          FigmaListRow(
             title: l10n.languageLabel,
             subtitle: isArabic ? l10n.arabicShort : l10n.englishShort,
-            icon: Icons.language_rounded,
+            icon: 'assets/figma/globe_list.svg',
             onTap: () => context.push(RoutePaths.language),
           ),
-          divider(),
           if (user != null) ...[
-            _Row(
+            FigmaListRow(
               title: l10n.pushNotifications,
               subtitle: l10n.pushNotificationsHint,
-              trailing: Switch.adaptive(
+              border: false,
+              trailing: Switch(
                 value: user.pushEnabled,
                 activeTrackColor: AppColors.primary,
+                activeThumbColor: AppColors.white,
                 onChanged: (v) =>
                     ref.read(profileActionsProvider).update(pushEnabled: v),
               ),
             ),
-            const SizedBox(height: 14),
+            const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7E2)),
+            const SizedBox(height: 7),
             Text(
               l10n.privacySecurity.toUpperCase(),
               style: const TextStyle(
                 fontSize: 11,
-                letterSpacing: 0.6,
-                fontWeight: FontWeight.w700,
-                color: AppColors.grey500,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF737373),
+                height: 1.4,
               ),
             ),
-            _Row(
+            FigmaListRow(
               title: user.hasPassword ? l10n.changePassword : l10n.setPassword,
-              icon: Icons.lock_outline_rounded,
+              icon: 'assets/figma/lock.svg',
               onTap: () => context.push(RoutePaths.changePassword),
             ),
-            divider(),
-            _Row(
+              FigmaListRow(
               title: l10n.myWallet,
-              icon: Icons.account_balance_wallet_outlined,
+              icon: 'assets/figma/lock.svg',
               onTap: () => context.push(RoutePaths.payments),
             ),
-            divider(),
-            _Row(
+              FigmaListRow(
               title: l10n.loyaltyPoint,
-              icon: Icons.workspace_premium_outlined,
+              icon: 'assets/figma/loyalty.svg',
               onTap: () => context.push(RoutePaths.loyalty),
             ),
-            divider(),
-            _Row(
+              FigmaListRow(
               title: l10n.savedCards,
-              icon: Icons.credit_card_rounded,
+              icon: 'assets/figma/card_row.svg',
               onTap: () => context.push(RoutePaths.paymentMethods),
             ),
-            divider(),
-          ],
-          _Row(
+            ],
+          FigmaListRow(
             title: l10n.privacyPolicy,
-            icon: Icons.verified_user_outlined,
+            icon: 'assets/figma/shield.svg',
             onTap: () => context.push(RoutePaths.privacy),
           ),
-          divider(),
-          _Row(
+          FigmaListRow(
             title: l10n.termsAndDisclaimer,
-            icon: Icons.assignment_outlined,
+            icon: 'assets/figma/shield.svg',
             onTap: () => context.push(RoutePaths.terms),
           ),
-          divider(),
-          _Row(
+          FigmaListRow(
             title: l10n.helpSupport,
             subtitle: l10n.helpSupportHint,
-            icon: Icons.headset_mic_outlined,
+            icon: 'assets/figma/headphones.svg',
             onTap: () => context.push(RoutePaths.support),
           ),
-          divider(),
-          _Row(
+          FigmaListRow(
             title: l10n.menuAbout,
-            icon: Icons.info_outline_rounded,
+            icon: 'assets/figma/info_circle.svg',
             onTap: () => context.push(RoutePaths.about),
           ),
           if (user != null) ...[
-            divider(),
-            _Row(
+              FigmaListRow(
               title: l10n.signOut,
-              icon: Icons.logout_rounded,
+              icon: 'assets/figma/logout.svg',
               destructive: true,
               onTap: () async {
                 final ok = await confirmDialog(
@@ -153,72 +142,6 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Row extends StatelessWidget {
-  const _Row({
-    required this.title,
-    this.subtitle,
-    this.icon,
-    this.trailing,
-    this.onTap,
-    this.destructive = false,
-  });
-
-  final String title;
-  final String? subtitle;
-  final IconData? icon;
-  final Widget? trailing;
-  final VoidCallback? onTap;
-  final bool destructive;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = destructive ? AppColors.error : AppColors.grey900;
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 14,
-                      color: color,
-                    ),
-                  ),
-                  if (subtitle != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 2),
-                      child: Text(
-                        subtitle!,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.grey500,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            if (trailing != null) trailing!,
-            if (icon != null)
-              Icon(
-                icon,
-                size: 20,
-                color: destructive ? AppColors.error : AppColors.grey700,
-              ),
-          ],
-        ),
       ),
     );
   }

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/widgets/primary_button.dart';
+import '../../../../shared/widgets/figma_choice.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
-import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/language_actions.dart';
 
 /// Choose your language (EN · Preferences · Language). Applied on save.
@@ -32,22 +32,19 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final top = MediaQuery.paddingOf(context).top;
     final bottom = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
-      backgroundColor: RushPageChrome.bg,
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           Expanded(
-            child: ListView(
-              padding: EdgeInsets.fromLTRB(20, top + 8, 20, 20),
+            child: FigmaHeaderPage(
+              padding: const EdgeInsets.fromLTRB(20, 56, 20, 20),
+              header: RushPageChrome(
+                title: l10n.chooseYourLanguage,
+                subtitle: l10n.chooseLanguageSubtitle,
+              ),
               children: [
-                RushPageChrome(
-                  title: l10n.chooseYourLanguage,
-                  subtitle: l10n.chooseLanguageSubtitle,
-                  unread: ref.watch(unreadNotificationsCountProvider),
-                ),
-                const SizedBox(height: 26),
                 _Option(
                   title: l10n.englishShort,
                   subtitle: l10n.englishDirectionHint,
@@ -55,7 +52,7 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
                   onTap: () =>
                       setState(() => _code = AppConstants.englishLocale),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 14),
                 _Option(
                   title: l10n.arabicShort,
                   subtitle: l10n.arabicDirectionHint,
@@ -67,11 +64,33 @@ class _LanguagePageState extends ConsumerState<LanguagePage> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, bottom + 16),
-            child: PrimaryButton(
-              label: l10n.saveLanguage,
-              loading: _saving,
-              onPressed: _save,
+            padding: EdgeInsets.fromLTRB(20, 8, 20, bottom + 56),
+            child: SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  shape: const StadiumBorder(),
+                  textStyle: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontFamilyFallback: ['Tajawal'],
+                    fontSize: 17,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                onPressed: _saving ? null : _save,
+                child: _saving
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.white,
+                        ),
+                      )
+                    : Text(l10n.saveLanguage),
+              ),
             ),
           ),
         ],
@@ -95,58 +114,67 @@ class _Option extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Figma choice (17:565): min 58, radius 10, selected #F5FAEE + #65A30D.
     return Material(
-      color: selected ? AppColors.primarySoft : AppColors.white,
-      borderRadius: BorderRadius.circular(12),
+      color: selected ? const Color(0xFFF5FAEE) : AppColors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: selected
+            ? const BorderSide(color: Color(0xFF65A30D), width: 1.5)
+            : const BorderSide(color: Color(0xFFE5E7E2)),
+      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: selected ? AppColors.primary : AppColors.grey200,
-              width: selected ? 1.4 : 1,
-            ),
-          ),
-          child: Row(
-            children: [
-              Icon(
-                Icons.language_rounded,
-                size: 20,
-                color: selected ? AppColors.primary : AppColors.grey700,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
-                        color: AppColors.grey900,
-                      ),
-                    ),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: AppColors.grey500,
-                      ),
-                    ),
-                  ],
+        borderRadius: BorderRadius.circular(10),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 58),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                SvgPicture.asset(
+                  selected
+                      ? 'assets/figma/globe_selected.svg'
+                      : 'assets/figma/globe.svg',
+                  width: 22,
+                  height: 22,
                 ),
-              ),
-              Icon(
-                selected
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_off_rounded,
-                color: selected ? AppColors.primary : AppColors.grey300,
-              ),
-            ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14,
+                          color: Color(0xFF171717),
+                          height: 1.4,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF737373),
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                SvgPicture.asset(
+                  selected
+                      ? 'assets/figma/radio_on.svg'
+                      : 'assets/figma/radio_off.svg',
+                  width: 20,
+                  height: 20,
+                ),
+              ],
+            ),
           ),
         ),
       ),

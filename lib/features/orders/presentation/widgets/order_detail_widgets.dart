@@ -237,7 +237,8 @@ class DriverCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                     ] else ...[
-                      Text(l10n.newDriver, style: context.textTheme.labelMedium),
+                      Text(l10n.newDriver,
+                          style: context.textTheme.labelMedium),
                       const SizedBox(width: 8),
                     ],
                     if (vehicle.isNotEmpty) ...[

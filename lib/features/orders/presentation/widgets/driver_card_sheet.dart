@@ -27,9 +27,8 @@ class _DriverCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final rating = driver.rating;
-    final vehicle = driver.vehicle == VehicleType.car
-        ? l10n.car
-        : l10n.motorcycle;
+    final vehicle =
+        driver.vehicle == VehicleType.car ? l10n.car : l10n.motorcycle;
     final details = [
       vehicle,
       if ((driver.vehicleModel ?? '').isNotEmpty) driver.vehicleModel!,

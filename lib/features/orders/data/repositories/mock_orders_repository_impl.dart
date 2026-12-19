@@ -330,8 +330,7 @@ class MockOrdersRepository implements OrdersRepository {
             packageSize: order.stops[i].packageSize,
             insideThePackage: order.stops[i].insideThePackage,
             pickupNotes: order.stops[i].pickupNotes,
-            dropoffNotes:
-                request.dropoffNotes ?? order.stops[i].dropoffNotes,
+            dropoffNotes: request.dropoffNotes ?? order.stops[i].dropoffNotes,
             pickupBuildingName: order.stops[i].pickupBuildingName,
             pickupApartmentNumber: order.stops[i].pickupApartmentNumber,
             dropoffBuildingName: request.dropoffBuildingName ??

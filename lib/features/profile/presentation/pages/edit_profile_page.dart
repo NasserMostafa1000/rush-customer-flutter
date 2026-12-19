@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -7,10 +8,9 @@ import '../../../../core/helpers/image_pick_helper.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/common_widgets.dart';
-import '../../../../shared/widgets/primary_button.dart';
+import '../../../../shared/widgets/figma_choice.dart';
 import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
-import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/profile_providers.dart';
 
 class EditProfilePage extends ConsumerStatefulWidget {
@@ -103,61 +103,85 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     final l10n = context.l10n;
     final user = ref.watch(currentUserProvider);
 
-    final top = MediaQuery.paddingOf(context).top;
     return Scaffold(
-      backgroundColor: RushPageChrome.bg,
+      backgroundColor: AppColors.white,
       bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        child: PrimaryButton(
-          label: l10n.saveChanges,
-          loading: _saving,
-          onPressed: _save,
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 56),
+        child: SizedBox(
+          height: 56,
+          child: FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              shape: const StadiumBorder(),
+              textStyle: const TextStyle(
+                fontFamily: 'Inter',
+                fontFamilyFallback: ['Tajawal'],
+                fontSize: 17,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            onPressed: _saving ? null : _save,
+            child: _saving
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.white,
+                    ),
+                  )
+                : Text(l10n.saveChanges),
+          ),
         ),
       ),
       body: Form(
         key: _formKey,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(20, top + 8, 20, 24),
+        child: FigmaHeaderPage(
+          header: RushPageChrome(
+            title: l10n.editProfile,
+            subtitle: l10n.editProfileSubtitle,
+          ),
           children: [
-            RushPageChrome(
-              title: l10n.editProfile,
-              subtitle: l10n.editProfileSubtitle,
-              unread: ref.watch(unreadNotificationsCountProvider),
-            ),
-            const SizedBox(height: 22),
             Row(
               children: [
                 UserAvatar(
                   name: _name.text,
                   url: user?.profileImageUrl,
-                  size: 56,
+                  size: 64,
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 16),
                 TextButton(
                   onPressed: _uploading ? null : _changePhoto,
                   style: TextButton.styleFrom(
-                    foregroundColor: AppColors.primaryDeep,
+                    foregroundColor: const Color(0xFF245501),
                     padding: EdgeInsets.zero,
                   ),
                   child: Text(
                     l10n.changePhoto,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontFamilyFallback: ['Tajawal'],
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 14),
             AppTextField(
               controller: _name,
               label: l10n.fullName,
+              labelSize: 12,
               required: true,
               textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
             AppTextField(
               controller: _email,
               label: l10n.emailLabel,
+              labelSize: 12,
               keyboardType: TextInputType.emailAddress,
               validator: (v) {
                 final value = (v ?? '').trim();
@@ -167,40 +191,40 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                     : l10n.fieldRequired;
               },
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
             Directionality(
               textDirection: TextDirection.ltr,
               child: AppTextField(
                 label: l10n.mobileNumberRegion,
+              labelSize: 12,
                 initialValue: user?.phone,
                 readOnly: true,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.primarySoft,
-                borderRadius: BorderRadius.circular(14),
+                color: const Color(0xFFF5FAEE),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.info_outline_rounded,
-                    color: AppColors.primary,
-                    size: 18,
+                  SvgPicture.asset(
+                    'assets/figma/info_green.svg',
+                    width: 18,
+                    height: 18,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       l10n.changeMobileRequiresSms,
                       style: const TextStyle(
-                        color: AppColors.primaryDeep,
-                        fontSize: 13,
-                        height: 1.35,
-                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF245501),
+                        fontSize: 12,
+                        height: 1.4,
                       ),
                     ),
                   ),

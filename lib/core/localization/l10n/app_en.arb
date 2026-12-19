@@ -1194,5 +1194,10 @@
     "deleteCodeLabel": "Verification code",
     "deleteAccountForever": "Delete my account",
     "verifyNumberCta": "Verify number",
-    "createAccountCta": "Create account"
+    "createAccountCta": "Create account",
+    "uploadPhotosOrFiles": "Upload photos or files",
+    "uploadFileTypesHint": "PNG, JPG or PDF (Max 10 MB)",
+    "relatedToLabel": "Related To",
+    "orderNumberShort": "Order Number",
+    "attachmentsLabel": "Attachments"
 }

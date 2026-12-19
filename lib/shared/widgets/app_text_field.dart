@@ -32,6 +32,7 @@ class AppTextField extends StatelessWidget {
     this.autofocus = false,
     this.textAlign,
     this.counterText,
+    this.labelSize = 16,
   });
 
   final TextEditingController? controller;
@@ -58,6 +59,9 @@ class AppTextField extends StatelessWidget {
   final bool autofocus;
   final TextAlign? textAlign;
   final String? counterText;
+
+  /// Label font size (Figma: 16 on auth, 12 on account forms).
+  final double labelSize;
 
   @override
   Widget build(BuildContext context) {
@@ -112,11 +116,11 @@ class AppTextField extends StatelessWidget {
           child: Text.rich(
             TextSpan(
               text: label,
-              style: const TextStyle(
-                fontSize: 16,
+              style: TextStyle(
+                fontSize: labelSize,
                 fontWeight: FontWeight.w500,
                 height: 1.4,
-                color: Color(0xFF171717),
+                color: const Color(0xFF171717),
               ),
               children: [
               ],

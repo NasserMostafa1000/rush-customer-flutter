@@ -206,6 +206,7 @@ class DriverInfo extends Equatable {
   final String? vehicleModel;
   final String? vehicleColor;
   final String? plateNumber;
+
   /// Average stars from customers; null until the first rating.
   final double? rating;
   final int ratingsCount;

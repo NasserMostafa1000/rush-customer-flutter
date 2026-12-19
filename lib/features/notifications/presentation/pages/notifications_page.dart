@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -46,6 +47,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     final items = ref.watch(notificationsProvider);
     final unread = ref.watch(unreadNotificationsCountProvider);
     final top = MediaQuery.paddingOf(context).top;
+    final headerTop = top + 8 < 40 ? 40.0 : top + 8;
     final now = DateTime.now();
     final yesterday = now.subtract(const Duration(days: 1));
 
@@ -54,18 +56,18 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     });
 
     return Scaffold(
-      backgroundColor: RushPageChrome.bg,
+      backgroundColor: AppColors.white,
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(20, top + 8, 20, 0),
+          Container(
+            color: const Color(0xFFF8FBF6),
+            padding: EdgeInsets.fromLTRB(20, headerTop, 20, 24),
             child: RushPageChrome(
               title: l10n.notificationsTitle,
               subtitle: unread > 0
                   ? l10n.unreadCountLabel('$unread')
                   : l10n.notificationsSubtitle,
-              unread: unread,
-              showNotifications: false,
             ),
           ),
           Expanded(
@@ -106,7 +108,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                 ];
 
                 return ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 120),
                   itemCount: sections.fold<int>(
                     0,
                     (sum, s) => sum + 1 + s.$2.length,
@@ -116,14 +118,14 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                     for (final section in sections) {
                       if (index == cursor) {
                         return Padding(
-                          padding: const EdgeInsets.only(top: 8, bottom: 10),
+                          padding: const EdgeInsets.only(bottom: 9),
                           child: Text(
-                            section.$1,
+                            section.$1.toUpperCase(),
                             style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.grey500,
-                              fontSize: 12,
-                              letterSpacing: 0.6,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF737373),
+                              fontSize: 11,
+                              height: 1.4,
                             ),
                           ),
                         );
@@ -133,7 +135,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                       if (local >= 0 && local < section.$2.length) {
                         final n = section.$2[local];
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.only(bottom: 12),
                           child: _NotificationTile(
                             notification: n,
                             today: identical(section.$2, today),
@@ -158,6 +160,8 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
   }
 }
 
+/// Figma notification (15:300): radius 12, padding 13, 34px white icon
+/// circle, 14 title, 12 body, 10 time, 7px unread dot. Today = #F5FAEE.
 class _NotificationTile extends StatelessWidget {
   const _NotificationTile({
     required this.notification,
@@ -169,42 +173,50 @@ class _NotificationTile extends StatelessWidget {
   final bool today;
   final VoidCallback onTap;
 
+  static String _icon(AppNotification n) {
+    final s = '${n.title} ${n.body}'.toLowerCase();
+    if (RegExp('deliver(ed)? safe|delivered|تم التسليم|تم توصيل').hasMatch(s)) {
+      return 'assets/figma/n_check.svg';
+    }
+    if (RegExp('welcome|account|مرحب|حسابك').hasMatch(s)) {
+      return 'assets/figma/n_user.svg';
+    }
+    if (RegExp('rider|driver|heading|on the way|سائق|في الطريق|متجه')
+        .hasMatch(s)) {
+      return 'assets/figma/n_bike.svg';
+    }
+    return 'assets/figma/n_package.svg';
+  }
+
   @override
   Widget build(BuildContext context) {
     final n = notification;
     final unread = !n.isRead;
     return Material(
-      color: today ? AppColors.primarySoft : AppColors.white,
-      borderRadius: BorderRadius.circular(16),
+      color: today ? const Color(0xFFF5FAEE) : AppColors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: today
+            ? BorderSide.none
+            : const BorderSide(color: Color(0xFFE5E7E2)),
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         onTap: onTap,
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: today
-                  ? AppColors.primary.withValues(alpha: 0.30)
-                  : AppColors.grey200,
-            ),
-          ),
+        child: Padding(
+          padding: const EdgeInsets.all(13),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: today ? AppColors.white : AppColors.primarySoft,
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.white,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.notifications_rounded,
-                  color: AppColors.primary,
-                  size: 20,
-                ),
+                child: SvgPicture.asset(_icon(n), width: 20, height: 20),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -214,41 +226,37 @@ class _NotificationTile extends StatelessWidget {
                     Text(
                       n.title,
                       style: TextStyle(
-                        color: AppColors.grey900,
-                        fontWeight: unread ? FontWeight.w800 : FontWeight.w600,
+                        color: const Color(0xFF171717),
+                        fontWeight: unread ? FontWeight.w600 : FontWeight.w500,
                         fontSize: 14,
+                        height: 1.4,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 5),
                     Text(
                       n.body,
                       style: const TextStyle(
-                        color: AppColors.grey600,
-                        height: 1.35,
-                        fontSize: 13,
+                        color: Color(0xFF737373),
+                        height: 1.4,
+                        fontSize: 12,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 5),
                     Text(
                       Formatters.relative(n.createdAt, context.languageCode),
                       style: const TextStyle(
-                        color: AppColors.grey400,
-                        fontSize: 12,
+                        color: Color(0xFF737373),
+                        fontSize: 10,
+                        height: 1.4,
                       ),
                     ),
                   ],
                 ),
               ),
-              if (unread)
-                Container(
-                  width: 8,
-                  height: 8,
-                  margin: const EdgeInsetsDirectional.only(start: 8, top: 6),
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                ),
+              if (unread) ...[
+                const SizedBox(width: 12),
+                SvgPicture.asset('assets/figma/n_dot.svg', width: 7, height: 7),
+              ],
             ],
           ),
         ),

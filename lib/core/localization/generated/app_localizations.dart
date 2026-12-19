@@ -4693,6 +4693,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create account'**
   String get createAccountCta;
+
+  /// No description provided for @uploadPhotosOrFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload photos or files'**
+  String get uploadPhotosOrFiles;
+
+  /// No description provided for @uploadFileTypesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG, JPG or PDF (Max 10 MB)'**
+  String get uploadFileTypesHint;
+
+  /// No description provided for @relatedToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Related To'**
+  String get relatedToLabel;
+
+  /// No description provided for @orderNumberShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Number'**
+  String get orderNumberShort;
+
+  /// No description provided for @attachmentsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachmentsLabel;
 }
 
 class _AppLocalizationsDelegate

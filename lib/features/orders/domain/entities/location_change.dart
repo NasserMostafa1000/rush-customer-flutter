@@ -33,9 +33,7 @@ class LocationChangePricing extends Equatable {
   }
 
   bool get hasEstimate =>
-      locationChangeFee != null ||
-      extraKm != null ||
-      newTotal != null;
+      locationChangeFee != null || extraKm != null || newTotal != null;
 
   @override
   List<Object?> get props => [
@@ -76,7 +74,8 @@ class ChangeDropoffRequest extends Equatable {
           'dropoff_address': dropoffAddress,
         if (dropoffBuildingName != null && dropoffBuildingName!.isNotEmpty)
           'dropoff_building_name': dropoffBuildingName,
-        if (dropoffApartmentNumber != null && dropoffApartmentNumber!.isNotEmpty)
+        if (dropoffApartmentNumber != null &&
+            dropoffApartmentNumber!.isNotEmpty)
           'dropoff_apartment_number': dropoffApartmentNumber,
         if (dropoffNotes != null && dropoffNotes!.isNotEmpty)
           'dropoff_notes': dropoffNotes,

@@ -830,5 +830,10 @@
     "deleteCodeLabel": "رمز التحقق",
     "deleteAccountForever": "احذف حسابي",
     "verifyNumberCta": "تحقق من الرقم",
-    "createAccountCta": "إنشاء الحساب"
+    "createAccountCta": "إنشاء الحساب",
+    "uploadPhotosOrFiles": "رفع صور أو ملفات",
+    "uploadFileTypesHint": "PNG أو JPG أو PDF (بحد أقصى 10 ميجابايت)",
+    "relatedToLabel": "متعلق بـ",
+    "orderNumberShort": "رقم الطلب",
+    "attachmentsLabel": "المرفقات"
 }

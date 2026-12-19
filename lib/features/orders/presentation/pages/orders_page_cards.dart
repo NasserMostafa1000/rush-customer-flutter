@@ -14,18 +14,20 @@ class _Seg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.primarySoft : Colors.transparent,
-      borderRadius: BorderRadius.circular(10),
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(64),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(64),
         child: Center(
           child: Text(
             label,
             style: TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-              color: selected ? AppColors.primaryDeep : AppColors.grey500,
+              fontWeight: FontWeight.w500,
+              fontSize: 16,
+              height: 1.4,
+              color:
+                  selected ? const Color(0xFF171717) : const Color(0xFF737373),
             ),
           ),
         ),
@@ -46,10 +48,21 @@ class _SignedOutEmpty extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 120),
       children: [
         const SizedBox(height: 48),
-        const Icon(
-          Icons.inventory_2_outlined,
-          size: 64,
-          color: AppColors.primary,
+        Center(
+          child: Container(
+            width: 72,
+            height: 72,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
+              color: Color(0xFFF5FAEE),
+              shape: BoxShape.circle,
+            ),
+            child: SvgPicture.asset(
+              'assets/figma/package_open.svg',
+              width: 34,
+              height: 34,
+            ),
+          ),
         ),
         const SizedBox(height: 16),
         Text(
@@ -100,35 +113,46 @@ class _OrdersList extends ConsumerWidget {
         data: (list) {
           if (list.isEmpty) {
             return ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
+              padding: const EdgeInsets.fromLTRB(20, 54, 20, 120),
               children: [
-                const SizedBox(height: 36),
-                const Icon(
-                  Icons.inventory_2_outlined,
-                  size: 72,
-                  color: AppColors.primary,
+                Center(
+                  child: Container(
+                    width: 72,
+                    height: 72,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFF5FAEE),
+                      shape: BoxShape.circle,
+                    ),
+                    child: SvgPicture.asset(
+                      'assets/figma/package_open.svg',
+                      width: 34,
+                      height: 34,
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 20),
                 Text(
                   l10n.noOrders,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.grey900,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF171717),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 20),
                 Text(
                   l10n.noOrdersBody,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: AppColors.grey500,
-                    height: 1.45,
+                    color: Color(0xFF737373),
+                    height: 1.4,
                     fontSize: 14,
                   ),
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: 54),
                 _InfoBanner(text: l10n.ordersEmptyTip),
                 if (scope == OrderScope.active) ...[
                   const SizedBox(height: 28),
@@ -177,28 +201,27 @@ class _InfoBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.primarySoft,
-        borderRadius: BorderRadius.circular(16),
+        color: const Color(0xFFF5FAEE),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.info_outline_rounded,
-            color: AppColors.primary,
-            size: 20,
+          SvgPicture.asset(
+            'assets/figma/info_green.svg',
+            width: 18,
+            height: 18,
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
               style: const TextStyle(
-                color: AppColors.primaryDeep,
-                fontSize: 13,
-                height: 1.35,
-                fontWeight: FontWeight.w600,
+                color: Color(0xFF245501),
+                fontSize: 12,
+                height: 1.4,
               ),
             ),
           ),

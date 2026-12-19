@@ -50,21 +50,4 @@ abstract class _CreateTicketLogic extends ConsumerState<CreateTicketPage> {
       );
     }
   }
-
-  InputDecoration _fieldDecoration({String? hint, String? prefix}) {
-    return InputDecoration(
-      prefixText: prefix,
-      hintText: hint,
-      filled: true,
-      fillColor: AppColors.white,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.grey200),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.grey200),
-      ),
-    );
-  }
 }

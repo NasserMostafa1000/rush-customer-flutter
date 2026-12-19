@@ -203,7 +203,10 @@ class OrderCard extends StatelessWidget {
                               order.status == OrderStatus.confirmed
                           ? l10n.statusScheduled
                           : orderProgressLabel(
-                              l10n, order.status, order.nextStop,),
+                              l10n,
+                              order.status,
+                              order.nextStop,
+                            ),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,

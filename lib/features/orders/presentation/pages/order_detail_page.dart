@@ -70,8 +70,10 @@ class OrderDetailPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(o.kind.title(l10n),
-                          style: context.textTheme.titleLarge,),
+                      Text(
+                        o.kind.title(l10n),
+                        style: context.textTheme.titleLarge,
+                      ),
                       Text(
                         '${l10n.orderIdLabel} ${o.id}',
                         style: context.textTheme.bodySmall,
@@ -110,8 +112,10 @@ class OrderDetailPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.orderTimeline,
-                      style: context.textTheme.titleMedium,),
+                  Text(
+                    l10n.orderTimeline,
+                    style: context.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 14),
                   OrderTimeline(order: o),
                 ],
@@ -176,8 +180,9 @@ class OrderDetailPage extends ConsumerWidget {
                       value: l10n.distanceKm(Formatters.km(o.distanceKm!)),
                     ),
                   SummaryRow(
-                      label: l10n.stepDelivery,
-                      value: context.money(o.subtotal),),
+                    label: l10n.stepDelivery,
+                    value: context.money(o.subtotal),
+                  ),
                   if (o.discount > 0)
                     SummaryRow(
                       label: l10n.discountLabel,
@@ -186,7 +191,9 @@ class OrderDetailPage extends ConsumerWidget {
                     ),
                   if (o.tip > 0)
                     SummaryRow(
-                        label: l10n.tipLabel, value: context.money(o.tip),),
+                      label: l10n.tipLabel,
+                      value: context.money(o.tip),
+                    ),
                   SummaryRow(
                     label: l10n.paymentMethod,
                     value: o.paymentMethod == PaymentMethod.card

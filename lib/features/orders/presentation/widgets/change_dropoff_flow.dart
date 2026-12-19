@@ -161,7 +161,8 @@ class _ChangeDropoffConfirmSheet extends StatelessWidget {
             const SizedBox(height: 16),
             if (estimate!.extraKm != null)
               Text(
-                l10n.locationChangeExtraKm(estimate!.extraKm!.toStringAsFixed(1)),
+                l10n.locationChangeExtraKm(
+                    estimate!.extraKm!.toStringAsFixed(1)),
                 style: context.textTheme.bodyMedium,
               ),
             if (estimate!.locationChangeFee != null)

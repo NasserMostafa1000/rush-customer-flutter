@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
-import '../../../../shared/widgets/ai_assistant_button.dart';
 import '../../../../shared/widgets/common_widgets.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import '../../../../shared/widgets/rush_page_chrome.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
-import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../../domain/entities/delivery_order.dart';
 import '../providers/orders_providers.dart';
 import '../widgets/order_widgets.dart';
@@ -27,8 +26,6 @@ class OrdersPage extends ConsumerStatefulWidget {
 
 class _OrdersPageState extends ConsumerState<OrdersPage>
     with SingleTickerProviderStateMixin {
-  static const _bg = Color(0xFFF7F7F5);
-
   late final TabController _tabs;
   final _searchCtrl = TextEditingController();
   String _search = '';
@@ -50,72 +47,40 @@ class _OrdersPageState extends ConsumerState<OrdersPage>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final auth = ref.watch(authControllerProvider);
-    final unread = ref.watch(unreadNotificationsCountProvider);
-    final top = MediaQuery.paddingOf(context).top;
 
     return Scaffold(
-      backgroundColor: _bg,
+      backgroundColor: AppColors.white,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          ColoredBox(
+            color: const Color(0xFFF8FBF6),
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 40, 20, 40),
+                child: RushPageChrome(
+                  title: l10n.myOrders,
+                  subtitle: l10n.ordersSubtitle,
+                  onBack: () => context.go(RoutePaths.home),
+                ),
+              ),
+            ),
+          ),
           Padding(
-            padding: EdgeInsets.fromLTRB(20, top + 8, 20, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    _RoundIconButton(
-                      icon: Icons.arrow_back_ios_new_rounded,
-                      onTap: () => context.go(RoutePaths.home),
-                    ),
-                    const Spacer(),
-                    const AiAssistantButton(),
-                    _RoundIconButton(
-                      icon: Icons.headset_mic_outlined,
-                      onTap: () => context.push(RoutePaths.support),
-                    ),
-                    const SizedBox(width: 10),
-                    _RoundIconButton(
-                      icon: Icons.notifications_none_rounded,
-                      showDot: unread > 0,
-                      onTap: () => context.push(RoutePaths.notifications),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  l10n.myOrders,
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.grey900,
-                    height: 1.1,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.ordersSubtitle,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.grey500,
-                    height: 1.3,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                _OrdersSearchField(
-                  controller: _searchCtrl,
-                  hint: l10n.searchOrders,
-                  onChanged: (v) => setState(() => _search = v.trim()),
-                ),
-                const SizedBox(height: 14),
-                _OrdersSegmentTabs(
-                  controller: _tabs,
-                  activeLabel: l10n.activeTab,
-                  pastLabel: l10n.historyTab,
-                ),
-                const SizedBox(height: 8),
-              ],
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: _OrdersSearchField(
+              controller: _searchCtrl,
+              hint: l10n.search,
+              onChanged: (v) => setState(() => _search = v.trim()),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
+            child: _OrdersSegmentTabs(
+              controller: _tabs,
+              activeLabel: l10n.activeTab,
+              pastLabel: l10n.historyTab,
             ),
           ),
           Expanded(
@@ -144,54 +109,6 @@ class _OrdersPageState extends ConsumerState<OrdersPage>
   }
 }
 
-class _RoundIconButton extends StatelessWidget {
-  const _RoundIconButton({
-    required this.icon,
-    required this.onTap,
-    this.showDot = false,
-  });
-
-  final IconData icon;
-  final VoidCallback onTap;
-  final bool showDot;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.white,
-      shape: const CircleBorder(
-        side: BorderSide(color: AppColors.grey200),
-      ),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: SizedBox(
-          width: 42,
-          height: 42,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Icon(icon, size: 20, color: AppColors.grey900),
-              if (showDot)
-                const Positioned(
-                  top: 10,
-                  right: 10,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
-                    ),
-                    child: SizedBox(width: 7, height: 7),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _OrdersSearchField extends StatelessWidget {
   const _OrdersSearchField({
     required this.controller,
@@ -205,27 +122,41 @@ class _OrdersSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      onChanged: onChanged,
-      textInputAction: TextInputAction.search,
-      cursorColor: AppColors.primary,
-      style: AppTextStyles.input,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(color: AppColors.grey400, fontSize: 15),
-        prefixIcon: const Icon(Icons.search_rounded, color: AppColors.grey400),
-        filled: true,
-        fillColor: AppColors.white,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(28),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.2),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(28),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.6),
+    const border = OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(12)),
+      borderSide: BorderSide(color: Color(0xFF6B9608)),
+    );
+    return SizedBox(
+      height: 48,
+      child: TextField(
+        controller: controller,
+        onChanged: onChanged,
+        textInputAction: TextInputAction.search,
+        cursorColor: AppColors.primary,
+        style: const TextStyle(fontSize: 17, color: Color(0xFF171717)),
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: const TextStyle(
+            color: Color(0xFF898989),
+            fontSize: 17,
+            fontWeight: FontWeight.w500,
+          ),
+          prefixIcon: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 19, end: 8),
+            child: SvgPicture.asset(
+              'assets/figma/search.svg',
+              width: 24,
+              height: 24,
+            ),
+          ),
+          prefixIconConstraints:
+              const BoxConstraints(minWidth: 51, minHeight: 24),
+          filled: true,
+          fillColor: AppColors.white,
+          contentPadding: EdgeInsets.zero,
+          enabledBorder: border,
+          focusedBorder: border,
+          border: border,
         ),
       ),
     );
@@ -249,12 +180,11 @@ class _OrdersSegmentTabs extends StatelessWidget {
       animation: controller,
       builder: (context, _) {
         return Container(
-          height: 44,
+          height: 48,
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.grey200),
+            color: const Color(0xFFF8FBF6),
+            borderRadius: BorderRadius.circular(64),
           ),
           child: Row(
             children: [
@@ -265,6 +195,7 @@ class _OrdersSegmentTabs extends StatelessWidget {
                   onTap: () => controller.animateTo(0),
                 ),
               ),
+              Container(width: 1.5, height: 18, color: const Color(0xFF171717)),
               Expanded(
                 child: _Seg(
                   label: pastLabel,

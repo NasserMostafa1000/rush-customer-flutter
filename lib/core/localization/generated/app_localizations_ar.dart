@@ -2497,4 +2497,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get createAccountCta => 'إنشاء الحساب';
+
+  @override
+  String get uploadPhotosOrFiles => 'رفع صور أو ملفات';
+
+  @override
+  String get uploadFileTypesHint => 'PNG أو JPG أو PDF (بحد أقصى 10 ميجابايت)';
+
+  @override
+  String get relatedToLabel => 'متعلق بـ';
+
+  @override
+  String get orderNumberShort => 'رقم الطلب';
+
+  @override
+  String get attachmentsLabel => 'المرفقات';
 }
