@@ -98,8 +98,8 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
 
   Future<void> _loadIcons() async {
     final kinds = {for (final m in widget.markers) m.kind};
-    for (final k in kinds) {
-      await MapMarkerIcons.load(k);
+    for (final m in widget.markers) {
+      await MapMarkerIcons.load(m.kind, m.label);
     }
     if (!mounted) return;
     setState(() {});
@@ -152,7 +152,7 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
   }
 
   gmaps.BitmapDescriptor _iconFor(RushMapMarker m) =>
-      MapMarkerIcons.cached(m.kind, _frame) ??
+      MapMarkerIcons.cached(m.kind, _frame, m.label) ??
       gmaps.BitmapDescriptor.defaultMarkerWithHue(_hueFor(m));
 
   final Completer<gmaps.GoogleMapController> _controller =
@@ -240,9 +240,12 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
                             : widget.markers[i].point,
                       ),
                       icon: _iconFor(widget.markers[i]),
-                      anchor: MapMarkerIcons.isVehicle(widget.markers[i].kind)
-                          ? const Offset(0.5, 0.5)
-                          : const Offset(0.5, 1),
+                      anchor:
+                          MapMarkerIcons.isVehicle(widget.markers[i].kind) ||
+                                  widget.markers[i].kind ==
+                                      MapMarkerKind.routeRider
+                              ? const Offset(0.5, 0.5)
+                              : const Offset(0.5, 1),
                       zIndexInt: identical(widget.markers[i], _vehicle) ? 2 : 1,
                       // Vehicle points where it is heading (arrow on the icon).
                       rotation: identical(widget.markers[i], _vehicle)
@@ -257,7 +260,7 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
                         gmaps.Polyline(
                           polylineId: const gmaps.PolylineId('route'),
                           points: widget.route.map(_toGoogle).toList(),
-                          color: AppColors.primary,
+                          color: MapMarkerIcons.routeLineColor,
                           width: 5,
                         ),
                       }
@@ -375,7 +378,11 @@ class RushMapMarker {
     this.color = AppColors.primary,
     this.kind = MapMarkerKind.pin,
     this.onTap,
+    this.label = '',
   });
+
+  /// Text in the Figma pin bubble (route pickup / drop-off only).
+  final String label;
 
   /// Drawn icon (store, waving person, car, motorcycle) or a plain pin.
   final MapMarkerKind kind;

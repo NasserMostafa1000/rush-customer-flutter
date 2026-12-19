@@ -2524,4 +2524,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get storeOrderConfirmedBody =>
       'تم إرسال طلب التوصيل بنجاح. اطمئن ودع راش تتولى عمليات التوصيل.';
+
+  @override
+  String get mapPickup => 'الاستلام';
+
+  @override
+  String get mapDropoff => 'التسليم';
 }

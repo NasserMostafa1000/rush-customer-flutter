@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/extensions/context_extensions.dart';
 import '../../core/theme/app_colors.dart';
 import '../services/road_route.dart';
 import 'rush_map.dart';
@@ -56,37 +57,45 @@ class MapCanvas extends ConsumerWidget {
         ? _toLatLng(points.first)
         : const LatLng(25.0772, 55.1396); // Dubai Marina fallback
 
-    final markers = <RushMapMarker>[
-      if (pickup != null)
-        RushMapMarker(
-          point: _toLatLng(pickup!),
-          icon: Icons.store_mall_directory_rounded,
-          color: AppColors.primaryDark,
-        ),
-      if (dropoff != null)
-        RushMapMarker(
-          point: _toLatLng(dropoff!),
-          icon: Icons.flag_rounded,
-          color: AppColors.primary,
-        ),
-      if (rider != null)
-        RushMapMarker(
-          point: _toLatLng(rider!),
-          icon: Icons.delivery_dining_rounded,
-          color: AppColors.primaryLight,
-        ),
-    ];
-
     final route = <LatLng>[
       if (pickup != null) _toLatLng(pickup!),
       if (rider != null) _toLatLng(rider!),
       if (dropoff != null) _toLatLng(dropoff!),
     ];
+    final line = route.length >= 2 ? roadLine(ref, route) : const <LatLng>[];
+    // Figma: the rider sits on the line halfway between the two pins.
+    final riderPoint = rider != null
+        ? _toLatLng(rider!)
+        : (line.length >= 2 ? line[line.length ~/ 2] : null);
+    final l10n = context.l10n;
+
+    final markers = <RushMapMarker>[
+      if (pickup != null)
+        RushMapMarker(
+          point: _toLatLng(pickup!),
+          icon: Icons.place_rounded,
+          kind: MapMarkerKind.routePickup,
+          label: l10n.mapPickup,
+        ),
+      if (dropoff != null)
+        RushMapMarker(
+          point: _toLatLng(dropoff!),
+          icon: Icons.place_rounded,
+          kind: MapMarkerKind.routeDropoff,
+          label: l10n.mapDropoff,
+        ),
+      if (riderPoint != null)
+        RushMapMarker(
+          point: riderPoint,
+          icon: Icons.delivery_dining_rounded,
+          kind: MapMarkerKind.routeRider,
+        ),
+    ];
 
     final map = RushMap(
       center: center,
       markers: markers,
-      route: route.length >= 2 ? roadLine(ref, route) : const [],
+      route: line,
       height: height.isFinite ? height : 220,
       zoom: simplified ? 14.2 : 13.5,
       interactive: interactive,

@@ -838,5 +838,7 @@
     "attachmentsLabel": "المرفقات",
     "storeOrdersTitle": "{count} طلبات",
     "pickedFromYourStore": "سيتم استلامها من متجرك",
-    "storeOrderConfirmedBody": "تم إرسال طلب التوصيل بنجاح. اطمئن ودع راش تتولى عمليات التوصيل."
+    "storeOrderConfirmedBody": "تم إرسال طلب التوصيل بنجاح. اطمئن ودع راش تتولى عمليات التوصيل.",
+    "mapPickup": "الاستلام",
+    "mapDropoff": "التسليم"
 }

@@ -1,10 +1,24 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmaps;
 
 /// What a map marker stands for; each kind gets its own drawn avatar.
-enum MapMarkerKind { pin, store, person, car, motorcycle }
+enum MapMarkerKind {
+  pin,
+  store,
+  person,
+  car,
+  motorcycle,
+
+  /// Figma route preview: green location pin with a label bubble.
+  routePickup,
+  routeDropoff,
+
+  /// Figma rider on a scooter, drawn between pickup and drop-off.
+  routeRider,
+}
 
 /// Ride-hailing style markers drawn from vector icons (no emoji):
 /// pin-shaped avatars for the store / recipient, and a pulsing round
@@ -19,7 +33,16 @@ abstract final class MapMarkerIcons {
   static const _blue = Color(0xFF1E88E5);
   static const _blueDark = Color(0xFF0D47A1);
 
+  // Figma route map: pin gradient and route line colour.
+  static const _figmaPinLight = Color(0xFF3FA61A);
+  static const _figmaPinDark = Color(0xFF0E6E14);
+  static const routeLineColor = Color(0xFF08802C);
+
   static IconData _icon(MapMarkerKind kind) => switch (kind) {
+        MapMarkerKind.routePickup ||
+        MapMarkerKind.routeDropoff ||
+        MapMarkerKind.routeRider =>
+          Icons.place_rounded,
         MapMarkerKind.store => Icons.storefront_rounded,
         MapMarkerKind.person => Icons.person_rounded,
         MapMarkerKind.car => Icons.directions_car_filled_rounded,
@@ -28,6 +51,10 @@ abstract final class MapMarkerIcons {
       };
 
   static (Color, Color) _colors(MapMarkerKind kind) => switch (kind) {
+        MapMarkerKind.routePickup ||
+        MapMarkerKind.routeDropoff ||
+        MapMarkerKind.routeRider =>
+          (_figmaPinLight, _figmaPinDark),
         MapMarkerKind.store => (_brandGreen, _brandGreenDark),
         MapMarkerKind.person => (_orange, _orangeDark),
         MapMarkerKind.car || MapMarkerKind.motorcycle => (_blue, _blueDark),
@@ -38,17 +65,129 @@ abstract final class MapMarkerIcons {
       k == MapMarkerKind.car || k == MapMarkerKind.motorcycle;
 
   /// Cached descriptor; null until drawn (call [load] first).
-  static gmaps.BitmapDescriptor? cached(MapMarkerKind kind, [int frame = 0]) =>
-      _cache['${kind.name}_${frame % 2}'];
+  static gmaps.BitmapDescriptor? cached(
+    MapMarkerKind kind, [
+    int frame = 0,
+    String label = '',
+  ]) =>
+      _cache['${kind.name}_${frame % 2}_$label'];
 
-  static Future<void> load(MapMarkerKind kind) async {
+  static Future<void> load(MapMarkerKind kind, [String label = '']) async {
     for (final frame in [0, 1]) {
-      final key = '${kind.name}_$frame';
+      final key = '${kind.name}_${frame}_$label';
       if (_cache.containsKey(key)) continue;
-      _cache[key] = isVehicle(kind)
-          ? await _drawVehicle(kind, frame)
-          : await _drawPin(kind, frame);
+      _cache[key] = switch (kind) {
+        MapMarkerKind.routePickup ||
+        MapMarkerKind.routeDropoff =>
+          await _drawFigmaPin(label),
+        MapMarkerKind.routeRider => await _loadRider(),
+        _ when isVehicle(kind) => await _drawVehicle(kind, frame),
+        _ => await _drawPin(kind, frame),
+      };
     }
+  }
+
+  static Future<gmaps.BitmapDescriptor> _loadRider() async {
+    final data = await rootBundle.load('assets/figma/map_rider.png');
+    return gmaps.BytesMapBitmap(
+      data.buffer.asUint8List(),
+      width: 62,
+      height: 62,
+    );
+  }
+
+  /// Figma route pin: green teardrop with a white hole, a ring at the tip
+  /// and a white label bubble with a green border above it.
+  static Future<gmaps.BitmapDescriptor> _drawFigmaPin(String label) async {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: const TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w500,
+          color: Color(0xFF171717),
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final bubbleW = tp.width + 18;
+    const bubbleH = 22.0;
+    const pinW = 30.0;
+    const pinH = 40.0;
+    const ringH = 10.0;
+    final w = bubbleW > pinW + 10 ? bubbleW + 4 : pinW + 14;
+    const h = bubbleH + 6 + pinH + ringH / 2 + 2;
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)..scale(_scale);
+    final cx = w / 2;
+
+    // Label bubble with a small tail.
+    final bubble = RRect.fromRectAndRadius(
+      Rect.fromLTWH(cx - bubbleW / 2, 1, bubbleW, bubbleH),
+      const Radius.circular(8),
+    );
+    final bubblePath = Path()
+      ..addRRect(bubble)
+      ..moveTo(cx - 4, bubbleH + 1)
+      ..lineTo(cx, bubbleH + 5)
+      ..lineTo(cx + 4, bubbleH + 1)
+      ..close();
+    canvas.drawPath(bubblePath, Paint()..color = Colors.white);
+    canvas.drawRRect(
+      bubble,
+      Paint()
+        ..color = _figmaPinLight
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1,
+    );
+    tp.paint(canvas, Offset(cx - tp.width / 2, 1 + (bubbleH - tp.height) / 2));
+
+    // Ring on the ground at the tip.
+    const top = bubbleH + 6;
+    const tipY = top + pinH;
+    final ring = Rect.fromCenter(
+      center: Offset(cx, tipY),
+      width: 24,
+      height: ringH,
+    );
+    canvas.drawOval(ring, Paint()..color = const Color(0x553FA61A));
+    canvas.drawOval(
+      ring,
+      Paint()
+        ..color = _figmaPinLight
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset(cx, tipY), width: 10, height: 4),
+      Paint()..color = _figmaPinLight,
+    );
+
+    // Teardrop head + tail.
+    const r = pinW / 2;
+    final c = Offset(cx, top + r);
+    final body = Path.combine(
+      PathOperation.union,
+      Path()..addOval(Rect.fromCircle(center: c, radius: r)),
+      Path()
+        ..moveTo(cx - r * 0.86, c.dy + r * 0.5)
+        ..quadraticBezierTo(cx - r * 0.3, tipY - 8, cx, tipY - 1)
+        ..quadraticBezierTo(
+            cx + r * 0.3, tipY - 8, cx + r * 0.86, c.dy + r * 0.5)
+        ..close(),
+    );
+    canvas.drawShadow(body, const Color(0xFF000000), 2, false);
+    canvas.drawPath(
+      body,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(cx - r, top),
+          Offset(cx + r, tipY),
+          [_figmaPinLight, _figmaPinDark],
+        ),
+    );
+    canvas.drawCircle(c, r * 0.42, Paint()..color = Colors.white);
+    return _finish(recorder, w, h);
   }
 
   static const _scale = 3.0;
@@ -120,7 +259,8 @@ abstract final class MapMarkerIcons {
     final tail = Path()
       ..moveTo(c.dx - r * 0.62, c.dy + r * 0.55)
       ..quadraticBezierTo(c.dx - r * 0.2, h * 0.84, tip.dx, tip.dy - 2)
-      ..quadraticBezierTo(c.dx + r * 0.2, h * 0.84, c.dx + r * 0.62, c.dy + r * 0.55)
+      ..quadraticBezierTo(
+          c.dx + r * 0.2, h * 0.84, c.dx + r * 0.62, c.dy + r * 0.55)
       ..close();
     final body = Path.combine(
       PathOperation.union,

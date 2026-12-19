@@ -2558,4 +2558,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get storeOrderConfirmedBody =>
       'Your delivery request has been successfully submitted. Sit back and let RUSH handle the deliveries.';
+
+  @override
+  String get mapPickup => 'Pickup';
+
+  @override
+  String get mapDropoff => 'Dropdown';
 }

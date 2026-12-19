@@ -4741,6 +4741,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your delivery request has been successfully submitted. Sit back and let RUSH handle the deliveries.'**
   String get storeOrderConfirmedBody;
+
+  /// No description provided for @mapPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get mapPickup;
+
+  /// No description provided for @mapDropoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropdown'**
+  String get mapDropoff;
 }
 
 class _AppLocalizationsDelegate
